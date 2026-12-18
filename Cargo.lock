@@ -1778,6 +1778,7 @@ dependencies = [
  "cyrano-x11rb-key-observer",
  "cyrano-x11rb-pointer-observer",
  "cyrano-xcap-screen-capturer",
+ "dispatch2",
  "global-hotkey",
  "libc",
  "objc2 0.6.5",

@@ -111,7 +111,8 @@ jobs:
             ':(exclude,glob)crates/**/tests/on_gnome_shell.rs' assets packaging \
             Cargo.toml Cargo.lock rust-toolchain.toml scripts/deb-tests.sh scripts/macos-app-tests.sh \
             scripts/smoke-test-ai-support-session.sh \
-            scripts/fetch-libwebrtc.sh scripts/libwebrtc-pin.sh .github/workflows/_qa.yml)
+            scripts/fetch-libwebrtc.sh scripts/libwebrtc-pin.sh scripts/fetch-sparkle.sh scripts/sparkle-pin.sh \
+            .github/workflows/_qa.yml)
           if [[ -n "$changed_paths" ]]; then
             echo "$changed_paths"
             echo "found=true" >> "$GITHUB_OUTPUT"

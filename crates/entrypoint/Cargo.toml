@@ -61,6 +61,8 @@ cyrano-coregraphics-pointer-observer.workspace = true
 cyrano-coregraphics-key-observer.workspace = true
 cyrano-screencapturekit-screen-capturer.workspace = true
 block2.workspace = true
+# Starts Sparkle's updater once AppKit's run loop runs.
+dispatch2.workspace = true
 objc2.workspace = true
 objc2-av-foundation.workspace = true
 objc2-core-graphics.workspace = true

@@ -3,8 +3,9 @@ name: Push of a tag
 # Releases the commit of a tag `v<version>` on main: checks it, deploys it to
 # production, builds Cyrano for macOS and Ubuntu, signs and notarizes the macOS
 # app, publishes both on the site's downloads with the manifest of the releases
-# and their checksums, adds the package for Ubuntu to the apt repository there,
-# and creates a draft release of that tag for its notes. See docs/releasing.md.
+# and their checksums, adds the package for Ubuntu to the apt repository there
+# and the macOS app to Sparkle's appcast, and creates a draft release of that
+# tag for its notes. See docs/releasing.md.
 on:
   push:
     tags: ["v*"]
@@ -63,13 +64,18 @@ jobs:
             exit 1
           fi
       # Here, so that a missing key stops the release before the macOS runner
-      # starts. Only whether it is set reaches this job.
-      - name: Check the apt repository's signing key
+      # starts. Only whether each is set reaches this job.
+      - name: Check the signing keys of the apt repository and of the updates
         env:
           APT_SIGNING_KEY_IS_SET: ${{ secrets.APT_SIGNING_KEY != '' }}
+          SPARKLE_PRIVATE_KEY_IS_SET: ${{ secrets.SPARKLE_PRIVATE_KEY != '' }}
         run: |
           if [[ "$APT_SIGNING_KEY_IS_SET" != true ]]; then
             echo "::error::The secret APT_SIGNING_KEY of the environment release, which signs the apt repository, is missing. docs/releasing.md says how to create it."
+            exit 1
+          fi
+          if [[ "$SPARKLE_PRIVATE_KEY_IS_SET" != true ]]; then
+            echo "::error::The secret SPARKLE_PRIVATE_KEY of the environment release, which signs the macOS app's updates, is missing. docs/releasing.md says how to create it."
             exit 1
           fi
 
@@ -127,6 +133,12 @@ jobs:
             cargo build --release --locked -p cyrano --target "$target"
           done
           lipo -create -output "$RUNNER_TEMP/cyrano" target/aarch64-apple-darwin/release/cyrano target/x86_64-apple-darwin/release/cyrano
+      # The framework that the app embeds, and the sign_update that signs the
+      # update, of scripts/sparkle-pin.sh, verified.
+      - name: Fetch Sparkle
+        run: |
+          sparkle_directory=$(scripts/fetch-sparkle.sh)
+          echo "SPARKLE_DIRECTORY=$sparkle_directory" >> "$GITHUB_ENV"
       # After the build, so that no build script runs beside the secrets.
       - name: Set up signing and notarizing
         env:
@@ -137,6 +149,8 @@ jobs:
           MACOS_TEMPORARY_KEYCHAIN_PASSWORD: ${{ secrets.MACOS_TEMPORARY_KEYCHAIN_PASSWORD }}
           APPLE_API_KEY_BASE64: ${{ secrets.APPLE_API_KEY_BASE64 }}
           APPLE_API_KEY_PATH: ${{ runner.temp }}/AppleApiKey.p8
+          SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
+          SPARKLE_PRIVATE_KEY_PATH: ${{ runner.temp }}/SparklePrivateKey.txt
         run: |
           security create-keychain -p "$MACOS_TEMPORARY_KEYCHAIN_PASSWORD" "$MACOS_TEMPORARY_KEYCHAIN_PATH"
           security default-keychain -s "$MACOS_TEMPORARY_KEYCHAIN_PATH"
@@ -150,8 +164,15 @@ jobs:
           echo "$APPLE_API_KEY_BASE64" | base64 --decode -o "$APPLE_API_KEY_PATH"
           signing_identity=$(security find-identity -v -p codesigning "$MACOS_TEMPORARY_KEYCHAIN_PATH" | awk -F '"' '/Developer ID Application/ { print $2; exit }')
           echo "MACOS_SIGNING_IDENTITY=$signing_identity" >> "$GITHUB_ENV"
+          # The app trusts the updates that this key signs: the public key
+          # comes from it, so that the two always match.
+          printenv SPARKLE_PRIVATE_KEY > "$SPARKLE_PRIVATE_KEY_PATH"
+          sparkle_public_key=$(swift packaging/macos/sparkle-public-key.swift "$SPARKLE_PRIVATE_KEY_PATH")
+          echo "SPARKLE_PUBLIC_KEY=$sparkle_public_key" >> "$GITHUB_ENV"
       - name: Make the app
-        run: packaging/macos/make-app.sh "$VERSION" "$RUNNER_TEMP/cyrano" "$MACOS_SIGNING_IDENTITY" dist
+        run: |
+          packaging/macos/make-app.sh "$VERSION" "$RUNNER_TEMP/cyrano" "$MACOS_SIGNING_IDENTITY" "$SPARKLE_DIRECTORY" \
+            "$SPARKLE_PUBLIC_KEY" dist
       - name: Notarize the app
         env:
           APPLE_API_KEY_PATH: ${{ runner.temp }}/AppleApiKey.p8
@@ -171,10 +192,22 @@ jobs:
           # from release to release.
           ls -l "$RUNNER_TEMP/cyrano" "dist/Cyrano-$VERSION.dmg"
           shasum -a 256 "dist/Cyrano-$VERSION.dmg"
+      # After stapling, which changes the disk image: Sparkle checks the
+      # signature against the bytes that it downloads.
+      - name: Make the appcast
+        env:
+          SPARKLE_PRIVATE_KEY_PATH: ${{ runner.temp }}/SparklePrivateKey.txt
+        run: |
+          ed_signature=$("$SPARKLE_DIRECTORY/bin/sign_update" --ed-key-file "$SPARKLE_PRIVATE_KEY_PATH" -p "dist/Cyrano-$VERSION.dmg")
+          packaging/macos/make-appcast.sh "$VERSION" "dist/Cyrano-$VERSION.dmg" "$ed_signature" https://cyrano.help/downloads \
+            > dist/appcast.xml
+          cat dist/appcast.xml
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: macos
-          path: dist/Cyrano-${{ env.VERSION }}.dmg
+          path: |
+            dist/Cyrano-${{ env.VERSION }}.dmg
+            dist/appcast.xml
           if-no-files-found: error
           # The publish job takes it at once.
           retention-days: 1
@@ -184,9 +217,10 @@ jobs:
           MACOS_TEMPORARY_KEYCHAIN_PATH: ${{ runner.temp }}/MacosKeychain.keychain-db
           MACOS_CERTIFICATE_P12_PATH: ${{ runner.temp }}/MacosCertificate.p12
           APPLE_API_KEY_PATH: ${{ runner.temp }}/AppleApiKey.p8
+          SPARKLE_PRIVATE_KEY_PATH: ${{ runner.temp }}/SparklePrivateKey.txt
         run: |
           security delete-keychain "$MACOS_TEMPORARY_KEYCHAIN_PATH" || true
-          rm -f "$MACOS_CERTIFICATE_P12_PATH" "$APPLE_API_KEY_PATH" || true
+          rm -f "$MACOS_CERTIFICATE_P12_PATH" "$APPLE_API_KEY_PATH" "$SPARKLE_PRIVATE_KEY_PATH" || true
 
   make-deb:
     needs: [qa, check-release]
@@ -301,10 +335,10 @@ jobs:
           cp dist/cyrano-archive-keyring.gpg apt/
           cat apt/dists/stable/InRelease
       # The site serves each key at https://cyrano.help/downloads/<key>. A
-      # versioned name never changes; the stable names, the manifest, the
-      # checksums and the apt repository's indexes move with each release, after
-      # the files they name: a client must never read a name that is not there
-      # yet.
+      # versioned name never changes; the stable names, the appcast, the
+      # manifest, the checksums and the apt repository's indexes move with each
+      # release, after the files they name: a client must never read a name
+      # that is not there yet.
       - name: Publish the downloads
         run: |
           versioned_cache_control="public, max-age=31536000, immutable"
@@ -324,6 +358,7 @@ jobs:
           aws s3 cp apt/cyrano-archive-keyring.gpg "s3://$DOWNLOADS_BUCKET_NAME/apt/cyrano-archive-keyring.gpg" --cache-control "$stable_cache_control"
           aws s3 cp "$dmg" "s3://$DOWNLOADS_BUCKET_NAME/Cyrano.dmg" --content-type "$dmg_type" --cache-control "$stable_cache_control"
           aws s3 cp "$deb" "s3://$DOWNLOADS_BUCKET_NAME/cyrano_amd64.deb" --content-type "$deb_type" --cache-control "$stable_cache_control"
+          aws s3 cp dist/appcast.xml "s3://$DOWNLOADS_BUCKET_NAME/appcast.xml" --content-type "application/xml; charset=utf-8" --cache-control "$stable_cache_control"
           aws s3 cp downloads/SHA256SUMS "s3://$DOWNLOADS_BUCKET_NAME/SHA256SUMS" --content-type "text/plain; charset=utf-8" --cache-control "$stable_cache_control"
           aws s3 cp downloads/releases.json "s3://$DOWNLOADS_BUCKET_NAME/releases.json" --content-type application/json --cache-control "$stable_cache_control"
           aws cloudfront create-invalidation --distribution-id "$SITE_DISTRIBUTION_ID" --paths "/downloads/*"

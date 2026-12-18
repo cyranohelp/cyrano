@@ -38,13 +38,15 @@ the tag's, `.github/workflows/push-tag.yml`, which:
 
 1. checks that the tag is `v<major>.<minor>.<patch>`, that it matches the
    workspace version of `Cargo.toml`, that the tagged commit is on `main`, and
-   that the secret `APT_SIGNING_KEY` is set, then runs the QA. That the tag is
-   on `main` is checked, not enforced: AWS cannot see the branch of a tagged
-   commit, so whoever may push a tag may release;
+   that the secrets `APT_SIGNING_KEY` and `SPARKLE_PRIVATE_KEY` are set, then
+   runs the QA. That the tag is on `main` is checked, not enforced: AWS cannot
+   see the branch of a tagged commit, so whoever may push a tag may release;
 2. deploys the commit to production, as a push of `main` does, unless production
    already runs a later commit;
 3. builds `Cyrano-<version>.dmg` on macOS, with a universal app signed with the
-   hardened runtime, the app and the disk image both notarized and stapled;
+   hardened runtime, which embeds [Sparkle](#sparkle), the app and the disk
+   image both notarized and stapled, and the [appcast](#automatic-updates) that
+   offers it to the installed apps;
 4. builds `cyrano_<version>_amd64.deb` on Ubuntu 24.04, which sets up the
    [apt repository](#apt-repository) with the public key of `APT_SIGNING_KEY`.
    Both builds link the prebuilt [libwebrtc](#libwebrtc) that its pin verifies;
@@ -52,7 +54,7 @@ the tag's, `.github/workflows/push-tag.yml`, which:
    what its commit changed in the relay server, uploads both to the downloads
    bucket, under their versioned names and under `Cyrano.dmg` and
    `cyrano_amd64.deb`, which the site links to, adds the `.deb` to the apt
-   repository, then uploads the
+   repository, uploads the appcast, then uploads the
    [manifest of the releases and their checksums](#downloads) with this release
    added: they are live at `https://cyrano.help/downloads/<name>` as soon as the
    job ends;
@@ -146,6 +148,52 @@ already installed: add fields, but never rename or remove one.
   (`amd64`) for a `.deb`. Each new kind of installer adds its values.
 - `size` is in bytes.
 
+## Automatic updates
+
+On macOS, the desktop app updates itself through
+[Sparkle](https://sparkle-project.org). Every hour it reads
+`https://cyrano.help/downloads/appcast.xml`, which names the latest release's
+`Cyrano-<version>.dmg`. When the release is newer than its own version, it
+downloads the disk image, checks it, and installs it while it is idle, which
+quits it and starts the new version. It shows nothing on the way. Sparkle
+installs only a disk image whose EdDSA signature matches the public key in the
+app's `Info.plist`.
+
+The app updates only from `/Applications`, and only when the user may replace it
+without an administrator's password. Otherwise the user installs each release by
+hand, as on Linux without the apt repository.
+
+[`packaging/macos/make-appcast.sh`](../packaging/macos/make-appcast.sh) writes
+the appcast, with the signature that Sparkle's `sign_update` gives the disk
+image. The appcast names the latest release only: once it is uploaded, every
+installed app takes the release within the hour. To hold a release back from
+them, upload the previous release's appcast again.
+
+### Update signing key
+
+`SPARKLE_PRIVATE_KEY` signs the updates: an Ed25519 seed, the base64 of 32
+random bytes, as Sparkle's `generate_keys -x` exports it. Each release derives
+the public key from it, with
+[`packaging/macos/sparkle-public-key.swift`](../packaging/macos/sparkle-public-key.swift),
+and writes it in the app's `Info.plist`: no file in this Git repository holds
+it. Every installed app trusts only the key of the release it came from.
+
+It has two copies: the secret, and an offline one, in the password manager.
+Create it with:
+
+```sh
+openssl rand -base64 32 > cyrano-sparkle-private-key.txt
+gh secret set SPARKLE_PRIVATE_KEY --env release < cyrano-sparkle-private-key.txt
+swift packaging/macos/sparkle-public-key.swift cyrano-sparkle-private-key.txt
+```
+
+Store the file's content in the password manager, with the public key that the
+last command prints, then delete the file.
+
+To replace a key that is lost or stolen, create a new one as above and release.
+The installed apps cannot verify updates signed with it, so they may get no more
+updates until their users install the disk image by hand: tell them.
+
 ## Apt repository
 
 `https://cyrano.help/downloads/apt/` is an apt repository, with the suite
@@ -217,6 +265,9 @@ deploy to:
   workflow creates and deletes.
 - `APT_SIGNING_KEY`: the apt repository's [signing key](#signing-key). A release
   fails at its start without it.
+- `SPARKLE_PRIVATE_KEY`: the macOS app's
+  [update signing key](#update-signing-key). A release fails at its start
+  without it.
 
 Set each with `gh secret set <name> --env release`, or from a file with
 `base64 -i <file> | gh secret set <name> --env release`. Only the jobs of the
@@ -323,6 +374,24 @@ To pin the new tag:
 A download whose SHA-256 differs from its pin, under the same tag, fails every
 build that fetches it: find out why the asset changed before pinning it.
 
+## Sparkle
+
+The macOS app embeds `Sparkle.framework` from a release of Sparkle's on GitHub,
+`Sparkle-<version>.tar.xz`, and the release signs the update with that archive's
+`bin/sign_update`. [`scripts/fetch-sparkle.sh`](../scripts/fetch-sparkle.sh)
+fetches it, as the release and the macOS app tests do, and extracts it only when
+it has the SHA-256 that [`scripts/sparkle-pin.sh`](../scripts/sparkle-pin.sh)
+pins. The desktop app does not link Sparkle: it loads the framework from its
+bundle at start, so that `cargo build` needs no Sparkle, and a development
+build, which runs from outside `/Applications`, does not update.
+
+To pin another version, download its archive, check its SHA-256 against the
+digest that GitHub keeps of it,
+`gh api repos/sparkle-project/Sparkle/releases/tags/<version> --jq '.assets[] | [.digest, .name] | @tsv'`,
+and set both in `scripts/sparkle-pin.sh`. Read Sparkle's changelog for changes
+to `SPUUserDriver`, the protocol that the desktop app implements to show
+nothing.
+
 ## Checking the packaging locally
 
 On a Mac, sign ad hoc (`-`) instead of with the Developer ID, and skip
@@ -336,9 +405,14 @@ for target in aarch64-apple-darwin x86_64-apple-darwin; do
         cargo build --release --locked -p cyrano --target "$target"
 done
 lipo -create -output target/cyrano target/*-apple-darwin/release/cyrano
-packaging/macos/make-app.sh 0.0.0 target/cyrano - target/dist
+sparkle_directory=$(scripts/fetch-sparkle.sh)
+packaging/macos/make-app.sh 0.0.0 target/cyrano - "$sparkle_directory" - target/dist
 packaging/macos/make-dmg.sh 0.0.0 target/dist/Cyrano.app - target/dist
 ```
+
+An app signed ad hoc cannot load Sparkle: under the hardened runtime, a
+framework must have the app's Team ID, which an ad hoc signature lacks. It runs
+without updates.
 
 The `.deb` needs Ubuntu: after `packaging/linux/install-build-dependencies.sh`
 and
