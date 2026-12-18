@@ -14,7 +14,10 @@ są szyfrowane i nie są nagrywane. Nasz serwer pośredniczący jedynie pomaga o
 urządzeniom się odnaleźć za pomocą wiadomości szyfrowanych end-to-end, których
 nie może odczytać, i nie zapisuje adresów IP. Dopóki aplikacja działa, pozostaje
 połączona z serwerem pośredniczącym, aby twoi pomocnicy mogli do ciebie dzwonić:
-serwer może wiedzieć, kiedy Cyrano działa, ale nie wie, kim jesteś.
+serwer może wiedzieć, kiedy Cyrano działa, ale nie wie, kim jesteś. Na Macu
+aplikacja co godzinę sprawdza też na tej stronie, czy jest nowsza wersja, i
+instaluje ją, gdy z niej nie korzystasz; każde sprawdzenie liczymy jak wizytę, z
+wersją aplikacji.
 
 Ta strona nie używa plików cookie ani śledzenia. Przez rok przechowujemy
 anonimowe statystyki odwiedzin i pobrań (datę, stronę, przeglądarkę, system
