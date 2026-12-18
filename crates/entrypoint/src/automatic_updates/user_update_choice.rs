@@ -17,10 +17,14 @@ pub(crate) enum UserUpdateChoice {
 
 impl UserUpdateChoice {
     /// The choice for an update that Sparkle found. An update not yet ready
-    /// to install is downloaded at once, which the user does not notice. One
-    /// that is ready installs as [`UserUpdateChoice::for_ready_update`] says.
-    /// An information-only update, which Sparkle may not install, and which
-    /// would only point the user at a page, is dismissed.
+    /// to install is downloaded at once, which the user does not notice,
+    /// unless the settings window or the setup wizard is open: Sparkle's
+    /// installer would then wait for the first process of the app that it
+    /// finds to end, which may be that window's, and replace the app under
+    /// the running desktop app. One that is ready installs as
+    /// [`UserUpdateChoice::for_ready_update`] says. An information-only
+    /// update, which Sparkle may not install, and which would only point the
+    /// user at a page, is dismissed.
     pub(crate) fn for_found_update(
         information_only: bool,
         ready_to_install: bool,
@@ -29,7 +33,7 @@ impl UserUpdateChoice {
     ) -> UserUpdateChoice {
         if information_only {
             UserUpdateChoice::Dismiss
-        } else if ready_to_install {
+        } else if ready_to_install || settings_window_or_setup_wizard_open {
             UserUpdateChoice::for_ready_update(phase, settings_window_or_setup_wizard_open)
         } else {
             UserUpdateChoice::Install
@@ -86,6 +90,15 @@ mod tests {
 
         // Verify
         assert_eq!(user_update_choice, UserUpdateChoice::Install);
+    }
+
+    #[test]
+    fn a_found_update_is_not_downloaded_while_the_setup_wizard_is_open() {
+        // Exercise
+        let user_update_choice = UserUpdateChoice::for_found_update(false, false, &Phase::Idle, true);
+
+        // Verify
+        assert_eq!(user_update_choice, UserUpdateChoice::Dismiss);
     }
 
     #[test]

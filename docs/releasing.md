@@ -155,11 +155,11 @@ On macOS, the desktop app updates itself through
 `https://cyrano.help/downloads/appcast.xml`, which names the latest release's
 `Cyrano-<version>.dmg`. When the release is newer than its own version, it
 downloads the disk image, checks it, and installs it while it is idle, which
-quits it and starts the new version. It shows nothing on the way. Sparkle
-installs an update only when the public key in the app's `Info.plist` verifies
-its EdDSA signature, or when the app in it carries the same Developer ID
-signature as the installed one. Either suffices, which lets the signing key
-change.
+quits it and starts the new version. It shows nothing on the way. Sparkle checks
+the disk image before mounting it, and installs it only when the public key in
+the app's `Info.plist` verifies its EdDSA signature, or when the disk image
+carries a Developer ID signature of the installed app's team. Either suffices,
+which lets the signing key change.
 
 The app updates only from `/Applications`, and only when the user may replace it
 without an administrator's password. Otherwise the user installs each release by

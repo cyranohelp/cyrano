@@ -59,5 +59,10 @@
 	     checks again only a week after the desktop app put it off. -->
 	<key>SUScheduledImpatientCheckInterval</key>
 	<integer>3600</integer>
+	<!-- Checks the downloaded disk image before mounting it, rather than the
+	     app in it after: by its EdDSA signature, or else by the Developer ID
+	     signature of the disk image itself. -->
+	<key>SUVerifyUpdateBeforeExtraction</key>
+	<true/>
 </dict>
 </plist>
