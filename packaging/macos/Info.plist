@@ -55,5 +55,9 @@
 	     is not idle installs at the first check after it is idle again. -->
 	<key>SUScheduledCheckInterval</key>
 	<integer>3600</integer>
+	<!-- The same for an update waiting to install, which Sparkle otherwise
+	     checks again only a week after the desktop app put it off. -->
+	<key>SUScheduledImpatientCheckInterval</key>
+	<integer>3600</integer>
 </dict>
 </plist>

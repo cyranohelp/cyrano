@@ -349,6 +349,9 @@ jobs:
           deb="dist/cyrano_${VERSION}_amd64.deb"
           aws s3 cp "$dmg" "s3://$DOWNLOADS_BUCKET_NAME/Cyrano-$VERSION.dmg" --content-type "$dmg_type" --cache-control "$versioned_cache_control"
           aws s3 cp "$deb" "s3://$DOWNLOADS_BUCKET_NAME/cyrano_${VERSION}_amd64.deb" --content-type "$deb_type" --cache-control "$versioned_cache_control"
+          # Kept, so that a later release can be held back by uploading this
+          # one's appcast again.
+          aws s3 cp dist/appcast.xml "s3://$DOWNLOADS_BUCKET_NAME/appcast-$VERSION.xml" --content-type "application/xml; charset=utf-8" --cache-control "$versioned_cache_control"
           aws s3 cp apt/pool "s3://$DOWNLOADS_BUCKET_NAME/apt/pool" --recursive --content-type "$deb_type" --cache-control "$versioned_cache_control"
           aws s3 cp apt/dists "s3://$DOWNLOADS_BUCKET_NAME/apt/dists" --recursive --exclude "*" --include "*/by-hash/*" --cache-control "$versioned_cache_control"
           aws s3 cp apt/dists "s3://$DOWNLOADS_BUCKET_NAME/apt/dists" --recursive --exclude "*/by-hash/*" --exclude "stable/*Release*" --cache-control "$stable_cache_control"

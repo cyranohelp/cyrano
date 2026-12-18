@@ -168,8 +168,18 @@ hand, as on Linux without the apt repository.
 [`packaging/macos/make-appcast.sh`](../packaging/macos/make-appcast.sh) writes
 the appcast, with the signature that Sparkle's `sign_update` gives the disk
 image. The appcast names the latest release only: once it is uploaded, every
-installed app takes the release within the hour. To hold a release back from
-them, upload the previous release's appcast again.
+installed app that is idle takes the release within the hour. Each release also
+keeps its appcast as `appcast-<version>.xml`. To hold a release back from the
+apps that have not taken it yet, copy the previous release's over `appcast.xml`,
+then invalidate `/downloads/appcast.xml`:
+
+```sh
+aws s3 cp "s3://$DOWNLOADS_BUCKET_NAME/appcast-<previous version>.xml" "s3://$DOWNLOADS_BUCKET_NAME/appcast.xml" \
+    --content-type "application/xml; charset=utf-8" --cache-control "public, max-age=300"
+aws cloudfront create-invalidation --distribution-id "$SITE_DISTRIBUTION_ID" --paths /downloads/appcast.xml
+```
+
+Releases before automatic updates have no `appcast-<version>.xml`.
 
 ### Update signing key
 
