@@ -1,0 +1,24 @@
+{
+  "platform": "linux",
+  "scale_factor": 1,
+  "targets": {
+    "refund-email": {
+      "x": 242,
+      "y": 237,
+      "width": 824,
+      "height": 351
+    },
+    "claim-refund-button": {
+      "x": 274,
+      "y": 443,
+      "width": 227,
+      "height": 42
+    },
+    "delete-button": {
+      "x": 427,
+      "y": 194,
+      "width": 76,
+      "height": 32
+    }
+  }
+}

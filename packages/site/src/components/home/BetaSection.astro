@@ -1,0 +1,153 @@
+---
+// The call to action under the hero, on the yellow: Cyrano's logo and name,
+// with who makes Cyrano beside them, the price during the beta, the prices
+// after it, and the downloads. The page's head tells the visitor's computer:
+// its download is the main button, with its logo, and the other computers
+// follow it as smaller buttons side by side. On Windows, where Cyrano does not
+// run yet, the main button is the Windows waiting list's form; elsewhere its
+// small form stands beside the other download. Where the page cannot tell, as
+// without scripts, every computer is a small button under a heading; where
+// Cyrano cannot be installed, the share button is the main one. After the
+// other features, or beside them on a wide window. The header's and the hero's
+// buttons lead here.
+import type { CollectionEntry } from "astro:content";
+import type Language from "../../languages/Language.ts";
+import BrandCredit from "../BrandCredit.astro";
+import ShareButton from "./ShareButton.astro";
+import WindowsWaitingList from "./WindowsWaitingList.astro";
+
+interface Props {
+  content: CollectionEntry<"home">["data"];
+  language: Language;
+}
+
+const { content, language } = Astro.props;
+const { betaSection } = content;
+
+/**
+ * The computers Cyrano runs on, by the names their makers give them, each
+ * with its logo, from Simple Icons, under `public/assets/platforms/`, and the
+ * file the release uploads for it, as `docs/releasing.md` names it. A small
+ * button names its file's format too, which no language translates.
+ */
+const installablePlatforms = [
+  {
+    platform: "linux",
+    name: "Linux",
+    shortLabel: "Linux (.deb)",
+    logo: "linux.svg",
+    href: "/downloads/cyrano_amd64.deb",
+  },
+  {
+    platform: "macos",
+    name: "macOS",
+    shortLabel: "macOS",
+    logo: "macos.svg",
+    href: "/downloads/Cyrano.dmg",
+  },
+];
+const logoStyle = (logo: string) => ({
+  "--platform-logo": `url("/assets/platforms/${logo}")`,
+});
+---
+
+<section
+  id="download"
+  class="home-section beta-section"
+  aria-labelledby="beta-heading"
+>
+  <div class="container">
+    <div class="beta-box">
+      <BrandCredit language={language} class="beta-brand" />
+      <div class="beta-text">
+        <h2 id="beta-heading">{betaSection.heading}</h2>
+        <div class="beta-prices">
+          <h3 class="beta-label">{betaSection.pricesHeading}</h3>
+          <ul>
+            {
+              betaSection.prices.map(({ price, detail }) => (
+                <li>
+                  {detail === undefined ? (
+                    <strong>{price}</strong>
+                  ) : (
+                    <>
+                      <strong>{price},</strong> {detail}
+                    </>
+                  )}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+      <div class="beta-calls-to-action">
+        <ShareButton
+          label={content.shareCallToAction}
+          linkCopiedLabel={content.shareLinkCopied}
+        />
+        {/* Both layouts are always laid out, one over the other, and the page
+        shows the visitor's: the box is as tall on every computer. */}
+        <div class="beta-layouts">
+          <div class="beta-layout beta-layout-windows">
+            <WindowsWaitingList
+              texts={betaSection.windowsWaitingList}
+              language={language}
+              size="large"
+            />
+            <ul class="beta-other-downloads">
+              {
+                installablePlatforms.map(
+                  ({ platform, shortLabel, logo, href }) => (
+                    <li data-platform={platform} style={logoStyle(logo)}>
+                      <a class="button beta-other-download" href={href}>
+                        {shortLabel}
+                      </a>
+                    </li>
+                  ),
+                )
+              }
+            </ul>
+          </div>
+          <div class="beta-layout beta-layout-installable">
+            {
+              installablePlatforms.map(({ platform, name, logo, href }) => (
+                <div
+                  class="beta-download"
+                  data-platform={platform}
+                  style={logoStyle(logo)}
+                >
+                  <a class="button" href={href}>
+                    {betaSection.downloadLabel.replace("{platform}", name)}
+                  </a>
+                </div>
+              ))
+            }
+            <div class="beta-platforms">
+              <h3 class="beta-label">{betaSection.platformsHeading}</h3>
+              <ul class="beta-other-downloads">
+                {
+                  installablePlatforms.map(
+                    ({ platform, shortLabel, logo, href }) => (
+                      <li data-platform={platform} style={logoStyle(logo)}>
+                        <a class="button beta-other-download" href={href}>
+                          {shortLabel}
+                        </a>
+                      </li>
+                    ),
+                  )
+                }
+                <li data-platform="windows">
+                  <WindowsWaitingList
+                    texts={betaSection.windowsWaitingList}
+                    language={language}
+                    size="small"
+                  />
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

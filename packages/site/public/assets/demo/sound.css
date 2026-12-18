@@ -1,0 +1,62 @@
+/*
+ * The sound button, just under the screen at its right, beside the stand: a
+ * small round button, outlined as the demo switch's buttons are, with a
+ * speaker that shows its waves while the sound is on and is crossed out while
+ * it is off. It takes no room, so that the stand stays under the screen.
+ */
+
+.demo-sound {
+  --sound-button-size: max(1.9rem, 28px);
+  --sound-button-gap: 0.4rem;
+  position: relative;
+  align-self: flex-end;
+  width: var(--sound-button-size);
+  height: var(--sound-button-size);
+  margin: var(--sound-button-gap) 1.5%
+    calc(-1 * (var(--sound-button-size) + var(--sound-button-gap))) 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+/* Where the scene is narrow, the stand is short: a smaller button keeps clear
+   of the demo switch under it. */
+@container hero-scene (width < 571px) {
+  .demo-sound {
+    --sound-button-size: 24px;
+    --sound-button-gap: 0.25rem;
+  }
+}
+
+.demo-sound:hover {
+  border-color: var(--outline);
+}
+
+.demo-sound svg {
+  width: 62%;
+  height: 62%;
+}
+
+.demo-sound-speaker {
+  fill: currentColor;
+}
+
+.demo-sound-waves,
+.demo-sound-cross {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.demo-sound[aria-pressed="false"] .demo-sound-waves,
+.demo-sound[aria-pressed="true"] .demo-sound-cross {
+  display: none;
+}

@@ -1,0 +1,28 @@
+---
+// The narrower panel once the helper has joined, as the desktop app paints
+// it: her portrait, her name with the meter of her voice, and what she can
+// do.
+interface Props {
+  helperName: string;
+  seesScreen: string;
+}
+
+/** The voice meter's bars. */
+const VOICE_BAR_COUNT = 4;
+
+const { helperName, seesScreen } = Astro.props;
+---
+
+<div class="demo-face demo-face-connected">
+  <div class="demo-helper">
+    <img class="demo-helper-portrait" src="/assets/laura.webp" alt="" />
+    <div>
+      <p class="demo-connected-name">
+        {helperName}<span class="demo-voice"
+          >{Array.from({ length: VOICE_BAR_COUNT }, () => <span />)}</span
+        >
+      </p>
+      <p class="demo-sees-screen">{seesScreen}</p>
+    </div>
+  </div>
+</div>

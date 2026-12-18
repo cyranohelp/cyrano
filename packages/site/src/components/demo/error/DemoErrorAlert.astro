@@ -1,0 +1,25 @@
+---
+// The Mac's alert that the document could not be printed, over its window: a
+// warning sign, the title, the cryptic message and two buttons.
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  alert: CollectionEntry<"home">["data"]["errorDemo"]["alert"];
+}
+
+const { alert } = Astro.props;
+---
+
+<div class="demo-window demo-alert">
+  <svg class="demo-alert-icon" viewBox="0 0 24 24">
+    <path d="M12 3l10 18H2z"></path>
+    <path d="M12 10v4.5"></path>
+    <path d="M12 17.5h.01"></path>
+  </svg>
+  <p class="demo-alert-title">{alert.title}</p>
+  <p class="demo-alert-message">{alert.message}</p>
+  <div class="demo-alert-buttons">
+    <span class="demo-button">{alert.cancel}</span>
+    <span class="demo-button demo-button-primary">{alert.tryAgain}</span>
+  </div>
+</div>

@@ -1,0 +1,12 @@
+{
+  "platform": "linux",
+  "scale_factor": 1,
+  "targets": {
+    "code-field": {
+      "x": 484,
+      "y": 358,
+      "width": 248,
+      "height": 54
+    }
+  }
+}

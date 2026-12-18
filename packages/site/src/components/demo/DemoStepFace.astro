@@ -1,0 +1,20 @@
+---
+// The panel when Cyrano points: a mark, the step's number or the error
+// demo's own sign, what to do or what the error means, and a detail under
+// it.
+interface Props {
+  class: string;
+  mark: string;
+  step: { title: string; text: string };
+}
+
+const { class: faceClass, mark, step } = Astro.props;
+---
+
+<div class:list={["demo-face", "demo-face-step", faceClass]}>
+  <span class="demo-step-number">{mark}</span>
+  <div>
+    <p class="demo-step-title">{step.title}</p>
+    <p class="demo-panel-line">{step.text}</p>
+  </div>
+</div>

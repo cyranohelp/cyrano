@@ -1,0 +1,228 @@
+downloadCallToAction = "Atsisiųsti"
+repositoryCallToAction = "GitHub"
+shareCallToAction = "Bendrinti nuorodą"
+shareLinkCopied = "Nuoroda nukopijuota"
+shortcutKey = "F12"
+illustrationDescription = "Vyresnio amžiaus pora žiūri į kompiuterio ekraną, o vyras garsiai užduoda klausimą."
+request = "Kaip prisegti nuotrauką\nprie šio laiško?"
+
+lead = "Cyrano – tai DI paremtas gidas ekrane, padedantis jūsų tėvams *savarankiškai išspręsti kompiuterio problemas*."
+
+[[headingLines]]
+text = "Itin paprasta"
+brushStroke = true
+
+[[headingLines]]
+text = "techninė pagalba"
+brushStroke = false
+
+[features]
+key = "Įsijungia\nvienu klavišu"
+voice = "Išklauso,\nko jie prašo"
+nose = "Parodo jiems\nsprendimą"
+
+[guideDemo]
+playLabel = "Pažiūrėkite, kaip veikia"
+captionsLabel = "Kas vyksta demonstracijoje"
+soundLabel = "Garsas"
+
+[guideDemo.captions]
+start = "Jūsų tėtis rašo el. laišką ir nori prie jo pridėti nuotrauką."
+listening = "Jis laiko nuspaudęs vieną klavišą ir savais žodžiais pasako Cyrano, ko nori."
+firstStep = "Cyrano nosimi parodo mygtuką, kurį reikia spustelėti, ir garsiai perskaito žingsnį."
+click = "Spusteli pats tėtis, nes Cyrano tik rodo."
+secondStep = "Atsidarė langas su jo nuotraukomis, ir Cyrano parodo, kurią pasirinkti."
+done = "Nuotrauka jau laiške, ir tėtis susitvarkė jums nepaskambinęs."
+
+[guideDemo.menuBar]
+application = "Mail"
+menus = ["Failas", "Taisyti", "Rodinys", "Langas", "Žinynas"]
+clock = "Kt 10:42"
+
+[guideDemo.mail]
+windowTitle = "Naujas laiškas"
+send = "Siųsti"
+attach = "Prisegti"
+toLabel = "Kam"
+to = "laura@example.com"
+subjectLabel = "Tema"
+subject = "Mūsų diena prie jūros"
+body = [
+  "Labas, Laura,",
+  "siunčiu nuotrauką iš mūsų dienos prie jūros.",
+  "Tėtis",
+]
+
+[guideDemo.fileChooser]
+windowTitle = "Pasirinkite failą"
+files = [
+  "kalnai.jpg",
+  "jura.jpg",
+  "tortas.jpg",
+  "anukai.jpg",
+  "sodas.jpg",
+  "katinas.jpg",
+]
+cancel = "Atšaukti"
+open = "Atverti"
+
+# As the desktop app says it, in crates/ui/src/text/user_interface_text/.
+[guideDemo.desktopApp]
+listeningTitle = "Kuo galiu jums padėti?"
+listeningHint = "Klausau"
+finishedSpeaking = "Baigiau"
+done = "Padaryta!"
+doneDetail = "Nuotrauka prisegta."
+
+[guideDemo.desktopApp.firstStep]
+title = "Spustelėkite „Prisegti“"
+text = "Tai mygtukas su sąvaržėle."
+
+[guideDemo.desktopApp.secondStep]
+title = "Dukart spustelėkite jūros nuotrauką"
+text = "Taip ji bus pridėta prie laiško."
+
+[demoSwitch]
+label = "Demonstracijos"
+guide = "Žingsnis po žingsnio"
+scam = "Atpažinti sukčius"
+error = "Paaiškinti klaidą"
+remoteSupport = "Nuotolinė pagalba"
+
+[demoSwitch.shortLabels]
+guide = "Žingsniai"
+scam = "Sukčiai"
+error = "Paaiškinti"
+remoteSupport = "Nuotoliu"
+
+[scamDemo]
+request = "Kaip sumokėti\nšią baudą?"
+
+[scamDemo.captions]
+start = "Jūsų tėtis gauna el. laišką, kuriame prašoma sumokėti baudą."
+listening = "Jis laiko nuspaudęs vieną klavišą ir klausia Cyrano, kaip ją sumokėti."
+caution = "Cyrano rodo į laišką ir įspėja, kad tai sukčiai: jis neturėtų nei mokėti, nei atsakyti."
+
+[scamDemo.mail]
+windowTitle = "Gauti laiškai"
+subject = "PASKUTINIS PRIMINIMAS: nesumokėta bauda Nr. 48213/2026"
+senderInitials = "P"
+senderName = "Policija"
+senderAddress = "pranesimai@baudu-mokejimai24.example"
+received = "Šiandien, 09:58"
+body = [
+  "Jums skirta nesumokėta 87,50 € bauda už Kelių eismo taisyklių pažeidimą.",
+  "Jei nesumokėsite per 24 valandas, suma padvigubės.",
+  "Kad išvengtumėte papildomų išlaidų, sumokėkite dabar internetu:",
+]
+payButton = "MOKĖTI DABAR"
+
+# As the desktop app says it.
+[scamDemo.desktopApp]
+label = "Tikėtina apgaulė"
+title = "Nemokėkite ir neatsakykite"
+text = "Policija baudų el. paštu nesiunčia, o siuntėjo adresas nėra savivaldybės."
+
+[errorDemo]
+request = "Ką reiškia\nšis pranešimas?"
+application = "Peržiūra"
+documentTitle = "Receptai.pdf"
+
+[errorDemo.captions]
+start = "Jūsų tėtis bando išspausdinti receptą, ir pasirodo klaida, kurios jis nesupranta."
+listening = "Jis laiko nuspaudęs vieną klavišą ir klausia Cyrano, ką reiškia pranešimas."
+explaining = "Cyrano rodo į pranešimą ir paprastais žodžiais paaiškina: spausdintuvas neprijungtas."
+
+[errorDemo.alert]
+title = "Nepavyko išspausdinti"
+message = "Klaida 0x80070057: operacijos nepavyko užbaigti (kodas 5011)."
+cancel = "Atšaukti"
+tryAgain = "Bandyti dar kartą"
+
+[errorDemo.desktopApp]
+title = "Jūsų spausdintuvas neprijungtas"
+text = "Patikrinkite, ar jis įjungtas, tada spustelėkite „Bandyti dar kartą“."
+
+[remoteSupportDemo]
+request = "Laura, raidės labai mažos.\nKaip jas padidinti?"
+reply = "Žinoma, tėti, tiesiog spustelėk čia, ant didelės A."
+helperName = "Laura"
+application = "Safari"
+
+[remoteSupportDemo.captions]
+start = "Jūsų tėtis internete skaito receptą ir jums paskambina telefonu: paskambinate jam per nuotolinę pagalbą, jis atsiliepia, matote jo ekraną ir galite kalbėtis."
+asking = "Jis sako, kad raidės per mažos."
+pointing = "Pasakote, kur spustelėti, ir parodote tai savo naršyklėje, o Cyrano rodo ten jo ekrane."
+click = "Spusteli pats tėtis, ir raidės padidėja."
+
+[remoteSupportDemo.browser]
+address = "receptai.example"
+heading = "Obuolių pyragas"
+ingredients = ["3 obuoliai", "200 g miltų", "150 g cukraus", "3 kiaušiniai"]
+method = "Nulupkite obuolius ir supjaustykite plonomis skiltelėmis. Kiaušinius išplakite su cukrumi, tada įmaišykite miltus."
+
+# As the desktop app says it, in crates/ui/src/text/remote_support_session_text/.
+[remoteSupportDemo.desktopApp]
+remoteSupport = "Nuotolinė pagalba"
+helperCallTitle = "Laura jums skambina"
+helperCallHint = "Jei atsiliepsite, Laura matys jūsų ekraną ir galėsite kalbėtis."
+decline = "Atmesti"
+answer = "Atsiliepti"
+seesScreen = "Mato jūsų ekraną ir girdi jus"
+microphoneOn = "Mikrofonas įjungtas"
+end = "Baigti"
+
+[otherFeatures]
+heading = "Kitos funkcijos"
+
+[otherFeatures.remoteSupport]
+title = "Nuotolinė pagalba"
+text = "Junkitės iš bet kurios naršyklės – ryšys šifruojamas nuo galo iki galo."
+
+[otherFeatures.noAccount]
+title = "Paskyros nereikia"
+text = "Naudokite savo DI teikėją ir patys spręskite, kas ką mato."
+
+[otherFeatures.languages]
+title = "Kalba jų kalba"
+text = "Veikia {languages}."
+
+[otherFeatures.languages.otherLanguages]
+one = "dar {count} kalba"
+few = "dar {count} kalbomis"
+other = "dar {count} kalbų"
+
+[otherFeatures.openSource]
+title = "Atvirasis kodas"
+repositoryLink = "Cyrano kodas „GitHub“ svetainėje"
+text = "Paprašykite savo agento patikrinti kodą {copyPromptButton}."
+copyPrompt = "Kopijuoti užklausą"
+promptCopied = "Užklausa nukopijuota"
+auditPrompt = "Patikrink github.com/cyranohelp/cyrano: ką jis siunčia ir kur?"
+
+[betaSection]
+heading = "Nemokamas, kol vyksta beta"
+pricesHeading = "Vėliau"
+platformsHeading = "Prieinama"
+downloadLabel = "Atsisiųsti {platform} versiją"
+
+[[betaSection.prices]]
+price = "Prenumerata"
+detail = "DI įskaičiuotas, kaina pagal naudojimą"
+
+[[betaSection.prices]]
+price = "Vienkartinis pirkimas"
+detail = "jūsų visam laikui"
+
+[[betaSection.prices]]
+price = "Linux sistemoje visada nemokamas"
+
+[betaSection.windowsWaitingList]
+heading = "Netrukus ir Windows sistemoje"
+emailLabel = "El. pašto adresas"
+notifyMe = "Pranešti el. paštu"
+shortNotifyMe = "Pranešti"
+invalidEmail = "Patikrinkite el. pašto adresą."
+failed = "Nepavyko. Bandykite dar."
+joined = "Jums pranešime"
+joinedDetail = "Vienas laiškas adresu {email}, kai Cyrano veiks Windows sistemoje."

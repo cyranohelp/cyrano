@@ -1,0 +1,20 @@
+[package]
+name = "cyrano-cloud-protocol"
+description = "The wire types between the desktop app and Cyrano's server: the JSON of every route's request, answer and error."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+# The answer's schema, which the desktop app writes and the server forwards.
+serde_json.workspace = true
+semver.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+# The protocol's JSON Schemas, compared with those of the last release.
+schemars.workspace = true
+jsoncompat.workspace = true

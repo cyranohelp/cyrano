@@ -1,0 +1,88 @@
+[package]
+name = "cyrano"
+description = "Cyrano: a desktop app that points at what to click next."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+# For development only: the development secrets directory of
+# cyrano-configuration in place of the keychain. Off in every release.
+development-secrets = ["cyrano-configuration/development-secrets"]
+# For development and the install tests only: CYRANO_API_BASE_URL and
+# CYRANO_AUTH_BASE_URL point the desktop app at another server of Cyrano than
+# production's, and the configuration may then choose Cyrano as the AI provider;
+# for the smoke test, CYRANO_SCRIPTED_MICROPHONE gives it the scripted
+# microphone, and CYRANO_LOG_STATES makes it log its states whole. Off in every
+# release, which reads none of these variables, so that no program that runs as
+# the user can have the screenshots sent to a server of its own, or what the
+# user said and showed written to the log: see cyrano-configuration's
+# DevelopmentServerUrls. The install tests build their package with it; the
+# release's build commands never pass it.
+development-server-urls = ["cyrano-configuration/development-server-urls"]
+
+[dependencies]
+cyrano-ai-support-session.workspace = true
+cyrano-ui.workspace = true
+cyrano-configuration.workspace = true
+cyrano-settings.workspace = true
+cyrano-cloud-client.workspace = true
+cyrano-scripted-guidance-model.workspace = true
+cyrano-scripted-helper-call-receiver.workspace = true
+cyrano-scripted-microphone.workspace = true
+cyrano-scripted-speech-recognizer.workspace = true
+cyrano-scripted-speech-synthesizer.workspace = true
+cyrano-scripted-sound-effect-player.workspace = true
+cyrano-scripted-screen-capturer.workspace = true
+cyrano-system-clock.workspace = true
+cyrano-openai-guidance-model.workspace = true
+cyrano-openai-speech-recognizer.workspace = true
+cyrano-openai-speech-synthesizer.workspace = true
+cyrano-gemini-guidance-model.workspace = true
+cyrano-gemini-speech-recognizer.workspace = true
+cyrano-gemini-speech-synthesizer.workspace = true
+cyrano-guidance-prompt.workspace = true
+cyrano-memory.workspace = true
+cyrano-cpal-microphone.workspace = true
+cyrano-cpal-sound-effect-player.workspace = true
+cyrano-libwebrtc-helper-call-receiver.workspace = true
+cyrano-support-protocol.workspace = true
+cyrano-relay-client.workspace = true
+global-hotkey.workspace = true
+semver.workspace = true
+ureq.workspace = true
+libc.workspace = true
+xcap.workspace = true
+
+[target.'cfg(target_os = "macos")'.dependencies]
+cyrano-coregraphics-pointer-observer.workspace = true
+cyrano-coregraphics-key-observer.workspace = true
+cyrano-screencapturekit-screen-capturer.workspace = true
+block2.workspace = true
+objc2.workspace = true
+objc2-av-foundation.workspace = true
+objc2-core-graphics.workspace = true
+# The login item that starts the desktop app at login.
+objc2-foundation.workspace = true
+objc2-service-management.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+cyrano-x11rb-pointer-observer.workspace = true
+cyrano-x11rb-key-observer.workspace = true
+cyrano-gnome-shell-pointer-observer.workspace = true
+cyrano-xcap-screen-capturer.workspace = true
+cyrano-screen-cast-portal-screen-capturer.workspace = true
+cyrano-screen-cast.workspace = true
+# The desktop portal, which the entrypoint registers the desktop app with.
+cyrano-desktop-portal.workspace = true
+zbus.workspace = true
+
+[dev-dependencies]
+cyrano-relay-server.workspace = true
+tempfile.workspace = true
+
+[target.'cfg(target_os = "linux")'.dev-dependencies]
+# The display test of the primary display.
+x11rb.workspace = true

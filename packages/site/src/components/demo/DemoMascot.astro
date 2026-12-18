@@ -1,0 +1,39 @@
+---
+// Cyrano as the desktop app draws him: his body, and a nose that grows into a
+// long arrow when he points. Where he can give a caution at the Scam level,
+// his worried face lies over his smiling one, as the desktop app draws it,
+// for the stylesheets to show.
+interface Props {
+  canWorry?: boolean;
+}
+
+const { canWorry = false } = Astro.props;
+---
+
+<div class="demo-mascot">
+  <div class="demo-mascot-figure">
+    <div class="demo-mascot-body">
+      <img src="/assets/cyrano-mascot.svg" alt="" width="380" height="352" />
+      {
+        canWorry && (
+          <img
+            class="demo-mascot-worried"
+            src="/assets/cyrano-mascot-worried.svg"
+            alt=""
+            width="380"
+            height="352"
+          />
+        )
+      }
+      <span class="demo-mascot-eye"></span>
+    </div>
+    <span class="demo-mascot-shaft"></span>
+    <svg
+      class="demo-mascot-head"
+      viewBox="0 0 40 54"
+      preserveAspectRatio="none"
+    >
+      <polygon points="0,0 40,27 0,54"></polygon>
+    </svg>
+  </div>
+</div>

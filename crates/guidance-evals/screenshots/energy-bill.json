@@ -1,0 +1,30 @@
+{
+  "platform": "linux",
+  "scale_factor": 1,
+  "targets": {
+    "bill-summary": {
+      "x": 414,
+      "y": 321,
+      "width": 490,
+      "height": 126
+    },
+    "download-link": {
+      "x": 414,
+      "y": 469,
+      "width": 900,
+      "height": 22
+    },
+    "bills-link": {
+      "x": 40,
+      "y": 182,
+      "width": 101,
+      "height": 20
+    },
+    "small-print": {
+      "x": 414,
+      "y": 531,
+      "width": 640,
+      "height": 61
+    }
+  }
+}

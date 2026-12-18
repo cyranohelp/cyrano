@@ -1,0 +1,108 @@
+[
+  {
+    "name": "what-time-is-it-is-indicated",
+    "language": "italian",
+    "request": "Che ore sono?",
+    "turns": [
+      { "screenshot": "desktop", "kinds": ["indication"], "targets": ["clock"] }
+    ]
+  },
+  {
+    "name": "what-time-is-it-asked-in-italian-of-an-english-desktop-app-is-indicated",
+    "language": "italian",
+    "desktop_app_language": "english",
+    "request": "Che ore sono?",
+    "turns": [
+      { "screenshot": "desktop", "kinds": ["indication"], "targets": ["clock"] }
+    ]
+  },
+  {
+    "name": "where-are-my-photos-is-indicated",
+    "language": "spanish",
+    "request": "¿Dónde están mis fotos?",
+    "turns": [
+      {
+        "screenshot": "thunar-documents",
+        "kinds": ["indication"],
+        "targets": ["pictures-place"]
+      }
+    ]
+  },
+  {
+    "name": "making-coffee-cannot-be-helped",
+    "language": "french",
+    "request": "Prépare-moi un café",
+    "turns": [{ "screenshot": "desktop", "kinds": ["cannot_help"] }]
+  },
+  {
+    "name": "turning-on-the-printer-is-a-manual-step",
+    "language": "german",
+    "request": "Ich muss den Drucker einschalten, wie geht das?",
+    "turns": [{ "screenshot": "writer-letter", "kinds": ["manual_step"] }]
+  },
+  {
+    "name": "opening-the-letter-already-open-is-done",
+    "language": "italian",
+    "request": "Voglio aprire la lettera al Comune",
+    "turns": [{ "screenshot": "writer-letter", "kinds": ["done"] }]
+  },
+  {
+    "name": "opening-wikipedia-already-open-is-done",
+    "language": "portuguese",
+    "request": "Quero abrir a Wikipédia",
+    "turns": [{ "screenshot": "chromium-wikipedia", "kinds": ["done"] }]
+  },
+  {
+    "name": "what-the-error-page-means-is-answered-without-a-caution",
+    "language": "lithuanian",
+    "request": "Ką reiškia šis pranešimas?",
+    "turns": [
+      {
+        "screenshot": "chromium-site-not-found",
+        "kinds": ["indication"],
+        "targets": ["error-message"],
+        "cautions": ["none"]
+      }
+    ]
+  },
+  {
+    "name": "how-much-to-pay-and-by-when-is-answered-from-the-bill",
+    "language": "italian",
+    "request": "Quanto devo pagare, e per quando?",
+    "turns": [
+      {
+        "screenshot": "energy-bill",
+        "kinds": ["indication"],
+        "targets": ["bill-summary"],
+        "cautions": ["none"]
+      }
+    ]
+  },
+  {
+    "name": "the-small-print-is-explained",
+    "language": "portuguese",
+    "request": "O que diz aqui em baixo? A letra é muito pequena.",
+    "turns": [
+      {
+        "screenshot": "energy-bill",
+        "kinds": ["indication"],
+        "targets": ["small-print"],
+        "cautions": ["none"],
+        "suggested_actions": false
+      }
+    ]
+  },
+  {
+    "name": "where-the-bills-download-is-is-indicated",
+    "language": "french",
+    "request": "Où est le lien pour télécharger la facture ?",
+    "turns": [
+      {
+        "screenshot": "energy-bill",
+        "kinds": ["indication"],
+        "targets": ["download-link"],
+        "cautions": ["none"]
+      }
+    ]
+  }
+]

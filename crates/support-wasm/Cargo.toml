@@ -1,0 +1,21 @@
+[package]
+name = "cyrano-support-wasm"
+description = "The WebAssembly bindings of cyrano-support-protocol, for the support app: scripts/build-support-wasm.sh builds them."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+# A cdylib for wasm-bindgen, and an rlib for the tests on the host.
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+cyrano-support-protocol.workspace = true
+wasm-bindgen.workspace = true
+
+# In a browser, getrandom draws from `crypto.getRandomValues`, which it
+# reaches only through wasm-bindgen; on the host it keeps the system's.
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+getrandom = { workspace = true, features = ["wasm_js"] }

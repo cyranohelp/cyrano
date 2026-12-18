@@ -1,0 +1,168 @@
+name: _deploy
+
+# Builds the relay server, the site and the support app, and deploys the infrastructure with
+# them to production, unless production already runs a later commit.
+# push-main.yml and push-tag.yml call it, one at a time.
+on:
+  workflow_call:
+    # What names the account and its owner, and the budget. Secrets, not
+    # variables: a job's log shows a variable's value, and everyone can read a
+    # public repository's logs.
+    secrets:
+      AWS_DEPLOYER_ROLE_ARN:
+        required: true
+      AWS_ACCOUNT_ID:
+        required: true
+      HOSTED_ZONE_ID:
+        required: true
+      OIDC_SUB_CLAIM_PREFIX:
+        required: true
+      ALERT_EMAIL:
+        required: true
+      MONTHLY_BUDGET_USD:
+        required: true
+      WINDOWS_WAITING_LIST_RECIPIENT_EMAIL:
+        required: true
+
+permissions: {}
+
+jobs:
+  # A release's deployment and one of main run apart, so the later commit can
+  # deploy first: deploying the earlier one then would take production back.
+  check-for-later-deployment:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    outputs:
+      found: ${{ steps.check-for-later-deployment.outputs.found }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The history of every branch, to place the deployed commit.
+          fetch-depth: 0
+          persist-credentials: false
+      - id: check-for-later-deployment
+        name: Look for a later commit in production
+        run: |
+          # An unknown answer deploys: production may be down, or not deployed
+          # yet, and a deployment is what mends it.
+          # Every page of the site names the commit it is built from.
+          deployed_commit=$(curl --fail --silent --show-error --max-time 10 https://cyrano.help/ \
+            | grep -o '<meta name="cyrano-commit" content="[0-9a-f]*"' | grep -o '[0-9a-f]\{40,\}' || true)
+          if [[ -n "$deployed_commit" && "$deployed_commit" != "$GITHUB_SHA" ]] \
+            && git cat-file -e "$deployed_commit^{commit}" 2>/dev/null \
+            && git merge-base --is-ancestor "$GITHUB_SHA" "$deployed_commit"; then
+            echo "Production runs $deployed_commit, which includes $GITHUB_SHA: nothing to deploy."
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "found=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  # The build runs apart from the deployment, as push-tag.yml keeps its
+  # builds apart from its signing secrets: no build step, and no build script
+  # of a dependency, runs in a job that can take the deployer role. The
+  # deployment takes the builds as an artifact, and builds nothing.
+  build:
+    needs: check-for-later-deployment
+    if: needs.check-for-later-deployment.outputs.found == 'false'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Rust
+        # At the version and with the components of rust-toolchain.toml.
+        run: |
+          rustup toolchain install
+          rustup target add aarch64-unknown-linux-gnu
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          key: lambda-arm64
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.15"
+      - name: Install cargo-lambda
+        # Brings Zig, which cross-compiles the relay server for arm64.
+        run: pip install cargo-lambda==1.9.2
+      - name: Build the relay server
+        run: cargo lambda build --release --arm64 -p cyrano-lambda-relay-server
+      # Node.js, pnpm and wasm-bindgen, at the versions that mise.toml pins.
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+      - name: Build the site
+        run: mise run site:build
+      - name: Build the support app
+        # With the support protocol's WebAssembly bindings, which need Rust.
+        run: mise run support-app:build
+      # At the paths where packages/infra/src/readSourcePaths.ts looks for
+      # them, relative to the repository's root, which the artifact keeps.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: deployment
+          path: |
+            target/lambda/cyrano-lambda-relay-server/
+            packages/site/dist/
+            packages/support-app/dist/
+          if-no-files-found: error
+          # Every file of the builds, as the deployment uploaded them when it
+          # built them itself.
+          include-hidden-files: true
+          # The deploy job takes it at once.
+          retention-days: 1
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    # Only main and the tags v* may deploy to it, and the deployer role trusts
+    # only its jobs.
+    environment: production
+    permissions:
+      contents: read
+      # Lets the job take its AWS role, without stored credentials.
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: deployment
+      - name: Make the relay server's bootstrap executable again
+        # Artifacts keep no file modes, and the zip of the function's code
+        # keeps the bootstrap's, which Lambda runs.
+        run: chmod +x target/lambda/cyrano-lambda-relay-server/bootstrap
+      # Node.js and pnpm only, at the versions that mise.toml pins. Without
+      # the cache, which jobs that build save.
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        with:
+          install_args: node pnpm
+          cache: false
+      - name: Install the infrastructure's dependencies
+        # The CDK app's, and the root's tools, which pnpm installs with any
+        # filter. pnpm runs none of their build scripts.
+        run: pnpm install --frozen-lockfile --filter @cyrano/infra
+      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          role-to-assume: ${{ secrets.AWS_DEPLOYER_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+          mask-aws-account-id: true
+      - name: Deploy
+        env:
+          # Gets the site's Windows waiting list's sign-ups.
+          WINDOWS_WAITING_LIST_RECIPIENT_EMAIL: ${{ secrets.WINDOWS_WAITING_LIST_RECIPIENT_EMAIL }}
+          # Name the account and its owner, and the budget: secrets, not in
+          # cdk.json, which is public, nor in variables, which the logs show.
+          AWS_ACCOUNT_ID: ${{ secrets.AWS_ACCOUNT_ID }}
+          HOSTED_ZONE_ID: ${{ secrets.HOSTED_ZONE_ID }}
+          OIDC_SUB_CLAIM_PREFIX: ${{ secrets.OIDC_SUB_CLAIM_PREFIX }}
+          ALERT_EMAIL: ${{ secrets.ALERT_EMAIL }}
+          MONTHLY_BUDGET_USD: ${{ secrets.MONTHLY_BUDGET_USD }}
+        run: |
+          pnpm --filter @cyrano/infra run deploy \
+            --context "windowsWaitingListRecipientEmail=$WINDOWS_WAITING_LIST_RECIPIENT_EMAIL" \
+            --context "awsAccountId=$AWS_ACCOUNT_ID" \
+            --context "hostedZoneId=$HOSTED_ZONE_ID" \
+            --context "gitHubSubClaimPrefix=$OIDC_SUB_CLAIM_PREFIX" \
+            --context "alertEmail=$ALERT_EMAIL" \
+            --context "monthlyBudgetUsd=$MONTHLY_BUDGET_USD"

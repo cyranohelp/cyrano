@@ -1,0 +1,896 @@
+/*
+ * The home page's hero. The sections under it have their own stylesheet,
+ * `home-sections.css`, the demo's styles are in `demo/`, and the banner that
+ * suggests another language has its own stylesheet.
+ */
+
+/* The hero: the text beside the scene, which takes more of the width. The
+   scene's picture runs past the window's right edge, which cuts it off.
+   Beside the scene, the text is as tall as it: the features end a little above
+   the base of the monitor, and the rest of the text sits in the middle of the
+   space above them.
+
+   The window's aspect ratio, width to height, chooses the layout, as the
+   hero's proportions fit only a wide window:
+
+     square and wider   the text beside the scene, centred in the window's
+                        height
+     narrower           the phone's stacked hero, aligned to the start, at
+                        any width
+
+   Under 40rem wide the phone's layout holds whatever the ratio. Beside the
+   scene, below 108rem wide, the whole page scales with the window, rem and
+   all, so that it keeps the proportions it has on a large laptop's screen,
+   until the rem reaches its floor; from there the scene and the text share
+   the width, and the type keeps the sizes it needs to stay readable. The
+   queries count the browser's 16-pixel rem. */
+
+.hero {
+  overflow-x: clip;
+  padding: 0.8rem 0 4rem;
+}
+
+.hero > .container {
+  display: flex;
+  gap: 2.4rem;
+}
+
+@media (aspect-ratio >= 1/1) and (width >= 40rem) {
+  html {
+    font-size: clamp(12px, 100vw / 86.4, 125%);
+  }
+}
+
+.hero-text {
+  flex: 1 1 31rem;
+  min-width: 0;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* The text is as wide as the headline, its widest part: the lead wraps to the
+   headline's width rather than widening the text, so that the features, centred
+   in the text, line up with the headline above them. */
+.hero-text-column {
+  flex: 1 0 auto;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.6rem;
+}
+
+/* The longest line takes most of the text's width, whatever the window's: on
+   average a character of the bold type is about 0.47em wide. Once the text
+   stacks above the scene and has the whole width, the type stops growing at
+   the cap. */
+.hero-heading {
+  margin: auto 0 0;
+  font-size: min(90cqi / (var(--longest-line-length) * 0.5), 5.6rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+
+.hero-heading-line {
+  display: block;
+  width: fit-content;
+}
+
+/* The stroke is drawn behind the letters, over the bottom of the line. */
+.has-brush-stroke {
+  position: relative;
+  isolation: isolate;
+}
+
+.brush-stroke {
+  position: absolute;
+  z-index: -1;
+  left: -2%;
+  bottom: -0.06em;
+  width: 106%;
+  height: 0.24em;
+  fill: var(--yellow);
+}
+
+/* What Cyrano is, under the headline, in larger type than the body's. */
+.hero-lead {
+  contain: inline-size;
+  align-self: stretch;
+  margin: 0;
+  color: var(--secondary-text);
+  font-size: max(1.35rem, 17px);
+  line-height: 1.45;
+}
+
+/* The chore Cyrano ends and what Cyrano is stand out of the grey lead,
+   underlined with the same irregular yellow brush stroke as the headline. */
+.hero-lead strong {
+  padding-bottom: 0.12em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 18' preserveAspectRatio='none'%3E%3Cpath fill='%23ffd60a' d='M3 11 C40 4 150 1 297 5 C299 5 299 8 296 8 C190 8 90 11 6 17 C1 17 0 12 3 11 Z'/%3E%3C/svg%3E")
+    0 100% / 100% 0.22em no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  color: var(--text);
+  font-weight: 700;
+}
+
+.hero-lead-hyphenated {
+  white-space: nowrap;
+}
+
+/* The call to action: the button that leads to the download page. */
+.hero-calls-to-action {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.hero-calls-to-action .button {
+  flex: none;
+  min-height: max(3.4rem, 48px);
+  font-size: max(1.2rem, 16px);
+  white-space: nowrap;
+}
+
+/* The header's and the hero's download buttons bear the logos of the three
+   computers before their label. */
+.download-button {
+  gap: 0.55em;
+}
+
+.platform-logos {
+  flex: none;
+  display: inline-flex;
+  gap: 0.3em;
+}
+
+.platform-logos span {
+  width: 1em;
+  height: 1em;
+  background: currentColor;
+  mask: var(--platform-logo) center / contain no-repeat;
+}
+
+/* The apple's leaf makes the logo's box taller than its body, which then
+   looks lower than the other logos: it is raised to stand level with them. */
+.platform-logos [data-platform="macos"] {
+  translate: 0 -0.08em;
+}
+
+/* The header keeps readable type and a button large enough to tap while the
+   page scales, which makes it taller where the rem is small. */
+@media (width > 40rem) {
+  :root {
+    --header-height: max(3.6rem, 40px + 1.4rem);
+  }
+
+  .site-header .brand {
+    font-size: max(1.1rem, 17px);
+  }
+
+  .site-header .brand img {
+    width: max(2.2rem, 32px);
+  }
+
+  .site-header .button-small {
+    min-height: max(1.9rem, 40px);
+    font-size: max(0.9rem, 15px);
+  }
+}
+
+/* The header's buttons, side by side at its end: the link to the repository,
+   outlined, before the download or the share button. */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.button-secondary {
+  gap: 0.45em;
+  border-color: var(--border);
+  background: transparent;
+  color: var(--text);
+}
+
+.button-secondary:hover {
+  border-color: var(--outline);
+  background: var(--surface);
+}
+
+.button-secondary svg {
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
+  fill: currentColor;
+}
+
+/* On a phone the link to the repository is its logo only, so that the header
+   keeps to one line; its label stays for assistive technology. On the
+   narrowest it goes, with the download button. */
+@media (max-width: 40rem) {
+  .header-repository-link {
+    padding-inline: 0.5rem;
+  }
+
+  .header-repository-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* The share button, hidden where Cyrano can be installed. */
+.share-button,
+.hero-calls-to-action .share-button {
+  display: none;
+  gap: 0.5em;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.share-button svg {
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Where Cyrano cannot be installed, which the page's head marks, the share
+   button takes the place of the buttons that lead to the download page, in
+   the header and in the hero. */
+.not-installable .header-call-to-action,
+.not-installable .hero-calls-to-action .button {
+  display: none;
+}
+
+.not-installable .share-button,
+.not-installable .hero-calls-to-action .share-button {
+  display: inline-flex;
+}
+
+/* The features sit side by side at the bottom of the text, each its picture
+   centred over its label, with a small arrow halfway down the feature in the
+   space between one feature and the next. Their pictures and labels line up in
+   rows, and each label breaks where its text has a newline. The features are
+   equally wide, wide enough for the longest line in every language, and
+   evenly spaced, close together, and the row is centred in the text's
+   width. */
+.hero-features {
+  --feature-width: 6.5em;
+  --keycap-width: 3.6em;
+  /* The space for each arrow, which narrows to the arrow's own width on a
+     narrow screen. */
+  --arrow-space: minmax(auto, 3rem);
+  align-self: stretch;
+  display: grid;
+  grid-template-columns:
+    var(--feature-width) var(--arrow-space) var(--feature-width) var(
+      --arrow-space
+    )
+    var(--feature-width);
+  column-gap: 0.6rem;
+  row-gap: 0.6rem;
+  justify-content: center;
+  margin: auto 0 0;
+  /* Lifted above the monitor's base without moving the rest of the text. */
+  translate: 0 -3.2rem;
+  padding: 1.2rem 0 0;
+  list-style: none;
+  font-size: max(1rem, 14px);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.hero-features li {
+  grid-row: span 2;
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-template-rows: subgrid;
+  justify-items: center;
+  align-items: start;
+  text-align: center;
+}
+
+.hero-features li:not(:last-child) {
+  grid-column: span 2;
+}
+
+.hero-features li > * {
+  grid-column: 1;
+}
+
+.hero-features li:not(:last-child)::after {
+  content: "";
+  grid-column: 2;
+  grid-row: 1 / -1;
+  align-self: center;
+  width: 1.3em;
+  height: 0.7em;
+  background: var(--outline);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 14'%3E%3Cpath d='M1 7h22M18 2l5 5-5 5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+.hero-feature-label {
+  white-space: pre-line;
+}
+
+/* On a phone the lead takes smaller type, and the features smaller type, pictures
+   and arrows, so that the three fit across the screen. The button takes the
+   text's width. The header's button goes, as the hero's is right under it. */
+@media (max-width: 40rem) {
+  .hero-lead {
+    font-size: 1.1rem;
+  }
+
+  .hero-calls-to-action {
+    align-self: stretch;
+  }
+
+  /* The button fills the width. */
+  .hero-calls-to-action .button {
+    flex: 1 0 auto;
+    padding-inline: 0.8rem;
+    font-size: 1.1rem;
+  }
+
+  .hero-features {
+    --keycap-width: 4em;
+    column-gap: 0.1rem;
+    font-size: 0.75rem;
+  }
+
+  .hero-features .keycap {
+    height: 2.9em;
+  }
+
+  .hero-feature-nose {
+    width: 5.6em;
+  }
+}
+
+@media (max-width: 30rem) {
+  .header-call-to-action,
+  .header-repository-link {
+    display: none;
+  }
+}
+
+/* On the narrowest phones the features' type is a little smaller again, so that
+   each label keeps the lines its text sets. */
+@media (width < 22.5rem) {
+  .hero-features {
+    column-gap: 0;
+    font-size: 0.7rem;
+  }
+
+  .hero-features li:not(:last-child)::after {
+    width: 0.9em;
+  }
+}
+
+.hero-feature-picture {
+  height: 3.2em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* A key lit from above: its top domed by a gradient and a highlight on its
+   upper edge, its side under it, and its shadow on the ground. */
+.keycap {
+  width: var(--keycap-width);
+  height: 2.6em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: linear-gradient(
+    var(--keycap-highlight),
+    var(--keycap) 45%,
+    var(--keycap-shade)
+  );
+  box-shadow:
+    inset 0 2px 1px var(--keycap-highlight),
+    inset 0 -3px 2px var(--keycap-shade),
+    0 6px 0 var(--keycap-edge),
+    0 10px 10px var(--keycap-shadow);
+  color: var(--ink);
+  font-size: 1.05em;
+}
+
+.hero-feature-wave {
+  gap: 0.3em;
+}
+
+.hero-feature-wave span {
+  width: 0.35em;
+  height: calc(var(--bar-height) * 0.05em);
+  border-radius: 0.2em;
+  background: var(--yellow);
+}
+
+.hero-feature-nose {
+  width: 5.35em;
+  height: auto;
+  fill: var(--yellow);
+}
+
+/* The speech bubble keeps the question for assistive technology in a copy
+   that takes no room. While the parent presses the key its characters and
+   its quotation marks vanish, leaving the bubble as large as it was, and
+   while he speaks they come back one at a time, as the demo writes them out:
+   the opening mark with the first character, the closing one with the
+   last, at the pace of his voice while the sound is on. In the remote support
+   demo the bubble stays empty while the helper call rings and the panel comes up
+   with the helper, and he speaks to her once it shows her. With reduced
+   motion the bubble keeps the question whole. */
+.hero-bubble-request {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* `:is()` cannot hold pseudo-elements: each selector is whole. */
+  .hero:has(
+      .demo:is(
+        [data-phase="pressing"],
+        [data-phase="ringing"],
+        [data-phase="connected"]
+      )
+    )
+    .hero-bubble-character,
+  .hero:has(
+      .demo:is(
+        [data-phase="pressing"],
+        [data-phase="ringing"],
+        [data-phase="connected"]
+      )
+    )
+    .hero-bubble
+    q::before,
+  .hero:has(
+      .demo:is(
+        [data-phase="pressing"],
+        [data-phase="ringing"],
+        [data-phase="connected"]
+      )
+    )
+    .hero-bubble
+    q::after {
+    visibility: hidden;
+  }
+
+  .hero:has(.demo:is([data-phase="listening"], [data-phase="asking"]))
+    .hero-bubble-character {
+    transition: visibility 0s
+      calc(var(--character-delay) * var(--writing-pace, 1));
+  }
+
+  .hero:has(.demo:is([data-phase="listening"], [data-phase="asking"]))
+    .hero-bubble
+    q::after {
+    transition: visibility 0s
+      calc(var(--last-character-delay) * var(--writing-pace, 1));
+  }
+}
+
+/* The scene: the parents in their disc at the right, the man's question in a
+   bubble beside him, and the demo over the bottom of the disc. Every length
+   in it is a share of its width (`cqw`), so that nothing moves against the
+   demo as the window resizes; the disc runs past the scene's right edge, and
+   the window's edge cuts it. The scene is about as tall as it is wide, with
+   the demo switch under that, and never wider than lets it end above the
+   fold, under the header and the hero's padding; then it keeps to the right.
+
+   The switch's buttons, in `demo/switch.css`, take one row 4.3 of their em
+   tall, margin included, at most `--switch-em`, on a scene 571 pixels wide
+   or more, and two rows 7.88 em tall on a narrower one. So the scene is no
+   wider than the fold allows it with one row; or, where that would make it
+   narrower than 571 pixels, than the fold allows it with two. The second
+   term of the outer `max()` is the one-row width where that is 571 pixels or
+   more, and below every width otherwise. */
+.hero-scene {
+  --disc-right: -16.5cqw;
+  --switch-em: max(14px, 0.84rem);
+  --one-row-width: calc((100svh - 6rem - 4.3 * var(--switch-em)) / 1.01);
+  --two-rows-width: calc((100svh - 6rem - 7.88 * var(--switch-em)) / 1.01);
+  position: relative;
+  flex: 5 1 29rem;
+  min-width: 0;
+  max-width: max(
+    var(--two-rows-width),
+    min(var(--one-row-width), (var(--one-row-width) - 570.99px) * 1000000)
+  );
+  margin-left: auto;
+  container: hero-scene / inline-size;
+}
+
+.hero-parents {
+  position: absolute;
+  top: -2.6cqw;
+  right: var(--disc-right);
+  width: 49.5cqw;
+  height: auto;
+  /* The disc sits lower than the picture's centre, to cut less of the
+     yellow above the parents' heads and more of it under them. Its edge is
+     4% of the picture's width inside the picture's. */
+  clip-path: circle(46% at 50% 54%);
+}
+
+/* The bubble's bottom stays where its two lines end, so that a longer
+   question, or the type's floor on a small scene, grows it upwards, clear of
+   the demo; on a small scene it is wide enough for two lines at its type's
+   floor. The question breaks where its text has a newline, so that the
+   bubble is only as wide as its longer line. */
+.hero-bubble {
+  position: absolute;
+  white-space: pre-line;
+  top: 21cqw;
+  translate: 0 -100%;
+  right: calc(var(--disc-right) + 50.9cqw);
+  max-width: max(50cqw, 210px);
+  margin: 0;
+  padding: 2.55cqw 3.1cqw;
+  border-radius: 3.4cqw;
+  background: var(--speech-bubble);
+  color: var(--ink);
+  font-size: max(3.2cqw, 14px);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* The bubble's tail, towards the man. */
+.hero-bubble::after {
+  content: "";
+  position: absolute;
+  right: -2.25cqw;
+  bottom: 0.85cqw;
+  width: 4.8cqw;
+  height: 4.25cqw;
+  background: inherit;
+  clip-path: polygon(0 0, 100% 100%, 0 80%);
+}
+
+.hero-scene .demo {
+  position: relative;
+  margin-top: 31cqw;
+}
+
+/* On a phone the bubble is wider and its type larger against the scene, so
+   that it stays readable; its bottom stays where its two lines end. It may be
+   as wide as the longest line of any language needs. */
+@media (max-width: 40rem) {
+  .hero-bubble {
+    top: 25.2cqw;
+    max-width: 68cqw;
+    padding: 2.9cqw 4.35cqw;
+    border-radius: 5.2cqw;
+    font-size: 4.6cqw;
+  }
+
+  .hero-bubble::after {
+    right: -3.2cqw;
+    bottom: 1.45cqw;
+    width: 6.4cqw;
+    height: 5.8cqw;
+  }
+}
+
+/* Once the rem stops shrinking, the gutters stay a share of the window's
+   width, as wide as they are above, and the text and the scene share the
+   width about as they do above, the text a little more, so that the features,
+   closer together, still fit across it. The headline keeps a floor, and the
+   hero keeps some room under the header. */
+@media (aspect-ratio >= 1/1) and (40rem <= width < 65rem) {
+  :root {
+    --content-width: none;
+    --page-padding: 6vw;
+  }
+
+  .hero {
+    padding-top: 2.4rem;
+  }
+
+  .hero-text {
+    flex: 48 1 0;
+  }
+
+  .hero-scene {
+    flex: 52 1 0;
+  }
+
+  .hero-heading {
+    font-size: max(
+      min(90cqi / (var(--longest-line-length) * 0.5), 5.6rem),
+      36px
+    );
+  }
+
+  /* The text can be as tall as the scene here, and lifting the features would
+     cover the call to action: they keep their space above the monitor's
+     base with a margin instead. */
+  .hero-features {
+    column-gap: 0.3rem;
+    translate: none;
+    margin-bottom: 3.2rem;
+  }
+}
+
+/* The phone's stacked hero: the headline, the lead and the call to action,
+   then the scene with the demo switch, which ends the first screen, and the
+   features under the fold, spread across the width. The headline is smaller
+   against the width, and the gaps are tighter.
+
+   The first screen is a grid's rows down to the scene's: an empty row, the
+   headline, the lead, the call to action, another empty row and the scene.
+   The container's `::before` spans them and is as tall as the first screen
+   under the header and the hero's top padding, less a margin under the
+   switch, so the two empty rows share what the text and the scene leave of
+   it, and the text sits in the middle of the space above the scene. Where
+   they take more than the screen, the spacer adds nothing. */
+@media (aspect-ratio < 1/1), (width < 40rem) {
+  .hero {
+    padding-bottom: 2.4rem;
+  }
+
+  .hero > .container {
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto auto auto minmax(0, 1fr) auto auto;
+    grid-template-areas: "." "heading" "lead" "actions" "." "scene" "features";
+    align-items: start;
+    gap: 0;
+  }
+
+  .hero > .container::before {
+    content: "";
+    grid-column: 1;
+    grid-row: 1 / scene-end;
+    min-height: calc(100svh - var(--header-height) - 0.8rem - 1.2rem);
+  }
+
+  .hero-heading {
+    grid-area: heading;
+  }
+
+  /* Margins rather than the grid's gaps, which would also open around the
+     empty rows. */
+  .hero-lead {
+    grid-area: lead;
+    margin-top: 1.2rem;
+  }
+
+  .hero-calls-to-action {
+    grid-area: actions;
+    margin-top: 1.2rem;
+  }
+
+  .hero-scene {
+    grid-area: scene;
+  }
+
+  .hero-features {
+    grid-area: features;
+  }
+
+  /* On a phone the hero leaves its call to action to the header's, the same,
+     for the demo to be larger, and the switch takes the page's width, even
+     where the scene is narrower, so that its buttons keep their labels on one
+     line and their height. */
+  @media (width < 40rem) {
+    .hero-calls-to-action {
+      display: none;
+    }
+
+    /* The features sit halfway between the switch and the next section's
+       heading, which its section's padding of 2.2rem keeps from the hero:
+       3.3rem from each, with the margin that the features set below. */
+    .hero {
+      padding-bottom: 1.1rem;
+    }
+
+    .hero-scene .demo-switch {
+      --page-width: calc(100vw - 2 * var(--page-padding));
+      width: var(--page-width);
+      margin-inline: calc((100% - var(--page-width)) / 2);
+    }
+  }
+
+  .hero-text,
+  .hero-text-column {
+    display: contents;
+  }
+
+  .hero-heading {
+    margin: 0;
+    font-size: min(90cqi / (var(--longest-line-length) * 0.5), 4.4rem);
+  }
+
+  .hero-scene {
+    order: 1;
+    flex: none;
+    width: 100%;
+    /* Narrower where the first screen is too short for it, so that its
+       switch still ends above the fold. The heights of the text and of the
+       switch come from the hero's script, since they change with the
+       language; what is left of the first screen holds the part of the disc
+       above the demo, 0.505 of the disc's width, and the demo, 0.703 of the
+       scene's width. The disc is 0.44 of the scene's width, or its largest
+       width where that is smaller, which gives the two widths that fit, the
+       larger of which applies. Not narrower than 200 pixels, where the demo
+       would be too small to follow: on a shorter screen the switch passes
+       the fold. */
+    --hero-scene-margin-top: 1.2rem;
+    --hero-scene-smallest-width: 200px;
+    --hero-scene-free-height: calc(
+      100svh - var(--header-height) - 0.8rem - var(--hero-text-height, 20rem) -
+        var(--hero-scene-margin-top) - var(--demo-switch-height, 7rem) - 1.2rem
+    );
+    max-width: min(
+      36rem,
+      max(
+        var(--hero-scene-smallest-width),
+        var(--hero-scene-free-height) / 0.925,
+        (var(--hero-scene-free-height) - var(--parents-largest-width) * 0.505) /
+          0.703
+      )
+    );
+    margin: var(--hero-scene-margin-top) auto 0;
+  }
+
+  /* Stacked, the scene is shorter: the demo covers more of the parents'
+     disc, and the bubble rises with it, clear of the demo. The disc is
+     smaller on a shorter screen, a share of its height, so that the demo
+     and its switch fit above the fold, and smaller still where the scene
+     is as narrow as it gets, down to 5rem; the demo, the bubble and the
+     disc's overhang follow its size, and the bubble keeps its own. */
+  .hero-scene {
+    --parents-height-share: 18svh;
+    --parents-largest-width: clamp(
+      5rem,
+      (
+          var(--hero-scene-free-height) - var(--hero-scene-smallest-width) *
+            0.703
+        ) /
+        0.505,
+      var(--parents-height-share)
+    );
+    --parents-width: min(44cqw, var(--parents-largest-width));
+    --disc-right: calc(var(--parents-width) * -0.333);
+  }
+
+  .hero-parents {
+    width: var(--parents-width);
+  }
+
+  .hero-scene .demo {
+    margin-top: calc(var(--parents-width) * 0.505);
+  }
+
+  .hero-bubble {
+    top: calc(var(--parents-width) * 0.509);
+    right: calc(var(--disc-right) + var(--parents-width) * 1.028);
+    margin-top: -6cqw;
+  }
+
+  .hero-features {
+    order: 2;
+    --feature-width: minmax(0, 1fr);
+    --arrow-space: auto;
+    translate: none;
+    margin: 2rem 0 0;
+    padding: 0;
+
+    @media (width < 40rem) {
+      margin-top: 3.3rem;
+    }
+  }
+}
+
+/* The same, on a tablet held upright or a window taller than wide: the lead
+   keeps a comfortable measure, the features their own width at the text's start,
+   and the scene is no larger than lets the middle of the demo's screen show
+   above the fold, under the header and the text, about 30rem; it sits at
+   about 70% of the scene's width from its top. */
+@media (aspect-ratio < 1/1) and (width >= 40rem) {
+  .hero-lead {
+    max-width: 32em;
+  }
+
+  /* The scene rises towards the call to action, which keeps to the left of
+     the parents' disc. It stays wide enough for the switch's one row, which
+     is shorter than its two, and the disc is smaller instead, so that the
+     switch ends above the fold of a tablet held upright. */
+  .hero-scene {
+    --parents-height-share: 16svh;
+    --hero-scene-margin-top: -0.6rem;
+    --hero-scene-smallest-width: 571px;
+  }
+
+  /* Wide enough that every language's question takes two lines, clear of
+     the call to action above it. */
+  .hero-bubble {
+    max-width: 50cqw;
+  }
+
+  /* The features sit halfway between the switch and the next section's
+     heading, as far from each as the sections' padding, which
+     `home-sections.css` sets, parts the sections. */
+  .hero {
+    padding-bottom: 0;
+  }
+
+  .hero-features {
+    --feature-width: 6.5em;
+    --arrow-space: minmax(auto, 3rem);
+    margin-top: calc(4.8 * max(1rem, 20px));
+  }
+}
+
+/* The wide hero fills the window's height under the header, its content
+   centred in it, so that a window a little taller than the hero's proportions
+   splits the spare height above and under it. It is no taller than 54rem,
+   about 5rem more than its content above and under it, so that a much taller
+   window shows what follows it instead. */
+@media (aspect-ratio >= 1/1) and (width >= 40rem) {
+  .hero {
+    min-height: min(100svh - var(--header-height), 54rem);
+    display: flex;
+    align-items: center;
+    padding-block: 1.6rem;
+  }
+}
+
+/* On a phone held sideways the fold is close: the headline is smaller and
+   the hero starts right under the header, so that the call to action still
+   shows. The features take smaller type, so that they fit across the narrow
+   text. */
+@media (width < 60rem) and (height <= 32rem) {
+  .hero {
+    padding-top: 0.8rem;
+  }
+
+  .hero-features {
+    font-size: 12px;
+  }
+
+  .hero-heading {
+    font-size: min(90cqi / (var(--longest-line-length) * 0.5), 12svh);
+  }
+}
+
+/* On a narrow phone the header's share button drops its icon, and under 360px
+   its text shrinks too, so that it stays on the brand's line in every
+   language. */
+@media (width < 25rem) {
+  .site-header .share-button svg {
+    display: none;
+  }
+}
+
+@media (width < 22.5rem) {
+  .site-header .brand {
+    font-size: 0.9rem;
+  }
+
+  .site-header .share-button {
+    padding-inline: 0.6rem;
+    font-size: 0.8rem;
+  }
+}

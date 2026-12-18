@@ -1,0 +1,153 @@
+---
+// What else Cyrano does, under the hero: each point an icon, a title and a
+// line under it. The languages' line names three languages and shows the
+// others in a tooltip, on hover or on focus; assistive technology reads them
+// in place, between brackets. The open source point links to
+// the repository and ends with an icon button that copies a prompt for the
+// visitor's coding agent, which `copy-prompt.js` makes work.
+import type { CollectionEntry } from "astro:content";
+import type Language from "../../languages/Language.ts";
+import languagesSentence from "./languagesSentence.ts";
+
+interface Props {
+  otherFeatures: CollectionEntry<"home">["data"]["otherFeatures"];
+  language: Language;
+  repositoryUrl: string;
+}
+
+const { otherFeatures, language, repositoryUrl } = Astro.props;
+const { remoteSupport, noAccount, languages, openSource } = otherFeatures;
+const languagesLine = languagesSentence(
+  language,
+  languages.text,
+  languages.otherLanguages,
+);
+const [auditTextBeforeButton, auditTextAfterButton] =
+  openSource.text.split("{copyPromptButton}");
+
+/** The paths of each point's icon, drawn in strokes on a 24 grid. */
+const iconPaths = {
+  // A headset.
+  remoteSupport: [
+    "M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3",
+  ],
+  // A person, struck through: no account.
+  noAccount: [
+    "M8 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0",
+    "M5 21a7 7 0 0 1 14 0",
+    "M3 3l18 18",
+  ],
+  // A globe.
+  languages: [
+    "M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0",
+    "M3.6 9h16.8",
+    "M3.6 15h16.8",
+    "M11.5 3a17 17 0 0 0 0 18",
+    "M12.5 3a17 17 0 0 1 0 18",
+  ],
+  // A magnifying glass: the code, open to audit.
+  openSource: ["M3 11a8 8 0 1 0 16 0a8 8 0 1 0-16 0", "M21 21l-4.35-4.35"],
+};
+---
+
+<section class="home-section other-features" aria-labelledby="other-features-heading">
+  <div class="container">
+    <h2 id="other-features-heading">{otherFeatures.heading}</h2>
+    <ul class="icon-points other-features-points">
+      <li>
+        <span class="icon-points-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            {iconPaths.remoteSupport.map((iconPath) => <path d={iconPath} />)}
+          </svg>
+        </span>
+        <span class="other-features-point">
+          <span>{remoteSupport.title}</span>
+          <span class="other-features-detail">{remoteSupport.text}</span>
+        </span>
+      </li>
+      <li>
+        <span class="icon-points-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            {iconPaths.noAccount.map((iconPath) => <path d={iconPath} />)}
+          </svg>
+        </span>
+        <span class="other-features-point">
+          <span>{noAccount.title}</span>
+          <span class="other-features-detail">{noAccount.text}</span>
+        </span>
+      </li>
+      <li>
+        <span class="icon-points-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            {iconPaths.languages.map((iconPath) => <path d={iconPath} />)}
+          </svg>
+        </span>
+        <span class="other-features-point">
+          <span>{languages.title}</span>
+          <span class="other-features-detail"
+            >{languagesLine.beforeOtherLanguages}<span
+              class="other-languages-ending"
+              >{languagesLine.conjunctionBeforeOtherLanguages}<span
+                class="other-languages"
+                tabindex="0"
+                >{languagesLine.otherLanguagesPhrase}{
+                  /* The list reads in place, between brackets that only
+                     assistive technology, a copy or reader mode keep: they
+                     read alike in every language of the site. */
+                }<span class="other-languages-bracket"> (</span><span
+                  class="other-languages-list"
+                  role="tooltip">{languagesLine.otherLanguageList}</span
+                ><span class="other-languages-bracket">)</span></span
+              >{languagesLine.afterOtherLanguages}</span
+            ></span
+          >
+        </span>
+      </li>
+      <li>
+        <span class="icon-points-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            {iconPaths.openSource.map((iconPath) => <path d={iconPath} />)}
+          </svg>
+        </span>
+        <span class="other-features-point">
+          <span
+            >{openSource.title}{" "}<a
+              class="other-features-repository-link"
+              href={repositoryUrl}
+              target="_blank"
+              rel="noopener"
+              aria-label={openSource.repositoryLink}
+              ><svg viewBox="0 0 24 24" aria-hidden="true"
+                ><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path
+                  d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"
+                ></path></svg
+              ></a
+            ></span
+          >
+          <span class="other-features-detail"
+            >{auditTextBeforeButton}<button
+              type="button"
+              class="copy-prompt-button"
+              data-prompt={openSource.auditPrompt}
+              data-prompt-copied-label={openSource.promptCopied}
+            >
+              <span class="copy-prompt-button-label" aria-live="polite"
+                >{openSource.copyPrompt}</span
+              >
+              <svg class="copy-prompt-copy-icon" viewBox="0 0 24 24" aria-hidden="true"
+                ><path
+                  d="M8 10a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2z"
+                ></path><path
+                  d="M16 8V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h4"
+                ></path></svg
+              >
+              <svg class="copy-prompt-copied-icon" viewBox="0 0 24 24" aria-hidden="true"
+                ><path d="M20 6L9 17l-5-5"></path></svg
+              >
+            </button>{auditTextAfterButton}</span
+          >
+        </span>
+      </li>
+    </ul>
+  </div>
+</section>

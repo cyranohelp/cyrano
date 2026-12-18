@@ -1,0 +1,43 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 80,
+  "tabWidth": 2,
+  "jsdoc": true,
+  "sortPackageJson": false,
+  "sortImports": {
+    "groups": [
+      ["builtin", "external"],
+      "internal",
+      ["parent", "sibling", "index"],
+      "unknown"
+    ],
+    "newlinesBetween": false
+  },
+  "ignorePatterns": [
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/coverage/**",
+    "pnpm-lock.yaml",
+    "**/Cargo.toml",
+    "**/.astro/**",
+    "**/cdk.out/**",
+    "**/.claude/**",
+    "target/**",
+    "crates/cloud-protocol/released-protocol.json",
+    "crates/configuration/src/default_guidance_instructions.md"
+  ],
+  "overrides": [
+    {
+      "files": ["*.yml"],
+      "options": {
+        "printWidth": 120
+      }
+    },
+    {
+      "files": ["*.md"],
+      "options": {
+        "proseWrap": "always"
+      }
+    }
+  ]
+}

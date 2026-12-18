@@ -1,0 +1,27 @@
+[Desktop Entry]
+Type=Application
+Name=Cyrano settings
+Name[de]=Einstellungen von Cyrano
+Name[es]=Ajustes de Cyrano
+Name[fr]=Réglages de Cyrano
+Name[it]=Impostazioni di Cyrano
+Name[lt]=Cyrano nustatymai
+Name[pl]=Ustawienia Cyrano
+Name[pt]=Definições do Cyrano
+Comment=Change Cyrano's settings and additional instructions
+Comment[de]=Ändern Sie die Einstellungen und die zusätzlichen Anweisungen von Cyrano
+Comment[es]=Cambia los ajustes de Cyrano y las instrucciones adicionales
+Comment[fr]=Modifiez les réglages de Cyrano et les instructions supplémentaires
+Comment[it]=Modifica le impostazioni di Cyrano e le istruzioni aggiuntive
+Comment[lt]=Keiskite Cyrano nustatymus ir papildomas instrukcijas
+Comment[pl]=Zmień ustawienia Cyrano i dodatkowe instrukcje
+Comment[pt]=Altere as definições do Cyrano e as instruções adicionais
+Exec=cyrano --settings
+Icon=cyrano
+Terminal=false
+# Hidden from menus and their search, which list the settings as an action of
+# Cyrano's entry. It names the settings window, whose app ID and X11 class
+# are cyrano-settings: docks, the overview and Alt-Tab show the window with
+# this entry's name and icon.
+NoDisplay=true
+Categories=Settings;

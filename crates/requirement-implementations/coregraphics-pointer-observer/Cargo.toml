@@ -1,0 +1,11 @@
+[package]
+name = "cyrano-coregraphics-pointer-observer"
+description = "Reads the macOS pointer with CoreGraphics."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+cyrano-ai-support-session.workspace = true

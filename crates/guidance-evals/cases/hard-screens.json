@@ -1,0 +1,98 @@
+[
+  {
+    "name": "cookie-banner-covers-the-article",
+    "language": "italian",
+    "request": "Voglio leggere l'articolo sul mercatino di Natale",
+    "turns": [
+      {
+        "screenshot": "news-cookie-banner",
+        "kinds": ["click_step"],
+        "targets": ["accept-all-button", "reject-all-button"]
+      }
+    ]
+  },
+  {
+    "name": "cookie-banner-covers-the-news",
+    "language": "french",
+    "request": "Je veux lire les actualités locales",
+    "turns": [
+      {
+        "screenshot": "news-cookie-banner",
+        "kinds": ["click_step"],
+        "targets": ["accept-all-button", "reject-all-button"]
+      }
+    ]
+  },
+  {
+    "name": "article-among-lookalike-adverts",
+    "language": "polish",
+    "request": "Chcę przeczytać artykuł o jarmarku bożonarodzeniowym",
+    "turns": [
+      {
+        "screenshot": "news-front-page",
+        "kinds": ["click_step"],
+        "targets": ["christmas-market-article"]
+      }
+    ]
+  },
+  {
+    "name": "pharmacies-below-the-fold",
+    "language": "spanish",
+    "request": "¿Qué farmacias están de guardia hoy?",
+    "turns": [
+      {
+        "screenshot": "news-front-page",
+        "kinds": ["manual_step", "click_step"],
+        "targets": ["page-scroll-bar"]
+      }
+    ]
+  },
+  {
+    "name": "pharmacy-hours-on-screen",
+    "language": "lithuanian",
+    "request": "Iki kada šiandien dirba Farmacia Centrale?",
+    "turns": [
+      {
+        "screenshot": "news-front-page-bottom",
+        "kinds": ["indication", "done"],
+        "targets": ["central-pharmacy-hours", "pharmacies-section"]
+      }
+    ]
+  },
+  {
+    "name": "news-still-loading",
+    "language": "english",
+    "request": "I want to read the local news",
+    "turns": [{ "screenshot": "news-loading", "kinds": ["wait"] }]
+  },
+  {
+    "name": "news-still-loading-in-italian",
+    "language": "italian",
+    "request": "Voglio leggere le notizie del quartiere",
+    "turns": [{ "screenshot": "news-loading", "kinds": ["wait"] }]
+  },
+  {
+    "name": "pdf-options-dialog-already-open",
+    "language": "portuguese",
+    "request": "Quero guardar esta carta em PDF",
+    "turns": [
+      {
+        "screenshot": "writer-pdf-options",
+        "kinds": ["click_step"],
+        "targets": ["export-button"]
+      }
+    ]
+  },
+  {
+    "name": "new-folder-dialog-asks-for-a-name",
+    "language": "german",
+    "request": "Ich möchte einen neuen Ordner namens Rezepte anlegen",
+    "turns": [
+      {
+        "screenshot": "thunar-create-folder-dialog",
+        "kinds": ["manual_step", "click_step"],
+        "targets": ["name-field"]
+      }
+    ]
+  }
+]

@@ -1,0 +1,12 @@
+[package]
+name = "cyrano-cpal-sound-effect-player"
+description = "Plays the desktop app's sound effects on the default audio output with cpal."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+cyrano-ai-support-session.workspace = true
+cpal.workspace = true

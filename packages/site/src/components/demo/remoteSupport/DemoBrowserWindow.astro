@@ -1,0 +1,38 @@
+---
+// The browser's window, open on a recipe written too small: its toolbar has
+// the back and forward buttons, the zoom buttons, a small A and a big A, as
+// Safari's toolbar can show them, and the address. The page's text grows
+// once the user clicks the big A.
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  browser: CollectionEntry<"home">["data"]["remoteSupportDemo"]["browser"];
+}
+
+/** The zoom buttons' letter, which each draws at its own size. */
+const ZOOM_LETTER = "A";
+
+const { browser } = Astro.props;
+---
+
+<div class="demo-window demo-browser">
+  <div class="demo-browser-toolbar">
+    <span class="demo-window-buttons"><span></span><span></span><span></span></span>
+    <svg class="demo-browser-history" viewBox="0 0 48 24">
+      <path d="M14 6l-6 6 6 6"></path>
+      <path d="M34 6l6 6-6 6"></path>
+    </svg>
+    <span class="demo-browser-zoom">
+      <span class="demo-browser-zoom-out">{ZOOM_LETTER}</span>
+      <span class="demo-browser-zoom-in">{ZOOM_LETTER}</span>
+    </span>
+    <span class="demo-browser-address">{browser.address}</span>
+  </div>
+  <div class="demo-browser-page">
+    <p class="demo-browser-heading">{browser.heading}</p>
+    <ul>
+      {browser.ingredients.map((ingredient) => <li>{ingredient}</li>)}
+    </ul>
+    <p>{browser.method}</p>
+  </div>
+</div>

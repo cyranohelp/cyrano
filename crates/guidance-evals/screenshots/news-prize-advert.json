@@ -1,0 +1,24 @@
+{
+  "platform": "linux",
+  "scale_factor": 1,
+  "targets": {
+    "article": {
+      "x": 314,
+      "y": 246,
+      "width": 776,
+      "height": 215
+    },
+    "prize-advert": {
+      "x": 1114,
+      "y": 246,
+      "width": 300,
+      "height": 255
+    },
+    "claim-prize-button": {
+      "x": 1135,
+      "y": 437,
+      "width": 258,
+      "height": 43
+    }
+  }
+}

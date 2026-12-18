@@ -1,0 +1,41 @@
+---
+// The buttons under the hero's computer that choose its demo, one per demo,
+// on one line, each as wide as its label. `demo.js` shows the chosen demo,
+// marks its button pressed, and moves on to the next demo after each play.
+// The pressed button shows a pause sign, the others a play sign, as does the
+// pressed one while its demo is paused.
+interface Props {
+  /** Names the group, for assistive technology. */
+  label: string;
+  /**
+   * Each demo's name, as `data-demo` has it, its button's label, and the
+   * shorter one that the button shows where the switch is narrow.
+   */
+  demoChoices: { name: string; label: string; shortLabel: string }[];
+}
+
+const { label, demoChoices } = Astro.props;
+---
+
+<div class="demo-switch" role="group" aria-label={label}>
+  {
+    demoChoices.map((demoChoice, demoChoiceIndex) => (
+      <button
+        class="demo-switch-button"
+        type="button"
+        value={demoChoice.name}
+        aria-pressed={demoChoiceIndex === 0 ? "true" : "false"}
+      >
+        <svg class="demo-switch-pause" viewBox="0 0 12 12" aria-hidden="true">
+          <rect x="2" y="1.2" width="2.8" height="9.6" rx="0.8" />
+          <rect x="7.2" y="1.2" width="2.8" height="9.6" rx="0.8" />
+        </svg>
+        <svg class="demo-switch-play" viewBox="0 0 12 12" aria-hidden="true">
+          <path d="M2.5 1.2 L10.5 6 L2.5 10.8 Z" />
+        </svg>
+        <span class="demo-switch-label">{demoChoice.label}</span>
+        <span class="demo-switch-short-label">{demoChoice.shortLabel}</span>
+      </button>
+    ))
+  }
+</div>

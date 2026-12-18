@@ -1,0 +1,12 @@
+{
+  "platform": "linux",
+  "scale_factor": 1,
+  "targets": {
+    "confirm-button": {
+      "x": 484,
+      "y": 529,
+      "width": 218,
+      "height": 44
+    }
+  }
+}

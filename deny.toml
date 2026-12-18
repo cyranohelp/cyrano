@@ -1,0 +1,50 @@
+# cargo-deny's checks of the workspace's dependencies, which the QA runs as
+# `cargo deny check advisories licenses sources`: no duplicate versions or
+# banned crates are checked.
+
+[graph]
+# Every crate of Cargo.lock: with every feature, and for every target, not only
+# those that Cyrano builds.
+all-features = true
+
+[advisories]
+# Every advisory of the RustSec database fails the check, vulnerabilities,
+# unsound and unmaintained crates alike, unless it is ignored here with the
+# reason why it does not apply or cannot be fixed now.
+ignore = []
+
+[licenses]
+# Licences that can ship in an AGPL-3.0-only work, those that the dependencies
+# use, and no other.
+allow = [
+  "Apache-2.0",
+  "Apache-2.0 WITH LLVM-exception",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "BSL-1.0",
+  "ISC",
+  "MIT",
+  "Unicode-3.0",
+  "Unlicense",
+  "Zlib",
+]
+confidence-threshold = 0.8
+
+[[licenses.exceptions]]
+# Mozilla's root certificates, as data.
+crate = "webpki-roots"
+allow = ["CDLA-Permissive-2.0"]
+
+[[licenses.exceptions]]
+# The fonts that egui embeds as data, under the licences of fonts.
+crate = "epaint_default_fonts"
+allow = ["OFL-1.1", "Ubuntu-font-1.0"]
+
+[licenses.private]
+# The workspace's own crates, AGPL-3.0-only and published nowhere.
+ignore = true
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]

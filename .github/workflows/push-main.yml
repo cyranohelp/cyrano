@@ -1,0 +1,64 @@
+name: Push on main
+
+# Checks the commit and deploys it, unless it has a release tag v*: then
+# push-tag.yml checks and deploys it. scripts/release.sh pushes main and the tag
+# at once, so the tag is there when this runs.
+on:
+  push:
+    branches: [main]
+
+# One run at a time, in the order of the pushes. A waiting run gives way to a
+# later one, whose commit includes its own.
+concurrency:
+  group: push-main
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  check-for-release-tag:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    outputs:
+      found: ${{ steps.check-for-release-tag.outputs.found }}
+    steps:
+      # It keeps its credentials, with which git ls-remote reads the tags.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: check-for-release-tag
+        name: Look for a release tag of the commit
+        run: |
+          # An annotated tag lists its commit on the line of `<tag>^{}`.
+          if git ls-remote --tags origin 'v*' | awk -v commit="$GITHUB_SHA" '$1 == commit { found = 1 } END { exit !found }'; then
+            echo "The commit has a release tag: push-tag.yml checks and deploys it."
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "found=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  qa:
+    needs: check-for-release-tag
+    if: needs.check-for-release-tag.outputs.found == 'false'
+    uses: ./.github/workflows/_qa.yml
+    permissions:
+      contents: read
+
+  deploy:
+    needs: qa
+    uses: ./.github/workflows/_deploy.yml
+    # One deployment at a time, none cancelled halfway. Here, so that _deploy's
+    # check of what production runs happens while it holds the turn.
+    concurrency:
+      group: deploy
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      id-token: write
+    secrets:
+      AWS_DEPLOYER_ROLE_ARN: ${{ secrets.AWS_DEPLOYER_ROLE_ARN }}
+      AWS_ACCOUNT_ID: ${{ secrets.AWS_ACCOUNT_ID }}
+      HOSTED_ZONE_ID: ${{ secrets.HOSTED_ZONE_ID }}
+      OIDC_SUB_CLAIM_PREFIX: ${{ secrets.OIDC_SUB_CLAIM_PREFIX }}
+      ALERT_EMAIL: ${{ secrets.ALERT_EMAIL }}
+      MONTHLY_BUDGET_USD: ${{ secrets.MONTHLY_BUDGET_USD }}
+      WINDOWS_WAITING_LIST_RECIPIENT_EMAIL: ${{ secrets.WINDOWS_WAITING_LIST_RECIPIENT_EMAIL }}

@@ -1,0 +1,19 @@
+packages:
+  - packages/**
+
+autoInstallPeers: false
+
+# Install only versions published at least a day ago (pnpm's default), and fail
+# rather than fall back to a newer one.
+minimumReleaseAge: 1440
+
+# The QA's `pnpm audit` fails on any advisory but these: three of css-what 7,
+# which only the site's build reaches (astro, then svgo), on the repository's
+# own SVG files, never in a browser or in the support app. The fix, css-what
+# 8.1, is a major version that svgo does not take yet: remove them once svgo
+# takes css-what 8.1 or later.
+audit:
+  ignore:
+    - GHSA-4x64-245j-54h4
+    - GHSA-2xp8-p559-r942
+    - GHSA-9j36-46c5-8qff

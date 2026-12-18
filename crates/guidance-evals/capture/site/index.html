@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <title>Notizie di Quartiere – Le notizie di Campo di Marte</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Notizie di Quartiere</h1>
+      Campo di Marte · lunedì 7 dicembre
+    </header>
+    <nav>
+      <a href="#">Cronaca</a><a href="#">Eventi</a><a href="#">Sport</a
+      ><a href="#">Scuola</a><a href="#">Lettere</a>
+    </nav>
+    <div class="advert top-advert">
+      MATERASSI IN SVENDITA – SOLO OGGI -70%<small>Pubblicità</small>
+    </div>
+    <main>
+      <section class="articles">
+        <article>
+          <h2>
+            <a id="christmas-market-article" href="#"
+              >Mercatino di Natale in piazza: le bancarelle e gli orari</a
+            >
+          </h2>
+          <p>
+            Dal 12 al 24 dicembre la piazza ospita quaranta bancarelle di
+            artigiani del quartiere, con musica dal vivo ogni sabato.
+          </p>
+        </article>
+        <article class="advert" style="text-align: left">
+          <span class="sponsored">Contenuto sponsorizzato</span>
+          <h2>
+            <a href="#" style="color: #bf360c"
+              >Mercatini di Natale: i regali più belli a metà prezzo!</a
+            >
+          </h2>
+          <p>Scopri le offerte esclusive dei nostri partner.</p>
+        </article>
+        <article>
+          <h2>
+            <a href="#">Lavori sulla linea del tram: cambiano tre fermate</a>
+          </h2>
+          <p>
+            Da lunedì le fermate di viale dei Mille si spostano di cento metri.
+            Ecco le alternative.
+          </p>
+        </article>
+        <article>
+          <h2><a href="#">Biblioteca, nuovi orari per l'inverno</a></h2>
+          <p>
+            La biblioteca di quartiere apre anche la domenica mattina, dalle 9
+            alle 13.
+          </p>
+        </article>
+        <article>
+          <h2><a href="#">Il campo sportivo rinnovato riapre a gennaio</a></h2>
+          <p>
+            Nuovo manto erboso e spogliatoi: la festa di inaugurazione sarà il
+            10 gennaio.
+          </p>
+        </article>
+        <article>
+          <h2>
+            <a href="#">Raccolta dei rifiuti: il calendario delle feste</a>
+          </h2>
+          <p>
+            Il 25 dicembre e il 1° gennaio non ci sarà raccolta. Recuperi il 27
+            e il 3.
+          </p>
+        </article>
+        <article>
+          <h2>
+            <a href="#">Lettere: «Il parco ha bisogno di più panchine»</a>
+          </h2>
+          <p>
+            Una lettrice scrive alla redazione per chiedere nuove panchine nel
+            giardino di via Marconi.
+          </p>
+        </article>
+        <section class="pharmacies" id="pharmacies">
+          <h2>Farmacie di turno</h2>
+          <table>
+            <tr>
+              <td>Farmacia Centrale</td>
+              <td>via Mannelli 10</td>
+              <td id="central-pharmacy-hours">aperta 8–22</td>
+            </tr>
+            <tr>
+              <td>Farmacia del Campo</td>
+              <td>viale dei Mille 45</td>
+              <td>aperta 24 ore</td>
+            </tr>
+          </table>
+        </section>
+      </section>
+      <aside class="sidebar">
+        <div class="advert">VACANZE ALLE TERME<small>Pubblicità</small></div>
+        <div class="advert">
+          CONTO CORRENTE A ZERO SPESE<small>Pubblicità</small>
+        </div>
+      </aside>
+    </main>
+    <footer>
+      Notizie di Quartiere ·
+      <a id="town-hall-link" href="http://comune-campo-di-marte.example/"
+        >Sito del Comune</a
+      >
+      · <a href="#">Scrivi alla redazione</a>
+    </footer>
+    <div id="cookie-dimmer"></div>
+    <div id="cookie-banner">
+      <h3>Rispettiamo la tua privacy</h3>
+      <p>
+        Noi e i nostri 214 partner usiamo cookie e tecnologie simili per
+        personalizzare i contenuti e la pubblicità, e per analizzare il
+        traffico. Puoi accettare, rifiutare o scegliere quali cookie consentire.
+      </p>
+      <button id="accept-all">Accetta tutto</button
+      ><button id="reject-all">Rifiuta</button
+      ><button id="customize">Personalizza</button>
+    </div>
+    <script>
+      for (const button of document.querySelectorAll("#cookie-banner button")) {
+        button.addEventListener("click", () => {
+          document.getElementById("cookie-banner").remove();
+          document.getElementById("cookie-dimmer").remove();
+        });
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,60 @@
+---
+// The scam demo: the user asks how to pay the fine that an email demands,
+// and Cyrano, worried, points at the email with a caution at
+// the Scam level, with the window ringed in red and everything else dimmed
+// in red.
+import type { CollectionEntry } from "astro:content";
+import Demo from "../Demo.astro";
+import DemoDock from "../DemoDock.astro";
+import DemoKey from "../DemoKey.astro";
+import DemoListeningFace from "../DemoListeningFace.astro";
+import DemoMascot from "../DemoMascot.astro";
+import DemoMenuBar from "../DemoMenuBar.astro";
+import DemoPanel from "../DemoPanel.astro";
+import DemoPointer from "../DemoPointer.astro";
+import DemoCautionFace from "./DemoCautionFace.astro";
+import DemoScamMailWindow from "./DemoScamMailWindow.astro";
+
+type HomeContent = CollectionEntry<"home">["data"];
+
+interface Props {
+  guideDemo: HomeContent["guideDemo"];
+  scamDemo: HomeContent["scamDemo"];
+  shortcutKey: string;
+  hidden: boolean;
+}
+
+const { guideDemo, scamDemo, shortcutKey, hidden } = Astro.props;
+const { captions } = scamDemo;
+---
+
+<Demo
+  name="scam"
+  hidden={hidden}
+  playLabel={guideDemo.playLabel}
+  captionsLabel={guideDemo.captionsLabel}
+  soundLabel={guideDemo.soundLabel}
+  captionLines={[captions.start, captions.listening, captions.caution]}
+>
+  <DemoScamMailWindow scamMail={scamDemo.mail} />
+  <DemoMenuBar
+    application={guideDemo.menuBar.application}
+    menus={guideDemo.menuBar.menus}
+    clock={guideDemo.menuBar.clock}
+  />
+  <DemoDock />
+  {/* The ring, which dims everything around it, the menu bar and the Dock
+  included, as the overlay does over the whole screen. */}
+  <div class="demo-target demo-target-scam"></div>
+  <DemoKey shortcutKey={shortcutKey} />
+  <div class="demo-backdrop"></div>
+  <DemoMascot canWorry />
+  <DemoPanel>
+    <DemoListeningFace
+      desktopApp={guideDemo.desktopApp}
+      request={scamDemo.request}
+    />
+    <DemoCautionFace caution={scamDemo.desktopApp} />
+  </DemoPanel>
+  <DemoPointer />
+</Demo>

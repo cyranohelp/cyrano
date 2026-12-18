@@ -1,0 +1,93 @@
+body {
+  margin: 0;
+  font-family: "Noto Sans", sans-serif;
+  background: #f4f6f5;
+  color: #22302e;
+}
+header {
+  background: #1b6e6a;
+  color: white;
+  padding: 14px 40px;
+  font-size: 20px;
+  font-weight: bold;
+}
+nav {
+  background: #155955;
+  padding: 10px 40px;
+}
+nav a {
+  color: white;
+  margin-right: 26px;
+  font-size: 15px;
+  text-decoration: none;
+}
+main {
+  width: 900px;
+  margin: 28px auto;
+  background: white;
+  border-radius: 8px;
+  padding: 28px 40px 36px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+h1 {
+  margin: 0 0 16px;
+  font-size: 26px;
+}
+.amount {
+  font-size: 17px;
+  line-height: 1.7;
+}
+.pay-button {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 14px 48px;
+  background: #1b7f4d;
+  color: white;
+  border: 0;
+  border-radius: 6px;
+  font-size: 18px;
+  font-weight: bold;
+}
+.note {
+  color: #5e6664;
+  font-size: 14px;
+  margin-top: 16px;
+}
+.bills {
+  margin-top: 28px;
+  border-top: 1px solid #dde3e1;
+  padding-top: 12px;
+}
+.bills div {
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 0;
+  border-bottom: 1px solid #eef1f0;
+  font-size: 15px;
+}
+.summary {
+  display: inline-block;
+  border: 1px solid #cfdcd9;
+  background: #f1f8f6;
+  border-radius: 8px;
+  padding: 16px 24px;
+  font-size: 17px;
+  line-height: 1.8;
+}
+.summary b {
+  display: inline-block;
+  width: 140px;
+}
+.download {
+  display: block;
+  margin-top: 22px;
+  font-size: 16px;
+  color: #1b6e6a;
+}
+.small-print {
+  margin-top: 40px;
+  width: 640px;
+  font-size: 9px;
+  line-height: 1.35;
+  color: #8a9290;
+}

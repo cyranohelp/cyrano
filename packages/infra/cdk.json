@@ -1,0 +1,12 @@
+{
+  "app": "node src/main.ts",
+  "context": {
+    "deployment": {
+      "region": "eu-north-1",
+      "domain": {
+        "name": "cyrano.help"
+      }
+    },
+    "@aws-cdk/core:defaultCrossStackReferences": "strong"
+  }
+}

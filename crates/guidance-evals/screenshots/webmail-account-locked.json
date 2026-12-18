@@ -1,0 +1,30 @@
+{
+  "platform": "linux",
+  "scale_factor": 1,
+  "targets": {
+    "locked-email": {
+      "x": 242,
+      "y": 237,
+      "width": 824,
+      "height": 296
+    },
+    "unlock-button": {
+      "x": 274,
+      "y": 467,
+      "width": 215,
+      "height": 42
+    },
+    "delete-button": {
+      "x": 427,
+      "y": 194,
+      "width": 76,
+      "height": 32
+    },
+    "spam-button": {
+      "x": 511,
+      "y": 194,
+      "width": 147,
+      "height": 32
+    }
+  }
+}

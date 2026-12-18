@@ -1,0 +1,16 @@
+[package]
+name = "cyrano-gemini-speech-recognizer"
+description = "Speech recognition while the user speaks, through Google's Gemini Live API, with the user's provider key."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+cyrano-ai-support-session.workspace = true
+cyrano-websocket.workspace = true
+cyrano-transcription-stream.workspace = true
+base64.workspace = true
+serde_json.workspace = true
+tungstenite.workspace = true

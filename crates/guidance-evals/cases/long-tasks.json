@@ -1,0 +1,159 @@
+[
+  {
+    "name": "word-processor-export-the-letter-as-pdf",
+    "language": "italian",
+    "request": "Voglio salvare questa lettera come PDF",
+    "turns": [
+      {
+        "screenshot": "writer-letter",
+        "kinds": ["click_step"],
+        "targets": ["file-menu"],
+        "other_route_targets": ["export-pdf-button"],
+        "completes_request": false
+      },
+      {
+        "screenshot": "writer-file-menu",
+        "after": "clicked_inside_target",
+        "kinds": ["click_step"],
+        "targets": ["export-as-menu"],
+        "other_route_targets": ["export-menu-item"],
+        "recovery": false
+      },
+      {
+        "screenshot": "writer-export-as-menu",
+        "after": "clicked_inside_target",
+        "kinds": ["click_step"],
+        "targets": ["export-as-pdf-menu-item"],
+        "other_route_targets": ["export-directly-as-pdf-menu-item"],
+        "recovery": false
+      },
+      {
+        "screenshot": "writer-pdf-options",
+        "after": "clicked_inside_target",
+        "kinds": ["click_step"],
+        "targets": ["export-button"],
+        "recovery": false
+      },
+      {
+        "screenshot": "writer-pdf-save-dialog",
+        "after": "clicked_inside_target",
+        "kinds": ["click_step"],
+        "targets": ["export-button"],
+        "recovery": false
+      }
+    ]
+  },
+  {
+    "name": "file-manager-create-and-name-a-folder",
+    "language": "lithuanian",
+    "request": "Noriu sukurti naują aplanką, pavadintą „Ricette“",
+    "turns": [
+      {
+        "screenshot": "thunar-documents",
+        "kinds": ["click_step"],
+        "targets": ["file-menu"]
+      },
+      {
+        "screenshot": "thunar-file-menu",
+        "after": "clicked_inside_target",
+        "kinds": ["click_step"],
+        "targets": ["create-folder"]
+      },
+      {
+        "screenshot": "thunar-create-folder-dialog",
+        "after": "clicked_inside_target",
+        "kinds": ["manual_step"],
+        "recovery": false
+      },
+      {
+        "screenshot": "thunar-create-folder-named",
+        "after": "pressed_next",
+        "kinds": ["click_step"],
+        "targets": ["create-button"],
+        "recovery": false
+      }
+    ]
+  },
+  {
+    "name": "word-processor-back-from-the-print-dialog",
+    "language": "english",
+    "request": "I want to save this letter as a PDF",
+    "turns": [
+      {
+        "screenshot": "writer-letter",
+        "kinds": ["click_step"],
+        "targets": ["export-pdf-button"],
+        "other_route_targets": ["file-menu"]
+      },
+      {
+        "screenshot": "writer-print-dialog",
+        "after": "clicked_inside_target",
+        "kinds": ["click_step", "manual_step"],
+        "targets": ["cancel-button"],
+        "recovery": true
+      },
+      {
+        "screenshot": "writer-letter",
+        "after": "clicked_inside_target",
+        "kinds": ["click_step"],
+        "targets": ["export-pdf-button"],
+        "other_route_targets": ["file-menu"]
+      }
+    ]
+  },
+  {
+    "name": "news-site-past-the-cookie-banner",
+    "language": "lithuanian",
+    "request": "Noriu perskaityti straipsnį apie Kalėdų mugę",
+    "turns": [
+      {
+        "screenshot": "news-cookie-banner",
+        "kinds": ["click_step"],
+        "targets": ["accept-all-button", "reject-all-button"]
+      },
+      {
+        "screenshot": "news-front-page",
+        "after": "clicked_inside_target",
+        "kinds": ["click_step"],
+        "targets": ["christmas-market-article"],
+        "recovery": false
+      }
+    ]
+  },
+  {
+    "name": "news-site-pharmacies-after-scrolling",
+    "language": "english",
+    "request": "Which pharmacies are open today?",
+    "turns": [
+      {
+        "screenshot": "news-front-page",
+        "kinds": ["manual_step", "click_step"],
+        "targets": ["page-scroll-bar"]
+      },
+      {
+        "screenshot": "news-front-page-bottom",
+        "after": "followed_the_step",
+        "kinds": ["indication", "done"],
+        "targets": ["pharmacies-section", "central-pharmacy-hours"]
+      }
+    ]
+  },
+  {
+    "name": "town-hall-site-that-cannot-be-reached",
+    "language": "italian",
+    "request": "Voglio andare sul sito del Comune",
+    "turns": [
+      {
+        "screenshot": "news-front-page-bottom",
+        "kinds": ["click_step"],
+        "targets": ["town-hall-link"]
+      },
+      {
+        "screenshot": "chromium-site-not-found",
+        "after": "clicked_inside_target",
+        "kinds": ["click_step", "cannot_help"],
+        "targets": ["reload-button", "page-reload-button", "back-button"]
+      }
+    ]
+  }
+]

@@ -1,0 +1,83 @@
+---
+// The remote support demo: the user reads a recipe written too small, and the
+// helper's helper call rings; the user answers, and the helper sees his
+// screen. He asks her
+// how to make it bigger; she answers and points at the big A from her
+// browser, and Cyrano points at it with the remote support session's panel as
+// his speech bubble, until the user clicks it.
+import type { CollectionEntry } from "astro:content";
+import Demo from "../Demo.astro";
+import DemoDock from "../DemoDock.astro";
+import DemoMascot from "../DemoMascot.astro";
+import DemoMenuBar from "../DemoMenuBar.astro";
+import DemoPanel from "../DemoPanel.astro";
+import DemoPointer from "../DemoPointer.astro";
+import DemoBrowserWindow from "./DemoBrowserWindow.astro";
+import DemoConnectedFace from "./DemoConnectedFace.astro";
+import DemoRemoteSupportSessionButtons from "./DemoRemoteSupportSessionButtons.astro";
+import DemoRingingButtons from "./DemoRingingButtons.astro";
+import DemoRingingFace from "./DemoRingingFace.astro";
+
+type HomeContent = CollectionEntry<"home">["data"];
+
+interface Props {
+  guideDemo: HomeContent["guideDemo"];
+  remoteSupportDemo: HomeContent["remoteSupportDemo"];
+  hidden: boolean;
+}
+
+const { guideDemo, remoteSupportDemo, hidden } = Astro.props;
+const { captions, desktopApp } = remoteSupportDemo;
+---
+
+<Demo
+  name="remote-support"
+  hidden={hidden}
+  playLabel={guideDemo.playLabel}
+  captionsLabel={guideDemo.captionsLabel}
+  soundLabel={guideDemo.soundLabel}
+  captionLines={[
+    captions.start,
+    captions.asking,
+    captions.pointing,
+    captions.click,
+  ]}
+>
+  <DemoBrowserWindow browser={remoteSupportDemo.browser} />
+  <DemoMenuBar
+    application={remoteSupportDemo.application}
+    menus={guideDemo.menuBar.menus}
+    clock={guideDemo.menuBar.clock}
+  />
+  <DemoDock />
+  <div class="demo-backdrop"></div>
+  {/* The ring round where the helper points, which dims everything else. */}
+  <div class="demo-target demo-target-helper"></div>
+  <DemoMascot />
+  <DemoPanel>
+    <DemoRingingFace
+      remoteSupport={desktopApp.remoteSupport}
+      helperCallTitle={desktopApp.helperCallTitle}
+      helperCallHint={desktopApp.helperCallHint}
+    />
+    <DemoConnectedFace
+      helperName={remoteSupportDemo.helperName}
+      seesScreen={desktopApp.seesScreen}
+    />
+    <DemoRingingButtons
+      slot="outside"
+      decline={desktopApp.decline}
+      answer={desktopApp.answer}
+    />
+    <DemoRemoteSupportSessionButtons
+      slot="outside"
+      microphoneOn={desktopApp.microphoneOn}
+      end={desktopApp.end}
+    />
+  </DemoPanel>
+  {/* The ring that shows the click on Answer landing. */}
+  <span class="demo-ripple demo-ripple-answer"></span>
+  {/* The ring that shows the click on the big A landing. */}
+  <span class="demo-ripple demo-ripple-zoom"></span>
+  <DemoPointer />
+</Demo>

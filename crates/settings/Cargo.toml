@@ -1,0 +1,33 @@
+[package]
+name = "cyrano-settings"
+description = "The settings window and the setup wizard: the account, the configuration, the memory, the permissions, start at login, the additional instructions, and the helpers and their pairing."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+cyrano-configuration.workspace = true
+cyrano-memory.workspace = true
+cyrano-theme.workspace = true
+eframe.workspace = true
+# The helpers' photos: the JPEGs that the window makes of the pictures
+# that the user picks, JPEGs or PNGs.
+image = { workspace = true, features = ["jpeg"] }
+rfd.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+# The special keys, such as a laptop's Calculator key, which egui does not
+# report: XInput 2's raw key presses, and their keysyms.
+x11rb = { workspace = true, features = ["xinput"] }
+xkeysym.workspace = true
+
+[target.'cfg(target_os = "macos")'.dependencies]
+winit.workspace = true
+# Unhiding and activating the window's process, which winit does not.
+dispatch2.workspace = true
+objc2-app-kit.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

@@ -1,0 +1,45 @@
+[package]
+name = "cyrano-libwebrtc-helper-call-receiver"
+description = "The desktop app's side of the paired helpers' helper calls and of the remote support sessions that answer them: their signaling in the room of the helper's support key, through the relay server, and their media with libwebrtc: the screen's video, both voices and the helper's pointer."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+cyrano-ai-support-session.workspace = true
+cyrano-relay-client.workspace = true
+cyrano-support-protocol.workspace = true
+libwebrtc.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+# Drives the futures of libwebrtc's bindings, and the task of its video source.
+tokio.workspace = true
+
+[build-dependencies]
+# Links GIO, GObject and GLib on Linux, which libwebrtc's screen capture needs.
+pkg-config.workspace = true
+
+[dev-dependencies]
+# The tests of the room's signaling and connection run a relay server in
+# their process.
+cyrano-relay-server.workspace = true
+# The example of a remote support session with a browser prints libwebrtc's warnings.
+log.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+# The screen's video under Wayland, cast through the desktop portal.
+cyrano-screen-cast.workspace = true
+
+[target.'cfg(target_os = "linux")'.dev-dependencies]
+# The test of the screen's video under Wayland, against GNOME Shell.
+cyrano-desktop-portal.workspace = true
+cyrano-gnome-shell-testing.workspace = true
+futures-lite.workspace = true
+tempfile.workspace = true
+zbus.workspace = true
+
+[target.'cfg(target_os = "macos")'.dependencies]
+# The main display, which the screen's video shows.
+objc2-core-graphics.workspace = true

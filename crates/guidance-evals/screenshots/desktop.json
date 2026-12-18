@@ -1,0 +1,24 @@
+{
+  "platform": "linux",
+  "scale_factor": 1,
+  "targets": {
+    "applications-menu": {
+      "x": 0,
+      "y": 0,
+      "width": 28,
+      "height": 28
+    },
+    "clock": {
+      "x": 1560,
+      "y": 0,
+      "width": 97,
+      "height": 28
+    },
+    "home-icon": {
+      "x": 33,
+      "y": 43,
+      "width": 52,
+      "height": 85
+    }
+  }
+}

@@ -1,0 +1,30 @@
+---
+// The compact buttons of a remote support session, under the panel at its
+// right end, as the desktop app paints them: the microphone, on, and End,
+// with a hung-up handset.
+interface Props {
+  microphoneOn: string;
+  end: string;
+}
+
+const { microphoneOn, end } = Astro.props;
+---
+
+<div class="demo-remote-support-session-buttons">
+  <span class="demo-remote-support-session-button">
+    <svg viewBox="0 0 24 24">
+      <path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"></path>
+      <path d="M5 11a7 7 0 0 0 14 0"></path>
+      <path d="M12 18v3"></path>
+    </svg>
+    {microphoneOn}
+  </span>
+  <span class="demo-remote-support-session-button demo-remote-support-session-end">
+    <svg viewBox="0 0 24 24">
+      <polygon
+        points="20.6,13.8 18.4,16 14.2,14.4 14.8,12.1 13.4,11.7 12,11.6 10.6,11.7 9.2,12.1 9.8,14.4 5.6,16 3.4,13.8 2.9,13 2.9,12 3.4,11.2 5.3,9.8 7.4,8.8 9.7,8.2 12,8 14.3,8.2 16.6,8.8 18.7,9.8 20.6,11.2 21.1,12 21.1,13"
+      ></polygon>
+    </svg>
+    {end}
+  </span>
+</div>

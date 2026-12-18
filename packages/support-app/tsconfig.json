@@ -1,0 +1,9 @@
+{
+  "extends": "../../tsconfig.common.json",
+  "include": ["${configDir}/src", "${configDir}/vite.config.ts"],
+  // The bindings' generated script has its declarations.
+  "exclude": ["${configDir}/src/generated"],
+  "compilerOptions": {
+    "types": ["vite/client"]
+  }
+}

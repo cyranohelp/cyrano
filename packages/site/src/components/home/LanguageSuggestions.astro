@@ -1,0 +1,45 @@
+---
+// The banners that suggest another language, on the default language's home
+// page only, with their stylesheet and their script, which shows the one that
+// matches the visitor's browser.
+import defaultLanguage from "../../languages/defaultLanguage.ts";
+import type Language from "../../languages/Language.ts";
+import pagePath from "../../languages/pagePath.ts";
+import languageSuggestions from "./languageSuggestions.ts";
+
+interface Props {
+  language: Language;
+}
+
+const { language } = Astro.props;
+---
+
+{
+  language === defaultLanguage && (
+    <>
+      <link rel="stylesheet" href="/assets/language-suggestions.css" />
+      <script is:inline src="/assets/language-suggestions.js" defer></script>
+    </>
+  )
+}
+{
+  language === defaultLanguage &&
+    Object.entries(languageSuggestions).map(([suggestedLanguage, suggestion]) => (
+      <div
+        class="language-suggestion"
+        data-suggest-language={suggestedLanguage}
+        lang={suggestedLanguage}
+        hidden
+      >
+        <div class="container">
+          <a
+            href={pagePath(suggestedLanguage as Language, "")}
+            hreflang={suggestedLanguage}
+          >
+            {suggestion.link}
+          </a>
+          <button type="button">{suggestion.dismissal}</button>
+        </div>
+      </div>
+    ))
+}

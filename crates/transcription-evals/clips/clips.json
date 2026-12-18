@@ -1,0 +1,209 @@
+[
+  {
+    "name": "italian-print-first-page",
+    "language": "italian",
+    "text": "Come faccio a stampare solo la prima pagina di questo documento?"
+  },
+  {
+    "name": "italian-save-letter-as-pdf",
+    "language": "italian",
+    "text": "Voglio salvare questa lettera come PDF sul desktop."
+  },
+  {
+    "name": "italian-internet-not-working",
+    "language": "italian",
+    "text": "Internet non funziona più, la pagina resta bianca. Cosa devo fare?"
+  },
+  {
+    "name": "italian-email-photo",
+    "language": "italian",
+    "text": "Aiutami a mandare questa foto a mio nipote per email."
+  },
+  {
+    "name": "italian-bigger-text",
+    "language": "italian",
+    "text": "Come si ingrandisce il testo? Non riesco a leggere bene."
+  },
+
+  {
+    "name": "english-print-first-page",
+    "language": "english",
+    "text": "How do I print only the first page of this document?"
+  },
+  {
+    "name": "english-save-letter-as-pdf",
+    "language": "english",
+    "text": "I want to save this letter as a PDF on the desktop."
+  },
+  {
+    "name": "english-internet-not-working",
+    "language": "english",
+    "text": "The internet has stopped working and the page stays blank. What should I do?"
+  },
+  {
+    "name": "english-email-photo",
+    "language": "english",
+    "text": "Help me send this photo to my grandson by email."
+  },
+  {
+    "name": "english-bigger-text",
+    "language": "english",
+    "text": "How do I make the text bigger? I can't read it properly."
+  },
+
+  {
+    "name": "lithuanian-print-first-page",
+    "language": "lithuanian",
+    "text": "Kaip atspausdinti tik pirmą šio dokumento puslapį?"
+  },
+  {
+    "name": "lithuanian-save-letter-as-pdf",
+    "language": "lithuanian",
+    "text": "Noriu išsaugoti šį laišką kaip PDF darbalaukyje."
+  },
+  {
+    "name": "lithuanian-internet-not-working",
+    "language": "lithuanian",
+    "text": "Internetas nebeveikia, puslapis lieka tuščias. Ką man daryti?"
+  },
+  {
+    "name": "lithuanian-email-photo",
+    "language": "lithuanian",
+    "text": "Padėk man nusiųsti šią nuotrauką anūkui elektroniniu paštu."
+  },
+  {
+    "name": "lithuanian-bigger-text",
+    "language": "lithuanian",
+    "text": "Kaip padidinti tekstą? Negaliu gerai perskaityti."
+  },
+
+  {
+    "name": "spanish-print-first-page",
+    "language": "spanish",
+    "text": "¿Cómo imprimo solo la primera página de este documento?"
+  },
+  {
+    "name": "spanish-save-letter-as-pdf",
+    "language": "spanish",
+    "text": "Quiero guardar esta carta como PDF en el escritorio."
+  },
+  {
+    "name": "spanish-internet-not-working",
+    "language": "spanish",
+    "text": "Internet ya no funciona y la página se queda en blanco. ¿Qué tengo que hacer?"
+  },
+  {
+    "name": "spanish-email-photo",
+    "language": "spanish",
+    "text": "Ayúdame a enviar esta foto a mi nieto por correo electrónico."
+  },
+  {
+    "name": "spanish-bigger-text",
+    "language": "spanish",
+    "text": "¿Cómo hago la letra más grande? No consigo leer bien."
+  },
+
+  {
+    "name": "french-print-first-page",
+    "language": "french",
+    "text": "Comment imprimer seulement la première page de ce document ?"
+  },
+  {
+    "name": "french-save-letter-as-pdf",
+    "language": "french",
+    "text": "Je veux enregistrer cette lettre en PDF sur le bureau."
+  },
+  {
+    "name": "french-internet-not-working",
+    "language": "french",
+    "text": "Internet ne marche plus et la page reste blanche. Qu'est-ce que je dois faire ?"
+  },
+  {
+    "name": "french-email-photo",
+    "language": "french",
+    "text": "Aide-moi à envoyer cette photo à mon petit-fils par courriel."
+  },
+  {
+    "name": "french-bigger-text",
+    "language": "french",
+    "text": "Comment agrandir le texte ? Je n'arrive pas à bien lire."
+  },
+
+  {
+    "name": "german-print-first-page",
+    "language": "german",
+    "text": "Wie drucke ich nur die erste Seite von diesem Dokument?"
+  },
+  {
+    "name": "german-save-letter-as-pdf",
+    "language": "german",
+    "text": "Ich möchte diesen Brief als PDF auf dem Desktop speichern."
+  },
+  {
+    "name": "german-internet-not-working",
+    "language": "german",
+    "text": "Das Internet geht nicht mehr und die Seite bleibt weiß. Was soll ich tun?"
+  },
+  {
+    "name": "german-email-photo",
+    "language": "german",
+    "text": "Hilf mir, dieses Foto per E-Mail an meinen Enkel zu schicken."
+  },
+  {
+    "name": "german-bigger-text",
+    "language": "german",
+    "text": "Wie mache ich die Schrift größer? Ich kann sie nicht gut lesen."
+  },
+
+  {
+    "name": "portuguese-print-first-page",
+    "language": "portuguese",
+    "text": "Como é que imprimo só a primeira página deste documento?"
+  },
+  {
+    "name": "portuguese-save-letter-as-pdf",
+    "language": "portuguese",
+    "text": "Quero guardar esta carta como PDF no ambiente de trabalho."
+  },
+  {
+    "name": "portuguese-internet-not-working",
+    "language": "portuguese",
+    "text": "A internet deixou de funcionar e a página fica em branco. O que é que devo fazer?"
+  },
+  {
+    "name": "portuguese-email-photo",
+    "language": "portuguese",
+    "text": "Ajuda-me a enviar esta fotografia ao meu neto por email."
+  },
+  {
+    "name": "portuguese-bigger-text",
+    "language": "portuguese",
+    "text": "Como é que aumento o tamanho da letra? Não consigo ler bem."
+  },
+
+  {
+    "name": "polish-print-first-page",
+    "language": "polish",
+    "text": "Jak wydrukować tylko pierwszą stronę tego dokumentu?"
+  },
+  {
+    "name": "polish-save-letter-as-pdf",
+    "language": "polish",
+    "text": "Chcę zapisać ten list jako PDF na pulpicie."
+  },
+  {
+    "name": "polish-internet-not-working",
+    "language": "polish",
+    "text": "Internet przestał działać i strona jest pusta. Co mam zrobić?"
+  },
+  {
+    "name": "polish-email-photo",
+    "language": "polish",
+    "text": "Pomóż mi wysłać to zdjęcie wnukowi mailem."
+  },
+  {
+    "name": "polish-bigger-text",
+    "language": "polish",
+    "text": "Jak powiększyć tekst? Nie mogę dobrze przeczytać."
+  }
+]

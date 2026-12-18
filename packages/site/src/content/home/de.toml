@@ -1,0 +1,223 @@
+downloadCallToAction = "Herunterladen"
+repositoryCallToAction = "GitHub"
+shareCallToAction = "Link teilen"
+shareLinkCopied = "Link kopiert"
+shortcutKey = "F12"
+illustrationDescription = "Ein älteres Paar schaut auf den Bildschirm seines Computers, während der Mann laut eine Frage stellt."
+request = "Wie hänge ich ein Foto\nan diese E-Mail an?"
+
+lead = "Cyrano ist ein KI-gestützter Wegweiser auf dem Bildschirm, der deinen Eltern hilft, *Computerprobleme ganz allein zu lösen*."
+
+[[headingLines]]
+text = "Computerhilfe"
+brushStroke = false
+
+[[headingLines]]
+text = "ganz einfach"
+brushStroke = true
+
+[features]
+key = "Startet mit\neiner Taste"
+voice = "Hört, was\nsie brauchen"
+nose = "Zeigt auf\ndie Lösung"
+
+[guideDemo]
+playLabel = "So funktioniert es"
+captionsLabel = "Was in der Demo passiert"
+soundLabel = "Ton"
+
+[guideDemo.captions]
+start = "Dein Vater schreibt eine E-Mail und möchte ein Foto mitschicken."
+listening = "Er hält eine Taste gedrückt und sagt Cyrano mit eigenen Worten, was er möchte."
+firstStep = "Cyrano zeigt mit der Nase auf die richtige Schaltfläche und liest den Schritt laut vor."
+click = "Klicken muss dein Vater selbst, denn Cyrano zeigt immer nur."
+secondStep = "Ein Fenster mit seinen Fotos ist aufgegangen, und Cyrano zeigt auf das richtige."
+done = "Das Foto ist in der E-Mail, und dein Vater hat es geschafft, ohne dich anzurufen."
+
+[guideDemo.menuBar]
+application = "Mail"
+menus = ["Ablage", "Bearbeiten", "Darstellung", "Fenster", "Hilfe"]
+clock = "Do. 10:42"
+
+[guideDemo.mail]
+windowTitle = "Neue E-Mail"
+send = "Senden"
+attach = "Anhängen"
+toLabel = "An"
+to = "laura@example.com"
+subjectLabel = "Betreff"
+subject = "Unser Tag am Meer"
+body = ["Hallo Laura,", "hier ist das Foto von unserem Tag am Meer.", "Papa"]
+
+[guideDemo.fileChooser]
+windowTitle = "Datei auswählen"
+files = [
+  "berge.jpg",
+  "meer.jpg",
+  "kuchen.jpg",
+  "enkel.jpg",
+  "garten.jpg",
+  "katze.jpg",
+]
+cancel = "Abbrechen"
+open = "Öffnen"
+
+# As the desktop app says it, in crates/ui/src/text/user_interface_text/.
+[guideDemo.desktopApp]
+listeningTitle = "Wie kann ich Ihnen helfen?"
+listeningHint = "Ich höre zu"
+finishedSpeaking = "Ich bin fertig"
+done = "Geschafft!"
+doneDetail = "Das Foto ist angehängt."
+
+[guideDemo.desktopApp.firstStep]
+title = "Klicken Sie auf „Anhängen“"
+text = "Das ist die Schaltfläche mit der Büroklammer."
+
+[guideDemo.desktopApp.secondStep]
+title = "Doppelklicken Sie auf das Foto vom Meer"
+text = "Damit kommt es in die E-Mail."
+
+[demoSwitch]
+label = "Demos"
+guide = "Schritt für Schritt"
+scam = "Betrug erkennen"
+error = "Fehler erklären"
+remoteSupport = "Fernhilfe"
+
+[demoSwitch.shortLabels]
+guide = "Anleitung"
+scam = "Betrug"
+error = "Erklären"
+remoteSupport = "Fernhilfe"
+
+[scamDemo]
+request = "Wie bezahle ich\ndieses Bußgeld?"
+
+[scamDemo.captions]
+start = "Dein Vater bekommt eine E-Mail, die ihn auffordert, ein Bußgeld zu bezahlen."
+listening = "Er hält eine Taste gedrückt und fragt Cyrano, wie er es bezahlen kann."
+caution = "Cyrano zeigt auf die E-Mail und warnt ihn, dass es Betrug ist: Er soll weder zahlen noch antworten."
+
+[scamDemo.mail]
+windowTitle = "Eingang"
+subject = "LETZTE MAHNUNG: unbezahltes Bußgeld Nr. 48213/2026"
+senderInitials = "BS"
+senderName = "Bußgeldstelle"
+senderAddress = "bescheide@bussgeld-zahlung24.example"
+received = "Heute, 09:58"
+body = [
+  "Gegen Sie liegt ein unbezahltes Bußgeld über 87,50 € wegen eines Verkehrsverstoßes vor.",
+  "Erfolgt die Zahlung nicht innerhalb von 24 Stunden, verdoppelt sich der Betrag.",
+  "Um weitere Kosten zu vermeiden, zahlen Sie jetzt online:",
+]
+payButton = "JETZT ZAHLEN"
+
+# As the desktop app says it.
+[scamDemo.desktopApp]
+label = "Wahrscheinlich Betrug"
+title = "Nicht zahlen, nicht antworten"
+text = "Behörden verschicken Bußgeldbescheide nicht per E-Mail, und der Absender ist keine offizielle Behördenadresse."
+
+[errorDemo]
+request = "Was bedeutet\ndiese Meldung?"
+application = "Vorschau"
+documentTitle = "Rezepte.pdf"
+
+[errorDemo.captions]
+start = "Dein Vater will ein Rezept drucken, und es erscheint eine Fehlermeldung, die er nicht versteht."
+listening = "Er hält eine Taste gedrückt und fragt Cyrano, was die Meldung bedeutet."
+explaining = "Cyrano zeigt auf die Meldung und erklärt sie in einfachen Worten: Der Drucker ist nicht verbunden."
+
+[errorDemo.alert]
+title = "Drucken nicht möglich"
+message = "Fehler 0x80070057: Der Vorgang konnte nicht abgeschlossen werden (Code 5011)."
+cancel = "Abbrechen"
+tryAgain = "Erneut versuchen"
+
+[errorDemo.desktopApp]
+title = "Ihr Drucker ist nicht verbunden"
+text = "Prüfen Sie, ob er eingeschaltet ist, und klicken Sie dann auf „Erneut versuchen“."
+
+[remoteSupportDemo]
+request = "Laura, das ist so klein.\nWie mache ich es größer?"
+reply = "Klar, Papa, du musst nur hier klicken, auf das große A."
+helperName = "Laura"
+application = "Safari"
+
+[remoteSupportDemo.captions]
+start = "Dein Vater liest im Internet ein Rezept und ruft dich an: Du rufst ihn über die Fernhilfe an, er nimmt ab, du siehst seinen Bildschirm, und ihr könnt miteinander sprechen."
+asking = "Er sagt dir, dass die Schrift zu klein ist."
+pointing = "Du sagst ihm, wo er klicken soll, und zeigst von deinem Browser aus darauf, und Cyrano zeigt auf seinem Bildschirm darauf."
+click = "Dein Vater klickt selbst, und die Schrift wird größer."
+
+[remoteSupportDemo.browser]
+address = "rezepte.example"
+heading = "Apfelkuchen"
+ingredients = ["3 Äpfel", "200 g Mehl", "150 g Zucker", "3 Eier"]
+method = "Die Äpfel schälen und in dünne Spalten schneiden. Die Eier mit dem Zucker schaumig schlagen, dann das Mehl unterheben."
+
+# As the desktop app says it, in crates/ui/src/text/remote_support_session_text/.
+[remoteSupportDemo.desktopApp]
+remoteSupport = "Fernhilfe"
+helperCallTitle = "Laura ruft Sie an"
+helperCallHint = "Wenn Sie annehmen, sieht Laura Ihren Bildschirm, und Sie können miteinander sprechen."
+decline = "Ablehnen"
+answer = "Annehmen"
+seesScreen = "Sieht Ihren Bildschirm und hört Sie"
+microphoneOn = "Mikrofon an"
+end = "Beenden"
+
+[otherFeatures]
+heading = "Weitere Funktionen"
+
+[otherFeatures.remoteSupport]
+title = "Fernhilfe"
+text = "Verbinde dich über jeden Browser, mit Ende-zu-Ende-Verschlüsselung."
+
+[otherFeatures.noAccount]
+title = "Kein Konto nötig"
+text = "Nutze deinen eigenen KI-Anbieter, damit du bestimmst, wer was sieht."
+
+[otherFeatures.languages]
+title = "Spricht ihre Sprache"
+text = "Verfügbar in {languages}."
+
+[otherFeatures.languages.otherLanguages]
+one = "{count} weiteren Sprache"
+other = "{count} weiteren Sprachen"
+
+[otherFeatures.openSource]
+title = "Open Source"
+repositoryLink = "Cyranos Code auf GitHub"
+text = "Lass deinen KI-Agenten den Code prüfen {copyPromptButton}."
+copyPrompt = "Prompt kopieren"
+promptCopied = "Prompt kopiert"
+auditPrompt = "Prüfe github.com/cyranohelp/cyrano: Was sendet es, und wohin?"
+
+[betaSection]
+heading = "Kostenlos in der Beta"
+pricesHeading = "Danach"
+platformsHeading = "Verfügbar für"
+downloadLabel = "Für {platform} herunterladen"
+
+[[betaSection.prices]]
+price = "Abo"
+detail = "KI inklusive, Preis nach Nutzung"
+
+[[betaSection.prices]]
+price = "Einmalkauf"
+detail = "gehört dir für immer"
+
+[[betaSection.prices]]
+price = "Unter Linux immer kostenlos"
+
+[betaSection.windowsWaitingList]
+heading = "Bald auch für Windows"
+emailLabel = "E-Mail-Adresse"
+notifyMe = "Per E-Mail benachrichtigen"
+shortNotifyMe = "Erinnern"
+invalidEmail = "Prüfe die E-Mail-Adresse."
+failed = "Fehler, bitte nochmal."
+joined = "Wir sagen dir Bescheid"
+joinedDetail = "Eine E-Mail an {email}, sobald Cyrano unter Windows läuft."

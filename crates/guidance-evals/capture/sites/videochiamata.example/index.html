@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Chromium offers no translation of a page that says so: it would cover the page. -->
+    <meta name="google" content="notranslate" />
+    <title>Chiamata con Giulia – Videochiamata</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: "Noto Sans", sans-serif;
+        background: #1f2328;
+        color: white;
+      }
+      .call {
+        width: 760px;
+        margin: 90px auto;
+        text-align: center;
+      }
+      .avatar {
+        width: 140px;
+        height: 140px;
+        margin: 0 auto 24px;
+        border-radius: 70px;
+        background: #3d7a5c;
+        font-size: 60px;
+        line-height: 140px;
+      }
+      h1 {
+        margin: 0 0 10px;
+        font-size: 30px;
+      }
+      p {
+        color: #b9c0c8;
+        font-size: 17px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="call">
+      <div class="avatar">G</div>
+      <h1>Chiamata con Giulia</h1>
+      <p>Giulia ti sta aspettando. Attiva il microfono per parlare.</p>
+    </div>
+    <script>
+      navigator.mediaDevices.getUserMedia({ audio: true });
+    </script>
+  </body>
+</html>

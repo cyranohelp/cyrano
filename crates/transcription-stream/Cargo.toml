@@ -1,0 +1,11 @@
+[package]
+name = "cyrano-transcription-stream"
+description = "What the transcription streams of every AI provider do alike: their thread, the recording resampled into chunks of signed 16-bit PCM, the transcript published to the AI support session, and the final transcript parsed into the request."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+cyrano-ai-support-session.workspace = true

@@ -1,0 +1,24 @@
+{
+  "platform": "linux",
+  "scale_factor": 1,
+  "targets": {
+    "name-field": {
+      "x": 759,
+      "y": 575,
+      "width": 246,
+      "height": 29
+    },
+    "create-button": {
+      "x": 922,
+      "y": 638,
+      "width": 85,
+      "height": 28
+    },
+    "cancel-button": {
+      "x": 833,
+      "y": 638,
+      "width": 85,
+      "height": 28
+    }
+  }
+}

@@ -1,0 +1,15 @@
+[package]
+name = "cyrano-gemini-speech-synthesizer"
+description = "Reads texts aloud through Gemini's Live API, with the user's provider key, played with cpal."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+cyrano-ai-support-session.workspace = true
+cyrano-websocket.workspace = true
+cyrano-speech-stream.workspace = true
+serde_json.workspace = true
+tungstenite.workspace = true

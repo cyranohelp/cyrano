@@ -1,0 +1,55 @@
+---
+// What Cyrano does, in three features side by side, each with its picture
+// over its label: the key held down, the voice, and Cyrano's nose
+// grown into a long arrow.
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  features: CollectionEntry<"home">["data"]["features"];
+  shortcutKey: string;
+}
+
+/** The voice wave's bars, as the design draws them: heights in pixels. */
+const WAVE_BAR_HEIGHTS = [20, 38, 28, 46, 24, 36, 16];
+
+const { features, shortcutKey } = Astro.props;
+---
+
+<ol class="hero-features">
+  <li>
+    <span class="hero-feature-picture" aria-hidden="true"
+      ><span class="keycap">{shortcutKey}</span></span
+    >
+    <span class="hero-feature-label">{features.key}</span>
+  </li>
+  <li>
+    <span class="hero-feature-picture hero-feature-wave" aria-hidden="true">
+      {
+        WAVE_BAR_HEIGHTS.map((barHeight) => (
+          <span style={{ "--bar-height": barHeight }} />
+        ))
+      }
+    </span>
+    <span class="hero-feature-label">{features.voice}</span>
+  </li>
+  <li>
+    <span class="hero-feature-picture" aria-hidden="true">
+      {
+        /* Cyrano with the stub of his nose, and the rest of the nose, the
+           shaft and the arrowhead. The shaft runs 2 units into the stub and 2
+           into the arrowhead, so that the nose shows no seam. */
+      }
+      <svg class="hero-feature-nose" viewBox="4 1 680 372" width="107" height="58">
+        <image
+          href="/assets/cyrano-mascot.svg"
+          x="8"
+          y="8"
+          width="380"
+          height="352"></image>
+        <polygon points="384,205.6 620.3,209.87 620.3,231.75 384,236"></polygon>
+        <polygon points="618.29,187.21 666.81,220.81 618.29,254.41"></polygon>
+      </svg>
+    </span>
+    <span class="hero-feature-label">{features.nose}</span>
+  </li>
+</ol>

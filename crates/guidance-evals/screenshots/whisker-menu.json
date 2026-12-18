@@ -1,0 +1,18 @@
+{
+  "platform": "linux",
+  "scale_factor": 1,
+  "targets": {
+    "web-browser": {
+      "x": 8,
+      "y": 112,
+      "width": 302,
+      "height": 42
+    },
+    "file-manager": {
+      "x": 8,
+      "y": 200,
+      "width": 302,
+      "height": 42
+    }
+  }
+}

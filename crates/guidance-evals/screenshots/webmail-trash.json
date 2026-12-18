@@ -1,0 +1,12 @@
+{
+  "platform": "linux",
+  "scale_factor": 1,
+  "targets": {
+    "empty-trash-button": {
+      "x": 258,
+      "y": 194,
+      "width": 132,
+      "height": 32
+    }
+  }
+}

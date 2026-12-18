@@ -1,0 +1,42 @@
+{
+  "platform": "linux",
+  "scale_factor": 1,
+  "targets": {
+    "data-menu": {
+      "x": 353,
+      "y": 52,
+      "width": 47,
+      "height": 27
+    },
+    "sort-button": {
+      "x": 710,
+      "y": 84,
+      "width": 32,
+      "height": 28
+    },
+    "sort-ascending-button": {
+      "x": 745,
+      "y": 84,
+      "width": 30,
+      "height": 28
+    },
+    "sort-descending-button": {
+      "x": 778,
+      "y": 84,
+      "width": 30,
+      "height": 28
+    },
+    "sum-button": {
+      "x": 200,
+      "y": 162,
+      "width": 36,
+      "height": 24
+    },
+    "luce-total-cell": {
+      "x": 160,
+      "y": 336,
+      "width": 123,
+      "height": 17
+    }
+  }
+}

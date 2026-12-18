@@ -1,0 +1,90 @@
+# Configuration of Cyrano. Copy it to ~/.config/cyrano/config.toml, or edit it
+# with `cyrano --settings`. Cyrano reads it when it starts. Every value is
+# optional.
+
+# The language the user sees and hears: it (Italian), en (English), lt
+# (Lithuanian), es (Spanish), fr (French), de (German), pt (European
+# Portuguese), pl (Polish), or auto (default): the system's language when it is
+# one of these, else English.
+language = "auto"
+
+# The user's own instructions, which the guidance model receives at the start
+# of every conversation, as plain text. A missing file means none.
+additional_instructions_path = "~/.config/cyrano/additional-instructions.md"
+
+# true (default): the desktop app reads its steps and messages aloud, and offers to
+# repeat them. false: it says nothing.
+read_aloud = true
+# true (default): the desktop app knocks before it listens, and rings a bell as a
+# remote support session connects and ends. false: it plays neither. The
+# ringtone of a helper call plays either way: it is not decorative, and the
+# user must hear it to answer.
+sound_effects = true
+
+# The keys that ask for help from anywhere, besides the tray menu's "Ask for
+# help": modifiers (Ctrl, Alt, Shift, Super; on macOS Alt is Option and Super
+# is Command) and a key name such as F12, Space or KeyH, joined by "+". F12 by
+# default. Under Wayland GNOME asks, the first time, whether to add it, and
+# keeps the keys chosen in its dialog, which its Settings change since: this
+# only proposes them.
+shortcut = "F12"
+# push_to_talk (default): held while the user speaks. press_twice: pressed to
+# start listening, and again to end the speech.
+shortcut_mode = "push_to_talk"
+
+# Who guides, transcribes and reads aloud: openai (default) or gemini, with
+# your own provider key, which the settings window keeps in the system's
+# keychain. Cyrano's own service, for those without a key, is not offered until
+# it opens.
+ai_provider = "openai"
+# How Cyrano uses OpenAI with your own provider key. Blank or missing models
+# are the defaults, so that a model that OpenAI retires can be replaced here.
+# The model that guides.
+openai_guidance_model = "gpt-6.1-terra"
+# How much it reasons before each answer: minimal, low (default), medium or
+# high. Higher is more accurate, but slower and dearer. minimal asks for no
+# reasoning, as OpenAI's models since GPT-5.1 have no minimal effort.
+openai_reasoning_level = "low"
+# true: the guidance model answers sooner, in OpenAI's fast mode, at a higher
+# price. false (default): at the standard speed and price.
+openai_fast_mode = false
+# The model that transcribes what you say.
+openai_transcription_model = "gpt-live-transcribe"
+# The model that reads aloud, and its voice: alloy, ash, ballad, cedar, coral,
+# echo (default), marin, sage, shimmer or verse.
+openai_speech_model = "gpt-realtime-2.1-mini"
+openai_voice = "echo"
+
+# How Cyrano uses Gemini with your own provider key, as above.
+gemini_guidance_model = "gemini-4-hydrogen"
+# Gemini's models of generation 4 reason no less than low: minimal is low.
+gemini_reasoning_level = "low"
+# true: the guidance model answers sooner, with Gemini's priority inference,
+# at a higher price, if your project is a paid one of tier 2 or 3. false
+# (default): at the standard speed and price.
+gemini_priority_inference = false
+gemini_transcription_model = "gemini-transcribe-live-1"
+# The model that reads aloud, and its voice: Puck (default), Aoede, Charon,
+# Fenrir, Kore, Leda, Orus or Zephyr.
+gemini_speech_model = "gemini-3.8-live"
+gemini_voice = "Puck"
+
+# For how many days the memory keeps what it remembers of each AI support
+# session, in ~/.config/cyrano/memory: 1, 7 (the default) or 30, or 0, which
+# keeps nothing.
+memory_days = 7
+# false (default): the memory keeps only what you asked in each AI support
+# session, in your own words, how it ended and its summary.
+# true: it also keeps its conversation, every screenshot of the whole screen
+# included, unencrypted, for diagnosis. Set back to false, the memory forgets
+# the conversations it kept.
+memory_keeps_conversations = false
+
+# The relay server through which the desktop app pairs with its helpers
+# and holds remote support sessions: Cyrano's by default, which
+# is free. The support app at support.cyrano.help uses Cyrano's relay server:
+# a self-hosted relay server needs a support app built for it. A wss:// URL,
+# or ws:// only to a relay server on this computer (localhost, 127.0.0.1 or
+# [::1]). The environment variable CYRANO_RELAY_URL replaces it, for
+# development and testing.
+relay_url = "wss://relay.cyrano.help"

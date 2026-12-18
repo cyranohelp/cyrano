@@ -1,0 +1,112 @@
+/*
+ * The file chooser that Attach opens, and the photos, drawn as simple
+ * pictures. The photo of the sea spans 450 to 590 across and 155 to 250 down,
+ * its name under it.
+ */
+
+.demo-chooser {
+  left: calc(240 * var(--u));
+  top: calc(90 * var(--u));
+  width: calc(560 * var(--u));
+  height: calc(400 * var(--u));
+  border: 1px solid #c7c7cc;
+  box-shadow: 0 calc(20 * var(--u)) calc(60 * var(--u)) rgba(0, 0, 0, 0.5);
+  /* It opens and closes with a short zoom, as a window does. */
+  opacity: 0;
+  transform: scale(0.94);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+.demo-files {
+  position: absolute;
+  left: calc(35 * var(--u));
+  top: calc(65 * var(--u));
+  display: grid;
+  grid-template-columns: repeat(3, calc(140 * var(--u)));
+  gap: calc(18 * var(--u)) calc(35 * var(--u));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: #4a4f55;
+  font-size: calc(12.5 * var(--u));
+}
+
+.demo-files li {
+  display: flex;
+  flex-direction: column;
+  gap: calc(7 * var(--u));
+  line-height: calc(20 * var(--u));
+}
+
+.demo-files .demo-photo {
+  height: calc(95 * var(--u));
+}
+
+/* Cancel and Open, bottom-right as in macOS's chooser, within its 400 down. */
+.demo-chooser-buttons .demo-button {
+  top: calc(345 * var(--u));
+  width: calc(100 * var(--u));
+  height: calc(34 * var(--u));
+}
+
+.demo-chooser-buttons .demo-button:first-child {
+  left: calc(320 * var(--u));
+}
+
+.demo-chooser-buttons .demo-button:last-child {
+  left: calc(435 * var(--u));
+}
+
+.demo-photo {
+  display: block;
+  position: relative;
+  overflow: hidden;
+}
+
+.demo-photo-mountains {
+  background:
+    linear-gradient(to top, #8faf6e 0 30%, transparent 30%),
+    conic-gradient(from 150deg at 35% 25%, #6c8a5b 0 60deg, transparent 0),
+    conic-gradient(from 145deg at 72% 40%, #7f9c69 0 70deg, transparent 0),
+    #bfd7ea;
+}
+
+.demo-photo-sea {
+  background:
+    radial-gradient(circle at 76% 28%, #f4a259 0 9%, transparent 10%),
+    linear-gradient(to top, #e8d3a0 0 32%, #2f6e9e 32% 64%, #8ec5e8 64%);
+}
+
+.demo-photo-cake {
+  background:
+    linear-gradient(#b7695c, #b7695c) 50% 85% / 50% 45% no-repeat,
+    linear-gradient(#f4a259, #f4a259) 50% 28% / 5% 20% no-repeat,
+    #f3e1d7;
+}
+
+.demo-photo-grandchildren {
+  background:
+    radial-gradient(circle at 36% 42%, #7a5c8f 0 14%, transparent 15%),
+    radial-gradient(circle at 68% 48%, #9a7ab0 0 12%, transparent 13%),
+    radial-gradient(ellipse at 50% 110%, #7a5c8f 0 38%, transparent 39%),
+    #d9c7e8;
+}
+
+.demo-photo-garden {
+  background:
+    radial-gradient(circle at 25% 38%, #e36f8a 0 8%, transparent 9%),
+    radial-gradient(circle at 60% 66%, #f1f1f1 0 8%, transparent 9%),
+    radial-gradient(circle at 84% 32%, #e36f8a 0 8%, transparent 9%), #9cc27a;
+}
+
+.demo-photo-cat {
+  background:
+    radial-gradient(circle at 50% 58%, #8a6e55 0 22%, transparent 23%),
+    conic-gradient(from 150deg at 40% 28%, #8a6e55 0 60deg, transparent 0) 0 0 /
+      100% 45% no-repeat,
+    conic-gradient(from 150deg at 60% 28%, #8a6e55 0 60deg, transparent 0) 0 0 /
+      100% 45% no-repeat,
+    #e7d9c4;
+}

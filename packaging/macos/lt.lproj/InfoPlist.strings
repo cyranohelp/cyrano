@@ -1,0 +1,2 @@
+"NSMicrophoneUsageDescription" = "Cyrano naudoja mikrofoną, kad išgirstų, ką norite padaryti, ir kad nuotolinės pagalbos sesijos metu jus girdėtų jūsų pagalbininkas. Jis klausosi tik tada, kai prašote jo pagalbos arba dalyvaujate nuotolinės pagalbos sesijoje.";
+"NSLocalNetworkUsageDescription" = "Nuotolinės pagalbos sesijos metu Cyrano jungiasi tiesiogiai prie jūsų pagalbininko įrenginio, kai jis yra tame pačiame tinkle kaip ir jūs.";

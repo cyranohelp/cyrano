@@ -1,0 +1,99 @@
+---
+// The hero's scene: the parents, who ask their question in a speech bubble,
+// the demo under them that shows Cyrano answering it, and the switch under
+// the demo that chooses which of the four demos plays, each with its own
+// question. The first, the guiding demo, shows until `demo.js` chooses
+// another.
+import type { CollectionEntry } from "astro:content";
+import type Language from "../../languages/Language.ts";
+import DemoSwitch from "../demo/DemoSwitch.astro";
+import ErrorDemo from "../demo/error/ErrorDemo.astro";
+import GuideDemo from "../demo/guide/GuideDemo.astro";
+import RemoteSupportDemo from "../demo/remoteSupport/RemoteSupportDemo.astro";
+import ScamDemo from "../demo/scam/ScamDemo.astro";
+import HeroBubble from "./HeroBubble.astro";
+
+interface Props {
+  content: CollectionEntry<"home">["data"];
+  /** Whose voices the demos speak with, made by `scripts/demoVoices/`. */
+  language: Language;
+}
+
+const { content, language } = Astro.props;
+const { guideDemo, demoSwitch, shortcutKey } = content;
+
+/**
+ * The demos, in the switch's order: each one's name, which its root's
+ * `data-demo` holds for `demo.js` and the stylesheets, its button's labels and
+ * the question it answers.
+ */
+const demoChoices = [
+  {
+    name: "guide",
+    label: demoSwitch.guide,
+    shortLabel: demoSwitch.shortLabels.guide,
+    request: content.request,
+  },
+  {
+    name: "scam",
+    label: demoSwitch.scam,
+    shortLabel: demoSwitch.shortLabels.scam,
+    request: content.scamDemo.request,
+  },
+  {
+    name: "error",
+    label: demoSwitch.error,
+    shortLabel: demoSwitch.shortLabels.error,
+    request: content.errorDemo.request,
+  },
+  {
+    name: "remote-support",
+    label: demoSwitch.remoteSupport,
+    shortLabel: demoSwitch.shortLabels.remoteSupport,
+    request: content.remoteSupportDemo.request,
+  },
+];
+---
+
+<div class="hero-scene" data-voices={`/assets/demo/voices/${language}/`}>
+  <img
+    class="hero-parents"
+    src="/assets/parents.webp"
+    alt={content.illustrationDescription}
+    width="800"
+    height="800"
+  />
+  {
+    demoChoices.map((demoChoice, demoChoiceIndex) => (
+      <HeroBubble
+        demoName={demoChoice.name}
+        request={demoChoice.request}
+        hidden={demoChoiceIndex > 0}
+      />
+    ))
+  }
+  <GuideDemo
+    guideDemo={guideDemo}
+    request={content.request}
+    shortcutKey={shortcutKey}
+    hidden={false}
+  />
+  <ScamDemo
+    guideDemo={guideDemo}
+    scamDemo={content.scamDemo}
+    shortcutKey={shortcutKey}
+    hidden
+  />
+  <ErrorDemo
+    guideDemo={guideDemo}
+    errorDemo={content.errorDemo}
+    shortcutKey={shortcutKey}
+    hidden
+  />
+  <RemoteSupportDemo
+    guideDemo={guideDemo}
+    remoteSupportDemo={content.remoteSupportDemo}
+    hidden
+  />
+  <DemoSwitch label={demoSwitch.label} demoChoices={demoChoices} />
+</div>

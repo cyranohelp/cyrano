@@ -1,0 +1,154 @@
+/*
+ * The error demo: a document that would not print, the Mac's cryptic alert
+ * over it, and Cyrano pointing at the alert's message while the panel says
+ * what it means.
+ *
+ * start       the alert over the document; the demo rests here
+ * pressing    the user presses the key, and the panel opens
+ * listening   the user holds the key down and asks what the message means
+ * explaining  Cyrano points at the message and explains it
+ * end         Cyrano has gone
+ */
+
+/* The ring round the alert's message spans 359 to 641 across and 250 to 298
+   down, where the alert's title takes one line and its message two; the tip
+   of Cyrano's nose is just right of its middle. */
+.demo-screen {
+  --message-left: 359;
+  --message-top: 250;
+  --message-width: 282;
+  --message-height: 48;
+  --message-tip-x: 647;
+  --message-tip-y: 274;
+}
+
+/* The document's window, its text drawn as grey lines: the heading's, then
+   the paragraphs', of three lengths. */
+.demo-document {
+  left: calc(170 * var(--u));
+  top: calc(56 * var(--u));
+  width: calc(660 * var(--u));
+  height: calc(474 * var(--u));
+}
+
+.demo-document-page {
+  display: flex;
+  flex-direction: column;
+  gap: calc(13 * var(--u));
+  padding: calc(40 * var(--u)) calc(80 * var(--u));
+}
+
+.demo-document-page span {
+  height: calc(9 * var(--u));
+  border-radius: calc(4 * var(--u));
+  background: #e3e5e8;
+}
+
+.demo-document-page span:first-child {
+  width: 45%;
+  height: calc(16 * var(--u));
+  margin-bottom: calc(8 * var(--u));
+  background: #c9ccd1;
+}
+
+.demo-document-page span:nth-child(3n) {
+  width: 82%;
+}
+
+.demo-document-page span:nth-child(4n) {
+  width: 64%;
+}
+
+/* The alert, as the Mac draws one: centred, its warning sign over its title,
+   its message and its two buttons side by side. */
+.demo-alert {
+  left: calc(345 * var(--u));
+  top: calc(150 * var(--u));
+  width: calc(310 * var(--u));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(8 * var(--u));
+  padding: calc(22 * var(--u)) calc(22 * var(--u)) calc(18 * var(--u));
+  border-radius: calc(14 * var(--u));
+  background: #f6f6f6;
+  text-align: center;
+  box-shadow: 0 calc(24 * var(--u)) calc(70 * var(--u)) rgba(0, 0, 0, 0.55);
+}
+
+.demo-screen .demo-alert-icon {
+  width: calc(50 * var(--u));
+  height: calc(50 * var(--u));
+}
+
+.demo-screen .demo-alert-icon path:first-child {
+  fill: #ff9f0a;
+  stroke: #ff9f0a;
+  stroke-width: 1.5;
+}
+
+.demo-screen .demo-alert-icon path:not(:first-child) {
+  stroke: #ffffff;
+  stroke-width: 2.4;
+}
+
+/* The title keeps to one line, which the ring round the message counts on,
+   even where the system's font is wider than the Mac's: it may then reach
+   into the alert's padding. */
+.demo-screen .demo-alert-title {
+  font-size: calc(14.5 * var(--u));
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.demo-screen .demo-alert-message {
+  color: #4a4f55;
+  font-size: calc(12.5 * var(--u));
+  line-height: 1.35;
+}
+
+.demo-alert-buttons {
+  display: flex;
+  gap: calc(8 * var(--u));
+  width: 100%;
+  margin-top: calc(8 * var(--u));
+}
+
+.demo-alert .demo-button {
+  position: static;
+  flex: 1;
+  height: calc(30 * var(--u));
+}
+
+/* The overlay's ring round the message. */
+.demo-target-message {
+  left: calc(var(--message-left) * var(--u));
+  top: calc(var(--message-top) * var(--u));
+  width: calc(var(--message-width) * var(--u));
+  height: calc(var(--message-height) * var(--u));
+}
+
+/* The explanation's face, as tall as a step's but in German, whose title
+   takes two lines. */
+.demo-screen {
+  --explanation-height: 190;
+}
+
+:lang(de) .demo-screen {
+  --explanation-height: 214;
+}
+
+.demo-face-explaining {
+  --face-height: var(--explanation-height);
+}
+
+.demo[data-demo="error"][data-phase="explaining"] .demo-screen {
+  --panel-height: calc(var(--explanation-height) + 6);
+  --tip-x: calc(var(--message-tip-x) * var(--u));
+  --tip-y: calc(var(--message-tip-y) * var(--u));
+}
+
+.demo[data-demo="error"][data-phase="explaining"]
+  :is(.demo-target-message, .demo-face-explaining) {
+  opacity: 1;
+}

@@ -1,0 +1,15 @@
+[package]
+name = "cyrano-fake-server"
+description = "A fake of Cyrano's server on localhost, with fixed answers, for the smoke test of the installed desktop app."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+cyrano-cloud-protocol.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tungstenite.workspace = true
+uuid.workspace = true

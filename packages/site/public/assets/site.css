@@ -1,0 +1,529 @@
+/*
+ * The look every page shares: the canvas's ink, yellow and Atkinson
+ * Hyperlegible, on an ink ground. The audience includes elderly people, so the
+ * type stays large and the contrast high. Every colour is a custom property,
+ * set once here. Each page's own styles are in a stylesheet of its own, and the home
+ * page's demo's in `demo/`.
+ */
+
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("/assets/fonts/AtkinsonHyperlegible-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("/assets/fonts/AtkinsonHyperlegible-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* There is only the dark theme: the demo and the yellow need the ink
+   ground. The colours down to the focus halo are the palette's, of
+   crates/theme/src/palette.rs, each after the constant it repeats: change
+   both together. The keycaps and the demo's device draw objects, in colours
+   of their own. */
+:root {
+  color-scheme: dark;
+  /* YELLOW */
+  --yellow: #ffd60a;
+  /* YELLOW_HOVER */
+  --yellow-hover: #ffe04d;
+  /* GREEN, for what went well. */
+  --success: #2aa53b;
+  /* INK */
+  --ink: #14161a;
+  /* TEXT */
+  --on-ink: #ffffff;
+  /* INK */
+  --background: #14161a;
+  /* SURFACE */
+  --surface: #1e2126;
+  /* TEXT */
+  --text: #ffffff;
+  /* SECONDARY_TEXT */
+  --secondary-text: #c8ccd2;
+  /* OUTLINE: the arrows between the hero's features. */
+  --outline: #9aa0a8;
+  /* RAISED, as a line. */
+  --border: #3a3f47;
+  /* YELLOW */
+  --focus-ring: #ffd60a;
+  /* INK */
+  --focus-halo: #14161a;
+  --keycap: #e9eef3;
+  --keycap-highlight: #ffffff;
+  --keycap-shade: #c9d0d8;
+  --keycap-edge: #8c949e;
+  --keycap-shadow: rgba(0, 0, 0, 0.55);
+  --speech-bubble: #ffffff;
+  --demo-bezel: #0b0c0e;
+  --demo-bezel-border: #2a2e35;
+  --demo-stand-neck: #b4b9c0;
+  --demo-stand-foot: #d9dce0;
+  --demo-play-backdrop: rgba(20, 22, 26, 0.7);
+  --content-width: 80rem;
+  --page-padding: clamp(1rem, 4vw, 2rem);
+  /* As tall as the header always is, so that a page can tell where the first
+     screen ends under it. */
+  --header-height: 3.6rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 125%;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (max-width: 40rem) {
+  html {
+    font-size: 118.75%;
+  }
+}
+
+body {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  line-height: 1.55;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 0.6em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+}
+
+h2 {
+  font-size: clamp(1.75rem, 3.8vw, 2.5rem);
+}
+
+h3 {
+  font-size: 1.3rem;
+}
+
+p,
+ul,
+ol {
+  margin: 0 0 1em;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 0.16em;
+}
+
+:focus-visible {
+  outline: 4px solid var(--focus-ring);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 7px var(--focus-halo);
+}
+
+/* Each language's quotation marks round a quotation. */
+q {
+  quotes: "\201C" "\201D";
+}
+
+q:lang(lt) {
+  quotes: "\201E" "\201C";
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -10rem;
+  z-index: 10;
+  padding: 0.6rem 1rem;
+  border-radius: 12px;
+  background: var(--yellow);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 0 var(--page-padding);
+}
+
+/* The header: slim, the brand at its start and a button or the language
+   switcher at its end. */
+
+.site-header .container {
+  min-height: var(--header-height);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 1.6rem;
+  padding-top: 0.7rem;
+  padding-bottom: 0.7rem;
+}
+
+.brand {
+  min-height: 2.2rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--on-ink);
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.brand img {
+  width: 2.2rem;
+  height: auto;
+}
+
+/* Buttons: yellow with ink text; the small one fits in the header. */
+
+.button {
+  min-height: 3.4rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem 1.5rem;
+  border: 2px solid var(--yellow);
+  border-radius: 16px;
+  background: var(--yellow);
+  color: var(--ink);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.button:hover {
+  border-color: var(--yellow-hover);
+  background: var(--yellow-hover);
+}
+
+.button-small {
+  min-height: 1.9rem;
+  padding: 0.2rem 1rem;
+  border-radius: 13px;
+  font-size: 0.9rem;
+}
+
+/* On a phone the header is shorter, to leave more of the screen to the
+   page, and as tall as its one line of brand and button always takes. */
+@media (max-width: 40rem) {
+  :root {
+    --header-height: 2.6rem;
+  }
+
+  .site-header .container {
+    column-gap: 0.8rem;
+    padding-top: 0.35rem;
+    padding-bottom: 0.35rem;
+  }
+
+  .brand {
+    min-height: 0;
+    font-size: 1rem;
+  }
+
+  .brand img {
+    width: 1.8rem;
+  }
+
+  .button-small {
+    padding-inline: 0.8rem;
+  }
+}
+
+/* A link within the page scrolls smoothly to where it leads, but a page
+   opened at a fragment, such as #download, is there at once, without first
+   showing its top: the layout's script turns the smooth scroll on only once
+   the visitor first clicks or presses a key. */
+@media (prefers-reduced-motion: no-preference) {
+  html.smooth-scrolling {
+    scroll-behavior: smooth;
+  }
+}
+
+/* The footer: a small bar in the yellow, as wide as the page's content, its
+   top corners rounded, standing on the bottom of the page: Cyrano's logo and
+   name with who makes Cyrano, and at its end the links to the other pages
+   and the menu of the languages. Its focus ring is in the ink, as on every
+   yellow ground. */
+.site-footer {
+  margin-top: 1.5rem;
+}
+
+.site-footer-bar {
+  --focus-ring: var(--ink);
+  --focus-halo: var(--yellow);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 2rem;
+  padding: 0.5rem 1.4rem;
+  border-radius: 1rem 1rem 0 0;
+  background: var(--yellow);
+  color: var(--ink);
+  font-size: max(0.8rem, 14px);
+  font-weight: 700;
+}
+
+/* Cyrano's name with who makes Cyrano, a little larger than the footer's
+   text: smaller than in the home page's call to action, with the same
+   proportions. */
+.site-footer .brand-credit {
+  font-size: 1.15em;
+}
+
+.site-footer-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+}
+
+.site-footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer a {
+  color: inherit;
+}
+
+/* On a phone the bar stays on one line: its parts are smaller and closer,
+   and its type is a share of the bar's width, so that the line that fits the
+   longest language at one width fits it at every width. The longest, the
+   Lithuanian home page's with its two links, fits from a phone 355 pixels
+   wide; on a narrower one, where the type is already at its smallest, the
+   links and the languages go under the name rather than past the edge. */
+@media (max-width: 40rem) {
+  .site-footer .container {
+    container-type: inline-size;
+  }
+
+  .site-footer-bar {
+    flex-wrap: nowrap;
+    gap: 0.45em;
+    padding: 0.45em 0.7em;
+    font-size: clamp(10px, 3.1cqw, 14px);
+  }
+
+  .site-footer .brand-credit {
+    flex-wrap: nowrap;
+    gap: 0.25em;
+    font-size: 1.1em;
+  }
+
+  .site-footer .brand-credit-logo {
+    width: 1.6em;
+  }
+
+  .site-footer .brand-credit-maker {
+    --maker-size: 0.66;
+    gap: 0.4em;
+    margin-left: 0.1em;
+    white-space: nowrap;
+  }
+
+  .site-footer-end,
+  .site-footer ul {
+    flex-wrap: nowrap;
+    gap: 0.5em;
+    white-space: nowrap;
+  }
+
+  .site-footer-language summary {
+    gap: 0.35em;
+    padding: 0.2em 0.5em;
+  }
+
+  .site-footer-language summary::after {
+    width: 0.65em;
+    height: 0.42em;
+  }
+}
+
+@media (max-width: 22rem) {
+  .site-footer-bar {
+    flex-wrap: wrap;
+  }
+}
+
+/* The menu of the languages: the code of the page's language in a button
+   outlined in the ink, with an arrow, which opens the list of them all, by
+   their names, over itself, as the
+   footer stands at the bottom of the page. The list is in the ink, as the
+   page is, and the page's own language in the yellow. */
+.site-footer-language details {
+  position: relative;
+}
+
+/* The button's label is not text to select. */
+.site-footer-language summary {
+  user-select: none;
+  min-height: 28px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 0.75rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.site-footer-language summary::-webkit-details-marker {
+  display: none;
+}
+
+.site-footer-language summary::after {
+  content: "";
+  width: 0.7rem;
+  height: 0.45rem;
+  background: currentColor;
+  clip-path: polygon(0 100%, 100% 100%, 50% 0);
+}
+
+.site-footer-language details[open] summary {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.site-footer-language details[open] summary::after {
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.site-footer .site-footer-language ul {
+  --focus-ring: var(--yellow);
+  --focus-halo: var(--ink);
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 0.5rem);
+  z-index: 1;
+  min-width: 100%;
+  max-height: min(60vh, 22rem);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 0.15rem;
+  padding: 0.4rem;
+  border: 2px solid var(--border);
+  border-radius: 1rem;
+  background: var(--ink);
+}
+
+.site-footer-language li a {
+  display: block;
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.7rem;
+  color: var(--on-ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.site-footer-language li a:hover {
+  background: var(--surface);
+}
+
+.site-footer-language li a[aria-current="page"] {
+  color: var(--yellow);
+}
+
+/* Cyrano's logo and name and, beside them, who makes Cyrano, on one line, or
+   the maker under them where the line does not fit. The logo is a mask, so
+   that it takes the colour of the text, whatever the ground. */
+.brand-credit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.1em 0.45em;
+  margin: 0;
+  font-weight: 700;
+}
+
+.brand-credit-logo {
+  flex: none;
+  width: 2em;
+  aspect-ratio: 516 / 373;
+  background: currentColor;
+  mask: url("/assets/cyrano-logo.svg") center / contain no-repeat;
+}
+
+/* The maker is smaller than the name, by `--maker-size`. Centred on the line
+   it would look too high, level with the capital of "Cyrano": it stands
+   lower, level with the middle of the name's small letters, its baseline a
+   little above the name's. How much lower depends on its size, as the two
+   lines' centres are what the browser aligns: 0.286 of the name's type less
+   0.355 of its own. */
+.brand-credit-maker {
+  --maker-size: 0.52;
+  position: relative;
+  top: calc((0.286 / var(--maker-size) - 0.355) * 1em);
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+  margin-left: 0.3em;
+  font-size: calc(var(--maker-size) * 1em);
+  font-weight: 400;
+}
+
+/* The name of floor 0, which makes Cyrano, as its logo writes it: in
+   brackets and a monospaced face, in the colour of the text beside it. */
+.floor-0-logo {
+  color: inherit;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.floor-0-logo::before {
+  content: "[ ";
+}
+
+.floor-0-logo::after {
+  content: " ]";
+}
+
+.floor-0-logo:hover {
+  text-decoration: underline;
+}

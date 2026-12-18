@@ -1,0 +1,36 @@
+{
+  "platform": "linux",
+  "scale_factor": 1,
+  "targets": {
+    "fine-email": {
+      "x": 242,
+      "y": 237,
+      "width": 824,
+      "height": 312
+    },
+    "pay-now-button": {
+      "x": 274,
+      "y": 483,
+      "width": 138,
+      "height": 42
+    },
+    "delete-button": {
+      "x": 427,
+      "y": 194,
+      "width": 76,
+      "height": 32
+    },
+    "inbox-link": {
+      "x": 16,
+      "y": 238,
+      "width": 210,
+      "height": 38
+    },
+    "write-button": {
+      "x": 16,
+      "y": 184,
+      "width": 210,
+      "height": 40
+    }
+  }
+}

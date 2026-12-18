@@ -1,0 +1,18 @@
+{
+  "platform": "linux",
+  "scale_factor": 1,
+  "targets": {
+    "create-button": {
+      "x": 922,
+      "y": 638,
+      "width": 85,
+      "height": 28
+    },
+    "cancel-button": {
+      "x": 833,
+      "y": 638,
+      "width": 85,
+      "height": 28
+    }
+  }
+}

@@ -1,0 +1,223 @@
+downloadCallToAction = "Download"
+repositoryCallToAction = "GitHub"
+shareCallToAction = "Share link"
+shareLinkCopied = "Link copied"
+shortcutKey = "F12"
+illustrationDescription = "An older couple look at their computer screen as he asks a question out loud."
+request = "How do I attach a\nphoto to this email?"
+
+lead = "Cyrano is an AI-powered on-screen guide that helps your parents *solve computer problems on their own*."
+
+[[headingLines]]
+text = "Dead-simple"
+brushStroke = true
+
+[[headingLines]]
+text = "tech support"
+brushStroke = false
+
+[features]
+key = "Activates\nwith one key"
+voice = "Listens to\ntheir request"
+nose = "Points to\nthe solution"
+
+[guideDemo]
+playLabel = "See how it works"
+captionsLabel = "What happens in the demo"
+soundLabel = "Sound"
+
+[guideDemo.captions]
+start = "Your dad is writing an email and wants to send a photo with it."
+listening = "He holds down one key and tells Cyrano what he wants, in his own words."
+firstStep = "Cyrano points with his nose at the button to click and reads the step aloud."
+click = "Your dad makes the click himself, because Cyrano only ever points."
+secondStep = "A window with his photos has opened, and Cyrano points at the one to choose."
+done = "The photo is in the email, and your dad managed without calling you."
+
+[guideDemo.menuBar]
+application = "Mail"
+menus = ["File", "Edit", "View", "Window", "Help"]
+clock = "Thu 10:42"
+
+[guideDemo.mail]
+windowTitle = "New message"
+send = "Send"
+attach = "Attach"
+toLabel = "To"
+to = "laura@example.com"
+subjectLabel = "Subject"
+subject = "Our day at the sea"
+body = ["Hi Laura,", "here is the photo from our day at the sea.", "Dad"]
+
+[guideDemo.fileChooser]
+windowTitle = "Choose a file"
+files = [
+  "mountains.jpg",
+  "sea.jpg",
+  "cake.jpg",
+  "grandchildren.jpg",
+  "garden.jpg",
+  "cat.jpg",
+]
+cancel = "Cancel"
+open = "Open"
+
+# As the desktop app says it, in crates/ui/src/text/user_interface_text/.
+[guideDemo.desktopApp]
+listeningTitle = "How can I help you?"
+listeningHint = "I'm listening"
+finishedSpeaking = "I'm done"
+done = "Done!"
+doneDetail = "The photo is attached."
+
+[guideDemo.desktopApp.firstStep]
+title = "Click Attach"
+text = "It's the button with the paperclip."
+
+[guideDemo.desktopApp.secondStep]
+title = "Double-click the photo of the sea"
+text = "That adds it to the email."
+
+[demoSwitch]
+label = "Demos"
+guide = "Guide step-by-step"
+scam = "Spot a scam"
+error = "Explain an error"
+remoteSupport = "Live support"
+
+[demoSwitch.shortLabels]
+guide = "Guide"
+scam = "Spot scam"
+error = "Explain"
+remoteSupport = "Live support"
+
+[scamDemo]
+request = "How do I pay\nthis fine?"
+
+[scamDemo.captions]
+start = "Your dad gets an email asking him to pay a fine."
+listening = "He holds down one key and asks Cyrano how to pay it."
+caution = "Cyrano points at the email and warns him that it is a scam: he should neither pay nor reply."
+
+[scamDemo.mail]
+windowTitle = "Inbox"
+subject = "FINAL NOTICE: unpaid fine no. 48213/2026"
+senderInitials = "CP"
+senderName = "City Police"
+senderAddress = "notices@fine-payments24.example"
+received = "Today, 09:58"
+body = [
+  "You have an unpaid fine of €87.50 for a traffic offence.",
+  "If it is not paid within 24 hours, the amount will double.",
+  "To avoid further charges, pay online now:",
+]
+payButton = "PAY NOW"
+
+# As the desktop app says it.
+[scamDemo.desktopApp]
+label = "Likely scam"
+title = "Don't pay or reply"
+text = "The police don't send fines by email, and the sender isn't a council address."
+
+[errorDemo]
+request = "What does this\nmessage mean?"
+application = "Preview"
+documentTitle = "Recipes.pdf"
+
+[errorDemo.captions]
+start = "Your dad tries to print a recipe, and an error he does not understand appears."
+listening = "He holds down one key and asks Cyrano what the message means."
+explaining = "Cyrano points at the message and explains it in plain words: the printer is not connected."
+
+[errorDemo.alert]
+title = "The document could not be printed"
+message = "Error 0x80070057: the operation could not be completed (code 5011)."
+cancel = "Cancel"
+tryAgain = "Try Again"
+
+[errorDemo.desktopApp]
+title = "Your printer isn't connected"
+text = "Check that it's switched on, then click Try Again."
+
+[remoteSupportDemo]
+request = "Laura, the writing is tiny.\nHow do I make it bigger?"
+reply = "Sure, Dad, you just need to click here, on the big A."
+helperName = "Laura"
+application = "Safari"
+
+[remoteSupportDemo.captions]
+start = "Your dad is reading a recipe online and phones you: you call him with live support, he answers, you see his screen, and you can talk."
+asking = "He tells you the writing is too small."
+pointing = "You tell him where to click and point at it from your browser, and Cyrano points at it on his screen."
+click = "Your dad clicks it himself, and the writing gets bigger."
+
+[remoteSupportDemo.browser]
+address = "recipes.example"
+heading = "Apple cake"
+ingredients = ["3 apples", "200 g flour", "150 g sugar", "3 eggs"]
+method = "Peel the apples and slice them thinly. Beat the eggs with the sugar, then fold in the flour."
+
+# As the desktop app says it, in crates/ui/src/text/remote_support_session_text/.
+[remoteSupportDemo.desktopApp]
+remoteSupport = "Remote support"
+helperCallTitle = "Laura is calling you"
+helperCallHint = "If you answer, Laura sees your screen and you can talk."
+decline = "Decline"
+answer = "Answer"
+seesScreen = "Sees your screen and hears you"
+microphoneOn = "Microphone on"
+end = "End"
+
+[otherFeatures]
+heading = "Other features"
+
+[otherFeatures.remoteSupport]
+title = "Live support"
+text = "Connect from any browser, with end-to-end encryption."
+
+[otherFeatures.noAccount]
+title = "No account required"
+text = "Bring your own AI provider, so you control who sees what."
+
+[otherFeatures.languages]
+title = "Speaks their language"
+text = "Available in {languages}."
+
+[otherFeatures.languages.otherLanguages]
+one = "{count} other language"
+other = "{count} other languages"
+
+[otherFeatures.openSource]
+title = "Open source"
+repositoryLink = "Cyrano's code on GitHub"
+text = "Ask your agent to audit the code {copyPromptButton}."
+copyPrompt = "Copy the prompt"
+promptCopied = "Prompt copied"
+auditPrompt = "Audit github.com/cyranohelp/cyrano: what does it send, and where?"
+
+[betaSection]
+heading = "Free while in beta"
+pricesHeading = "After"
+platformsHeading = "Available on"
+downloadLabel = "Download for {platform}"
+
+[[betaSection.prices]]
+price = "Subscription"
+detail = "AI included, priced on usage"
+
+[[betaSection.prices]]
+price = "One-time purchase"
+detail = "yours forever"
+
+[[betaSection.prices]]
+price = "Always free on Linux"
+
+[betaSection.windowsWaitingList]
+heading = "Coming soon to Windows"
+emailLabel = "Email address"
+notifyMe = "Notify me by email"
+shortNotifyMe = "Notify me"
+invalidEmail = "Check the email address."
+failed = "Didn't work. Try again."
+joined = "We'll let you know"
+joinedDetail = "One email to {email}, when Cyrano runs on Windows."

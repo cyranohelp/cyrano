@@ -1,0 +1,70 @@
+---
+// The error demo: a document will not print, the user asks what the cryptic
+// message means, and Cyrano points at it and explains it in plain words.
+import type { CollectionEntry } from "astro:content";
+import Demo from "../Demo.astro";
+import DemoDock from "../DemoDock.astro";
+import DemoKey from "../DemoKey.astro";
+import DemoListeningFace from "../DemoListeningFace.astro";
+import DemoMascot from "../DemoMascot.astro";
+import DemoMenuBar from "../DemoMenuBar.astro";
+import DemoPanel from "../DemoPanel.astro";
+import DemoPointer from "../DemoPointer.astro";
+import DemoStepFace from "../DemoStepFace.astro";
+import DemoDocumentWindow from "./DemoDocumentWindow.astro";
+import DemoErrorAlert from "./DemoErrorAlert.astro";
+
+type HomeContent = CollectionEntry<"home">["data"];
+
+interface Props {
+  guideDemo: HomeContent["guideDemo"];
+  errorDemo: HomeContent["errorDemo"];
+  shortcutKey: string;
+  hidden: boolean;
+}
+
+/**
+ * The mark of the explanation, in place of a step's number, as the canvas
+ * designs this demo: the desktop app paints an explanation otherwise.
+ */
+const EXPLANATION_MARK = "?";
+
+const { guideDemo, errorDemo, shortcutKey, hidden } = Astro.props;
+const { captions } = errorDemo;
+---
+
+<Demo
+  name="error"
+  hidden={hidden}
+  playLabel={guideDemo.playLabel}
+  captionsLabel={guideDemo.captionsLabel}
+  soundLabel={guideDemo.soundLabel}
+  captionLines={[captions.start, captions.listening, captions.explaining]}
+>
+  <DemoDocumentWindow documentTitle={errorDemo.documentTitle} />
+  <DemoErrorAlert alert={errorDemo.alert} />
+  <DemoMenuBar
+    application={errorDemo.application}
+    menus={guideDemo.menuBar.menus}
+    clock={guideDemo.menuBar.clock}
+  />
+  <DemoDock />
+  {/* The ring, which dims everything around it, the menu bar and the Dock
+  included, as the overlay does over the whole screen. */}
+  <div class="demo-target demo-target-message"></div>
+  <DemoKey shortcutKey={shortcutKey} />
+  <div class="demo-backdrop"></div>
+  <DemoMascot />
+  <DemoPanel>
+    <DemoListeningFace
+      desktopApp={guideDemo.desktopApp}
+      request={errorDemo.request}
+    />
+    <DemoStepFace
+      class="demo-face-explaining"
+      mark={EXPLANATION_MARK}
+      step={errorDemo.desktopApp}
+    />
+  </DemoPanel>
+  <DemoPointer />
+</Demo>

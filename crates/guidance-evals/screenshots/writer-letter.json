@@ -1,0 +1,30 @@
+{
+  "platform": "linux",
+  "scale_factor": 1,
+  "targets": {
+    "file-menu": {
+      "x": 0,
+      "y": 52,
+      "width": 39,
+      "height": 27
+    },
+    "export-pdf-button": {
+      "x": 144,
+      "y": 84,
+      "width": 33,
+      "height": 35
+    },
+    "print-button": {
+      "x": 177,
+      "y": 84,
+      "width": 33,
+      "height": 35
+    },
+    "bold-button": {
+      "x": 575,
+      "y": 123,
+      "width": 33,
+      "height": 35
+    }
+  }
+}

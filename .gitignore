@@ -1,0 +1,44 @@
+# Rust
+/target/
+
+# The evals' reports, and the placement gallery's images
+/crates/guidance-evals/results/
+/crates/transcription-evals/results/
+/crates/ui/results/
+
+# The desktop app's local configuration
+config.toml
+additional-instructions.md
+
+# Dependencies
+node_modules/
+.pnpm-store/
+pnpm-debug.log*
+
+# Build and test output
+dist/
+coverage/
+.vitest/
+*.tsbuildinfo
+.astro/
+cdk.out/
+
+# Local configuration and state
+.claude/settings.local.json
+.claude/worktrees/
+.claude/launch.json
+.testing-notes/
+overnight/
+
+# The developer's drafts and local secrets, such as the evals' provider keys
+/draft/
+
+# Editors and operating systems
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# The support app's WebAssembly bindings, which its scripts build
+/packages/support-app/src/generated/

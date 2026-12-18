@@ -1,0 +1,18 @@
+{
+  "platform": "linux",
+  "scale_factor": 1,
+  "targets": {
+    "christmas-market-article": {
+      "x": 326,
+      "y": 376,
+      "width": 653,
+      "height": 33
+    },
+    "page-scroll-bar": {
+      "x": 1713,
+      "y": 115,
+      "width": 15,
+      "height": 1002
+    }
+  }
+}

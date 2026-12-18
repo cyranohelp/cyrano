@@ -1,0 +1,82 @@
+[tools]
+node = "26.15.0"
+pnpm = "12.29.0"
+# The support app's WebAssembly bindings: exactly the version of the
+# wasm-bindgen crate in Cargo.toml, which its output must match.
+"cargo:wasm-bindgen-cli" = "0.2.130"
+# The QA's audit of the Rust dependencies, against deny.toml.
+cargo-deny = "0.22.3"
+
+# The repository's top-level commands: `mise run <task>`, or `mise tasks` to
+# list them.
+
+[tasks.qa]
+description = "The Rust crates' and the TypeScript packages' formatting, lint, architecture checks, tests and builds, and the audits of the Rust crates' and the TypeScript packages' dependencies"
+run = "scripts/qa.sh"
+
+[tasks.release]
+description = "On a clean main equal to origin/main, set the workspace's version, write the snapshot of the released protocol, run the QA, commit and tag the release, and push main and the tag at once. See docs/releasing.md"
+usage = 'arg "<version>" help="The new version of the desktop app, <major>.<minor>.<patch>"'
+run = 'scripts/release.sh "${usage_version}"'
+
+[tasks.guidance-evals]
+description = "Run the guidance model's evals against OpenAI and Gemini, with the keys in OPENAI_API_KEY and GEMINI_API_KEY, which costs money, and write the report to crates/guidance-evals/results. Options: --models, --evals, --cases, --votes, --repetitions, --parallel, and --review-targets, which sends nothing and only writes the page that reviews the cases' targets"
+run = "cargo run --release --package cyrano-guidance-evals --"
+
+[tasks."guidance-evals:capture"]
+description = "Capture the guidance model evals' Linux screenshots, all or those named, in a Podman container of the desktop; watch it on vnc://localhost:5900"
+run = "crates/guidance-evals/capture/capture.sh"
+
+[tasks.transcription-evals]
+description = "Run the transcription evals against OpenAI and Gemini, with the keys in OPENAI_API_KEY and GEMINI_API_KEY, which costs money, and write the report to crates/transcription-evals/results. Options: --models (Gemini's by their names without models/, such as gemini-3.5-transcribe-live,gemini-transcribe-live-1), --clips, --repetitions, --parallel"
+run = "cargo run --release --package cyrano-transcription-evals --"
+
+[tasks."transcription-evals:clips"]
+description = "Make the transcription evals' clips, all or those named, from crates/transcription-evals/clips/clips.json, with Gemini's text-to-speech, which needs GEMINI_API_KEY and costs money"
+run = "crates/transcription-evals/clips/make-clips.sh"
+
+[tasks.placement-gallery]
+description = "Render the placement gallery: for each case, an image of the overlay and the panel over a made-up screen, from the user interface's own placement and painting, offscreen, and an index page of them all, into crates/ui/results/placement-gallery, for the developer to judge before changing the placement"
+run = "cargo run --release --package cyrano-ui --example placement_gallery"
+
+[tasks."test:display"]
+description = "The tests that need a display: on Linux under Xvfb, on macOS on the desktop session's display, whose pointer they move. The QA runs them on Linux and in CI"
+run = "scripts/display-tests.sh"
+
+[tasks."test:gnome-shell"]
+description = "The tests that need GNOME Shell on Wayland, in containers of Ubuntu 26.10 (GNOME 51) and 26.04 (GNOME 50) with Docker or Podman, Cyrano's GNOME Shell extension installed as the .deb installs it. The QA runs them on Linux"
+run = "scripts/gnome-shell-tests.sh"
+
+[tasks."test:deb"]
+description = "On Ubuntu 24.04 with Docker, Xvfb and xdotool, install the desktop app's .deb in a clean container and run it through one AI support session against the fake server"
+run = "scripts/deb-tests.sh"
+
+[tasks."test:macos-app"]
+description = "On GitHub's macOS runners only, install the desktop app from its disk image, grant it Screen Recording, and run it through one AI support session against the fake server"
+run = "scripts/macos-app-tests.sh"
+
+[tasks."relay-server:dev"]
+description = "Run the relay server locally on ws://localhost:8787, with everything in memory; the desktop app reaches it with CYRANO_RELAY_URL=ws://localhost:8787"
+run = "cargo run --package cyrano-relay-server -- --port 8787"
+
+[tasks."site:dev"]
+description = "Serve the site at http://localhost:4321, reloading on every change"
+run = ["pnpm install --frozen-lockfile", "pnpm --filter @cyrano/site dev"]
+
+[tasks."site:build"]
+description = "Build the site into packages/site/dist, which the deployment uploads"
+run = ["pnpm install --frozen-lockfile", "pnpm --filter @cyrano/site build"]
+
+[tasks."support-app:dev"]
+description = "Serve the support app at http://localhost:5174, reloading on every change, against Cyrano's relay server; against `mise run relay-server:dev` with VITE_RELAY_URL=ws://localhost:8787"
+run = [
+  "pnpm install --frozen-lockfile",
+  "pnpm --filter @cyrano/support-app dev",
+]
+
+[tasks."support-app:build"]
+description = "Build the support app, with its WebAssembly bindings, into packages/support-app/dist, which the deployment uploads"
+run = [
+  "pnpm install --frozen-lockfile",
+  "pnpm --filter @cyrano/support-app build",
+]

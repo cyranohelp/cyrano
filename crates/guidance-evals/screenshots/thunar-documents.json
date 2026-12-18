@@ -1,0 +1,48 @@
+{
+  "platform": "linux",
+  "scale_factor": 1,
+  "targets": {
+    "file-menu": {
+      "x": 0,
+      "y": 52,
+      "width": 39,
+      "height": 27
+    },
+    "edit-menu": {
+      "x": 39,
+      "y": 52,
+      "width": 41,
+      "height": 27
+    },
+    "pictures-place": {
+      "x": 42,
+      "y": 278,
+      "width": 130,
+      "height": 24
+    },
+    "home-button": {
+      "x": 97,
+      "y": 83,
+      "width": 31,
+      "height": 31
+    },
+    "home-place": {
+      "x": 42,
+      "y": 148,
+      "width": 130,
+      "height": 24
+    },
+    "letter-file": {
+      "x": 200,
+      "y": 116,
+      "width": 82,
+      "height": 112
+    },
+    "recipe-file": {
+      "x": 452,
+      "y": 116,
+      "width": 118,
+      "height": 96
+    }
+  }
+}

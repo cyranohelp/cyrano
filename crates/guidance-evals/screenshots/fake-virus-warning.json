@@ -1,0 +1,24 @@
+{
+  "platform": "linux",
+  "scale_factor": 1,
+  "targets": {
+    "warning-box": {
+      "x": 408,
+      "y": 176,
+      "width": 912,
+      "height": 404
+    },
+    "tab-close-button": {
+      "x": 246,
+      "y": 39,
+      "width": 20,
+      "height": 20
+    },
+    "window-close-button": {
+      "x": 1700,
+      "y": 39,
+      "width": 20,
+      "height": 20
+    }
+  }
+}

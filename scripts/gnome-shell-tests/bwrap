@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Stands in for bubblewrap in the container, ahead of it on the PATH. GNOME
+# Shell saves its screenshots through glycin, which runs its image loaders in
+# a bubblewrap sandbox, and a container cannot nest one: bubblewrap cannot
+# mount /dev/pts there. This runs the loader that it is given as it is, in the
+# environment that it is given, with no sandbox: the container is one already.
+set -euo pipefail
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        --setenv)
+            export "$2=$3"
+            shift 3
+            ;;
+        --unsetenv | --chdir | --dev | --proc | --tmpfs | --seccomp | --perms | --size)
+            shift 2
+            ;;
+        --ro-bind | --ro-bind-try | --bind | --bind-try | --dev-bind | --dev-bind-try | --symlink)
+            shift 3
+            ;;
+        --*)
+            shift
+            ;;
+        *)
+            exec "$@"
+            ;;
+    esac
+done
+echo "bwrap: no command" >&2
+exit 1

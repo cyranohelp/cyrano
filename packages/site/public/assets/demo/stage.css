@@ -1,0 +1,113 @@
+/*
+ * The demo's computer: an all-in-one Mac, its screen in a thin dark bezel and
+ * on a small silver stand. The screen draws a desktop in its own colours.
+ * Every length on the screen scales with it: `--u` is a thousandth of its
+ * width, the desktop's unit, and `--pt` is one of the desktop app's points, larger
+ * on a phone so that the desktop app stays readable.
+ */
+
+.demo {
+  min-width: 0;
+  margin: 0;
+}
+
+.demo-computer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* The bezel stacks the play button over the screen, in one grid cell. */
+.demo-bezel {
+  --screen-radius: 10px;
+  display: grid;
+  width: 100%;
+  padding: 1.4%;
+  border: 1px solid var(--demo-bezel-border);
+  border-radius: 22px;
+  background: var(--demo-bezel);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+}
+
+/* The stand: a tapered neck and a foot. Their heights are shares of the
+   computer's width, so that it keeps its shape at every size. */
+.demo-stand-neck {
+  width: 15%;
+  padding-top: 5.6%;
+  background: var(--demo-stand-neck);
+  clip-path: polygon(10% 0, 90% 0, 100% 100%, 0 100%);
+}
+
+.demo-stand-foot {
+  width: 23%;
+  padding-top: 0.9%;
+  border-radius: 0 0 8px 8px;
+  background: var(--demo-stand-foot);
+}
+
+.demo-screen {
+  --u: 0.1cqw;
+  --pt: 0.072cqw;
+  --flight: 1s cubic-bezier(0.45, 0, 0.2, 1);
+  position: relative;
+  container-type: inline-size;
+  grid-area: 1 / 1;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: var(--screen-radius);
+  background: #35597a;
+  color: #1d1d1f;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue",
+    system-ui, sans-serif;
+  line-height: 1.3;
+  user-select: none;
+}
+
+@media (max-width: 40rem) {
+  .demo-bezel {
+    --screen-radius: 6px;
+    border-radius: 14px;
+  }
+
+  .demo-screen {
+    --pt: 0.1cqw;
+  }
+}
+
+.demo-screen > * {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.demo-screen p {
+  margin: 0;
+}
+
+.demo-screen svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The captions are for assistive technology only. */
+.demo-captions {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Nothing moves: the screen shows one phase. */
+@media (prefers-reduced-motion: reduce) {
+  .demo-screen *,
+  .demo-screen *::before,
+  .demo-screen *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

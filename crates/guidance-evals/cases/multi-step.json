@@ -1,0 +1,61 @@
+[
+  {
+    "name": "file-manager-create-a-folder",
+    "language": "italian",
+    "request": "Voglio creare una cartella nuova qui",
+    "turns": [
+      {
+        "screenshot": "thunar-documents",
+        "kinds": ["click_step"],
+        "targets": ["file-menu"],
+        "completes_request": false
+      },
+      {
+        "screenshot": "thunar-file-menu",
+        "after": "clicked_inside_target",
+        "kinds": ["click_step"],
+        "targets": ["create-folder"],
+        "recovery": false
+      }
+    ]
+  },
+  {
+    "name": "file-manager-create-a-folder-after-opening-the-wrong-menu",
+    "language": "english",
+    "request": "I want to create a new folder here",
+    "turns": [
+      {
+        "screenshot": "thunar-documents",
+        "kinds": ["click_step"],
+        "targets": ["file-menu"]
+      },
+      {
+        "screenshot": "thunar-edit-menu",
+        "after": "clicked_inside_target",
+        "kinds": ["click_step", "manual_step"],
+        "targets": ["file-menu"],
+        "recovery": true
+      }
+    ]
+  },
+  {
+    "name": "desktop-open-the-browser",
+    "language": "lithuanian",
+    "request": "Noriu atidaryti interneto naršyklę",
+    "turns": [
+      {
+        "screenshot": "desktop",
+        "kinds": ["click_step"],
+        "targets": ["applications-menu"],
+        "completes_request": false
+      },
+      {
+        "screenshot": "whisker-menu",
+        "after": "clicked_inside_target",
+        "kinds": ["click_step"],
+        "targets": ["web-browser"],
+        "completes_request": true
+      }
+    ]
+  }
+]

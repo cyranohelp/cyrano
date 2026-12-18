@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Guidance model evals: review</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: system-ui, sans-serif;
+        font-size: 14px;
+        background: #1e1e1e;
+        color: #eee;
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        align-items: center;
+        padding: 8px 16px;
+        background: #2b2b2b;
+      }
+      header label {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+      }
+      button,
+      select {
+        font: inherit;
+      }
+      #position {
+        margin-left: auto;
+        color: #aaa;
+      }
+      #layout {
+        display: flex;
+        gap: 16px;
+        padding: 12px 16px;
+      }
+      #stage {
+        position: relative;
+        flex: 1;
+        align-self: flex-start;
+      }
+      #stage img,
+      #stage svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      #stage svg {
+        position: absolute;
+        inset: 0;
+        height: 100%;
+      }
+      aside {
+        width: 360px;
+        flex-shrink: 0;
+        line-height: 1.5;
+      }
+      aside h2 {
+        font-size: 15px;
+        margin: 0 0 4px;
+      }
+      aside h3 {
+        font-size: 12px;
+        text-transform: uppercase;
+        color: #999;
+        margin: 16px 0 4px;
+      }
+      .verdict-passed {
+        color: #7bd88f;
+      }
+      .verdict-failed {
+        color: #ff6b6b;
+      }
+      .muted {
+        color: #999;
+      }
+      .legend span {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        margin-right: 4px;
+      }
+      @keyframes point {
+        from {
+          stroke-width: 14;
+          opacity: 0;
+        }
+        to {
+          stroke-width: 4;
+          opacity: 1;
+        }
+      }
+      .guidance-target {
+        animation: point 0.6s ease-out;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <label
+        >Model
+        <select id="model-filter"></select
+      ></label>
+      <label><input type="checkbox" id="failed-only" /> Failed only</label>
+      <label
+        ><input type="checkbox" id="all-targets" /> All targets of the
+        screenshot</label
+      >
+      <button id="play">Play</button>
+      <span class="muted">← → turns · space plays</span>
+      <span id="position"></span>
+    </header>
+    <div id="layout">
+      <div id="stage">
+        <img id="screenshot" alt="" /><svg id="overlay"></svg>
+      </div>
+      <aside id="caption"></aside>
+    </div>
+    <script>
+      const reviewData = "REVIEW_DATA";
+      const colours = {
+        route: "#2ecc71",
+        otherRoute: "#f1c40f",
+        other: "#95a5a6",
+        guidance: "#ff3b3b",
+      };
+      const modelFilter = document.getElementById("model-filter");
+      const failedOnly = document.getElementById("failed-only");
+      const allTargets = document.getElementById("all-targets");
+      const playButton = document.getElementById("play");
+      let slides = [];
+      let slideIndex = 0;
+      let playTimer = null;
+
+      const models = [
+        ...new Set(
+          reviewData.cases.map(
+            (reviewCase) => reviewCase.model ?? "targets only",
+          ),
+        ),
+      ];
+      for (const model of ["all models", ...models]) {
+        modelFilter.add(new Option(model, model));
+      }
+      allTargets.checked = reviewData.cases.every(
+        (reviewCase) => reviewCase.model === null,
+      );
+
+      function buildSlides() {
+        slides = [];
+        for (const reviewCase of reviewData.cases) {
+          const model = reviewCase.model ?? "targets only";
+          if (modelFilter.value !== "all models" && modelFilter.value !== model)
+            continue;
+          if (failedOnly.checked && reviewCase.passed !== false) continue;
+          reviewCase.turns.forEach((turn, turnIndex) => {
+            if (reviewCase.model === null || turn.played)
+              slides.push({ reviewCase, turn, turnIndex });
+          });
+        }
+        slideIndex = Math.min(slideIndex, Math.max(slides.length - 1, 0));
+        render();
+      }
+
+      function svgElement(name, attributes, parent) {
+        const element = document.createElementNS(
+          "http://www.w3.org/2000/svg",
+          name,
+        );
+        for (const [key, value] of Object.entries(attributes))
+          element.setAttribute(key, value);
+        parent.appendChild(element);
+        return element;
+      }
+
+      function drawRect(overlay, rect, colour, label, extraAttributes = {}) {
+        svgElement(
+          "rect",
+          {
+            x: rect.x,
+            y: rect.y,
+            width: rect.width,
+            height: rect.height,
+            fill: "none",
+            stroke: colour,
+            "stroke-width": 3,
+            ...extraAttributes,
+          },
+          overlay,
+        );
+        if (label) {
+          const text = svgElement(
+            "text",
+            {
+              x: rect.x,
+              y: Math.max(rect.y - 5, 14),
+              fill: colour,
+              "font-size": 15,
+              "font-weight": "bold",
+            },
+            overlay,
+          );
+          text.textContent = label;
+        }
+      }
+
+      function escapeHtml(text) {
+        return String(text ?? "").replace(
+          /[&<>"]/g,
+          (character) => `&#${character.charCodeAt(0)};`,
+        );
+      }
+
+      function guidanceHtml(guidance) {
+        if (!guidance)
+          return '<p class="muted">No guidance: every query failed.</p>';
+        const lines = [`<b>${guidance.kind}</b>`];
+        for (const field of ["instruction", "text", "message", "detail"]) {
+          if (guidance[field])
+            lines.push(`${field}: «${escapeHtml(guidance[field])}»`);
+        }
+        for (const field of ["recovery", "completes_request", "announce"]) {
+          if (field in guidance) lines.push(`${field}: ${guidance[field]}`);
+        }
+        return `<p>${lines.join("<br />")}</p>`;
+      }
+
+      function render() {
+        const overlay = document.getElementById("overlay");
+        const caption = document.getElementById("caption");
+        overlay.replaceChildren();
+        if (slides.length === 0) {
+          caption.innerHTML = '<p class="muted">No turn matches.</p>';
+          document.getElementById("position").textContent = "";
+          return;
+        }
+        const { reviewCase, turn, turnIndex } = slides[slideIndex];
+        const screenshot = reviewData.screenshots[turn.screenshot];
+        document.getElementById("screenshot").src =
+          `../../screenshots/${turn.screenshot}.jpg`;
+        overlay.setAttribute(
+          "viewBox",
+          `0 0 ${screenshot.width} ${screenshot.height}`,
+        );
+        const named = new Set([...turn.targets, ...turn.other_route_targets]);
+        if (allTargets.checked) {
+          for (const [name, rect] of Object.entries(screenshot.targets)) {
+            if (!named.has(name))
+              drawRect(overlay, rect, colours.other, name, {
+                "stroke-dasharray": "6 4",
+              });
+          }
+        }
+        for (const name of turn.targets)
+          drawRect(overlay, screenshot.targets[name], colours.route, name);
+        for (const name of turn.other_route_targets) {
+          drawRect(overlay, screenshot.targets[name], colours.otherRoute, name);
+        }
+        const target = turn.guidance?.target;
+        if (target) {
+          drawRect(overlay, target, colours.guidance, null, {
+            class: "guidance-target",
+          });
+          const centre = {
+            x: target.x + target.width / 2,
+            y: target.y + target.height / 2,
+          };
+          svgElement(
+            "circle",
+            { cx: centre.x, cy: centre.y, r: 7, fill: colours.guidance },
+            overlay,
+          );
+        }
+        const verdict =
+          reviewCase.passed === null
+            ? ""
+            : reviewCase.passed
+              ? '<span class="verdict-passed">case passed</span>'
+              : `<span class="verdict-failed">case failed: ${escapeHtml(reviewCase.failure)}</span>`;
+        const turnVerdict = !turn.played
+          ? ""
+          : turn.failure
+            ? `<p class="verdict-failed">${escapeHtml(turn.failure)}</p>`
+            : `<p class="verdict-passed">passed${turn.left_the_route ? ", on another route: the case ends" : ""}</p>`;
+        const expectations = [
+          `kinds: ${turn.kinds.join(", ")}`,
+          turn.targets.length
+            ? `targets: ${turn.targets.join(", ")}`
+            : "any target",
+          turn.other_route_targets.length
+            ? `other routes: ${turn.other_route_targets.join(", ")}`
+            : null,
+          turn.recovery === null ? null : `recovery: ${turn.recovery}`,
+          turn.completes_request === null
+            ? null
+            : `completes_request: ${turn.completes_request}`,
+        ].filter(Boolean);
+        caption.innerHTML = `
+          <h2>${escapeHtml(reviewCase.case)}</h2>
+          <div class="muted">${escapeHtml(reviewCase.eval)}${reviewCase.model ? ` · ${escapeHtml(reviewCase.model)} · repetition ${reviewCase.repetition}` : ""}</div>
+          <div>${verdict}</div>
+          <h3>Request (${escapeHtml(reviewCase.language)})</h3><p>«${escapeHtml(reviewCase.request)}»</p>
+          <h3>Turn ${turnIndex + 1} of ${reviewCase.turns.length}: ${escapeHtml(turn.screenshot)}</h3>
+          <p>${turn.after ? `after: ${turn.after}` : "the request starts it"}</p>
+          <h3>Expected</h3><p>${expectations.map(escapeHtml).join("<br />")}</p>
+          ${reviewCase.model === null ? "" : `<h3>Guidance${turn.latency_seconds === null ? "" : ` (${turn.latency_seconds.toFixed(1)} s)`}</h3>${guidanceHtml(turn.guidance)}${turnVerdict}`}
+          <h3>Legend</h3>
+          <div class="legend"><span style="background:${colours.route}"></span>expected
+          <span style="background:${colours.otherRoute};margin-left:10px"></span>other route
+          <span style="background:${colours.guidance};margin-left:10px"></span>guidance and its centre</div>`;
+        document.getElementById("position").textContent =
+          `turn ${slideIndex + 1} of ${slides.length}`;
+      }
+
+      function move(step) {
+        if (slides.length === 0) return;
+        slideIndex = (slideIndex + step + slides.length) % slides.length;
+        render();
+      }
+
+      function togglePlay() {
+        if (playTimer) {
+          clearInterval(playTimer);
+          playTimer = null;
+          playButton.textContent = "Play";
+        } else {
+          playTimer = setInterval(() => move(1), 1800);
+          playButton.textContent = "Pause";
+        }
+      }
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowRight") move(1);
+        if (event.key === "ArrowLeft") move(-1);
+        if (event.key === " ") {
+          event.preventDefault();
+          togglePlay();
+        }
+      });
+      playButton.addEventListener("click", togglePlay);
+      for (const control of [modelFilter, failedOnly, allTargets])
+        control.addEventListener("change", buildSlides);
+      buildSlides();
+    </script>
+  </body>
+</html>

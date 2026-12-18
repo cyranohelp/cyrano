@@ -1,0 +1,18 @@
+{
+  "platform": "linux",
+  "scale_factor": 1,
+  "targets": {
+    "search-field": {
+      "x": 384,
+      "y": 133,
+      "width": 400,
+      "height": 32
+    },
+    "login-link": {
+      "x": 1565,
+      "y": 141,
+      "width": 33,
+      "height": 16
+    }
+  }
+}

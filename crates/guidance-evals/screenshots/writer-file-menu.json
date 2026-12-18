@@ -1,0 +1,24 @@
+{
+  "platform": "linux",
+  "scale_factor": 1,
+  "targets": {
+    "export-as-menu": {
+      "x": 0,
+      "y": 544,
+      "width": 284,
+      "height": 27
+    },
+    "export-menu-item": {
+      "x": 0,
+      "y": 517,
+      "width": 284,
+      "height": 27
+    },
+    "print-menu-item": {
+      "x": 0,
+      "y": 653,
+      "width": 284,
+      "height": 27
+    }
+  }
+}

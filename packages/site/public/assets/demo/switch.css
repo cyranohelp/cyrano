@@ -1,0 +1,112 @@
+/*
+ * The demo switch under the hero's computer: one button per demo, on one
+ * line, each as wide as its label. The chosen one is filled yellow, with a
+ * pause sign; the others are outlined, with a play sign. Its type follows the
+ * page's rem, as the hero's does, at 14 pixels or more, and gets smaller where
+ * the scene is too narrow for the longest labels, Lithuanian's, down to 12
+ * pixels: 2.1% of the scene's width (`cqw`) fits them. On a narrower scene,
+ * as on a phone, the buttons take two rows of two, and on a narrow switch they
+ * show their short labels, on one line.
+ */
+
+.demo-switch {
+  container: demo-switch / inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.43em;
+  margin-top: 1.15em;
+  font-size: clamp(12px, 2.1cqw, max(14px, 0.84rem));
+}
+
+.demo-switch-button {
+  flex: 1 1 auto;
+  min-height: 3.15em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.43em;
+  padding: 0 0.57em;
+  border: 2px solid var(--border);
+  border-radius: 1.57em;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.15;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.demo-switch-button:hover {
+  border-color: var(--outline);
+}
+
+.demo-switch-button[aria-pressed="true"] {
+  border-color: var(--yellow);
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.demo-switch-button svg {
+  flex: none;
+  width: 0.86em;
+  height: 0.86em;
+  fill: currentColor;
+}
+
+.demo-switch-play path {
+  stroke: currentColor;
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+.demo-switch-button[aria-pressed="true"] .demo-switch-play,
+.demo-switch-button[aria-pressed="false"] .demo-switch-pause,
+.demo-switch-button[data-paused] .demo-switch-pause {
+  display: none;
+}
+
+/* The chosen demo, paused, shows the play sign that resumes it. */
+.demo-switch-button[aria-pressed="true"][data-paused] .demo-switch-play {
+  display: inline;
+}
+
+.demo-switch-short-label {
+  display: none;
+}
+
+/* Where 12 pixels are 2.1% of the scene's width. */
+@container hero-scene (width < 571px) {
+  .demo-switch {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    font-size: max(14px, 0.84rem);
+  }
+
+  /* About as tall as one row's buttons, whose type is smaller, whatever the
+     size of the type here. */
+  .demo-switch-button {
+    min-height: 40px;
+    padding-block: 0.3em;
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+/* Where two rows of two are too narrow for every language's labels to keep to
+   one line. */
+@container demo-switch (width < 480px) {
+  .demo-switch-button {
+    min-height: 34px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  .demo-switch-label {
+    display: none;
+  }
+
+  .demo-switch-short-label {
+    display: inline;
+  }
+}

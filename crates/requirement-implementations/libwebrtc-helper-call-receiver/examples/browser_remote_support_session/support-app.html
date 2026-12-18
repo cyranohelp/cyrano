@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Remote support session: the helper's side</title>
+  </head>
+  <body>
+    <!-- A stand-in for the support app's side of a remote support session, which
+    drive.mjs drives: it answers the offer, sends its microphone, shows the
+    screen, sends the pointer and its microphone's state, and keeps the
+    states of the user's microphone that the desktop app sends. -->
+    <video id="screen" autoplay playsinline muted></video>
+    <audio id="voice" autoplay></audio>
+    <canvas id="sampler" hidden></canvas>
+    <script>
+      const peerConnection = new RTCPeerConnection({
+        iceServers: [
+          {
+            urls: [
+              "stun:stun.l.google.com:19302",
+              "stun:stun.cloudflare.com:3478",
+            ],
+          },
+        ],
+      });
+      let pointerChannel;
+      let microphoneChannel;
+      const userMicrophoneMessages = [];
+      let renderedFrames = 0;
+      const screenVideo = document.getElementById("screen");
+      const voiceAudio = document.getElementById("voice");
+
+      peerConnection.ondatachannel = (event) => {
+        if (event.channel.label === "pointer") {
+          pointerChannel = event.channel;
+        }
+        if (event.channel.label === "microphone") {
+          microphoneChannel = event.channel;
+          microphoneChannel.onmessage = (message) =>
+            userMicrophoneMessages.push(message.data);
+        }
+      };
+      peerConnection.ontrack = (event) => {
+        if (event.track.kind === "video") {
+          screenVideo.srcObject = new MediaStream([event.track]);
+          const countFrame = () => {
+            renderedFrames += 1;
+            screenVideo.requestVideoFrameCallback(countFrame);
+          };
+          screenVideo.requestVideoFrameCallback(countFrame);
+        } else {
+          voiceAudio.srcObject = new MediaStream([event.track]);
+        }
+      };
+
+      function gatheringComplete() {
+        return new Promise((resolve) => {
+          if (peerConnection.iceGatheringState === "complete") {
+            resolve();
+            return;
+          }
+          peerConnection.addEventListener("icegatheringstatechange", () => {
+            if (peerConnection.iceGatheringState === "complete") {
+              resolve();
+            }
+          });
+        });
+      }
+
+      /**
+       * A tone in place of the helper's microphone: on macOS, headless
+       * Chromium's getUserMedia never resolves, even with a fake device.
+       */
+      function toneMicrophone() {
+        const audioContext = new AudioContext();
+        const oscillator = audioContext.createOscillator();
+        oscillator.frequency.value = 440;
+        const destination = audioContext.createMediaStreamDestination();
+        oscillator.connect(destination);
+        oscillator.start();
+        return destination.stream;
+      }
+
+      /** Answers the desktop app's offer, with every candidate gathered. */
+      window.answerOffer = async (offerSdp) => {
+        const microphone = toneMicrophone();
+        await peerConnection.setRemoteDescription({
+          type: "offer",
+          sdp: offerSdp,
+        });
+        for (const track of microphone.getAudioTracks()) {
+          peerConnection.addTrack(track, microphone);
+        }
+        await peerConnection.setLocalDescription(
+          await peerConnection.createAnswer(),
+        );
+        await gatheringComplete();
+        return peerConnection.localDescription.sdp;
+      };
+
+      /** Sends `{ x, y, width, height }`, fractions of the video, or null. */
+      window.sendPointer = (pointer) => {
+        pointerChannel.send(JSON.stringify(pointer));
+      };
+
+      /** Sends `{ on }`, whether the helper's microphone is on. */
+      window.sendMicrophone = (on) => {
+        microphoneChannel.send(JSON.stringify({ on }));
+      };
+
+      /** The desktop app's messages of the user's microphone, as they came. */
+      window.userMicrophoneMessages = () => userMicrophoneMessages;
+
+      window.endRemoteSupportSession = () => {
+        peerConnection.close();
+      };
+
+      /** The colour of the video at the centre of each quadrant. */
+      function quadrantColours() {
+        const width = screenVideo.videoWidth;
+        const height = screenVideo.videoHeight;
+        if (width === 0) {
+          return [];
+        }
+        const sampler = document.getElementById("sampler");
+        sampler.width = width;
+        sampler.height = height;
+        const context = sampler.getContext("2d", { willReadFrequently: true });
+        context.drawImage(screenVideo, 0, 0, width, height);
+        return [
+          [0.25, 0.25],
+          [0.75, 0.25],
+          [0.25, 0.75],
+          [0.75, 0.75],
+        ].map(([x, y]) =>
+          Array.from(
+            context.getImageData(
+              Math.floor(x * width),
+              Math.floor(y * height),
+              1,
+              1,
+            ).data,
+          ),
+        );
+      }
+
+      /** What the browser receives and what the desktop app reports receiving. */
+      window.report = async () => {
+        const report = {
+          videoWidth: screenVideo.videoWidth,
+          videoHeight: screenVideo.videoHeight,
+          renderedFrames,
+          quadrantColours: quadrantColours(),
+        };
+        const stats = await peerConnection.getStats();
+        for (const stat of stats.values()) {
+          if (stat.type === "inbound-rtp" && stat.kind === "video") {
+            report.videoInbound = {
+              codecId: stat.codecId,
+              framesDecoded: stat.framesDecoded,
+              framesPerSecond: stat.framesPerSecond,
+              bytesReceived: stat.bytesReceived,
+            };
+          } else if (stat.type === "inbound-rtp" && stat.kind === "audio") {
+            report.audioInbound = {
+              packetsReceived: stat.packetsReceived,
+              totalAudioEnergy: stat.totalAudioEnergy,
+              audioLevel: stat.audioLevel,
+              totalSamplesReceived: stat.totalSamplesReceived,
+            };
+          } else if (stat.type === "outbound-rtp" && stat.kind === "audio") {
+            report.audioOutbound = { packetsSent: stat.packetsSent };
+          } else if (
+            stat.type === "remote-inbound-rtp" &&
+            stat.kind === "audio"
+          ) {
+            // The desktop app's receiver reports on the browser's voice.
+            report.audioRemoteInbound = {
+              packetsLost: stat.packetsLost,
+              jitter: stat.jitter,
+              roundTripTime: stat.roundTripTime,
+              roundTripTimeMeasurements: stat.roundTripTimeMeasurements,
+            };
+          } else if (stat.type === "codec") {
+            report.codecs = report.codecs ?? {};
+            report.codecs[stat.id] = stat.mimeType;
+          }
+        }
+        return report;
+      };
+    </script>
+  </body>
+</html>

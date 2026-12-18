@@ -1,0 +1,30 @@
+{
+  "platform": "linux",
+  "scale_factor": 1,
+  "targets": {
+    "warning-banner": {
+      "x": 0,
+      "y": 171,
+      "width": 1728,
+      "height": 51
+    },
+    "sign-in-form": {
+      "x": 594,
+      "y": 252,
+      "width": 540,
+      "height": 473
+    },
+    "sign-in-button": {
+      "x": 634,
+      "y": 651,
+      "width": 171,
+      "height": 40
+    },
+    "page": {
+      "x": 0,
+      "y": 116,
+      "width": 1728,
+      "height": 609
+    }
+  }
+}

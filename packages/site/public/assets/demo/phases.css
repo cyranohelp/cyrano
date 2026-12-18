@@ -1,0 +1,207 @@
+/*
+ * What each phase shows. `demo.js` sets the phase on the demo's root; these
+ * rules say where the desktop app is and how long Cyrano's nose is, which face the
+ * panel shows, what is dimmed, and what the desktop and the pointer do. The
+ * other stylesheets animate every change. The phases are the guiding demo's;
+ * the other demos share its start, pressing and end, all but the remote
+ * support demo its listening, and `scam.css`, `error.css` and
+ * `remote-support.css` add their own.
+ *
+ * start       the email, before Cyrano appears; the demo rests here
+ * pressing    the user presses the key, and the panel opens
+ * listening   the user holds the key down and speaks
+ * step-1      Cyrano points at Attach and reads the step
+ * click-1     the user clicks Attach, and the chooser opens
+ * step-2      Cyrano points at the photo of the sea
+ * click-2     the user double-clicks it, and it is attached
+ * done        "Done!"
+ * end         Cyrano has gone
+ */
+
+/* At rest the panel sits bottom-right, and Cyrano perches on
+   it, facing left, with a short nose. */
+.demo-screen {
+  --presence: 0;
+  --panel-height: 340;
+  --panel-x: calc(983 * var(--u) - 500 * var(--pt));
+  --panel-y: calc(573 * var(--u) - (54 + var(--panel-height)) * var(--pt));
+  --tail-x: calc(340 * var(--pt));
+  --tip-x: calc(var(--panel-x) + 294 * var(--pt));
+  --tip-y: calc(var(--panel-y) - 80.1 * var(--pt));
+  --shaft: 22;
+  --head-length: 17.5;
+  --head-height: 24;
+  --pointer-x: calc(540 * var(--u));
+  --pointer-y: calc(470 * var(--u));
+}
+
+.demo:not([data-phase="start"], [data-phase="end"]) .demo-screen {
+  --presence: 1;
+}
+
+.demo:is([data-phase="done"], [data-phase="end"]) .demo-screen {
+  --panel-height: 140;
+}
+
+/* At a step Cyrano flies to the target, his nose grows into the long arrow,
+   and the panel follows below him as his speech bubble, its tail under his
+   body. Near the right edge of the screen the panel stops at the edge, and
+   only its tail goes on following him. So he points at a scam he cautions
+   about, and at an error he explains. */
+.demo:is(
+    [data-phase="step-1"],
+    [data-phase="click-1"],
+    [data-phase="step-2"],
+    [data-phase="click-2"],
+    [data-phase="caution"],
+    [data-phase="explaining"]
+  )
+  .demo-screen {
+  --panel-height: 196;
+  --panel-x: min(
+    calc(var(--tip-x) - 10 * var(--pt)),
+    calc(983 * var(--u) - 500 * var(--pt))
+  );
+  --panel-y: calc(var(--tip-y) + 84 * var(--pt));
+  --tail-x: calc(var(--tip-x) + 130 * var(--pt) - var(--panel-x));
+  --shaft: 70;
+  --head-length: 40;
+  --head-height: 54;
+}
+
+/* The tip just right of Attach's ring. */
+.demo:is([data-phase="step-1"], [data-phase="click-1"]) .demo-screen {
+  --tip-x: calc(446 * var(--u));
+  --tip-y: calc(125 * var(--u));
+}
+
+/* The tip just right of the ring round the photo of the sea. */
+.demo:is([data-phase="step-2"], [data-phase="click-2"]) .demo-screen {
+  --tip-x: calc(606 * var(--u));
+  --tip-y: calc(209 * var(--u));
+}
+
+/* The pointer goes to Attach, then to the photo, and stays where it clicked. */
+.demo:is([data-phase="click-1"], [data-phase="step-2"]) .demo-screen {
+  --pointer-x: calc(378 * var(--u));
+  --pointer-y: calc(125 * var(--u));
+}
+
+.demo[data-demo="guide"]:is(
+    [data-phase="click-2"],
+    [data-phase="done"],
+    [data-phase="end"]
+  )
+  .demo-screen {
+  --pointer-x: calc(520 * var(--u));
+  --pointer-y: calc(200 * var(--u));
+}
+
+/* The click lands once the pointer has arrived, 0.8 seconds after it sets
+   off; a double click lands twice. Before its delay a ring shows nothing. */
+.demo[data-phase="click-1"] .demo-ripple-attach,
+.demo[data-phase="click-2"] .demo-ripple-photo {
+  animation: demo-ripple 0.6s ease-out 0.9s;
+}
+
+.demo[data-phase="click-2"] .demo-ripple-second {
+  animation-delay: 1.15s;
+}
+
+/* Once the click has landed, its target's ring goes. */
+.demo[data-phase="click-1"] .demo-target-attach {
+  animation: demo-fade-out 0.3s ease 1.1s forwards;
+}
+
+.demo[data-phase="click-2"] .demo-target-photo {
+  animation: demo-fade-out 0.3s ease 1.6s forwards;
+}
+
+/* The desktop: the chooser opens once the first click lands, and closes once
+   the double click has landed, as the photo is attached. */
+.demo:is([data-phase="click-1"], [data-phase="step-2"], [data-phase="click-2"])
+  .demo-chooser,
+.demo[data-demo="guide"]:is(
+    [data-phase="click-2"],
+    [data-phase="done"],
+    [data-phase="end"]
+  )
+  .demo-attachment {
+  opacity: 1;
+  transform: none;
+}
+
+.demo[data-phase="click-1"] .demo-chooser {
+  transition-delay: 1.2s;
+}
+
+.demo[data-phase="click-2"] .demo-chooser {
+  animation: demo-window-close 0.3s ease 1.75s forwards;
+}
+
+.demo[data-phase="click-2"] .demo-attachment {
+  transition-delay: 1.9s;
+}
+
+/* The key comes up and goes down, and stays down while the user speaks:
+   the wave moves and the desktop app writes out what it hears, character by
+   character, at the pace of the user's voice while the sound is on, which
+   `demo.js` sets. */
+.demo:is([data-phase="pressing"], [data-phase="listening"]) .demo-key {
+  opacity: 1;
+  transform: translateY(calc(5 * var(--pt)));
+  box-shadow: 0 calc(2 * var(--pt)) 0 #8c949e;
+}
+
+.demo[data-phase="listening"] .demo-character {
+  font-size: 1em;
+  transition-delay: calc(var(--character-delay) * var(--writing-pace, 1));
+}
+
+.demo[data-phase="listening"] .demo-wave span {
+  animation: demo-wave 0.45s ease-in-out var(--bar-delay) infinite alternate
+    both;
+}
+
+/* The backdrop at rest, the rings at a step. */
+.demo:is([data-phase="pressing"], [data-phase="listening"], [data-phase="done"])
+  .demo-backdrop,
+.demo:is([data-phase="step-1"], [data-phase="click-1"]) .demo-target-attach,
+.demo:is([data-phase="step-2"], [data-phase="click-2"]) .demo-target-photo {
+  opacity: 1;
+}
+
+/* The panel's face. */
+.demo:is(
+    [data-phase="start"],
+    [data-phase="pressing"],
+    [data-phase="listening"]
+  )
+  .demo-face-listening,
+.demo:is([data-phase="step-1"], [data-phase="click-1"]) .demo-face-first-step,
+.demo:is([data-phase="step-2"], [data-phase="click-2"]) .demo-face-second-step,
+.demo:is([data-phase="done"], [data-phase="end"]) .demo-face-done {
+  opacity: 1;
+}
+
+@keyframes demo-wave {
+  from {
+    transform: scaleY(0.45);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes demo-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes demo-window-close {
+  to {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}

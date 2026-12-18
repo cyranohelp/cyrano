@@ -1,0 +1,18 @@
+{
+  "platform": "linux",
+  "scale_factor": 1,
+  "targets": {
+    "export-button": {
+      "x": 1302,
+      "y": 979,
+      "width": 85,
+      "height": 28
+    },
+    "cancel-button": {
+      "x": 1213,
+      "y": 979,
+      "width": 85,
+      "height": 28
+    }
+  }
+}

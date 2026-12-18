@@ -1,0 +1,18 @@
+{
+  "platform": "linux",
+  "scale_factor": 1,
+  "targets": {
+    "cancel-button": {
+      "x": 1046,
+      "y": 829,
+      "width": 85,
+      "height": 28
+    },
+    "print-button": {
+      "x": 1135,
+      "y": 829,
+      "width": 85,
+      "height": 27
+    }
+  }
+}

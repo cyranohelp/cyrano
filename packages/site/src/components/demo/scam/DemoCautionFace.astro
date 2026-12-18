@@ -1,0 +1,26 @@
+---
+// The panel at a caution at the Scam level, as the desktop app paints it: in
+// red, with its label over what to do and why.
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  caution: CollectionEntry<"home">["data"]["scamDemo"]["desktopApp"];
+}
+
+const { caution } = Astro.props;
+---
+
+<div class="demo-face demo-face-caution">
+  <p class="demo-caution-label">
+    <svg viewBox="0 0 24 24">
+      <path d="M12 3l10 18H2z"></path>
+      <path d="M12 10v5"></path>
+      <path d="M12 18h.01"></path>
+    </svg>
+    {caution.label}
+  </p>
+  <div class="demo-caution-text">
+    <p class="demo-caution-title">{caution.title}</p>
+    <p class="demo-panel-line">{caution.text}</p>
+  </div>
+</div>

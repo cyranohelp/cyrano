@@ -1,0 +1,50 @@
+---
+// The page for a missing address, whatever its language: it speaks all of
+// them.
+import commit from "../commit.ts";
+import defaultLanguage from "../languages/defaultLanguage.ts";
+import languages from "../languages/languages.ts";
+import pagePath from "../languages/pagePath.ts";
+import translations from "../translations.ts";
+---
+
+<!doctype html>
+<html lang={defaultLanguage}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="cyrano-commit" content={commit} />
+    <title>Page not found · Cyrano</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#14161a" />
+    <link rel="stylesheet" href="/assets/site.css" />
+    <link rel="stylesheet" href="/assets/not-found.css" />
+  </head>
+  <body>
+    <main class="not-found">
+      <div class="container">
+        <img src="/assets/cyrano-logo.svg" alt="" width="516" height="373" />
+        {
+          languages.map((language) => {
+            const translation = translations[language];
+            const Heading = language === defaultLanguage ? "h1" : "h2";
+            return (
+              <section lang={language}>
+                <Heading>{translation.notFoundTitle}</Heading>
+                <p>{translation.notFoundText}</p>
+                <p>
+                  <a class="button" href={pagePath(language, "")}>
+                    {translation.notFoundHomeLink}
+                  </a>
+                </p>
+              </section>
+            );
+          })
+        }
+      </div>
+    </main>
+  </body>
+</html>

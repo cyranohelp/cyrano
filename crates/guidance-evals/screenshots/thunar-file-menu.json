@@ -1,0 +1,12 @@
+{
+  "platform": "linux",
+  "scale_factor": 1,
+  "targets": {
+    "create-folder": {
+      "x": 0,
+      "y": 136,
+      "width": 270,
+      "height": 27
+    }
+  }
+}

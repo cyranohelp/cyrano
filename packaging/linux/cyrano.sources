@@ -1,0 +1,5 @@
+Types: deb
+URIs: https://cyrano.help/downloads/apt
+Suites: stable
+Components: main
+Signed-By: /usr/share/keyrings/cyrano-archive-keyring.gpg

@@ -1,0 +1,17 @@
+name: Pull request
+
+# Checks every commit of a pull request.
+on:
+  pull_request:
+
+concurrency:
+  group: pull-request-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  qa:
+    uses: ./.github/workflows/_qa.yml
+    permissions:
+      contents: read

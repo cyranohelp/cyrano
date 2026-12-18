@@ -1,0 +1,64 @@
+---
+// The panel while the user holds the key down and speaks: it writes out what
+// it hears character by character above the voice wave and "I'm done".
+import type { CollectionEntry } from "astro:content";
+import writtenOutCharacters from "../writtenOutCharacters.ts";
+
+interface Props {
+  desktopApp: CollectionEntry<"home">["data"]["guideDemo"]["desktopApp"];
+  request: string;
+}
+
+/** The voice wave's bars, as the desktop app draws them: heights in points. */
+const WAVE_BAR_HEIGHTS = [
+  14, 26, 44, 30, 54, 38, 20, 48, 58, 34, 46, 24, 40, 52, 28, 36, 18, 42, 22,
+  12,
+];
+/** Each bar starts this much later than the one before, within one beat. */
+const WAVE_BAR_STAGGER = 0.13;
+const WAVE_BEAT = 0.45;
+
+const { desktopApp, request } = Astro.props;
+const requestCharacters = writtenOutCharacters(request);
+---
+
+<div class="demo-face demo-face-listening">
+  <div>
+    <p class="demo-panel-title">{desktopApp.listeningTitle}</p>
+    <p class="demo-panel-line">{desktopApp.listeningHint}</p>
+  </div>
+  <div class="demo-panel-controls">
+    <p class="demo-transcript">
+      <span class="demo-transcript-line">
+        <span class="demo-transcript-text">
+          {
+            requestCharacters.map((requestCharacter) => (
+              <span
+                class="demo-character"
+                style={{ "--character-delay": requestCharacter.delay }}
+              >
+                {requestCharacter.character}
+              </span>
+            ))
+          }
+        </span>
+      </span>
+    </p>
+    <div class="demo-wave">
+      {
+        WAVE_BAR_HEIGHTS.map((barHeight, barIndex) => (
+          <span
+            style={{
+              "--bar-height": barHeight,
+              "--bar-delay": `${((barIndex * WAVE_BAR_STAGGER) % WAVE_BEAT).toFixed(2)}s`,
+            }}
+          />
+        ))
+      }
+    </div>
+    <span class="demo-panel-button">
+      <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+      {desktopApp.finishedSpeaking}
+    </span>
+  </div>
+</div>

@@ -1,0 +1,1305 @@
+/* The look of the support app, as the canvas's design system draws it: dark
+   ink, the yellow of Cyrano, Atkinson Hyperlegible, and targets of at least 44
+   pixels. */
+
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("../../../assets/fonts/AtkinsonHyperlegible-Regular.ttf")
+    format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("../../../assets/fonts/AtkinsonHyperlegible-Bold.ttf")
+    format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* The palette of crates/theme/src/palette.rs, under the same names: change
+     both together. */
+  --yellow: #ffd60a;
+  --yellow-hover: #ffe04d;
+  --yellow-selection: #4a4114;
+  --red: #f23c3c;
+  --green: #2aa53b;
+  --ink: #14161a;
+  --surface: #1e2126;
+  --raised: #3a3f47;
+  --text: #ffffff;
+  --secondary-text: #c8ccd2;
+  --outline: #9aa0a8;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--ink);
+  color: var(--text);
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  line-height: 1.35;
+}
+
+::selection {
+  background: var(--yellow-selection);
+}
+
+a {
+  color: var(--yellow);
+}
+
+a:hover {
+  color: var(--yellow-hover);
+}
+
+/* Focus from the keyboard: the yellow ring, 3 pixels outside. Fields show it
+   with their border instead. */
+:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* The page: a header, and the main column, of one width for every page. */
+
+.app {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  /* The pages that push one another in slide past its sides. */
+  overflow-x: clip;
+}
+
+.header {
+  padding: 16px max(24px, 4vw);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-title {
+  flex-grow: 1;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.header-user {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.offline-banner {
+  padding: 12px max(24px, 4vw);
+  background: var(--surface);
+  color: var(--secondary-text);
+  font-size: 17px;
+}
+
+.main {
+  flex-grow: 1;
+  width: 100%;
+  max-width: 688px;
+  margin: 0 auto;
+  padding: 56px 24px;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.page-centred {
+  align-items: center;
+  text-align: center;
+}
+
+/* A page of one narrow column, centred in the main one: full width on a
+   phone. */
+.page-column {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.page-column-title {
+  text-align: center;
+}
+
+/* A title over choices, which leaves them more room. */
+.page-choices {
+  gap: 40px;
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.title {
+  font-size: 36px;
+  line-height: 1.15;
+}
+
+/* A title that keeps to one line, which a phone sets smaller. */
+.title-one-line {
+  white-space: nowrap;
+}
+
+.lead {
+  font-size: 20px;
+  color: var(--secondary-text);
+}
+
+.text {
+  font-size: 17px;
+  color: var(--secondary-text);
+}
+
+/* Buttons: M, primary and secondary. */
+
+.button {
+  height: 52px;
+  padding: 0 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.button-primary {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.button-primary:hover {
+  background: var(--yellow-hover);
+}
+
+.button-secondary {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--outline);
+}
+
+.button-secondary:hover {
+  background: var(--raised);
+}
+
+/* Danger, for removing: a secondary button whose outline and icon are red,
+   with a white label. */
+.button-danger {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--red);
+}
+
+.button-danger svg {
+  color: var(--red);
+}
+
+.button-danger:hover {
+  background: var(--raised);
+}
+
+.button:disabled {
+  background: var(--raised);
+  color: var(--outline);
+  border-color: transparent;
+  cursor: default;
+}
+
+/* A row of buttons, the main one last, on the right. */
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* A row of buttons centred under a centred page's text, each on a row of its
+   own where they do not fit side by side, as on a phone. */
+.buttons-centred {
+  justify-content: center;
+}
+
+/* At the foot of a page, "Back" on the left and the main action on the
+   right. */
+.buttons-apart {
+  justify-content: space-between;
+}
+
+.align-start {
+  align-self: flex-start;
+}
+
+/* Fields: one ring only, their border, which turns yellow with the focus. */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label {
+  font-size: 17px;
+  color: var(--secondary-text);
+}
+
+.input,
+.code-input {
+  height: 52px;
+  padding: 0 16px;
+  background: var(--surface);
+  color: var(--text);
+  border: 2px solid var(--raised);
+  border-radius: 14px;
+  font-family: inherit;
+  font-size: 17px;
+}
+
+.input {
+  width: 100%;
+}
+
+.input:hover,
+.code-input:hover {
+  background: var(--raised);
+  border-color: var(--outline);
+}
+
+.input:focus,
+.code-input:focus {
+  border-color: var(--yellow);
+}
+
+.input:focus-visible,
+.code-input:focus-visible {
+  outline: none;
+}
+
+.input[aria-invalid="true"],
+.code-input[aria-invalid="true"] {
+  border-color: var(--red);
+}
+
+/* The pairing code, across its column. */
+.code-input {
+  width: 100%;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-align: center;
+}
+
+/* Receiving the key, in the buttons' place and height. */
+.code-receiving {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Notices: a status line under what it concerns, or a framed message for the
+   page. */
+
+.status-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 17px;
+  font-weight: 700;
+  text-align: left;
+}
+
+/* As tall as the text's first line, so that the icon centres on it. */
+.status-line-icon {
+  height: 23px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.framed-message {
+  padding: 16px 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--surface);
+  border: 2px solid var(--outline);
+  border-radius: 16px;
+  text-align: left;
+}
+
+.framed-message svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.framed-message-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 17px;
+}
+
+.framed-message-title {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.tone-info {
+  color: var(--secondary-text);
+}
+
+.tone-success {
+  color: var(--green);
+}
+
+.tone-error {
+  color: var(--red);
+}
+
+.tone-attention {
+  color: var(--yellow);
+}
+
+.framed-message.tone-success {
+  border-color: var(--green);
+}
+
+.framed-message.tone-error {
+  border-color: var(--red);
+}
+
+.framed-message.tone-attention {
+  border-color: var(--yellow);
+}
+
+/* The framed message's text stays white: only its border and icon take the
+   tone. */
+.framed-message .framed-message-text {
+  color: var(--text);
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 3px solid var(--raised);
+  border-top-color: var(--yellow);
+  animation: spin 0.9s linear infinite;
+}
+
+.spinner-large {
+  width: 40px;
+  height: 40px;
+  border-width: 4px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Status discs: an outcome, or a step's number. */
+
+.status-disc {
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.status-disc-small {
+  width: 28px;
+  height: 28px;
+  font-size: 17px;
+}
+
+.status-disc-large {
+  width: 96px;
+  height: 96px;
+}
+
+.status-disc-green {
+  background: var(--green);
+}
+
+.status-disc-red {
+  background: var(--red);
+}
+
+.status-disc-yellow {
+  background: var(--yellow);
+}
+
+.status-disc-raised {
+  background: var(--raised);
+  color: var(--text);
+}
+
+/* Numbered instructions, on a card under their title, set apart from what
+   comes before. */
+
+.instructions {
+  margin-top: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--surface);
+  border-radius: 16px;
+}
+
+.instructions-title {
+  font-size: 20px;
+  line-height: 1.35;
+}
+
+.instructions-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.instruction {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 20px;
+}
+
+/* Choices: rows of an icon's tile, a label and an arrow, all of one height.
+   The main one is yellow. */
+
+.choices {
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: 12px;
+}
+
+.choice {
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface);
+  color: var(--text);
+  border: 2px solid var(--raised);
+  border-radius: 16px;
+  font-family: inherit;
+  /* A button's own is the system's. */
+  line-height: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.choice:hover {
+  background: var(--raised);
+  border-color: var(--outline);
+}
+
+.choice > svg {
+  flex-shrink: 0;
+  color: var(--outline);
+}
+
+/* An icon's tile, of a saved name's portrait's size. */
+.choice-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 15px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--raised);
+}
+
+/* One line wherever the design measured it, a phone 375 pixels wide and up;
+   a narrower one wraps it rather than run it under the arrow. */
+.choice-label {
+  flex-grow: 1;
+  min-width: 0;
+  font-size: 24px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.choice-primary {
+  background: var(--yellow);
+  color: var(--ink);
+  border-color: var(--yellow);
+}
+
+.choice-primary:hover {
+  background: var(--yellow-hover);
+  border-color: var(--yellow-hover);
+}
+
+.choice-primary > svg {
+  color: var(--ink);
+}
+
+.choice-primary .choice-icon {
+  background: var(--ink);
+  color: var(--yellow);
+}
+
+/* Portraits: the user's photo, or their initial, on a square rounded by a
+   quarter of its side. */
+
+.portrait {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  object-fit: cover;
+  background: var(--surface);
+  color: var(--yellow);
+  font-weight: 700;
+}
+
+/* The initial's tile has the surface's colour: its edge shows it on surface
+   cards and rows. */
+.portrait-initial {
+  border: 2px solid var(--raised);
+}
+
+.portrait-32 {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  font-size: 17px;
+}
+
+.portrait-60 {
+  width: 60px;
+  height: 60px;
+  border-radius: 15px;
+  font-size: 30px;
+}
+
+.portrait-96 {
+  width: 96px;
+  height: 96px;
+  border-radius: 24px;
+  font-size: 36px;
+}
+
+/* The saved names: list choices in rows of the choices' grid, through a
+   subgrid, so that each is as tall as the tallest choice. */
+
+/* The saved names, then adding someone: a list of choices. */
+.saved-names {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.saved-names li {
+  display: flex;
+}
+
+.saved-names .choice {
+  flex-grow: 1;
+}
+
+/* The pages before unlocking push one another across the screen, as an app's
+   screens do: going forward, the new page comes in from the right as the one
+   it replaces leaves to the left; going back, the other way. The leaving page
+   lies over the entering one at the top of the pages' place; the app clips
+   both at the screen's edges. */
+.key-pages {
+  position: relative;
+}
+
+.page-leaving {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+}
+
+.page-entering-forward {
+  animation: page-from-right 0.32s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.page-leaving-forward {
+  animation: page-to-left 0.32s cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+.page-entering-back {
+  animation: page-from-left 0.32s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.page-leaving-back {
+  animation: page-to-right 0.32s cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+@keyframes page-from-right {
+  from {
+    transform: translateX(100vw);
+  }
+}
+
+@keyframes page-to-left {
+  to {
+    transform: translateX(-100vw);
+  }
+}
+
+@keyframes page-from-left {
+  from {
+    transform: translateX(-100vw);
+  }
+}
+
+@keyframes page-to-right {
+  to {
+    transform: translateX(100vw);
+  }
+}
+
+/* Removing a saved name, under the unlock page's buttons. */
+.remove-saved-name {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* The room. */
+
+/* The user's portrait, in a ring that pulses while the helper waits. */
+.room-pulse {
+  position: relative;
+  width: 136px;
+  height: 136px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.room-pulse-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 34px;
+  border: 3px solid var(--yellow);
+  opacity: 0.5;
+  animation: pulse 2.4s ease-out infinite;
+}
+
+/* A helper call that does not ring yet: the ring stays still. */
+.room-pulse-ring-still {
+  animation: none;
+}
+
+/* A helper call that rings: the ring pulses twice as fast. */
+.room-pulse-ring-ringing {
+  animation-duration: 1.2s;
+}
+
+@keyframes pulse {
+  from {
+    transform: scale(0.85);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+}
+
+.presence {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--secondary-text);
+}
+
+/* As tall as the text's first line, so that the dot centres on it. */
+.presence-dot-box {
+  height: 27px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.presence-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--outline);
+}
+
+.presence-connected {
+  color: var(--green);
+}
+
+.presence-connected .presence-dot {
+  background: var(--green);
+  border-color: var(--green);
+}
+
+/* A helper call that rings: the line that said that it reached the user's
+   computer turns yellow. */
+.presence-ringing {
+  color: var(--yellow);
+}
+
+/* The spinner of a helper call that does not ring yet, as large as the
+   presence's line allows. */
+.spinner-presence {
+  width: 18px;
+  height: 18px;
+}
+
+/* A phone's pages. */
+
+@media (max-width: 600px) {
+  .main {
+    padding: 24px 20px;
+  }
+
+  .header {
+    padding: 14px 20px;
+  }
+
+  .title {
+    font-size: 30px;
+  }
+
+  /* 20 pixels keep the title on one line within a phone's 335, and each
+     choice's label within the 199 that the tile, the arrow, the padding and
+     the gaps leave it. */
+  .title-one-line,
+  .choice-label {
+    font-size: 20px;
+  }
+
+  .page-choices {
+    gap: 28px;
+  }
+
+  .instructions {
+    padding: 20px;
+  }
+}
+
+/* A remote support session. */
+
+/* A finger's long press draws, in either layout: it must not select the
+   page's text, or open the browser's callout over it. */
+.remote-support-session {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--text);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* The bar layout, of phones, tablets and narrow windows: the user's name over
+   the screen, and the tools under it. */
+.remote-support-session-bar {
+  flex-direction: column;
+}
+
+.stage-frame {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+}
+
+.stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.screen {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  cursor: crosshair;
+}
+
+.screen video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* The rectangle that the helper draws, until they release it: then the
+   desktop app's own ring shows in the video, in the same width and radius. */
+.drawn-rect {
+  position: absolute;
+  box-sizing: border-box;
+  border: 5px solid var(--yellow);
+  border-radius: 14px;
+  pointer-events: none;
+}
+
+.stage-notice {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  text-align: center;
+  font-size: 20px;
+  color: var(--secondary-text);
+}
+
+/* The computer's toolbar, which floats beside, under or over the screen, and
+   moves where the helper drags it. */
+.toolbar {
+  position: absolute;
+  max-width: calc(100% - 24px);
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--ink);
+  border: 1px solid var(--raised);
+  border-radius: 24px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.toolbar:active {
+  cursor: grabbing;
+}
+
+.toolbar-vertical {
+  flex-direction: column;
+}
+
+.toolbar-handle {
+  display: flex;
+  align-items: center;
+  color: var(--outline);
+}
+
+.toolbar-vertical .toolbar-handle {
+  transform: rotate(90deg);
+}
+
+.toolbar-user {
+  min-width: 0;
+  padding: 0 4px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.toolbar-vertical .toolbar-user {
+  padding: 4px 0;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.toolbar-user-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.toolbar-name {
+  max-width: 180px;
+  font-size: 17px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The vertical toolbar is too narrow for the name, which its label and the
+   portrait give. */
+.toolbar-vertical .toolbar-name {
+  display: none;
+}
+
+.toolbar-time {
+  font-size: 14px;
+  color: var(--secondary-text);
+  text-align: center;
+}
+
+.toolbar-rule {
+  width: 1px;
+  height: 36px;
+  flex-shrink: 0;
+  background: var(--raised);
+}
+
+.toolbar-vertical .toolbar-rule {
+  width: 36px;
+  height: 1px;
+}
+
+.tools {
+  display: flex;
+  gap: 8px;
+}
+
+.toolbar-vertical .tools {
+  flex-direction: column;
+}
+
+/* Icon buttons, M: neutral, on, off and danger. */
+.tool {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: var(--text);
+  border: 2px solid var(--outline);
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+.tool:hover {
+  background: var(--raised);
+}
+
+.tool[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--yellow);
+  border-color: var(--yellow);
+}
+
+.tool[aria-pressed="false"] {
+  background: var(--ink);
+  color: var(--secondary-text);
+}
+
+.tool[aria-pressed]:hover {
+  background: var(--raised);
+}
+
+/* After the toggles' rules: a toggle that cannot change, such as the
+   microphone of a helper who called without one, looks disabled too. */
+.tool:disabled {
+  background: var(--raised);
+  color: var(--outline);
+  border-color: transparent;
+  cursor: default;
+}
+
+.tool-end {
+  color: var(--red);
+  border-color: var(--red);
+}
+
+.voice-meter {
+  height: 24px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.voice-meter span {
+  width: 4px;
+  height: 22px;
+  border-radius: 2px;
+  background: var(--yellow);
+  transform-origin: 50% 50%;
+  transition: transform 0.1s linear;
+}
+
+/* The user's muted microphone, in the voice meter's place. */
+.user-microphone-off {
+  flex-shrink: 0;
+  display: flex;
+  color: var(--secondary-text);
+}
+
+.remote-support-session-top {
+  min-height: 64px;
+  flex-shrink: 0;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.remote-support-session-top-text {
+  flex-grow: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.remote-support-session-top-text .remote-support-session-name {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.remote-support-session-status,
+.remote-support-session-duration {
+  font-size: 14px;
+  color: var(--secondary-text);
+}
+
+.remote-support-session-duration {
+  display: none;
+}
+
+.remote-support-session-bottom {
+  flex-shrink: 0;
+  padding: 16px 0 max(24px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  background: var(--ink);
+}
+
+/* The bar layout on a phone in landscape, which has little height: the bars
+   make a rail at the right of the screen, the user over the tools, so that the
+   screen keeps the whole height. The user's name and the status, too wide
+   for the rail, leave the portrait and the duration, as in the vertical
+   toolbar, and the screen's label names the user. The stage keeps clear of a
+   notch at the left. */
+@media (orientation: landscape) and (max-height: 600px) {
+  .remote-support-session-bar {
+    padding-left: env(safe-area-inset-left);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .remote-support-session-bar .stage-frame {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+
+  .remote-support-session-bar .remote-support-session-top {
+    grid-column: 2;
+    grid-row: 1;
+    min-height: 0;
+    padding: max(12px, env(safe-area-inset-top))
+      max(12px, env(safe-area-inset-right)) 0 12px;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .remote-support-session-bar .remote-support-session-top-text {
+    flex-grow: 0;
+    align-items: center;
+  }
+
+  .remote-support-session-bar .remote-support-session-name,
+  .remote-support-session-bar .remote-support-session-status {
+    display: none;
+  }
+
+  .remote-support-session-bar .remote-support-session-duration {
+    display: block;
+  }
+
+  .remote-support-session-bar .remote-support-session-bottom {
+    grid-column: 2;
+    grid-row: 2;
+    padding: 12px max(12px, env(safe-area-inset-right))
+      max(12px, env(safe-area-inset-bottom)) 12px;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+}
+
+/* The rail needs about 295 of height. On a shorter phone, it drops the
+   duration and tightens around the tools, to fit down to 240. */
+@media (orientation: landscape) and (max-height: 300px) {
+  .remote-support-session-bar .remote-support-session-top {
+    padding-top: max(6px, env(safe-area-inset-top));
+    gap: 4px;
+  }
+
+  /* With the duration, the only text the rail shows, goes its gap. */
+  .remote-support-session-bar .remote-support-session-top-text {
+    display: none;
+  }
+
+  .remote-support-session-bar .remote-support-session-bottom {
+    padding-top: 4px;
+    padding-bottom: max(6px, env(safe-area-inset-bottom));
+    gap: 4px;
+  }
+}
+
+/* The close button keeps the room of its 44 on both sides, so that the hints
+   stay centred. */
+.gesture-hints {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 20px;
+  padding: 0 44px;
+  font-size: 14px;
+  color: var(--outline);
+  text-align: center;
+  pointer-events: none;
+}
+
+.gesture-hints-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.gesture-hints strong {
+  color: var(--text);
+}
+
+/* The design system's close button: 44, no outline, a raised fill under the
+   pointer. */
+.gesture-hints-close {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: var(--outline);
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+  pointer-events: auto;
+  transform: translateY(-50%);
+}
+
+.gesture-hints-close:hover {
+  background: var(--raised);
+}
+
+/* They show only where the main pointer is a finger, whose gestures they
+   describe, and not in landscape, where a phone has no room for them beside or
+   under the screen. */
+@media (orientation: landscape), not all and (pointer: coarse) {
+  .gesture-hints {
+    display: none;
+  }
+}
+
+.minimap {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  width: 104px;
+  height: 72px;
+  padding: 6px;
+  background: color-mix(in srgb, var(--ink) 92%, transparent);
+  border: 1px solid var(--raised);
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.minimap-screen {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--outline);
+  border-radius: 3px;
+  background: var(--raised);
+}
+
+.minimap-view {
+  position: absolute;
+  border: 2px solid var(--yellow);
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* With no push, the page that leaves goes at once. */
+  .page-leaving {
+    display: none;
+  }
+}

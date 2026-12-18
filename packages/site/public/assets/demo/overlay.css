@@ -1,0 +1,45 @@
+/*
+ * What the desktop app's overlay draws under Cyrano: the backdrop that sets the
+ * desktop app apart at rest, and
+ * the ring round each target, with everything else dimmed. The rings are where
+ * `mail.css` and `chooser.css` put Attach and the photo of the sea.
+ */
+
+/* Centred on the desktop app at rest, it fades out before the mail window. */
+.demo-backdrop {
+  left: calc(560 * var(--u));
+  top: calc(40 * var(--u));
+  width: calc(560 * var(--u));
+  height: calc(680 * var(--u));
+  background: radial-gradient(
+    closest-side,
+    rgba(10, 12, 16, 0.5) 40%,
+    rgba(10, 12, 16, 0.32) 64%,
+    rgba(10, 12, 16, 0.1) 86%,
+    rgba(10, 12, 16, 0) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.demo-target {
+  border: calc(5 * var(--pt)) solid #ffd60a;
+  border-radius: calc(14 * var(--pt));
+  box-shadow: 0 0 0 calc(2000 * var(--u)) rgba(10, 12, 16, 0.6);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.demo-target-attach {
+  left: calc(315 * var(--u));
+  top: calc(99 * var(--u));
+  width: calc(125 * var(--u));
+  height: calc(52 * var(--u));
+}
+
+.demo-target-photo {
+  left: calc(440 * var(--u));
+  top: calc(145 * var(--u));
+  width: calc(160 * var(--u));
+  height: calc(145 * var(--u));
+}

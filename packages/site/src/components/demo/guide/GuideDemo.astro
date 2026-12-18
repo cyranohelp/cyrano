@@ -1,0 +1,69 @@
+---
+// The guiding demo: the user asks how to attach a photo to an email, and
+// Cyrano points him through it, step by step.
+import type { CollectionEntry } from "astro:content";
+import Demo from "../Demo.astro";
+import DemoDesktop from "./DemoDesktop.astro";
+import DemoKey from "../DemoKey.astro";
+import DemoListeningFace from "../DemoListeningFace.astro";
+import DemoMascot from "../DemoMascot.astro";
+import DemoPanel from "../DemoPanel.astro";
+import DemoPointer from "../DemoPointer.astro";
+import DemoStepFace from "../DemoStepFace.astro";
+import DemoDoneFace from "./DemoDoneFace.astro";
+import DemoEffects from "./DemoEffects.astro";
+
+interface Props {
+  guideDemo: CollectionEntry<"home">["data"]["guideDemo"];
+  request: string;
+  shortcutKey: string;
+  hidden: boolean;
+}
+
+const { guideDemo, request, shortcutKey, hidden } = Astro.props;
+const { captions, desktopApp } = guideDemo;
+---
+
+<Demo
+  name="guide"
+  hidden={hidden}
+  playLabel={guideDemo.playLabel}
+  captionsLabel={guideDemo.captionsLabel}
+  soundLabel={guideDemo.soundLabel}
+  captionLines={[
+    captions.start,
+    captions.listening,
+    captions.firstStep,
+    captions.click,
+    captions.secondStep,
+    captions.done,
+  ]}
+>
+  <DemoDesktop
+    menuBar={guideDemo.menuBar}
+    mail={guideDemo.mail}
+    fileChooser={guideDemo.fileChooser}
+  />
+  <DemoKey shortcutKey={shortcutKey} />
+  <DemoEffects />
+  <DemoMascot />
+  <DemoPanel>
+    <DemoListeningFace desktopApp={desktopApp} request={request} />
+    <DemoDoneFace done={desktopApp.done} doneDetail={desktopApp.doneDetail} />
+    <DemoStepFace
+      class="demo-face-first-step"
+      mark="1"
+      step={desktopApp.firstStep}
+    />
+    <DemoStepFace
+      class="demo-face-second-step"
+      mark="2"
+      step={desktopApp.secondStep}
+    />
+  </DemoPanel>
+  {/* The rings that show each click landing: one on Attach, two on the photo. */}
+  <span class="demo-ripple demo-ripple-attach"></span>
+  <span class="demo-ripple demo-ripple-photo"></span>
+  <span class="demo-ripple demo-ripple-photo demo-ripple-second"></span>
+  <DemoPointer />
+</Demo>

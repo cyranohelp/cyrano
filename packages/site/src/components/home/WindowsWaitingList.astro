@@ -1,0 +1,95 @@
+---
+// The Windows waiting list's form, in the place of Windows's download: an
+// email field joined to a bell button, which posts the address, with the
+// page's language, to the waiting list's function. Large where the visitor is
+// on Windows, its heading over the field and its ink button; small among the
+// other computers elsewhere, its heading a short line over the field.
+// `windows-waiting-list.js` sends it and sets the form's `data-state`, which
+// shows whether the address is wrong, the sending failed, or it went. Without
+// scripts the browser checks the address itself, in its own language, and
+// posts the form, and the function's empty answer leaves the page as it is.
+import type { CollectionEntry } from "astro:content";
+import type Language from "../../languages/Language.ts";
+
+interface Props {
+  texts: CollectionEntry<"home">["data"]["betaSection"]["windowsWaitingList"];
+  language: Language;
+  size: "large" | "small";
+}
+
+const { texts, language, size } = Astro.props;
+const headingId = `windows-waiting-list-heading-${size}`;
+const messageId = `windows-waiting-list-message-${size}`;
+const [joinedDetailBeforeEmail, joinedDetailAfterEmail] =
+  texts.joinedDetail.split("{email}");
+const alertIcon =
+  "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 8v5M12 16.5v.01";
+---
+
+<form
+  class:list={["windows-waiting-list", `windows-waiting-list-${size}`]}
+  action="/api/windows-waiting-list"
+  method="post"
+  aria-labelledby={headingId}
+  data-state="ready"
+>
+  <input type="hidden" name="language" value={language} />
+  {/* The honeypot: a field that people never see or reach, which a bot that
+  fills every field fills too. The function drops a sign-up that fills it. */}
+  <div class="windows-waiting-list-honeypot" aria-hidden="true">
+    <input type="text" name="comment" tabindex="-1" autocomplete="off" />
+  </div>
+  {
+    size === "large" ? (
+      <h3 id={headingId} class="windows-waiting-list-heading">
+        {texts.heading}
+      </h3>
+    ) : (
+      <p id={headingId} class="windows-waiting-list-heading">
+        {texts.heading}
+      </p>
+    )
+  }
+  <div class="windows-waiting-list-field">
+    <input
+      type="email"
+      name="email"
+      required
+      autocomplete="email"
+      aria-label={texts.emailLabel}
+      aria-describedby={messageId}
+      placeholder={size === "large" ? texts.notifyMe : texts.shortNotifyMe}
+    />
+    <button type="submit" aria-label={texts.notifyMe}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"
+        ><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path
+          d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg
+      >
+    </button>
+  </div>
+  {/* Always there, so that assistive technology reads what shows in it. */}
+  <p id={messageId} class="windows-waiting-list-message" aria-live="polite">
+    <span class="windows-waiting-list-invalid"
+      ><svg viewBox="0 0 24 24" aria-hidden="true"><path d={alertIcon}></path></svg
+      >{texts.invalidEmail}</span
+    >
+    <span class="windows-waiting-list-failed"
+      ><svg viewBox="0 0 24 24" aria-hidden="true"><path d={alertIcon}></path></svg
+      >{texts.failed}</span
+    >
+    <span class="windows-waiting-list-joined-announcement">{texts.joined}</span>
+  </p>
+  {/* Focused once the address went, as the field and its button go. */}
+  <div class="windows-waiting-list-joined" tabindex="-1">
+    <span class="windows-waiting-list-check" aria-hidden="true"
+      ><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"></path></svg></span
+    >
+    <span class="windows-waiting-list-joined-text">
+      <strong>{texts.joined}</strong>
+      <span class="windows-waiting-list-joined-detail"
+        >{joinedDetailBeforeEmail}<span class="windows-waiting-list-email"
+        ></span>{joinedDetailAfterEmail}</span
+      >
+    </span>
+  </div>
+</form>

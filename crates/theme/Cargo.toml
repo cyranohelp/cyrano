@@ -1,0 +1,13 @@
+[package]
+name = "cyrano-theme"
+description = "The canvas's colours, its typeface, the application icon and the portraits of the user and the helpers, shared by the desktop app's windows and the settings window."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+eframe.workspace = true
+# Decodes the helpers' photos, which are JPEGs.
+image = { workspace = true, features = ["jpeg"] }

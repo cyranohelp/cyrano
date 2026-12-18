@@ -1,0 +1,66 @@
+---
+// One of the hero's demos: a simulation on a drawn Mac, an all-in-one
+// computer on its stand, whose screen each demo draws in its default slot.
+// `demo.js` steps the root through the demo's own phases, and the stylesheets
+// under `assets/demo/` draw each phase and the transitions between them,
+// keyed by the demo's name. The demo switch shows one demo at a time and the
+// others are hidden. With reduced motion a demo waits under its play button
+// until the visitor presses it, plays once, and waits again. The screen is a
+// picture, out of the accessibility tree; its captions, hidden from sight,
+// are the text alternative. The sound button just under the screen, at its
+// right, turns on and off the sound of every demo, which `demo-sound.js`
+// plays.
+import DemoCaptions from "./DemoCaptions.astro";
+
+interface Props {
+  /** Names the demo for `demo.js` and the stylesheets. */
+  name: string;
+  hidden: boolean;
+  playLabel: string;
+  captionsLabel: string;
+  soundLabel: string;
+  /** What happens in the demo, in order. */
+  captionLines: string[];
+}
+
+const { name, hidden, playLabel, captionsLabel, soundLabel, captionLines } =
+  Astro.props;
+---
+
+<figure class="demo" data-demo={name} data-phase="start" hidden={hidden}>
+  <div class="demo-computer">
+    <div class="demo-bezel">
+      <div class="demo-screen" aria-hidden="true">
+        <slot />
+      </div>
+      <button class="demo-play" type="button">
+        <span class="demo-play-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"></path></svg>
+        </span>
+        <span class="demo-play-label">{playLabel}</span>
+      </button>
+    </div>
+    {/* A speaker, with its waves while the sound is on, crossed out while it
+    is off. */}
+    <button
+      class="demo-sound"
+      type="button"
+      aria-pressed="false"
+      aria-label={soundLabel}
+      title={soundLabel}
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path class="demo-sound-speaker" d="M3.5 9h3.8L12 4.8v14.4L7.3 15H3.5z"
+        ></path>
+        <path
+          class="demo-sound-waves"
+          d="M15.5 8.6a4.8 4.8 0 0 1 0 6.8M18.3 5.8a8.8 8.8 0 0 1 0 12.4"></path>
+        <path class="demo-sound-cross" d="M15.6 9.4l5.2 5.2M20.8 9.4l-5.2 5.2"
+        ></path>
+      </svg>
+    </button>
+    <div class="demo-stand-neck"></div>
+    <div class="demo-stand-foot"></div>
+  </div>
+  <DemoCaptions captionLines={captionLines} captionsLabel={captionsLabel} />
+</figure>

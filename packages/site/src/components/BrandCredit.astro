@@ -1,0 +1,24 @@
+---
+// Cyrano's logo and name and, much smaller beside them, who makes Cyrano, in
+// the colour of the text around them: at the top of the home page's call to
+// action, and in the footer.
+import type Language from "../languages/Language.ts";
+import translations from "../translations.ts";
+
+interface Props {
+  language: Language;
+  /** The line's own classes, besides the ones it always has. */
+  class?: string;
+}
+
+const { language, class: lineClass } = Astro.props;
+---
+
+<p class:list={["brand-credit", lineClass]}>
+  <span class="brand-credit-logo" aria-hidden="true"></span>
+  <span>Cyrano</span>
+  <span class="brand-credit-maker">
+    {translations[language].creditCaption}
+    <a class="floor-0-logo" href="https://floor0.dev">floor 0</a>
+  </span>
+</p>

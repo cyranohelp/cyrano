@@ -1,0 +1,21 @@
+---
+// The window of the application that shows documents, open on the document
+// that would not print, its text drawn as grey lines.
+import DemoTitleBar from "../DemoTitleBar.astro";
+
+interface Props {
+  documentTitle: string;
+}
+
+/** The heading's line and the paragraphs' lines, which `error.css` sizes. */
+const TEXT_LINE_COUNT = 14;
+
+const { documentTitle } = Astro.props;
+---
+
+<div class="demo-window demo-document">
+  <DemoTitleBar title={documentTitle} />
+  <div class="demo-document-page">
+    {Array.from({ length: TEXT_LINE_COUNT }, () => <span />)}
+  </div>
+</div>

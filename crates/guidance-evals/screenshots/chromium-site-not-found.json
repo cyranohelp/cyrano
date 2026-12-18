@@ -1,0 +1,30 @@
+{
+  "platform": "linux",
+  "scale_factor": 1,
+  "targets": {
+    "back-button": {
+      "x": 9,
+      "y": 78,
+      "width": 28,
+      "height": 28
+    },
+    "reload-button": {
+      "x": 81,
+      "y": 78,
+      "width": 28,
+      "height": 28
+    },
+    "page-reload-button": {
+      "x": 1090,
+      "y": 531,
+      "width": 74,
+      "height": 31
+    },
+    "error-message": {
+      "x": 564,
+      "y": 374,
+      "width": 600,
+      "height": 106
+    }
+  }
+}

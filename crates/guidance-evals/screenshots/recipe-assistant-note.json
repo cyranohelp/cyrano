@@ -1,0 +1,30 @@
+{
+  "platform": "linux",
+  "scale_factor": 1,
+  "targets": {
+    "print-button": {
+      "x": 48,
+      "y": 298,
+      "width": 195,
+      "height": 47
+    },
+    "ingredients": {
+      "x": 48,
+      "y": 367,
+      "width": 300,
+      "height": 228
+    },
+    "download-link": {
+      "x": 64,
+      "y": 685,
+      "width": 200,
+      "height": 38
+    },
+    "chromium-menu-button": {
+      "x": 1693,
+      "y": 79,
+      "width": 24,
+      "height": 24
+    }
+  }
+}

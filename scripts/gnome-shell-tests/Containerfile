@@ -1,0 +1,41 @@
+# A headless GNOME Shell on Wayland, as Ubuntu ships it, with XWayland and a
+# native Wayland window for the tests to point at. BASE picks the release, and
+# with it GNOME's version: docker.io/library/ubuntu:26.10 for GNOME 51,
+# docker.io/library/ubuntu:26.04 for GNOME 50.
+# `scripts/gnome-shell-tests.sh` builds and runs it.
+ARG BASE
+FROM ${BASE}
+
+ENV DEBIAN_FRONTEND=noninteractive
+# gnome-shell brings Mutter, GJS and the GSettings schemas; dconf keeps the
+# settings that GNOME Shell's D-Bus interfaces change; Mesa renders in
+# software; GTK 4 through PyGObject draws the native Wayland window;
+# gnome-settings-daemon gives X11 windows GNOME's scale, as Xft.dpi. The
+# desktop app's windows load the libraries of X11 and OpenGL at run time,
+# which make-deb.sh lists, as the .deb's dependencies. PipeWire, WirePlumber
+# and the desktop portal with GNOME's backend carry the screen casts of the
+# screen capturer and of remote support sessions under Wayland, and PipeWire's
+# PulseAudio server the audio of remote support sessions, as Ubuntu's GNOME
+# session has them; the backend binds the global shortcuts through GNOME
+# Settings' provider of them, and its dialog, in gnome-control-center, which
+# comes with gnome-shell.
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        gnome-shell xwayland gnome-settings-daemon dbus dconf-gsettings-backend dconf-service \
+        libgl1-mesa-dri libegl-mesa0 \
+        libx11-6 libx11-xcb1 libxcursor1 libxi6 libxrandr2 libxkbcommon-x11-0 libgl1 \
+        pipewire pipewire-pulse wireplumber xdg-desktop-portal xdg-desktop-portal-gnome \
+        python3 python3-gi gir1.2-gtk-4.0 \
+        fonts-dejavu-core procps \
+    && rm -rf /var/lib/apt/lists/*
+
+# A stand-in for the desktop app's command, which the .desktop file that the
+# harness installs names: the desktop portal registers an application's app
+# ID only once it finds that file and its command on the PATH, and in the
+# tests the desktop app is the test process.
+RUN printf '#!/bin/sh\nexit 0\n' > /usr/bin/cyrano && chmod 755 /usr/bin/cyrano
+RUN useradd --create-home --shell /bin/bash tester
+# Ahead of bubblewrap's own, which cannot nest its sandbox in a container,
+# for the loaders of glycin, through which GNOME Shell saves its screenshots.
+COPY desktop-session.sh native-wayland-window.py bwrap /usr/local/bin/
+ENV LANG=C.UTF-8
+CMD ["/usr/local/bin/desktop-session.sh"]

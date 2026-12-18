@@ -1,0 +1,26 @@
+---
+// The helper call while it rings, as the desktop app paints it: Laura's
+// portrait with a pulsing yellow ring, "Remote support" over who is calling,
+// and what answering lets her do.
+interface Props {
+  remoteSupport: string;
+  helperCallTitle: string;
+  helperCallHint: string;
+}
+
+const { remoteSupport, helperCallTitle, helperCallHint } = Astro.props;
+---
+
+<div class="demo-face demo-face-ringing">
+  <div class="demo-ringing-row">
+    <div class="demo-ringing-portrait">
+      <span class="demo-call-ring" aria-hidden="true"></span>
+      <img class="demo-helper-portrait" src="/assets/laura.webp" alt="" />
+    </div>
+    <div class="demo-ringing-heading">
+      <p class="demo-ringing-label">{remoteSupport}</p>
+      <p class="demo-ringing-title">{helperCallTitle}</p>
+    </div>
+  </div>
+  <p class="demo-ringing-hint">{helperCallHint}</p>
+</div>

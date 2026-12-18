@@ -1,0 +1,99 @@
+---
+// The hero: the headline, what Cyrano is, the call to action and the three
+// features, beside the scene, where the parents ask their question and the
+// demo under them shows Cyrano answering it. On a narrower window the scene
+// goes under the headline. Where Cyrano cannot be installed the call to
+// action is the share button.
+import type { CollectionEntry } from "astro:content";
+import type Language from "../../languages/Language.ts";
+import HeroHeading from "./HeroHeading.astro";
+import HeroFeatures from "./HeroFeatures.astro";
+import HeroScene from "./HeroScene.astro";
+import PlatformLogos from "./PlatformLogos.astro";
+import ShareButton from "./ShareButton.astro";
+
+interface Props {
+  content: CollectionEntry<"home">["data"];
+  language: Language;
+  downloadHref: string;
+}
+
+const { content, language, downloadHref } = Astro.props;
+
+// Each run of the lead in pieces, the words with a hyphen apart, so that they
+// stay on one line: a line that breaks after the hyphen reads as two words.
+const leadRunPieces = content.lead.map((leadRun) => ({
+  highlighted: leadRun.highlighted,
+  pieces: leadRun.text.split(/(\S+-\S+)/).map((text, index) => ({
+    text,
+    hyphenated: index % 2 === 1,
+  })),
+}));
+---
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-text">
+      <div class="hero-text-column">
+        <HeroHeading headingLines={content.headingLines} />
+        <p class="hero-lead">
+          {
+            leadRunPieces.map((leadRun) => {
+              const pieces = leadRun.pieces.map((piece) =>
+                piece.hyphenated ? (
+                  <span class="hero-lead-hyphenated">{piece.text}</span>
+                ) : (
+                  piece.text
+                ),
+              );
+              return leadRun.highlighted ? <strong>{pieces}</strong> : pieces;
+            })
+          }
+        </p>
+        <div class="hero-calls-to-action">
+          <a class="button download-button" href={downloadHref}
+            ><PlatformLogos />{content.downloadCallToAction}</a
+          >
+          <ShareButton
+            label={content.shareCallToAction}
+            linkCopiedLabel={content.shareLinkCopied}
+          />
+        </div>
+        <HeroFeatures features={content.features} shortcutKey={content.shortcutKey} />
+      </div>
+    </div>
+    <HeroScene content={content} language={language} />
+  </div>
+  {/* Stacked, the scene is as wide as what the first screen leaves under the
+  text lets it be, with its switch above the fold. The heights of the text and
+  of the switch change with the language, the window's width and the fonts'
+  loading, so the hero measures them, for its stylesheet, as it first shows and
+  whenever they change. */}
+  <script is:inline>
+    (() => {
+      const hero = document.currentScript.closest(".hero");
+      const heading = hero.querySelector(".hero-heading");
+      const lead = hero.querySelector(".hero-lead");
+      const callsToAction = hero.querySelector(".hero-calls-to-action");
+      const demoSwitch = hero.querySelector(".demo-switch");
+      const measureHeights = () => {
+        // The call to action is hidden on a phone, where its bottom is 0.
+        const textHeight =
+          Math.max(
+            lead.getBoundingClientRect().bottom,
+            callsToAction.getBoundingClientRect().bottom,
+          ) - heading.getBoundingClientRect().top;
+        const demoSwitchHeight =
+          demoSwitch.offsetHeight +
+          parseFloat(getComputedStyle(demoSwitch).marginTop);
+        hero.style.setProperty("--hero-text-height", `${textHeight}px`);
+        hero.style.setProperty("--demo-switch-height", `${demoSwitchHeight}px`);
+      };
+      measureHeights();
+      const resizeObserver = new ResizeObserver(measureHeights);
+      for (const element of [heading, lead, callsToAction, demoSwitch]) {
+        resizeObserver.observe(element);
+      }
+    })();
+  </script>
+</section>

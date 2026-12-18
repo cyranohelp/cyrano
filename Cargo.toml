@@ -1,0 +1,251 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/theme",
+    "crates/ai-support-session",
+    "crates/ui",
+    "crates/entrypoint",
+    "crates/gnome-shell-testing",
+    "crates/desktop-portal",
+    "crates/screen-cast",
+    "crates/configuration",
+    "crates/settings",
+    "crates/requirement-implementations/*",
+    "crates/cloud-protocol",
+    "crates/cloud-client",
+    "crates/websocket",
+    "crates/guidance-prompt",
+    "crates/memory",
+    "crates/speech-stream",
+    "crates/transcription-stream",
+    "crates/fake-server",
+    "crates/guidance-evals",
+    "crates/transcription-evals",
+    "crates/support-protocol",
+    "crates/support-wasm",
+    "crates/relay-server",
+    "crates/lambda-relay-server",
+    "crates/relay-client",
+]
+
+[workspace.package]
+version = "0.8.0"
+edition = "2024"
+rust-version = "1.95"
+license = "AGPL-3.0-only"
+publish = false
+
+[workspace.dependencies]
+cyrano-ai-support-session = { path = "crates/ai-support-session" }
+cyrano-ui = { path = "crates/ui" }
+cyrano-gnome-shell-testing = { path = "crates/gnome-shell-testing" }
+cyrano-desktop-portal = { path = "crates/desktop-portal" }
+cyrano-screen-cast = { path = "crates/screen-cast" }
+cyrano-theme = { path = "crates/theme" }
+cyrano-configuration = { path = "crates/configuration" }
+cyrano-settings = { path = "crates/settings" }
+cyrano-scripted-guidance-model = { path = "crates/requirement-implementations/scripted-guidance-model" }
+cyrano-scripted-microphone = { path = "crates/requirement-implementations/scripted-microphone" }
+cyrano-cpal-microphone = { path = "crates/requirement-implementations/cpal-microphone" }
+cyrano-scripted-speech-recognizer = { path = "crates/requirement-implementations/scripted-speech-recognizer" }
+cyrano-scripted-speech-synthesizer = { path = "crates/requirement-implementations/scripted-speech-synthesizer" }
+cyrano-scripted-sound-effect-player = { path = "crates/requirement-implementations/scripted-sound-effect-player" }
+cyrano-cpal-sound-effect-player = { path = "crates/requirement-implementations/cpal-sound-effect-player" }
+cyrano-scripted-screen-capturer = { path = "crates/requirement-implementations/scripted-screen-capturer" }
+cyrano-xcap-screen-capturer = { path = "crates/requirement-implementations/xcap-screen-capturer" }
+cyrano-screencapturekit-screen-capturer = { path = "crates/requirement-implementations/screencapturekit-screen-capturer" }
+cyrano-screen-cast-portal-screen-capturer = { path = "crates/requirement-implementations/screen-cast-portal-screen-capturer" }
+cyrano-scripted-pointer-observer = { path = "crates/requirement-implementations/scripted-pointer-observer" }
+cyrano-coregraphics-pointer-observer = { path = "crates/requirement-implementations/coregraphics-pointer-observer" }
+cyrano-x11rb-pointer-observer = { path = "crates/requirement-implementations/x11rb-pointer-observer" }
+cyrano-scripted-key-observer = { path = "crates/requirement-implementations/scripted-key-observer" }
+cyrano-coregraphics-key-observer = { path = "crates/requirement-implementations/coregraphics-key-observer" }
+cyrano-x11rb-key-observer = { path = "crates/requirement-implementations/x11rb-key-observer" }
+cyrano-gnome-shell-pointer-observer = { path = "crates/requirement-implementations/gnome-shell-pointer-observer" }
+cyrano-scripted-clock = { path = "crates/requirement-implementations/scripted-clock" }
+cyrano-system-clock = { path = "crates/requirement-implementations/system-clock" }
+cyrano-scripted-helper-call-receiver = { path = "crates/requirement-implementations/scripted-helper-call-receiver" }
+cyrano-cloud-protocol = { path = "crates/cloud-protocol" }
+cyrano-cloud-client = { path = "crates/cloud-client" }
+cyrano-openai-guidance-model = { path = "crates/requirement-implementations/openai-guidance-model" }
+cyrano-gemini-guidance-model = { path = "crates/requirement-implementations/gemini-guidance-model" }
+cyrano-websocket = { path = "crates/websocket" }
+cyrano-guidance-prompt = { path = "crates/guidance-prompt" }
+cyrano-memory = { path = "crates/memory" }
+cyrano-speech-stream = { path = "crates/speech-stream" }
+cyrano-transcription-stream = { path = "crates/transcription-stream" }
+cyrano-openai-speech-recognizer = { path = "crates/requirement-implementations/openai-speech-recognizer" }
+cyrano-gemini-speech-recognizer = { path = "crates/requirement-implementations/gemini-speech-recognizer" }
+cyrano-gemini-speech-synthesizer = { path = "crates/requirement-implementations/gemini-speech-synthesizer" }
+cyrano-openai-speech-synthesizer = { path = "crates/requirement-implementations/openai-speech-synthesizer" }
+cyrano-support-protocol = { path = "crates/support-protocol" }
+cyrano-libwebrtc-helper-call-receiver = { path = "crates/requirement-implementations/libwebrtc-helper-call-receiver" }
+cyrano-relay-server = { path = "crates/relay-server" }
+cyrano-relay-client = { path = "crates/relay-client" }
+
+# With the clipboard, through which the settings window's text fields copy and
+# paste, and the links, through which its hyperlinks open in the browser.
+eframe = { version = "0.38", default-features = false, features = ["glow", "wgpu", "default_fonts", "clipboard", "links", "x11", "wayland"] }
+xcap = "0.10"
+cpal = "0.18"
+# The media of remote support sessions: LiveKit's bindings to Google's libwebrtc, whose
+# prebuilt static library the build downloads, unchecked, unless LK_CUSTOM_WEBRTC
+# names one: the QA, the tests and the releases link the one that
+# scripts/fetch-libwebrtc.sh verifies against its pin. An upgrade that changes
+# its tag needs a new pin: see docs/releasing.md.
+libwebrtc = "0.5"
+# Finds the system libraries that libwebrtc leaves its users to link.
+pkg-config = "0.3"
+# libwebrtc's own logging, which the example of a remote support session prints.
+log = "0.4"
+# The desktop app's log, which takes the place of the standard error.
+libc = "0.2"
+# With its default TLS: rustls with the aws-lc-rs crypto provider, the
+# workspace's one, which its agents take when given none, and the roots of
+# webpki-roots.
+ureq = { version = "3", features = ["json"] }
+sha2 = "0.11"
+getrandom = "0.4"
+# Only the aws-lc-rs crypto provider, the one of ureq's agents too: it offers
+# post-quantum hybrid key exchange, X25519MLKEM768, first, where ring has none.
+# ring still builds, but only into the build script that downloads libwebrtc.
+rustls = { version = "0.23", default-features = false, features = ["aws-lc-rs", "std", "tls12"] }
+# The roots that ureq trusts, for the desktop app's own TLS connections.
+webpki-roots = "1"
+# Without TLS of its own: the desktop app wraps the connection in rustls
+# itself, with the crypto provider and the roots of ureq's agents.
+tungstenite = { version = "0.30", default-features = false, features = ["handshake"] }
+x11rb = "0.14"
+# The keysyms of the special keys that the settings window records on X11.
+xkeysym = "0.2"
+# The session bus, to Cyrano's GNOME Shell extension, GNOME Shell and the
+# desktop portal: zbus 6, which xcap already brings on Linux, with its own
+# runtime, zruntime, and its client side. zbus 6 has no blocking API: each
+# blocking call runs its future in `zbus::block_on`, which drives the calling
+# thread's runtime meanwhile and panics inside another's future; a helper
+# thread of zruntime drives a connection while no call does. The tray icon and
+# the keychain still bring zbus 5.
+zbus = { version = "6", default-features = false, features = ["default-rt", "proxy"] }
+# The screen casts of the screen capturer under Wayland: PipeWire's client
+# library, through its bindings, which xcap already brings; and, for the
+# desktop portal's answers that the user may take minutes to give, a timer
+# and a race of futures, which zbus 5 already brings for the tray icon and
+# the keychain. Its timers fire on async-io's own thread, since
+# `zbus::block_on` drives zruntime, not async-io.
+pipewire = "0.10"
+async-io = "2"
+futures-lite = "2"
+image = { version = "0.25", default-features = false, features = ["png"] }
+# The settings window's file dialog, which picks a helper's photo:
+# GTK 3's on Linux, which XFCE has, rather than the desktop portal, which it
+# may lack.
+rfd = { version = "0.18", default-features = false, features = ["gtk3"] }
+base64 = "0.23"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# The system keychain: macOS's Keychain, and the Secret Service on Linux.
+keyring = "4.2"
+# The Secret Service's default collection, which the keychain's store on Linux
+# writes to and never creates: the version and the features that keyring's
+# store links, so that the desktop app links it once.
+secret-service = { version = "5.2", features = ["crypto-rust"] }
+# The language of a transcript, which no AI provider's live transcription gives.
+whatlang = "0.18"
+# The transcription evals' clips, which are FLAC.
+claxon = "0.4"
+# The desktop app's version, which the server compares with the oldest it serves.
+semver = "1"
+# The compatibility test of the cloud protocol with the last release: the
+# schemas of its types, and whether one accepts all that another does.
+schemars = { version = "1", features = ["uuid1"] }
+jsoncompat = "0.6"
+toml = "1"
+sys-locale = "0.3"
+tempfile = "3"
+global-hotkey = "0.11"
+keyboard-types = "0.8"
+# eframe's own, for what eframe does not expose.
+winit = { version = "0.30", default-features = false }
+# The tray icon in the macOS menu bar.
+tray-icon = { version = "0.28", default-features = false }
+# The tray icon on Linux, a StatusNotifierItem, driven directly so that it
+# sends both an icon name and a pixmap.
+ksni = { version = "0.3.9", default-features = false, features = ["async-io", "blocking"] }
+objc2 = "0.6"
+block2 = "0.6"
+objc2-app-kit = { version = "0.3", default-features = false, features = [
+    "std",
+    "NSApplication",
+    "NSColor",
+    "NSCursor",
+    "NSEvent",
+    "NSGraphics",
+    "NSGraphicsContext",
+    "NSPanel",
+    "NSResponder",
+    "NSScreen",
+    "NSTrackingArea",
+    "NSView",
+    "NSWindow",
+    "objc2-quartz-core",
+] }
+objc2-quartz-core = { version = "0.3", default-features = false, features = ["std", "CADisplayLink"] }
+dispatch2 = { version = "0.3", default-features = false, features = ["std", "objc2"] }
+egui-wgpu = { version = "0.38", default-features = false }
+pollster = "1"
+raw-window-handle = "0.6"
+wgpu = { version = "30", default-features = false, features = ["std", "metal", "wgsl"] }
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSArray", "NSEnumerator", "NSError", "NSGeometry", "NSObjCRuntime", "NSRunLoop", "NSString", "NSThread"] }
+objc2-core-foundation = { version = "0.3", default-features = false, features = ["std", "CFCGTypes", "CFString"] }
+objc2-core-graphics = { version = "0.3", default-features = false, features = ["std", "CGBitmapContext", "CGColorSpace", "CGContext", "CGDirectDisplay", "CGImage", "CGWindow"] }
+objc2-av-foundation = { version = "0.3", default-features = false, features = ["std", "block2", "AVCaptureDevice", "AVMediaFormat"] }
+objc2-screen-capture-kit = { version = "0.3", default-features = false, features = ["std", "block2", "libc", "objc2-core-foundation", "objc2-core-graphics", "SCScreenshotManager", "SCShareableContent", "SCStream"] }
+objc2-service-management = { version = "0.3", default-features = false, features = ["std", "objc2", "objc2-foundation", "SMAppService"] }
+
+# The IDs of the conversations, and of the cloud protocol's transcription
+# streams and speech streams.
+uuid = { version = "1", features = ["serde"] }
+# The async runtime of the relay server's Lambda function, and of libwebrtc's
+# bindings.
+tokio = { version = "1", features = ["macros", "rt", "sync", "time"] }
+
+# The relay server on AWS, a Lambda function behind API Gateway's WebSocket
+# API: its raw events, the Management API that sends to its connections, and
+# its state in DynamoDB. The AWS SDK's HTTP client takes rustls with
+# aws-lc-rs, like the desktop app, so that a workspace build, which unifies
+# rustls's features, has one crypto provider.
+lambda_runtime = { version = "1.5", default-features = false, features = ["tracing"] }
+aws_lambda_events = { version = "1.2", default-features = false, features = ["apigw"] }
+aws-config = { version = "1.14", default-features = false, features = ["rt-tokio", "behavior-version-latest"] }
+aws-smithy-http-client = { version = "1.6", default-features = false, features = ["rustls-aws-lc"] }
+aws-sdk-dynamodb = { version = "1.143", default-features = false, features = ["rt-tokio", "behavior-version-latest"] }
+aws-sdk-apigatewaymanagement = { version = "1.126", default-features = false, features = ["rt-tokio", "behavior-version-latest"] }
+
+# The support protocol's cryptography, RustCrypto's, dalek's and Cryspen's:
+# pure Rust, so that it also builds for WebAssembly, and with randomness only
+# from getrandom, as the protocol draws its own.
+curve25519-dalek = { version = "5.1", default-features = false, features = ["alloc", "precomputed-tables", "zeroize"] }
+hkdf = "0.13"
+chacha20poly1305 = { version = "0.11", default-features = false, features = ["alloc"] }
+# Pairing's post-quantum half, ML-KEM-768 of FIPS 203, formally verified, in
+# its portable implementation: its key generation and encapsulation take the
+# randomness that the protocol draws from getrandom.
+libcrux-ml-kem = { version = "0.0.13", default-features = false, features = ["mlkem768"] }
+# The support app's bindings of the support protocol: exactly the version of
+# wasm-bindgen-cli in mise.toml, whose output must match it.
+wasm-bindgen = "=0.2.130"
+
+# The desktop app's binary without its symbol table, which the installers
+# would otherwise carry: a fifth of each architecture's binary and an eighth of
+# the disk image, at no cost in build time. A panic's backtrace and macOS's
+# crash reports then name none of its functions, and no release keeps its
+# symbols elsewhere: a crash of a released build shows addresses only. A local
+# build keeps them with
+# `--config 'profile.release.package.cyrano.strip="debuginfo"'`, release's
+# default. Only the desktop app's: stripped, the support app's WebAssembly
+# loses the section that tells wasm-bindgen its features. No cross-crate LTO:
+# fat, with one codegen unit, takes nearly a tenth more off the disk image, but
+# adds a quarter to a clean build and over a minute to every release build of
+# the desktop app after a change; thin makes the binary larger.
+[profile.release.package.cyrano]
+strip = "symbols"

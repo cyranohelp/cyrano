@@ -1,0 +1,38 @@
+---
+// The window that opens to choose a file: six photos, the second the one of
+// the sea that Cyrano points at.
+import type { CollectionEntry } from "astro:content";
+import DemoTitleBar from "../DemoTitleBar.astro";
+
+interface Props {
+  fileChooser: CollectionEntry<"home">["data"]["guideDemo"]["fileChooser"];
+}
+
+const { fileChooser } = Astro.props;
+const photoClasses = [
+  "demo-photo-mountains",
+  "demo-photo-sea",
+  "demo-photo-cake",
+  "demo-photo-grandchildren",
+  "demo-photo-garden",
+  "demo-photo-cat",
+];
+---
+
+<div class="demo-window demo-chooser">
+  <DemoTitleBar title={fileChooser.windowTitle} />
+  <ul class="demo-files">
+    {
+      fileChooser.files.map((file, index) => (
+        <li>
+          <span class:list={["demo-photo", photoClasses[index]]} />
+          <span>{file}</span>
+        </li>
+      ))
+    }
+  </ul>
+  <div class="demo-chooser-buttons">
+    <span class="demo-button">{fileChooser.cancel}</span>
+    <span class="demo-button demo-button-primary">{fileChooser.open}</span>
+  </div>
+</div>

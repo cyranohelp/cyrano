@@ -1,0 +1,34 @@
+---
+// The man's question in a speech bubble beside him: one demo's request. While
+// its demo plays, the bubble writes the question out again as the user says
+// it, so its text is in characters, hidden from assistive technology, which
+// reads a copy of it whole. Only the chosen demo's bubble shows.
+import writtenOutCharacters from "../writtenOutCharacters.ts";
+
+interface Props {
+  /** The demo's name, as `data-demo` has it. */
+  demoName: string;
+  request: string;
+  hidden: boolean;
+}
+
+const { demoName, request, hidden } = Astro.props;
+const requestCharacters = writtenOutCharacters(request);
+---
+
+<p class="hero-bubble" data-demo={demoName} hidden={hidden}>
+  <q style={{ "--last-character-delay": requestCharacters.at(-1)?.delay }}
+    ><span class="hero-bubble-request">{request}</span><span aria-hidden="true"
+      >{
+        requestCharacters.map((requestCharacter) => (
+          <span
+            class="hero-bubble-character"
+            style={{ "--character-delay": requestCharacter.delay }}
+          >
+            {requestCharacter.character}
+          </span>
+        ))
+      }</span
+    ></q
+  >
+</p>

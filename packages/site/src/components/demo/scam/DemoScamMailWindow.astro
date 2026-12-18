@@ -1,0 +1,30 @@
+---
+// The mail program's window, drawn like the guiding demo's, open on a scam
+// email: a fine to pay at once, from an address no police would use, with a
+// red button to pay it.
+import type { CollectionEntry } from "astro:content";
+import DemoTitleBar from "../DemoTitleBar.astro";
+
+interface Props {
+  scamMail: CollectionEntry<"home">["data"]["scamDemo"]["mail"];
+}
+
+const { scamMail } = Astro.props;
+---
+
+<div class="demo-window demo-scam-mail">
+  <DemoTitleBar title={scamMail.windowTitle} />
+  <div class="demo-scam-mail-message">
+    <p class="demo-scam-mail-subject">{scamMail.subject}</p>
+    <div class="demo-scam-mail-sender">
+      <span class="demo-scam-mail-avatar">{scamMail.senderInitials}</span>
+      <div class="demo-scam-mail-sender-names">
+        <p class="demo-scam-mail-sender-name">{scamMail.senderName}</p>
+        <p class="demo-scam-mail-secondary">{scamMail.senderAddress}</p>
+      </div>
+      <p class="demo-scam-mail-secondary">{scamMail.received}</p>
+    </div>
+    {scamMail.body.map((line) => <p>{line}</p>)}
+    <span class="demo-scam-mail-pay">{scamMail.payButton}</span>
+  </div>
+</div>

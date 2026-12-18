@@ -1,0 +1,11 @@
+[package]
+name = "cyrano-scripted-screen-capturer"
+description = "Gives scripted screenshots, for tests and the demo."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+cyrano-ai-support-session.workspace = true

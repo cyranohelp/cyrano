@@ -1,0 +1,208 @@
+/*
+ * The demo's drawn Mac, in its own colours: the menu bar, the Dock, the
+ * windows' frames and buttons, and the user's pointer. The screen is 1000
+ * units wide and 625 high. `mail.css` and `chooser.css` place the windows;
+ * `phases.css` and `overlay.css` point at Attach and at the photo of the sea
+ * where those files put them, so a change to one is a change to all.
+ */
+
+.demo-menu-bar {
+  width: 100%;
+  height: calc(32 * var(--u));
+  display: flex;
+  align-items: center;
+  gap: calc(20 * var(--u));
+  padding: 0 calc(16 * var(--u));
+  background: rgba(20, 22, 26, 0.42);
+  color: #ffffff;
+  font-size: calc(13.5 * var(--u));
+  white-space: nowrap;
+}
+
+.demo-menu-bar-application {
+  font-weight: 700;
+}
+
+/* A menu bar icon is a white silhouette, as the Mac draws them. */
+.demo-menu-bar-icon {
+  width: calc(23 * var(--u));
+  height: auto;
+  margin-left: auto;
+  filter: brightness(0) invert(1);
+}
+
+.demo-dock {
+  left: 50%;
+  top: auto;
+  bottom: calc(8 * var(--u));
+  height: calc(46 * var(--u));
+  display: flex;
+  align-items: center;
+  gap: calc(7 * var(--u));
+  padding: 0 calc(7 * var(--u));
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: calc(15 * var(--u));
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateX(-50%);
+}
+
+.demo-dock-icon {
+  width: calc(33 * var(--u));
+  height: calc(33 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: calc(8.5 * var(--u));
+  color: #ffffff;
+}
+
+.demo-dock-icon:nth-child(1) {
+  background: #1e9bf0;
+}
+
+.demo-dock-icon:nth-child(2) {
+  background: #34c759;
+}
+
+.demo-dock-icon:nth-child(3) {
+  background: #0a7aff;
+}
+
+.demo-dock-icon:nth-child(4) {
+  background: #ff9f0a;
+}
+
+.demo-dock-icon:nth-child(5) {
+  background: #ff375f;
+}
+
+.demo-dock-icon:nth-child(6) {
+  background: #af52de;
+}
+
+.demo-dock-icon:nth-child(7) {
+  background: #8e8e93;
+}
+
+.demo-dock-icon svg {
+  width: 60%;
+  height: 60%;
+  stroke-width: 2.2;
+}
+
+.demo-window {
+  overflow: hidden;
+  border-radius: calc(13 * var(--u));
+  background: #ffffff;
+  box-shadow: 0 calc(18 * var(--u)) calc(50 * var(--u)) rgba(0, 0, 0, 0.45);
+}
+
+.demo-titlebar {
+  position: relative;
+  height: calc(34 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid #d4d4d4;
+  background: #ececec;
+  font-size: calc(13 * var(--u));
+  font-weight: 700;
+}
+
+.demo-window-buttons {
+  position: absolute;
+  left: calc(16 * var(--u));
+  top: 50%;
+  display: flex;
+  gap: calc(8 * var(--u));
+  transform: translateY(-50%);
+}
+
+.demo-window-buttons span {
+  width: calc(11.5 * var(--u));
+  height: calc(11.5 * var(--u));
+  border-radius: 50%;
+  background: #ff5f57;
+}
+
+.demo-window-buttons span:nth-child(2) {
+  background: #febc2e;
+}
+
+.demo-window-buttons span:nth-child(3) {
+  background: #28c840;
+}
+
+.demo-button {
+  position: absolute;
+  height: calc(32 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(6 * var(--u));
+  border: 1px solid #c7c7cc;
+  border-radius: calc(8 * var(--u));
+  background: #ffffff;
+  font-size: calc(13.5 * var(--u));
+  white-space: nowrap;
+}
+
+.demo-button svg {
+  width: calc(15 * var(--u));
+  height: calc(15 * var(--u));
+  stroke-width: 2.2;
+}
+
+.demo-button-primary {
+  border-color: #0a7aff;
+  background: #0a7aff;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* The user's pointer, which makes every click, its tip where it points,
+   and the rings of his clicks, round where they land. */
+
+.demo-screen .demo-pointer {
+  width: calc(17 * var(--u));
+  height: calc(25.5 * var(--u));
+  overflow: visible;
+  fill: #ffffff;
+  stroke: #14161a;
+  stroke-width: 1.4;
+  filter: drop-shadow(
+    0 calc(2 * var(--u)) calc(3 * var(--u)) rgba(0, 0, 0, 0.4)
+  );
+  transform: translate(var(--pointer-x), var(--pointer-y));
+  transition: transform 0.8s cubic-bezier(0.45, 0, 0.2, 1);
+}
+
+.demo-ripple {
+  width: calc(40 * var(--u));
+  height: calc(40 * var(--u));
+  border: calc(5 * var(--u)) solid #8b5cf6;
+  border-radius: 50%;
+  background: rgba(139, 92, 246, 0.3);
+  opacity: 0;
+}
+
+.demo-ripple-attach {
+  left: calc(358 * var(--u));
+  top: calc(105 * var(--u));
+}
+
+.demo-ripple-photo {
+  left: calc(500 * var(--u));
+  top: calc(180 * var(--u));
+}
+
+@keyframes demo-ripple {
+  0% {
+    transform: scale(0.3);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}

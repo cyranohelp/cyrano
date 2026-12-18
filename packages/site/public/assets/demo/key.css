@@ -1,0 +1,28 @@
+/*
+ * The key the user holds down while he speaks, in front of the screen. It
+ * scales with the desktop app's points, so that it stays readable on a phone.
+ */
+
+.demo-screen .demo-key {
+  top: auto;
+  bottom: calc(64 * var(--u));
+  left: calc(56 * var(--u));
+  width: calc(78 * var(--pt));
+  height: calc(64 * var(--pt));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: calc(12 * var(--pt));
+  background: #e9eef3;
+  box-shadow: 0 calc(7 * var(--pt)) 0 #8c949e;
+  color: #14161a;
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: calc(24 * var(--pt));
+  font-weight: 700;
+  opacity: 0;
+  transform: translateY(calc(16 * var(--pt)));
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease,
+    box-shadow 0.15s ease;
+}

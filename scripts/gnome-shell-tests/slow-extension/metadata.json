@@ -1,0 +1,6 @@
+{
+  "uuid": "slow@gnome-shell-tests.cyrano.help",
+  "name": "Slow",
+  "description": "Takes three seconds to load, as the extensions that GNOME Shell loads before Cyrano's at the login may.",
+  "session-modes": ["user", "unlock-dialog"]
+}

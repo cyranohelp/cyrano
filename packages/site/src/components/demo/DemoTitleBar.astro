@@ -1,0 +1,14 @@
+---
+// A Mac window's low title bar: the three coloured buttons at the left and
+// the title in the middle.
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<div class="demo-titlebar">
+  <span class="demo-window-buttons"><span></span><span></span><span></span></span>
+  {title}
+</div>

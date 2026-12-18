@@ -1,0 +1,18 @@
+---
+// The panel, as it really looks: at rest it sits bottom-right with Cyrano
+// perched on it, and when he points it follows him as his speech bubble. It
+// holds one face per phase, in its default slot, of which the stylesheets show
+// one at a time, and in its slot `outside` what the desktop app draws beside
+// its box.
+---
+
+<div class="demo-panel">
+  <div class="demo-panel-box">
+    <slot />
+  </div>
+  <slot name="outside" />
+  <svg class="demo-panel-tail" viewBox="0 0 40 34">
+    <polygon points="-1.87,34 14,0 43.47,34"></polygon>
+    <polyline points="1.5,30 14,1.5 38.5,30"></polyline>
+  </svg>
+</div>

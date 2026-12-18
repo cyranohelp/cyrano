@@ -1,0 +1,13 @@
+[package]
+name = "cyrano-speech-stream"
+description = "What the speech streams of every AI provider do alike: one thread per text read aloud, its stopping, the replay of the last text read whole, and the received signed 16-bit PCM decoded and played with cpal."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+cyrano-ai-support-session.workspace = true
+cpal.workspace = true
+base64.workspace = true

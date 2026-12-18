@@ -1,0 +1,193 @@
+name: _qa
+
+# The checks of a commit, on Ubuntu 24.04 or on macOS 27, the desktop app's targets.
+# push-main.yml, push-tag.yml and pull-request.yml call it for Ubuntu. Only
+# manual-macos-tests.yml, which the developer starts by hand, calls it for
+# macOS: no push, pull request or tag ever runs a check on macOS.
+#
+# - qa: `mise run qa` (scripts/qa.sh), with the tests that need a display: on
+#   Ubuntu under Xvfb, on macOS on the runner's display, whose job has the
+#   permissions to record the screen and post events; and on Ubuntu those that
+#   need GNOME Shell, in Docker containers of GNOME 51 and 50
+#   (scripts/gnome-shell-tests.sh), which add some minutes.
+# - deb-tests, on Ubuntu, and macos-app-tests, on macOS: install the desktop app's
+#   release build, the .deb (scripts/deb-tests.sh) or the app
+#   (scripts/macos-app-tests.sh), and run it through a smoke test. Their build
+#   has the feature development-server-urls, which a release never has: they
+#   upload no artifact of it, and the release's builds, in push-tag.yml,
+#   restore no Rust cache.
+# - apt-repository, on Ubuntu: tests the apt repository that releases publish,
+#   with a throwaway key and a stand-in for the desktop app's binary
+#   (packaging/linux/test-apt-repository.sh).
+on:
+  workflow_call:
+    inputs:
+      macos:
+        description: Run the checks of macOS, and none of Ubuntu's
+        type: boolean
+        default: false
+
+permissions: {}
+
+jobs:
+  qa:
+    # macOS 27 is GitHub's image named after its Xcode.
+    runs-on: ${{ inputs.macos && 'xcode-27' || 'ubuntu-24.04' }}
+    permissions:
+      contents: read
+    env:
+      # Full debug info filled the Ubuntu runner's disk. Line tables still give
+      # a failing test's backtrace its files and lines.
+      CARGO_PROFILE_DEV_DEBUG: line-tables-only
+      CARGO_PROFILE_TEST_DEBUG: line-tables-only
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The build and the infrastructure's synthesis outgrew the Ubuntu
+      # runner's free disk even with line tables only: remove its toolchains
+      # that nothing here uses.
+      - name: Free the disk of toolchains the QA does not use
+        if: runner.os == 'Linux'
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+      - name: Install the system libraries, and Xvfb for the tests that need a display
+        if: runner.os == 'Linux'
+        run: |
+          packaging/linux/install-build-dependencies.sh
+          sudo apt-get install --yes --no-install-recommends xvfb
+      - name: Install Rust
+        # At the version and with the components of rust-toolchain.toml.
+        run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          # Only main saves its cache, which every branch can read: a cache per
+          # branch would soon fill the repository's 10 GB.
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+      - name: Install the browser of the browser tests
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm --filter @cyrano/support-app exec playwright install --with-deps chromium
+      - name: QA
+        run: mise run qa
+
+  # The install test of the .deb builds the desktop app for release, some 9 minutes
+  # from a cold cache: it runs only when the desktop app, its toolchain, its
+  # packaging or its assets changed, and on every release.
+  check-for-desktop-app-changes:
+    if: ${{ !inputs.macos }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    outputs:
+      found: ${{ steps.check-for-desktop-app-changes.outputs.found }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: check-for-desktop-app-changes
+        name: Look for changes to the desktop app
+        env:
+          PULL_REQUEST_BASE: ${{ github.event.pull_request.base.sha }}
+          PULL_REQUEST_HEAD: ${{ github.event.pull_request.head.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            changed_range="$PULL_REQUEST_BASE...$PULL_REQUEST_HEAD"
+          elif [[ "$GITHUB_REF" == refs/heads/* && -n "$PUSH_BEFORE" && "$PUSH_BEFORE" != 0000000000000000000000000000000000000000* ]]; then
+            changed_range="$PUSH_BEFORE..$GITHUB_SHA"
+          else
+            # A tag, which releases the desktop app.
+            echo "found=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # The evals, the relay server, the support app's bindings, and the
+          # tests against GNOME Shell with what they share, are not the desktop
+          # app's: the smoke test runs none. The harness of those tests, in
+          # scripts/gnome-shell-tests/, is not listed either.
+          changed_paths=$(git diff --name-only "$changed_range" -- crates ':(exclude)crates/guidance-evals' \
+            ':(exclude)crates/transcription-evals' \
+            ':(exclude)crates/relay-server' ':(exclude)crates/lambda-relay-server' \
+            ':(exclude)crates/support-wasm' ':(exclude)crates/gnome-shell-testing' \
+            ':(exclude,glob)crates/**/tests/on_gnome_shell.rs' assets packaging \
+            Cargo.toml Cargo.lock rust-toolchain.toml scripts/deb-tests.sh scripts/smoke-test-ai-support-session.sh \
+            scripts/fetch-libwebrtc.sh scripts/libwebrtc-pin.sh .github/workflows/_qa.yml)
+          if [[ -n "$changed_paths" ]]; then
+            echo "$changed_paths"
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "found=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  deb-tests:
+    needs: check-for-desktop-app-changes
+    if: needs.check-for-desktop-app-changes.outputs.found == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the system libraries and the test tools
+        run: |
+          packaging/linux/install-build-dependencies.sh
+          sudo apt-get install --yes --no-install-recommends xvfb xdotool
+      - name: Install Rust
+        # At the version and with the components of rust-toolchain.toml.
+        run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          # As in the qa job: only main saves, and every branch reads it.
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - name: Install and smoke test the .deb
+        run: scripts/deb-tests.sh
+
+  macos-app-tests:
+    # Whatever changed: the developer asked for it.
+    if: inputs.macos
+    # macOS 27, on GitHub's image named after its Xcode.
+    runs-on: xcode-27
+    timeout-minutes: 30
+    # Unlike push-tag.yml, it leaves MACOSX_DEPLOYMENT_TARGET unset: with Xcode
+    # 27's linker, Rust 1.94 could not load the proc-macro crates that it built
+    # under any deployment target, and no later Rust was tried there. The app
+    # tested here then needs the runner's macOS, not 14.
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Rust
+        # At the version and with the components of rust-toolchain.toml.
+        run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          # As in the qa job: only main saves, and every branch reads it.
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - name: Install and smoke test the app
+        run: scripts/macos-app-tests.sh
+      - name: Keep the screen of a failed test
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: macos-app-tests-failure
+          path: target/macos-app-tests-failure.png
+          if-no-files-found: ignore
+          retention-days: 7
+
+  apt-repository:
+    if: ${{ !inputs.macos }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # GitHub's Ubuntu image has the tools it needs.
+      - name: Test the apt repository
+        run: packaging/linux/test-apt-repository.sh

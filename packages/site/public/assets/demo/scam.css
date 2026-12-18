@@ -1,0 +1,204 @@
+/*
+ * The scam demo: the email that demands a fine, and the caution at the Scam
+ * level as the desktop app gives it: the window ringed in red, everything else dimmed in
+ * red, Cyrano worried, and the panel in red with its label.
+ *
+ * start       the email; the demo rests here
+ * pressing    the user presses the key, and the panel opens
+ * listening   the user holds the key down and asks how to pay
+ * caution     Cyrano points at the email with his caution
+ * end         Cyrano has gone
+ */
+
+/* The mail window spans 120 to 460 across and 80 to 434 down. Placed with
+   the screen's class, so as to outweigh `stage.css`, which puts everything on
+   the screen at its corner. */
+.demo-screen .demo-scam-mail {
+  left: calc(120 * var(--u));
+  top: calc(80 * var(--u));
+  width: calc(340 * var(--u));
+  height: calc(354 * var(--u));
+}
+
+.demo-scam-mail-message {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(7 * var(--u));
+  padding: calc(14 * var(--u)) calc(16 * var(--u));
+  font-size: calc(12 * var(--u));
+  line-height: 1.35;
+}
+
+.demo-scam-mail-subject {
+  font-size: calc(15 * var(--u));
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.demo-scam-mail-sender {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--u));
+  padding-bottom: calc(8 * var(--u));
+  border-bottom: 1px solid #e5e5ea;
+}
+
+.demo-scam-mail-avatar {
+  width: calc(34 * var(--u));
+  height: calc(34 * var(--u));
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #1c4e8a;
+  color: #ffffff;
+  font-size: calc(12 * var(--u));
+  font-weight: 700;
+}
+
+.demo-scam-mail-sender-names {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.demo-scam-mail-sender-name {
+  font-weight: 700;
+}
+
+/* The sender's address gives way to the time, cut short where it does not
+   fit beside it. */
+.demo-screen .demo-scam-mail-secondary {
+  overflow: hidden;
+  color: #6a6f75;
+  font-size: calc(11 * var(--u));
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.demo-screen .demo-scam-mail-sender > .demo-scam-mail-secondary {
+  flex: none;
+}
+
+.demo-scam-mail-pay {
+  padding: calc(6 * var(--u)) calc(16 * var(--u));
+  border-radius: calc(6 * var(--u));
+  background: #c62828;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* The overlay's red ring round the window, 8 units out, with everything else
+   dimmed in red. */
+.demo-screen .demo-target-scam {
+  left: calc(112 * var(--u));
+  top: calc(72 * var(--u));
+  width: calc(356 * var(--u));
+  height: calc(370 * var(--u));
+  border-color: #f23c3c;
+  box-shadow: 0 0 0 calc(2000 * var(--u)) rgba(110, 12, 12, 0.8);
+}
+
+/* The caution's face: the label's red bar across the top of the panel's box,
+   over what to do and why, in the middle of the rest. The desktop app's panel
+   grows with its text; this one is as tall as the longest language needs,
+   German and French with three more lines than English. */
+.demo-screen {
+  --caution-height: 254;
+}
+
+:is(:lang(de), :lang(fr)) .demo-screen {
+  --caution-height: 284;
+}
+
+.demo-face-caution {
+  --face-height: var(--caution-height);
+  justify-content: flex-start;
+  padding: 0;
+}
+
+.demo-screen .demo-caution-label {
+  height: calc(51 * var(--pt));
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--pt));
+  margin: 0;
+  padding: calc(3 * var(--pt)) calc(31 * var(--pt)) 0;
+  border-radius: 0;
+  background: #f23c3c;
+  color: #14161a;
+  font-size: calc(20 * var(--pt));
+  font-weight: 700;
+}
+
+.demo-caution-label svg {
+  width: calc(24 * var(--pt));
+  height: calc(24 * var(--pt));
+  stroke-width: 2.6;
+}
+
+.demo-caution-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(8 * var(--pt));
+  padding: calc(24 * var(--pt)) calc(28 * var(--pt));
+}
+
+.demo-caution-title {
+  font-size: calc(36 * var(--pt));
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+/* Cyrano points just right of the window's top right corner, at the sender,
+   and the panel turns red. */
+.demo[data-demo="scam"][data-phase="caution"] .demo-screen {
+  --panel-height: calc(var(--caution-height) + 6);
+  --tip-x: calc(474 * var(--u));
+  --tip-y: calc(134 * var(--u));
+}
+
+.demo[data-demo="scam"][data-phase="caution"] .demo-panel-box {
+  border-color: #f23c3c;
+}
+
+.demo[data-demo="scam"][data-phase="caution"] .demo-panel-tail polygon {
+  fill: #f23c3c;
+}
+
+.demo[data-demo="scam"][data-phase="caution"] .demo-panel-tail polyline {
+  stroke: #f23c3c;
+}
+
+.demo[data-demo="scam"][data-phase="caution"]
+  :is(.demo-target-scam, .demo-face-caution) {
+  opacity: 1;
+}
+
+/* At the caution Cyrano is worried, as the desktop app draws him at the Scam
+   level: his worried body replaces his smiling one so the smiling body
+   underneath does not fill in his frown and slanted brow cutouts. */
+.demo-screen .demo-mascot-body img:not(.demo-mascot-worried) {
+  transition: opacity 0.3s ease;
+}
+
+.demo[data-demo="scam"][data-phase="caution"]
+  .demo-mascot-body
+  img:not(.demo-mascot-worried) {
+  opacity: 0;
+}
+
+.demo-screen .demo-mascot-worried {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.demo[data-demo="scam"][data-phase="caution"] .demo-mascot-worried {
+  opacity: 1;
+}

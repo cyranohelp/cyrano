@@ -1,0 +1,870 @@
+/*
+ * The home page's sections under the hero: the other features, and the
+ * beta's call to action. Beside the scene and in the square hero, `home.css`
+ * scales the rem with the window, down to 12 pixels; the sections are text to
+ * read, so their type never drops under 20 pixels, and every length in them
+ * is in em.
+ */
+
+/* Registered, so that it is a length in the section's own em wherever a
+   smaller descendant uses it. */
+@property --section-padding {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+.home-section {
+  --section-padding: 4.8em;
+  padding: var(--section-padding) 0;
+  font-size: max(1rem, 20px);
+  line-height: 1.5;
+}
+
+/* On a phone the rem is already the size to read, the sections are closer,
+   and the beta's box leaves more of the width to its text. */
+@media (width < 40rem) {
+  .home-section {
+    --section-padding: 2.2em;
+    font-size: 1rem;
+  }
+
+  .home-section .beta-box {
+    padding: 2.2em 1.2em;
+  }
+}
+
+.home-section h2 {
+  margin: 0;
+  font-size: clamp(1.6em, 3.4vw, 2.4em);
+}
+
+.home-section p {
+  margin: 0;
+  color: var(--secondary-text);
+}
+
+/* On a phone the sections' padding is all that parts them. The beta's box,
+   which has no padding over it, is as far from the last section's content as
+   a heading is from the content before it. */
+@media (width < 40rem) {
+  .home-sections-content > .home-section:last-child {
+    padding-bottom: calc(2 * var(--section-padding));
+  }
+}
+
+/* The other features: their heading, smaller than a section's, over their
+   points, one under the other, each its icon beside its title and the line
+   under it. */
+.other-features h2 {
+  margin: 0 0 1em;
+  font-size: 1.4em;
+}
+
+.icon-points {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.icon-points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85em;
+  font-size: 1.15em;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.icon-points-icon {
+  flex: none;
+  width: 2.35em;
+  height: 2.35em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.65em;
+  background: var(--surface);
+}
+
+.icon-points-icon svg {
+  width: 1.25em;
+  height: 1.25em;
+  fill: none;
+  stroke: var(--yellow);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.other-features-point {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3em;
+}
+
+.other-features-detail {
+  color: var(--secondary-text);
+  font-size: 0.8em;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+/* The link to the repository after the open source point's title: a small
+   yellow icon that says it leaves the page. */
+.other-features-repository-link {
+  display: inline-flex;
+  vertical-align: -0.1em;
+  color: var(--yellow);
+}
+
+.other-features-repository-link svg {
+  width: 0.85em;
+  height: 0.85em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* How many other languages there are, underlined with dots, and their names
+   in a tooltip above, on hover or on focus, which a tap gives on a phone. The
+   tooltip is laid out even while it does not show: it stands above the
+   line's start and is no wider than the line, so that it never widens the
+   page. */
+.other-features-detail {
+  position: relative;
+}
+
+/* The conjunction, the other languages and the sentence's end keep to one
+   line: the line breaks before the conjunction. */
+.other-languages-ending {
+  white-space: nowrap;
+}
+
+.other-languages {
+  text-decoration: underline dotted;
+  text-underline-offset: 0.2em;
+  cursor: help;
+}
+
+.other-languages-list {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  bottom: calc(100% + 0.5em);
+  width: max-content;
+  max-width: min(18em, 100%);
+  padding: 0.5em 0.8em;
+  border-radius: 10px;
+  background: var(--text);
+  color: var(--ink);
+  font-size: 0.9em;
+  line-height: 1.35;
+  white-space: normal;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+.other-languages-bracket {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.other-languages:hover .other-languages-list,
+.other-languages:focus .other-languages-list {
+  opacity: 1;
+}
+
+/* Where the browser can anchor it, the tooltip stands centred over the words
+   it names, shifted only as far as keeps it within the page's gutters. The
+   window is its containing block then, so it does not wrap to the line's
+   width. */
+@supports (anchor-name: --other-languages) {
+  .other-features-detail {
+    position: static;
+  }
+
+  .other-languages {
+    anchor-name: --other-languages;
+  }
+
+  .other-languages-list {
+    position-anchor: --other-languages;
+    position-area: top;
+    justify-self: anchor-center;
+    left: auto;
+    bottom: auto;
+    margin: 0 var(--page-padding) 0.5em;
+    max-width: min(18em, calc(100vw - 2 * var(--page-padding)));
+  }
+}
+
+/* The button after the audit point that copies a prompt for the visitor's
+   coding agent: a copy icon in the yellow, with no border, which turns into a
+   green check for a while. Its label is for assistive technology only. */
+.copy-prompt-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 0.25em;
+  padding: 0.25em;
+  border: 0;
+  border-radius: 0.4em;
+  background: transparent;
+  color: var(--yellow);
+  font: inherit;
+  vertical-align: -0.1em;
+  cursor: pointer;
+}
+
+.copy-prompt-button:hover {
+  background: var(--surface);
+}
+
+.copy-prompt-button-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.copy-prompt-button svg {
+  flex: none;
+  width: 0.9em;
+  height: 0.9em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.copy-prompt-copied-icon,
+.copy-prompt-button-copied .copy-prompt-copy-icon {
+  display: none;
+}
+
+.copy-prompt-button-copied {
+  color: var(--success);
+}
+
+.copy-prompt-button-copied .copy-prompt-copied-icon {
+  display: block;
+}
+
+/* The beta's call to action, on the yellow, with ink buttons and an ink focus
+   ring. Where Cyrano cannot be installed, the share button stands in for the
+   buttons, as in the hero. */
+
+.beta-section {
+  padding-top: 0;
+}
+
+/* The logo's line, the heading with the prices, and the downloads stand 2.4em
+   from one another. The downloads, on a line of their own under the heading,
+   stand in its middle. */
+.beta-box {
+  --focus-ring: var(--ink);
+  --focus-halo: var(--yellow);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 2.4em 2.8em;
+  padding: 3.6em clamp(1.2em, 5vw, 3.6em);
+  border-radius: 1.6em;
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.beta-text {
+  flex: 1 1 21em;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7em;
+}
+
+/* Cyrano's logo and name, with who makes Cyrano, at the top of the box, on a
+   line of their own, larger than the text. */
+.home-section .beta-brand {
+  flex: 1 1 100%;
+  color: var(--ink);
+  font-size: 1.3em;
+}
+
+.home-section .beta-text h2 {
+  font-size: clamp(1.8em, 4vw, 2.8em);
+}
+
+/* The prices after the beta, close under the heading: each price, a comma,
+   and what it buys, on one line, or the price over it where the two do not
+   fit. */
+.beta-prices {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  margin-top: 0.5em;
+}
+
+/* The small heading over the prices, and over the computers. */
+.beta-label {
+  margin: 0;
+  font-size: 0.85em;
+}
+
+/* Each plan is one run of text, its name in bold, that wraps like a
+   sentence. */
+.beta-prices ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.beta-calls-to-action {
+  flex: 1 1 18em;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7em;
+}
+
+/* The layout for Windows, with the waiting list's form for its main button,
+   and the one for the other computers, with their download, lie one over the
+   other, each laid out wherever the page shows the other, so that the box is
+   as tall on every computer. Each keeps its parts at its bottom. Where the
+   page cannot tell the computer, only the other computers' shows. */
+.beta-layouts {
+  flex: 0 0 100%;
+  min-width: 0;
+  display: grid;
+}
+
+.beta-layout {
+  grid-area: 1 / 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.7em;
+}
+
+[data-platform="windows"] .beta-layout-installable,
+:is([data-platform="macos"], [data-platform="linux"]) .beta-layout-windows {
+  visibility: hidden;
+}
+
+:root:not([data-platform]) .beta-layout-windows {
+  display: none;
+}
+
+/* Off Windows the download stands close over the row under it, which the
+   Windows waiting list's heading already parts from it. */
+.beta-layout-installable {
+  gap: 0.35em;
+}
+
+/* The download for the visitor's computer, as the page's head tells it: the
+   main button, with the computer's logo. The others stay hidden. The logo is
+   a mask, so that it takes the colour of the button's text. */
+.beta-download {
+  display: none;
+  flex-direction: column;
+}
+
+[data-platform="macos"] .beta-download[data-platform="macos"],
+[data-platform="linux"] .beta-download[data-platform="linux"] {
+  display: flex;
+}
+
+.beta-calls-to-action .button {
+  gap: 0.55em;
+  min-height: max(2.8em, 48px);
+  padding: 0.3em 1.25em;
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--on-ink);
+  font-size: 1.2em;
+}
+
+.beta-download .button::before,
+.beta-other-download::before {
+  content: "";
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
+  background: currentColor;
+  mask: var(--platform-logo) center / contain no-repeat;
+}
+
+.beta-calls-to-action a.button:hover,
+.beta-calls-to-action .share-button:hover {
+  border-color: var(--surface);
+  background: var(--surface);
+}
+
+/* The share button is as wide as the downloads under it. */
+.not-installable .beta-calls-to-action .share-button {
+  flex: 1 1 100%;
+  display: inline-flex;
+  justify-content: center;
+}
+
+/* The other computers, under the main button: smaller buttons, outlined, side
+   by side and as wide as one another, with Windows's small waiting list last.
+   Their bottoms line up, under the waiting list's heading. The visitor's own
+   computer is left out, as it has the main button; where the page cannot
+   tell it, all are there, under their heading, Windows on a row of its own. */
+.beta-platforms {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+}
+
+[data-platform] .beta-platforms .beta-label {
+  display: none;
+}
+
+.beta-other-downloads {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: 0.6em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.beta-other-downloads li {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.beta-other-downloads li[data-platform="windows"] {
+  order: 1;
+}
+
+:root:not([data-platform]) .beta-other-downloads li[data-platform="windows"] {
+  grid-column: 1 / -1;
+}
+
+/* There Windows has a row of its own, and the two downloads, whose labels can
+   wrap on a phone, are as tall as each other. */
+:root:not([data-platform]) .beta-other-downloads {
+  align-items: stretch;
+}
+
+[data-platform="macos"] .beta-platforms li[data-platform="macos"],
+[data-platform="linux"] .beta-platforms li[data-platform="linux"],
+[data-platform="windows"] .beta-platforms li[data-platform="windows"] {
+  display: none;
+}
+
+.beta-calls-to-action .beta-other-download {
+  min-height: 44px;
+  padding: 0.2em 0.6em;
+  border-color: var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.95em;
+}
+
+.beta-calls-to-action a.button.beta-other-download:hover {
+  border-color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 12%, transparent);
+}
+
+/* The Windows waiting list: an email field and its bell button, joined in one
+   outlined box. Large, as Windows's main button, under its heading, with its
+   messages under it; small, among the other computers, under a short line
+   that its messages take the place of. */
+.windows-waiting-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+  margin: 0;
+}
+
+/* The honeypot takes no room, and nobody sees it; it is not `display: none`,
+   which some bots skip. */
+.windows-waiting-list-honeypot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.home-section .windows-waiting-list-heading {
+  margin: 0;
+  color: var(--ink);
+}
+
+.windows-waiting-list-large .windows-waiting-list-heading {
+  font-size: 1.6em;
+  line-height: 1.15;
+}
+
+.windows-waiting-list-field {
+  min-width: 0;
+  display: flex;
+  align-items: stretch;
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  background: #fff6c4;
+  color: var(--ink);
+}
+
+.windows-waiting-list-large .windows-waiting-list-field {
+  min-height: max(2.8em, 48px);
+}
+
+.windows-waiting-list-small .windows-waiting-list-field {
+  min-height: 44px;
+  font-size: 0.95em;
+}
+
+.windows-waiting-list-small .windows-waiting-list-field input {
+  padding-inline: 0.6em;
+}
+
+.windows-waiting-list[data-state="invalid"] .windows-waiting-list-field {
+  border-width: 3px;
+}
+
+.windows-waiting-list-field:focus-within {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.windows-waiting-list-field input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0 0.8em;
+  border: 0;
+  border-radius: 14px 0 0 14px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+}
+
+.windows-waiting-list-large .windows-waiting-list-field input {
+  font-size: 1.1em;
+}
+
+.windows-waiting-list-field input::placeholder {
+  color: #55524a;
+  opacity: 1;
+}
+
+.windows-waiting-list-field input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+/* The bell, the waiting list's own Notify me, fills the box's end, as tall
+   as the box. */
+.windows-waiting-list-field button {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: -2px -2px -2px 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0 16px 16px 0;
+  background: var(--ink);
+  color: var(--on-ink);
+  cursor: pointer;
+}
+
+.windows-waiting-list-large .windows-waiting-list-field button {
+  width: max(2.8em, 48px);
+  font-size: 1.2em;
+}
+
+.windows-waiting-list-small .windows-waiting-list-field button {
+  width: 44px;
+}
+
+.windows-waiting-list-field button:hover {
+  background: var(--surface);
+}
+
+.windows-waiting-list-field button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.windows-waiting-list[data-state="sending"] .windows-waiting-list-field button {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.windows-waiting-list-field svg {
+  width: 1.1em;
+  height: 1.1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.windows-waiting-list-small .windows-waiting-list-field svg {
+  width: 1.4em;
+  height: 1.4em;
+}
+
+/* What went wrong, in the ink with an alert icon, as red would not read on
+   the yellow; once the address went, only assistive technology reads its
+   title here, as the box that takes the field's place shows it. */
+.windows-waiting-list-message {
+  margin: 0;
+}
+
+.windows-waiting-list-message > span {
+  display: none;
+}
+
+.home-section .windows-waiting-list-message {
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.windows-waiting-list[data-state="invalid"] .windows-waiting-list-invalid,
+.windows-waiting-list[data-state="failed"] .windows-waiting-list-failed {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+}
+
+.windows-waiting-list-message svg {
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.windows-waiting-list[data-state="joined"]
+  .windows-waiting-list-joined-announcement {
+  display: block;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.windows-waiting-list-large .windows-waiting-list-message {
+  font-size: 0.9em;
+}
+
+/* The small form: its line over the field, and its messages in the line's
+   place, so that the field never moves. */
+.windows-waiting-list-small {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.1em;
+}
+
+.home-section .windows-waiting-list-small .windows-waiting-list-heading,
+.home-section .windows-waiting-list-small .windows-waiting-list-message {
+  grid-row: 1;
+  grid-column: 1;
+  font-size: 0.75em;
+  line-height: 1.3;
+}
+
+.windows-waiting-list-small .windows-waiting-list-field,
+.windows-waiting-list-small .windows-waiting-list-joined {
+  grid-row: 2;
+  grid-column: 1;
+}
+
+.windows-waiting-list-small:is([data-state="invalid"], [data-state="failed"])
+  .windows-waiting-list-heading {
+  visibility: hidden;
+}
+
+/* Once the address went, the field gives way to a box that says so: large,
+   an ink card with the address, in the heading's place too; small, an
+   outlined box as tall as the field, under the heading. */
+.windows-waiting-list-joined {
+  display: none;
+}
+
+.windows-waiting-list[data-state="joined"] .windows-waiting-list-field,
+.windows-waiting-list-large[data-state="joined"] .windows-waiting-list-heading {
+  display: none;
+}
+
+.windows-waiting-list[data-state="joined"] .windows-waiting-list-joined {
+  display: flex;
+}
+
+.windows-waiting-list-joined:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+.windows-waiting-list-large .windows-waiting-list-joined {
+  align-items: flex-start;
+  gap: 0.8em;
+  padding: 1em 1.1em;
+  border-radius: 16px;
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.windows-waiting-list-joined-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25em;
+  line-height: 1.35;
+}
+
+.windows-waiting-list-joined-detail {
+  color: var(--secondary-text);
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+
+.windows-waiting-list-check {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.8em;
+  height: 1.8em;
+  border-radius: 50%;
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.windows-waiting-list-check svg {
+  width: 1.1em;
+  height: 1.1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.windows-waiting-list-small .windows-waiting-list-joined {
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  color: var(--ink);
+  font-size: 0.95em;
+}
+
+.windows-waiting-list-small .windows-waiting-list-check {
+  width: auto;
+  height: auto;
+  background: none;
+}
+
+.windows-waiting-list-small .windows-waiting-list-joined-detail {
+  display: none;
+}
+
+/* On a wide window the beta's call to action stands beside the other
+   features, in a column of its own, its parts one under the other, level with
+   the middle of the points. The two columns are no wider than their content,
+   the box no wider than on a window of about 1440 pixels, so that its lines
+   stay short, and they stand together in the middle of the page, within its
+   gutters, which stand for those of the sections. Where the window is
+   narrower, the gap between them closes and the other features' details
+   wrap, down to 16em, while each price keeps to one line. */
+@media (width >= 63rem) {
+  .home-sections {
+    display: grid;
+    grid-template-columns: minmax(16em, max-content) minmax(min-content, 26em);
+    justify-content: center;
+    align-items: center;
+    column-gap: clamp(3em, 8vw, 6.4em);
+    max-width: var(--content-width);
+    margin: 0 auto;
+    padding: 0 var(--page-padding);
+    font-size: max(1rem, 20px);
+  }
+
+  .home-sections .container {
+    padding: 0;
+  }
+
+  .home-sections .beta-section {
+    padding: 2em 0;
+  }
+
+  .home-sections .beta-box {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2.4em;
+    padding: 2em 1.6em;
+  }
+
+  .home-sections .beta-brand,
+  .home-sections .beta-text {
+    flex: none;
+  }
+
+  .home-sections .beta-text h2 {
+    font-size: 1.8em;
+  }
+
+  .home-sections .beta-prices li {
+    white-space: nowrap;
+  }
+
+  .home-sections .beta-calls-to-action {
+    flex: none;
+    flex-direction: column;
+  }
+
+  .home-sections .beta-layouts {
+    flex: none;
+  }
+
+  /* In the narrow column the main button's label, after its logo, stays on
+     one line in every language. */
+  .home-sections .beta-download .button {
+    padding-inline: 0.7em;
+    font-size: 1.05em;
+  }
+
+  .home-sections .beta-calls-to-action .button,
+  .home-sections .beta-calls-to-action .share-button {
+    justify-content: center;
+  }
+}

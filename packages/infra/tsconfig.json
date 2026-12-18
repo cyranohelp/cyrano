@@ -1,0 +1,9 @@
+{
+  "extends": "../../tsconfig.common.json",
+  "compilerOptions": {
+    "lib": ["ES2024"],
+    "types": ["node"],
+    // Node runs the TypeScript directly, stripping its types.
+    "erasableSyntaxOnly": true
+  }
+}

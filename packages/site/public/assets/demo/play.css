@@ -1,0 +1,91 @@
+/*
+ * The play button over the screen, which starts the demo with reduced motion:
+ * a yellow disc with the play sign and a short label under it, on a backdrop
+ * that dims the screen. It fades away while the demo plays and comes back when
+ * it ends. Without reduced motion the demo plays on its own, and the button
+ * is hidden.
+ */
+
+.demo-play {
+  position: relative;
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--screen-radius);
+  background: var(--demo-play-backdrop);
+  backdrop-filter: blur(2px);
+  color: var(--text);
+  /* Keeps the label readable over the desktop's light windows. */
+  text-shadow: 0 1px 6px var(--ink);
+  font: inherit;
+  font-size: max(0.9rem, 14px);
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s;
+}
+
+.demo[data-playing] .demo-play {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* While the demo plays, the visitor's own pointer would compete with the
+   user's, which the demo draws: it hides over the computer. */
+.demo[data-playing] .demo-computer {
+  cursor: none;
+}
+
+.demo-play-icon {
+  width: 4rem;
+  height: 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--yellow);
+  color: var(--ink);
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.demo-play:hover .demo-play-icon {
+  background: var(--yellow-hover);
+  transform: scale(1.06);
+}
+
+.demo-play-icon svg {
+  width: 1.9rem;
+  height: 1.9rem;
+  fill: currentColor;
+}
+
+@media (max-width: 40rem) {
+  .demo-play {
+    gap: 0.4rem;
+    font-size: 0.8rem;
+  }
+
+  .demo-play-icon {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .demo-play-icon svg {
+    width: 1.4rem;
+    height: 1.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .demo-play {
+    display: none;
+  }
+}

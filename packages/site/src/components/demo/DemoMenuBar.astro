@@ -1,0 +1,25 @@
+---
+// The Mac's menu bar: the name and the menus of the application in front,
+// and at the right Cyrano's icon, where the desktop app lives on a Mac, and
+// the clock.
+interface Props {
+  application: string;
+  menus: string[];
+  clock: string;
+}
+
+const { application, menus, clock } = Astro.props;
+---
+
+<div class="demo-menu-bar">
+  <span class="demo-menu-bar-application">{application}</span>
+  {menus.map((menu) => <span>{menu}</span>)}
+  <img
+    class="demo-menu-bar-icon"
+    src="/assets/cyrano-logo.svg"
+    alt=""
+    width="516"
+    height="373"
+  />
+  <span>{clock}</span>
+</div>

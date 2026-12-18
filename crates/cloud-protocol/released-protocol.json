@@ -1,0 +1,573 @@
+{
+  "version": "0.8.0",
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/v1/account",
+      "request": null,
+      "answer": {
+        "$defs": {
+          "Plan": {
+            "oneOf": [
+              {
+                "const": "none",
+                "type": "string"
+              },
+              {
+                "const": "beta",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "allowance_micro_usd": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "email": {
+            "type": "string"
+          },
+          "period": {
+            "type": "string"
+          },
+          "plan": {
+            "$ref": "#/$defs/Plan"
+          },
+          "usage_micro_usd": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "email",
+          "plan",
+          "period",
+          "allowance_micro_usd",
+          "usage_micro_usd"
+        ],
+        "title": "Account",
+        "type": "object"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/invitations/redeem",
+      "request": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "code": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "title": "RedeemInvitationRequest",
+        "type": "object"
+      },
+      "answer": {
+        "$defs": {
+          "Plan": {
+            "oneOf": [
+              {
+                "const": "none",
+                "type": "string"
+              },
+              {
+                "const": "beta",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "allowance_micro_usd": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "email": {
+            "type": "string"
+          },
+          "period": {
+            "type": "string"
+          },
+          "plan": {
+            "$ref": "#/$defs/Plan"
+          },
+          "usage_micro_usd": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "email",
+          "plan",
+          "period",
+          "allowance_micro_usd",
+          "usage_micro_usd"
+        ],
+        "title": "Account",
+        "type": "object"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/guidance",
+      "request": {
+        "$defs": {
+          "Language": {
+            "oneOf": [
+              {
+                "const": "it",
+                "type": "string"
+              },
+              {
+                "const": "en",
+                "type": "string"
+              },
+              {
+                "const": "lt",
+                "type": "string"
+              },
+              {
+                "const": "es",
+                "type": "string"
+              },
+              {
+                "const": "fr",
+                "type": "string"
+              },
+              {
+                "const": "de",
+                "type": "string"
+              },
+              {
+                "const": "pt",
+                "type": "string"
+              },
+              {
+                "const": "pl",
+                "type": "string"
+              }
+            ]
+          },
+          "QueryReason": {
+            "oneOf": [
+              {
+                "properties": {
+                  "kind": {
+                    "const": "request",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "kind": {
+                    "const": "step_outcome",
+                    "type": "string"
+                  },
+                  "outcome": {
+                    "$ref": "#/$defs/StepOutcome"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "outcome"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "kind": {
+                    "const": "wait_over",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "kind": {
+                    "const": "follow_up",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "kind": {
+                    "const": "suggested_action_accepted",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "kind": {
+                    "const": "answer_outdated",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "StepOutcome": {
+            "oneOf": [
+              {
+                "enum": [
+                  "clicked_inside_target"
+                ],
+                "type": "string"
+              },
+              {
+                "const": "clicked_outside_target",
+                "type": "string"
+              },
+              {
+                "const": "pressed_next",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "answer_schema": {},
+          "instructions": {
+            "type": "string"
+          },
+          "language": {
+            "$ref": "#/$defs/Language"
+          },
+          "previous_response_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "query_text": {
+            "type": "string"
+          },
+          "reason": {
+            "$ref": "#/$defs/QueryReason"
+          },
+          "screenshot_jpeg_base64": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "language",
+          "reason",
+          "instructions",
+          "answer_schema",
+          "screenshot_jpeg_base64",
+          "query_text"
+        ],
+        "title": "GuidanceRequest",
+        "type": "object"
+      },
+      "answer": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "oneOf": [
+          {
+            "properties": {
+              "answer_text": {
+                "type": "string"
+              },
+              "kind": {
+                "const": "answered",
+                "type": "string"
+              },
+              "response_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "response_id",
+              "answer_text"
+            ],
+            "type": "object"
+          },
+          {
+            "properties": {
+              "kind": {
+                "const": "refused",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "type": "object"
+          }
+        ],
+        "title": "GuidanceAnswer"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/conversations/end",
+      "request": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "response_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "response_ids"
+        ],
+        "title": "EndConversationRequest",
+        "type": "object"
+      },
+      "answer": null
+    },
+    {
+      "method": "POST",
+      "path": "/v1/transcription-streams",
+      "request": {
+        "$defs": {
+          "Language": {
+            "oneOf": [
+              {
+                "const": "it",
+                "type": "string"
+              },
+              {
+                "const": "en",
+                "type": "string"
+              },
+              {
+                "const": "lt",
+                "type": "string"
+              },
+              {
+                "const": "es",
+                "type": "string"
+              },
+              {
+                "const": "fr",
+                "type": "string"
+              },
+              {
+                "const": "de",
+                "type": "string"
+              },
+              {
+                "const": "pt",
+                "type": "string"
+              },
+              {
+                "const": "pl",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "language": {
+            "$ref": "#/$defs/Language"
+          }
+        },
+        "required": [
+          "language"
+        ],
+        "title": "TranscriptionStreamRequest",
+        "type": "object"
+      },
+      "answer": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "client_secret": {
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "url",
+          "client_secret",
+          "id"
+        ],
+        "title": "TranscriptionStream",
+        "type": "object"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/transcription-streams/usage",
+      "request": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "seconds": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "stream_id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "stream_id",
+          "seconds"
+        ],
+        "title": "TranscriptionStreamUsage",
+        "type": "object"
+      },
+      "answer": null
+    },
+    {
+      "method": "POST",
+      "path": "/v1/speech-streams",
+      "request": {
+        "$defs": {
+          "Language": {
+            "oneOf": [
+              {
+                "const": "it",
+                "type": "string"
+              },
+              {
+                "const": "en",
+                "type": "string"
+              },
+              {
+                "const": "lt",
+                "type": "string"
+              },
+              {
+                "const": "es",
+                "type": "string"
+              },
+              {
+                "const": "fr",
+                "type": "string"
+              },
+              {
+                "const": "de",
+                "type": "string"
+              },
+              {
+                "const": "pt",
+                "type": "string"
+              },
+              {
+                "const": "pl",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "language": {
+            "$ref": "#/$defs/Language"
+          }
+        },
+        "required": [
+          "language"
+        ],
+        "title": "SpeechStreamRequest",
+        "type": "object"
+      },
+      "answer": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "client_secret": {
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "url",
+          "client_secret",
+          "id"
+        ],
+        "title": "SpeechStream",
+        "type": "object"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/speech-streams/usage",
+      "request": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "input_tokens": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "output_audio_tokens": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "output_text_tokens": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "stream_id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "stream_id",
+          "input_tokens",
+          "output_text_tokens",
+          "output_audio_tokens"
+        ],
+        "title": "SpeechStreamUsage",
+        "type": "object"
+      },
+      "answer": null
+    }
+  ]
+}

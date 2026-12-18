@@ -1,0 +1,12 @@
+{
+  "platform": "linux",
+  "scale_factor": 1,
+  "targets": {
+    "download-button": {
+      "x": 48,
+      "y": 500,
+      "width": 364,
+      "height": 58
+    }
+  }
+}

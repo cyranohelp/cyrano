@@ -1,0 +1,7 @@
+{
+  "uuid": "cyrano@cyrano.help",
+  "name": "Cyrano",
+  "description": "Shows the Cyrano desktop app where the pointer is and which of its buttons are down, so that Cyrano sees your clicks.",
+  "url": "https://cyrano.help",
+  "shell-version": ["50", "51"]
+}

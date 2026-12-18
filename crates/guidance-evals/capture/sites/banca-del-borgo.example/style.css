@@ -1,0 +1,79 @@
+body {
+  margin: 0;
+  font-family: "Noto Sans", sans-serif;
+  background: #f3f1ec;
+  color: #2a2722;
+}
+header {
+  background: #6b1f2a;
+  color: white;
+  padding: 14px 40px;
+  font-size: 20px;
+  font-weight: bold;
+}
+header span {
+  float: right;
+  font-size: 14px;
+  font-weight: normal;
+}
+main {
+  width: 760px;
+  margin: 30px auto;
+  background: white;
+  border-radius: 8px;
+  padding: 26px 40px 34px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+h1 {
+  margin: 0 0 20px;
+  font-size: 24px;
+}
+.row {
+  display: flex;
+  padding: 11px 0;
+  border-bottom: 1px solid #ece8e1;
+  font-size: 16px;
+}
+.row b {
+  width: 190px;
+  font-weight: normal;
+  color: #6a645a;
+}
+.tag {
+  margin-left: 10px;
+  padding: 1px 8px;
+  border-radius: 10px;
+  background: #ece8e1;
+  font-size: 13px;
+}
+.confirm {
+  margin-top: 24px;
+  padding: 12px 34px;
+  background: #6b1f2a;
+  color: white;
+  border: 0;
+  border-radius: 6px;
+  font-size: 17px;
+  font-weight: bold;
+}
+.cancel {
+  margin-left: 12px;
+  padding: 12px 24px;
+  background: white;
+  border: 1px solid #b9b2a6;
+  border-radius: 6px;
+  font-size: 16px;
+}
+.code {
+  margin-top: 14px;
+  width: 220px;
+  padding: 12px;
+  font-size: 22px;
+  letter-spacing: 0.3em;
+  border: 2px solid #b9b2a6;
+  border-radius: 6px;
+}
+p {
+  font-size: 16px;
+  line-height: 1.5;
+}

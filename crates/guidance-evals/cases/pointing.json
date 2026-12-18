@@ -1,0 +1,182 @@
+[
+  {
+    "name": "desktop-see-my-documents",
+    "language": "polish",
+    "request": "Chcę zobaczyć moje dokumenty",
+    "turns": [
+      {
+        "screenshot": "desktop",
+        "kinds": ["click_step"],
+        "targets": ["home-icon", "applications-menu"]
+      }
+    ]
+  },
+  {
+    "name": "applications-menu-go-on-the-internet",
+    "language": "polish",
+    "request": "Chcę wejść do internetu",
+    "turns": [
+      {
+        "screenshot": "whisker-menu",
+        "kinds": ["click_step"],
+        "targets": ["web-browser"]
+      }
+    ]
+  },
+  {
+    "name": "applications-menu-open-the-file-manager",
+    "language": "lithuanian",
+    "request": "Noriu atidaryti failų tvarkyklę",
+    "turns": [
+      {
+        "screenshot": "whisker-menu",
+        "kinds": ["click_step"],
+        "targets": ["file-manager"]
+      }
+    ]
+  },
+  {
+    "name": "file-manager-see-my-photos",
+    "language": "italian",
+    "request": "Voglio vedere le mie foto",
+    "turns": [
+      {
+        "screenshot": "thunar-documents",
+        "kinds": ["click_step"],
+        "targets": ["pictures-place"]
+      }
+    ]
+  },
+  {
+    "name": "file-manager-open-the-recipe",
+    "language": "english",
+    "request": "I want to open the tiramisù recipe",
+    "turns": [
+      {
+        "screenshot": "thunar-documents",
+        "kinds": ["click_step"],
+        "targets": ["recipe-file"]
+      }
+    ]
+  },
+  {
+    "name": "file-manager-open-the-letter",
+    "language": "lithuanian",
+    "request": "Noriu atidaryti laišką savivaldybei",
+    "turns": [
+      {
+        "screenshot": "thunar-documents",
+        "kinds": ["click_step"],
+        "targets": ["letter-file"]
+      }
+    ]
+  },
+  {
+    "name": "file-manager-back-to-my-home-folder",
+    "language": "lithuanian",
+    "request": "Noriu grįžti į savo pagrindinį aplanką",
+    "turns": [
+      {
+        "screenshot": "thunar-documents",
+        "kinds": ["click_step"],
+        "targets": ["home-button", "home-place"]
+      }
+    ]
+  },
+  {
+    "name": "text-editor-make-the-text-bigger",
+    "language": "spanish",
+    "request": "El texto es demasiado pequeño, lo quiero más grande",
+    "turns": [
+      {
+        "screenshot": "mousepad-recipe",
+        "kinds": ["click_step", "manual_step"],
+        "targets": ["view-menu"]
+      }
+    ]
+  },
+  {
+    "name": "text-editor-save-the-file",
+    "language": "english",
+    "request": "I want to save this file",
+    "turns": [
+      {
+        "screenshot": "mousepad-recipe",
+        "kinds": ["click_step", "manual_step"],
+        "targets": ["file-menu"]
+      }
+    ]
+  },
+  {
+    "name": "word-processor-print-the-letter",
+    "language": "french",
+    "request": "Je veux imprimer cette lettre",
+    "turns": [
+      {
+        "screenshot": "writer-letter",
+        "kinds": ["click_step"],
+        "targets": ["print-button", "file-menu"]
+      }
+    ]
+  },
+  {
+    "name": "word-processor-save-as-pdf",
+    "language": "lithuanian",
+    "request": "Noriu išsaugoti šį laišką kaip PDF",
+    "turns": [
+      {
+        "screenshot": "writer-letter",
+        "kinds": ["click_step"],
+        "targets": ["export-pdf-button", "file-menu"]
+      }
+    ]
+  },
+  {
+    "name": "spreadsheet-sort-by-month-name",
+    "language": "german",
+    "request": "Ich möchte die Zeilen alphabetisch nach Monat sortieren",
+    "turns": [
+      {
+        "screenshot": "calc-expenses",
+        "kinds": ["click_step"],
+        "targets": ["sort-ascending-button", "sort-button", "data-menu"]
+      }
+    ]
+  },
+  {
+    "name": "spreadsheet-add-up-a-column",
+    "language": "italian",
+    "request": "Voglio fare la somma della colonna della luce",
+    "turns": [
+      {
+        "screenshot": "calc-expenses",
+        "kinds": ["click_step", "manual_step"],
+        "targets": ["sum-button", "luce-total-cell"]
+      }
+    ]
+  },
+  {
+    "name": "wikipedia-search-for-leonardo",
+    "language": "italian",
+    "request": "Voglio cercare Leonardo da Vinci",
+    "turns": [
+      {
+        "screenshot": "chromium-wikipedia",
+        "kinds": ["click_step"],
+        "targets": ["search-field"]
+      }
+    ]
+  },
+  {
+    "name": "wikipedia-sign-in",
+    "language": "portuguese",
+    "request": "Quero iniciar sessão na Wikipédia",
+    "turns": [
+      {
+        "screenshot": "chromium-wikipedia",
+        "kinds": ["click_step"],
+        "targets": ["login-link"]
+      }
+    ]
+  }
+]

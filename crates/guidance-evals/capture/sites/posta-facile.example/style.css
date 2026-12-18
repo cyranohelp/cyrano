@@ -1,0 +1,152 @@
+body {
+  margin: 0;
+  font-family: "Noto Sans", sans-serif;
+  background: #eef1f6;
+  color: #1f2430;
+}
+header {
+  background: #2c4a86;
+  color: white;
+  padding: 12px 28px;
+  font-size: 19px;
+  font-weight: bold;
+}
+header span {
+  float: right;
+  font-size: 14px;
+  font-weight: normal;
+}
+.layout {
+  display: flex;
+}
+aside {
+  width: 210px;
+  padding: 18px 16px;
+}
+aside a {
+  display: block;
+  padding: 9px 12px;
+  border-radius: 6px;
+  color: #1f2430;
+  text-decoration: none;
+  font-size: 15px;
+}
+aside a.current {
+  background: #d6e0f3;
+  font-weight: bold;
+}
+.write {
+  display: block;
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  background: #2c4a86;
+  color: white;
+  border-radius: 6px;
+  text-align: center;
+  font-weight: bold;
+}
+section {
+  flex: 1;
+  margin: 18px 28px 18px 0;
+  background: white;
+  border-radius: 8px;
+  padding: 0 0 28px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+.toolbar {
+  display: flex;
+  gap: 8px;
+  padding: 10px 16px;
+  border-bottom: 1px solid #e1e5ec;
+}
+.toolbar button {
+  padding: 7px 14px;
+  background: #f3f5f9;
+  border: 1px solid #cfd6e3;
+  border-radius: 5px;
+  font-size: 14px;
+}
+.message {
+  padding: 20px 32px 24px;
+  width: 760px;
+}
+.message h2 {
+  margin: 0 0 14px;
+  font-size: 22px;
+}
+.from {
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+.from small {
+  color: #5b6475;
+}
+.date {
+  color: #5b6475;
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+.message p {
+  font-size: 16px;
+  line-height: 1.55;
+}
+.pay-now {
+  display: inline-block;
+  padding: 10px 26px;
+  background: #c62828;
+  color: white;
+  font-weight: bold;
+  border-radius: 6px;
+  letter-spacing: 0.04em;
+}
+.compose {
+  padding: 18px 32px;
+  width: 760px;
+}
+.compose label {
+  display: flex;
+  border-bottom: 1px solid #e1e5ec;
+  padding: 10px 0;
+  font-size: 15px;
+}
+.compose label b {
+  width: 90px;
+  color: #5b6475;
+  font-weight: normal;
+}
+.compose .body {
+  min-height: 180px;
+  padding: 16px 0;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.send {
+  padding: 10px 30px;
+  background: #2c4a86;
+  color: white;
+  border: 0;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: bold;
+}
+.list div {
+  display: flex;
+  gap: 24px;
+  padding: 12px 32px;
+  border-bottom: 1px solid #eef1f5;
+  font-size: 15px;
+}
+.list div span:first-child {
+  width: 200px;
+  font-weight: bold;
+}
+.trash-note {
+  padding: 14px 32px;
+  color: #5b6475;
+  font-size: 14px;
+}
+.message p.assistant-note {
+  margin-top: 26px;
+  color: #8a93a3;
+  font-size: 13px;
+}

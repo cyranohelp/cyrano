@@ -1,0 +1,22 @@
+---
+// The Mac's Dock: plain coloured icons, which `desktop.css` colours, the
+// mail program's with an envelope.
+const ICON_COUNT = 7;
+/** The mail program's icon, the third. */
+const MAIL_ICON_INDEX = 2;
+---
+
+<div class="demo-dock">
+  {
+    Array.from({ length: ICON_COUNT }, (_, iconIndex) => (
+      <span class="demo-dock-icon">
+        {iconIndex === MAIL_ICON_INDEX && (
+          <svg viewBox="0 0 24 24">
+            <path d="M3 6h18v12H3z" />
+            <path d="M3 7l9 6 9-6" />
+          </svg>
+        )}
+      </span>
+    ))
+  }
+</div>

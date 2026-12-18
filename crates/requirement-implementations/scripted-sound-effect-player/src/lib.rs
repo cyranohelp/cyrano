@@ -1,0 +1,3 @@
+mod scripted_sound_effect_player;
+
+pub use scripted_sound_effect_player::ScriptedSoundEffectPlayer;

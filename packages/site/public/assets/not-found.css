@@ -1,0 +1,29 @@
+/* The page for a missing address, in every language one under the other. */
+
+.not-found {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  padding: 3rem 0;
+}
+
+.not-found h1,
+.not-found h2 {
+  font-size: clamp(1.7rem, 3.6vw, 2.3rem);
+}
+
+.not-found img {
+  width: 8rem;
+  height: auto;
+  margin-bottom: 1.5rem;
+}
+
+.not-found section + section {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.not-found p {
+  color: var(--secondary-text);
+}

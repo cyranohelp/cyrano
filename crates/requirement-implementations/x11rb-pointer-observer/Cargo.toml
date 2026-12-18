@@ -1,0 +1,17 @@
+[package]
+name = "cyrano-x11rb-pointer-observer"
+description = "Reads the X11 pointer with x11rb."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+cyrano-ai-support-session.workspace = true
+# RandR says where the primary display is in the root window.
+x11rb = { workspace = true, features = ["randr"] }
+
+[dev-dependencies]
+# XTest presses the pointer's button, as the user would.
+x11rb = { workspace = true, features = ["xtest"] }

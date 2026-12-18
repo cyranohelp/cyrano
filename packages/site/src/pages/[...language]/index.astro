@@ -1,0 +1,130 @@
+---
+// The home page, for the relative who sets Cyrano up for a parent: the header,
+// the hero, and under it the other features beside the beta's call to
+// action.
+import { getEntry } from "astro:content";
+import BetaSection from "../../components/home/BetaSection.astro";
+import Hero from "../../components/home/Hero.astro";
+import OtherFeaturesSection from "../../components/home/OtherFeaturesSection.astro";
+import PlatformLogos from "../../components/home/PlatformLogos.astro";
+import ShareButton from "../../components/home/ShareButton.astro";
+import LanguageSuggestions from "../../components/home/LanguageSuggestions.astro";
+import Layout from "../../layouts/Layout.astro";
+import type Language from "../../languages/Language.ts";
+import languageStaticPaths from "../../languages/languageStaticPaths.ts";
+
+export const getStaticPaths = languageStaticPaths;
+
+const { language } = Astro.props as { language: Language };
+const home = await getEntry("home", language);
+if (!home) {
+  throw new Error(`No home page in src/content/home/${language}.toml.`);
+}
+const content = home.data;
+// The title and the description that browsers and link previews show say what
+// the hero says: its headline and its lead.
+const title = `Cyrano · ${content.headingLines.map((headingLine) => headingLine.text).join(" ")}`;
+const description = content.lead.map((leadRun) => leadRun.text).join("");
+// The header's and the hero's buttons lead to the downloads, in the beta's
+// call to action.
+const downloadHref = "#download";
+/** Cyrano's repository, which is public, for anyone to read and audit. */
+const repositoryUrl = "https://github.com/cyranohelp/cyrano";
+---
+
+<Layout
+  language={language}
+  page=""
+  title={title}
+  description={description}
+>
+  <Fragment slot="head">
+    {/* Cyrano is for a Mac, a Windows PC or a Linux computer. The page tells
+    which the visitor is on, so that the beta's call to action offers its
+    download; anywhere else, the calls to action give way to the share button,
+    which sends the page to a computer. It runs before the page shows, so that
+    the buttons do not change under the visitor. An iPad's Safari says it is a
+    Mac, but a Mac has no touch points; Android says it is Linux, and adds
+    Android. */}
+    <script is:inline>
+      (() => {
+        const userAgent = navigator.userAgent;
+        const platform =
+          userAgent.includes("Macintosh") && navigator.maxTouchPoints === 0
+            ? "macos"
+            : userAgent.includes("Windows")
+              ? "windows"
+              : userAgent.includes("Linux") && !userAgent.includes("Android")
+                ? "linux"
+                : undefined;
+        if (platform) {
+          document.documentElement.dataset.platform = platform;
+        } else {
+          document.documentElement.classList.add("not-installable");
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="/assets/home.css" />
+    <link rel="stylesheet" href="/assets/home-sections.css" />
+    <link rel="stylesheet" href="/assets/demo/stage.css" />
+    <link rel="stylesheet" href="/assets/demo/desktop.css" />
+    <link rel="stylesheet" href="/assets/demo/mail.css" />
+    <link rel="stylesheet" href="/assets/demo/chooser.css" />
+    <link rel="stylesheet" href="/assets/demo/key.css" />
+    <link rel="stylesheet" href="/assets/demo/overlay.css" />
+    <link rel="stylesheet" href="/assets/demo/mascot.css" />
+    <link rel="stylesheet" href="/assets/demo/desktop-app.css" />
+    <link rel="stylesheet" href="/assets/demo/phases.css" />
+    <link rel="stylesheet" href="/assets/demo/scam.css" />
+    <link rel="stylesheet" href="/assets/demo/error.css" />
+    <link rel="stylesheet" href="/assets/demo/remote-support.css" />
+    <link rel="stylesheet" href="/assets/demo/play.css" />
+    <link rel="stylesheet" href="/assets/demo/switch.css" />
+    <link rel="stylesheet" href="/assets/demo/sound.css" />
+    <script is:inline type="module" src="/assets/demo/demo.js"></script>
+    <script is:inline src="/assets/share.js" defer></script>
+    <script is:inline src="/assets/copy-prompt.js" defer></script>
+    <script is:inline src="/assets/windows-waiting-list.js" defer></script>
+  </Fragment>
+  <LanguageSuggestions slot="before-skip-link" language={language} />
+  <div slot="header-end" class="header-actions">
+    {/* The link to the repository, with the GitHub logo, from Simple Icons. */}
+    <a
+      class="button button-small button-secondary header-repository-link"
+      href={repositoryUrl}
+      target="_blank"
+      rel="noopener"
+      ><svg viewBox="0 0 24 24" aria-hidden="true"
+        ><path
+          d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+        ></path></svg
+      ><span class="header-repository-label">{content.repositoryCallToAction}</span></a
+    >
+    <a
+      class="button button-small download-button header-call-to-action"
+      href={downloadHref}><PlatformLogos />{content.downloadCallToAction}</a
+    >
+    <ShareButton
+      class="button-small"
+      label={content.shareCallToAction}
+      linkCopiedLabel={content.shareLinkCopied}
+    />
+  </div>
+  <main id="main">
+    <Hero
+      content={content}
+      language={language}
+      downloadHref={downloadHref}
+    />
+    <div class="home-sections">
+      <div class="home-sections-content">
+        <OtherFeaturesSection
+          otherFeatures={content.otherFeatures}
+          language={language}
+          repositoryUrl={repositoryUrl}
+        />
+      </div>
+      <BetaSection content={content} language={language} />
+    </div>
+  </main>
+</Layout>

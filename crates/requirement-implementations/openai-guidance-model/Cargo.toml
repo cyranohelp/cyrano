@@ -1,0 +1,21 @@
+[package]
+name = "cyrano-openai-guidance-model"
+description = "The guidance model of OpenAI's Responses API, reached with the user's provider key or through Cyrano's server."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+cyrano-ai-support-session.workspace = true
+cyrano-cloud-client.workspace = true
+cyrano-guidance-prompt.workspace = true
+cyrano-memory.workspace = true
+base64.workspace = true
+serde_json.workspace = true
+ureq.workspace = true
+
+
+[dev-dependencies]
+tempfile.workspace = true

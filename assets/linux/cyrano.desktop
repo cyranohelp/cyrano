@@ -1,0 +1,29 @@
+[Desktop Entry]
+Type=Application
+Name=Cyrano
+Comment=Shows you where to click, one step at a time
+Comment[de]=Zeigt Ihnen Schritt für Schritt, wo Sie klicken
+Comment[es]=Te muestra dónde hacer clic, paso a paso
+Comment[fr]=Vous montre où cliquer, une étape à la fois
+Comment[it]=Ti mostra dove fare clic, un passo alla volta
+Comment[lt]=Parodo, kur spustelėti, po vieną žingsnį
+Comment[pl]=Pokazuje, gdzie kliknąć, krok po kroku
+Comment[pt]=Mostra-lhe onde clicar, um passo de cada vez
+Exec=cyrano
+Icon=cyrano
+Terminal=false
+Categories=Utility;Accessibility;
+# The settings, which menus offer on Cyrano's own entry: the entry of the
+# settings window is hidden from them.
+Actions=settings;
+
+[Desktop Action settings]
+Name=Settings
+Name[de]=Einstellungen
+Name[es]=Ajustes
+Name[fr]=Réglages
+Name[it]=Impostazioni
+Name[lt]=Nustatymai
+Name[pl]=Ustawienia
+Name[pt]=Definições
+Exec=cyrano --settings

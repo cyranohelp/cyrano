@@ -1,0 +1,18 @@
+[package]
+name = "cyrano-relay-client"
+description = "The desktop app's client of a relay server: a blocking WebSocket, which cyrano-websocket opens, that joins a room, sends requests and awaits their answers, and receives the messages that the server passes."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+cyrano-support-protocol.workspace = true
+cyrano-websocket.workspace = true
+serde_json.workspace = true
+tungstenite.workspace = true
+
+[dev-dependencies]
+# The tests reach a local relay server, started in their process.
+cyrano-relay-server.workspace = true

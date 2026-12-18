@@ -1,0 +1,45 @@
+/* The banner that suggests another language, on the English home page
+   only. */
+
+.language-suggestion {
+  font-size: max(0.8rem, 14px);
+  background: var(--yellow);
+  color: var(--ink);
+  --focus-ring: var(--ink);
+  --focus-halo: var(--on-ink);
+}
+
+.language-suggestion[hidden] {
+  display: none;
+}
+
+.language-suggestion .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding-top: 0.3rem;
+  padding-bottom: 0.3rem;
+}
+
+.language-suggestion a {
+  font-weight: 700;
+}
+
+/* The button that dismisses the banner, at its end: outlined in the ink. */
+.language-suggestion button {
+  min-height: 28px;
+  margin-left: auto;
+  padding: 0 0.8rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.language-suggestion button:hover {
+  background: color-mix(in srgb, var(--ink) 12%, transparent);
+}

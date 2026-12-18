@@ -1,0 +1,17 @@
+[package]
+name = "cyrano-x11rb-key-observer"
+description = "Sees the user's key presses on X11 with x11rb."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+cyrano-ai-support-session.workspace = true
+# XInput 2's raw events, which every client may read, whatever grabs them.
+x11rb = { workspace = true, features = ["xinput"] }
+
+[dev-dependencies]
+# XTest presses keys, as the user would.
+x11rb = { workspace = true, features = ["xinput", "xtest"] }

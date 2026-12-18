@@ -1,0 +1,15 @@
+Package: cyrano
+Version: @VERSION@
+Architecture: @ARCHITECTURE@
+Maintainer: Cyrano <support@cyrano.help>
+Installed-Size: @INSTALLED_SIZE@
+Depends: @DEPENDS@
+Recommends: libvulkan1
+Section: utils
+Priority: optional
+Homepage: https://cyrano.help
+Description: Shows you where to click, one step at a time
+ Cyrano helps people who are not at ease with the computer. Hold down a key
+ and say what you want to do: Cyrano looks at the screen, flies to what you
+ should click and points at it with his nose, and reads each step aloud, one
+ step at a time.

@@ -1,0 +1,2 @@
+"NSMicrophoneUsageDescription" = "Cyrano verwendet das Mikrofon, um zu hören, was Sie tun möchten, und damit Ihr Helfer Sie bei der Fernhilfe hören kann. Cyrano hört nur zu, während Sie um Hilfe bitten oder die Fernhilfe läuft.";
+"NSLocalNetworkUsageDescription" = "Bei der Fernhilfe verbindet sich Cyrano direkt mit dem Gerät Ihres Helfers, wenn es sich im selben Netzwerk befindet wie Ihres.";

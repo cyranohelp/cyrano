@@ -1,0 +1,27 @@
+---
+// The button that shares the home page wherever Cyrano cannot be installed,
+// anywhere but a Mac, a Windows PC or a Linux computer: the system's share
+// sheet sends the page to the visitor's computer, or wherever they choose.
+// `share.js` makes it work, and `home.css` shows it only where the page's head
+// marks the device.
+interface Props {
+  label: string;
+  linkCopiedLabel: string;
+  /** The button's own classes, besides the ones every share button has. */
+  class?: string;
+}
+
+const { label, linkCopiedLabel, class: buttonClass } = Astro.props;
+---
+
+<button
+  type="button"
+  class:list={["button", "share-button", buttonClass]}
+  data-link-copied-label={linkCopiedLabel}
+>
+  <svg viewBox="0 0 24 24" aria-hidden="true"
+    ><path d="M12 15V3M7 8l5-5 5 5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"
+    ></path></svg
+  >
+  <span class="share-button-label" aria-live="polite">{label}</span>
+</button>

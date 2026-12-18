@@ -1,0 +1,16 @@
+#!/bin/bash
+# Stands in for the relay server until it is built: refuses every WebSocket
+# connection with 503, by the Lambda runtime API, with the curl of
+# provided.al2023.
+set -euo pipefail
+
+runtime_api="http://${AWS_LAMBDA_RUNTIME_API}/2018-06-01/runtime/invocation"
+response='{"statusCode":503}'
+
+while true; do
+  headers=$(mktemp)
+  curl -sS -D "$headers" -o /dev/null "${runtime_api}/next"
+  request_id=$(grep -i '^lambda-runtime-aws-request-id:' "$headers" | tr -d '[:space:]' | cut -d: -f2)
+  rm -f "$headers"
+  curl -sS -X POST "${runtime_api}/${request_id}/response" -d "$response" -o /dev/null
+done

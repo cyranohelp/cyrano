@@ -1,0 +1,12 @@
+{
+  "platform": "linux",
+  "scale_factor": 1,
+  "targets": {
+    "bill-email": {
+      "x": 242,
+      "y": 237,
+      "width": 824,
+      "height": 386
+    }
+  }
+}

@@ -1,0 +1,11 @@
+---
+// The key the user presses, in front of the screen, at its bottom left: the
+// one he holds down while he speaks, or the one that starts remote support.
+interface Props {
+  shortcutKey: string;
+}
+
+const { shortcutKey } = Astro.props;
+---
+
+<span class="demo-key">{shortcutKey}</span>

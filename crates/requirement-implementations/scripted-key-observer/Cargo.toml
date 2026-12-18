@@ -1,0 +1,11 @@
+[package]
+name = "cyrano-scripted-key-observer"
+description = "Reports the user's last key press that tests set."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+cyrano-ai-support-session.workspace = true

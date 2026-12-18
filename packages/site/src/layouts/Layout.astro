@@ -1,0 +1,190 @@
+---
+// The layout of every page but the 404: the head, the header, with the brand
+// at its start and whatever the page puts at its end, and the footer:
+// Cyrano's name with who makes Cyrano, the links to the other pages, and the
+// menu of the languages, under the code of the page's own.
+import defaultLanguage from "../languages/defaultLanguage.ts";
+import type Language from "../languages/Language.ts";
+import languages from "../languages/languages.ts";
+import type Page from "../languages/Page.ts";
+import pagePath from "../languages/pagePath.ts";
+import BrandCredit from "../components/BrandCredit.astro";
+import commit from "../commit.ts";
+import translations from "../translations.ts";
+
+interface Props {
+  language: Language;
+  page: Page;
+  /** The document's title, as the browser's tab and link previews show it. */
+  title: string;
+  description: string;
+}
+
+const { language, page, title, description } = Astro.props;
+const translation = translations[language];
+/** The footer's links to the site's pages, but for the page it is on. */
+const allFooterLinks: { page: Page; label: string }[] = [
+  { page: "", label: translation.home },
+  { page: "privacy/", label: translation.privacyPolicy },
+];
+const footerLinks = allFooterLinks.filter(
+  (footerLink) => footerLink.page !== page,
+);
+const absoluteUrl = (path: string) => new URL(path, Astro.site).href;
+---
+
+<!doctype html>
+<html lang={language}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="cyrano-commit" content={commit} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={absoluteUrl(pagePath(language, page))} />
+    {
+      languages.map((alternateLanguage) => (
+        <link
+          rel="alternate"
+          hreflang={alternateLanguage}
+          href={absoluteUrl(pagePath(alternateLanguage, page))}
+        />
+      ))
+    }
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href={absoluteUrl(pagePath(defaultLanguage, page))}
+    />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#14161a" />
+    <link
+      rel="preload"
+      href="/assets/fonts/AtkinsonHyperlegible-Bold.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/assets/site.css" />
+    <slot name="head" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Cyrano" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={absoluteUrl(pagePath(language, page))} />
+    <meta
+      property="og:image"
+      content={absoluteUrl(`/assets/og/og-${language}.png`)}
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content={translation.openGraphImageDescription}
+    />
+    <meta property="og:locale" content={translation.openGraphLocale} />
+    {
+      languages
+        .filter((alternateLanguage) => alternateLanguage !== language)
+        .map((alternateLanguage) => (
+          <meta
+            property="og:locale:alternate"
+            content={translations[alternateLanguage].openGraphLocale}
+          />
+        ))
+    }
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <slot name="before-skip-link" />
+    <a class="skip-link" href="#main">{translation.skipLink}</a>
+    <header class="site-header">
+      <div class="container">
+        <a class="brand" href={pagePath(language, "")}
+          ><img
+            src="/assets/cyrano-logo.svg"
+            alt=""
+            width="516"
+            height="373"
+          /><span>Cyrano</span></a
+        >
+        <slot name="header-end" />
+      </div>
+    </header>
+    <slot />
+    <footer class="site-footer">
+      <div class="container">
+        <div class="site-footer-bar">
+          <BrandCredit language={language} />
+          <div class="site-footer-end">
+            <ul>
+              {
+                footerLinks.map((footerLink) => (
+                  <li>
+                    <a href={pagePath(language, footerLink.page)}>
+                      {footerLink.label}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+            <nav
+              class="site-footer-language"
+              aria-label={translation.languageSwitcher}
+            >
+              <details data-language-menu>
+                <summary>{language.toUpperCase()}</summary>
+                <ul>
+                  {
+                    languages.map((linkLanguage) => (
+                      <li>
+                        <a
+                          href={pagePath(linkLanguage, page)}
+                          lang={linkLanguage}
+                          hreflang={linkLanguage}
+                          aria-current={
+                            linkLanguage === language ? "page" : undefined
+                          }
+                        >
+                          {translations[linkLanguage].languageName}
+                        </a>
+                      </li>
+                    ))
+                  }
+                </ul>
+              </details>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </footer>
+    {/* The footer's menu of languages closes on a click outside it, and on
+    Escape. Scrolling within the page turns smooth at the visitor's first click
+    or key, after the page has opened at its fragment, as `site.css` says. */}
+    <script is:inline>
+      (() => {
+        const turnOnSmoothScrolling = () =>
+          document.documentElement.classList.add("smooth-scrolling");
+        document.addEventListener("pointerdown", turnOnSmoothScrolling, {
+          once: true,
+        });
+        document.addEventListener("keydown", turnOnSmoothScrolling, {
+          once: true,
+        });
+        const languageMenu = document.querySelector("[data-language-menu]");
+        document.addEventListener("click", (event) => {
+          if (!languageMenu.contains(event.target)) {
+            languageMenu.open = false;
+          }
+        });
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape") {
+            languageMenu.open = false;
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

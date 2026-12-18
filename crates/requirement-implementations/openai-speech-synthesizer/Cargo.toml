@@ -1,0 +1,17 @@
+[package]
+name = "cyrano-openai-speech-synthesizer"
+description = "Reads texts aloud through OpenAI's Realtime API, with the user's provider key or a secret that Cyrano's server issues, played with cpal."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+cyrano-ai-support-session.workspace = true
+cyrano-cloud-client.workspace = true
+cyrano-websocket.workspace = true
+cyrano-speech-stream.workspace = true
+base64.workspace = true
+serde_json.workspace = true
+tungstenite.workspace = true

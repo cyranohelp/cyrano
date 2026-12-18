@@ -1,0 +1,3 @@
+mod coregraphics_pointer_observer;
+
+pub use coregraphics_pointer_observer::CoreGraphicsPointerObserver;

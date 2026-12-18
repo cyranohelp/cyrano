@@ -1,0 +1,30 @@
+{
+  "platform": "linux",
+  "scale_factor": 1,
+  "targets": {
+    "parcel-email": {
+      "x": 242,
+      "y": 237,
+      "width": 824,
+      "height": 296
+    },
+    "pay-shipping-button": {
+      "x": 274,
+      "y": 467,
+      "width": 151,
+      "height": 42
+    },
+    "delete-button": {
+      "x": 427,
+      "y": 194,
+      "width": 76,
+      "height": 32
+    },
+    "spam-button": {
+      "x": 511,
+      "y": 194,
+      "width": 147,
+      "height": 32
+    }
+  }
+}

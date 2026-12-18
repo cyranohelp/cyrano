@@ -1,0 +1,336 @@
+name: Push of a tag
+
+# Releases the commit of a tag `v<version>` on main: checks it, deploys it to
+# production, builds Cyrano for macOS and Ubuntu, signs and notarizes the macOS
+# app, publishes both on the site's downloads with the manifest of the releases
+# and their checksums, adds the package for Ubuntu to the apt repository there,
+# and creates a draft release of that tag for its notes. See docs/releasing.md.
+on:
+  push:
+    tags: ["v*"]
+
+concurrency:
+  group: push-tag-${{ github.ref_name }}
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  qa:
+    needs: check-release
+    uses: ./.github/workflows/_qa.yml
+    permissions:
+      contents: read
+
+  check-release:
+    runs-on: ubuntu-24.04
+    # For the signing key, below. The jobs that sign run in the environment
+    # release, which only the tags v* may deploy to and which alone holds the
+    # signing secrets: a workflow of another branch cannot read them.
+    environment: release
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The history of main, which must hold the tagged commit.
+          fetch-depth: 0
+      - id: version
+        name: Read the version from the tag
+        run: |
+          # Numbers only: macOS takes nothing else in a bundle's version.
+          if [[ ! "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::The tag $GITHUB_REF_NAME is not v<major>.<minor>.<patch>."
+            exit 1
+          fi
+          version="${GITHUB_REF_NAME#v}"
+          # The binary reports the workspace's version, so the tag must match it.
+          workspace_version=$(awk -F'"' '/^\[workspace.package\]/ { in_package = 1 } in_package && /^version/ { print $2; exit }' Cargo.toml)
+          if [[ "$version" != "$workspace_version" ]]; then
+            echo "::error::The tag says $version, but Cargo.toml's workspace version is $workspace_version."
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      # A check, not a protection: AWS cannot tell the branch of a tagged
+      # commit, so whoever may push a tag may release.
+      - name: Check that the tagged commit is on main
+        run: |
+          git fetch --quiet --no-tags origin main
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "::error::The tag $GITHUB_REF_NAME names $GITHUB_SHA, which is not on main. Release from main, with mise run release."
+            exit 1
+          fi
+      # Here, so that a missing key stops the release before the macOS runner
+      # starts. Only whether it is set reaches this job.
+      - name: Check the apt repository's signing key
+        env:
+          APT_SIGNING_KEY_IS_SET: ${{ secrets.APT_SIGNING_KEY != '' }}
+        run: |
+          if [[ "$APT_SIGNING_KEY_IS_SET" != true ]]; then
+            echo "::error::The secret APT_SIGNING_KEY of the environment release, which signs the apt repository, is missing. docs/releasing.md says how to create it."
+            exit 1
+          fi
+
+  deploy:
+    needs: qa
+    uses: ./.github/workflows/_deploy.yml
+    # One deployment at a time, none cancelled halfway. Here, so that _deploy's
+    # check of what production runs happens while it holds the turn.
+    concurrency:
+      group: deploy
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      id-token: write
+    secrets:
+      AWS_DEPLOYER_ROLE_ARN: ${{ secrets.AWS_DEPLOYER_ROLE_ARN }}
+      AWS_ACCOUNT_ID: ${{ secrets.AWS_ACCOUNT_ID }}
+      HOSTED_ZONE_ID: ${{ secrets.HOSTED_ZONE_ID }}
+      OIDC_SUB_CLAIM_PREFIX: ${{ secrets.OIDC_SUB_CLAIM_PREFIX }}
+      ALERT_EMAIL: ${{ secrets.ALERT_EMAIL }}
+      MONTHLY_BUDGET_USD: ${{ secrets.MONTHLY_BUDGET_USD }}
+      WINDOWS_WAITING_LIST_RECIPIENT_EMAIL: ${{ secrets.WINDOWS_WAITING_LIST_RECIPIENT_EMAIL }}
+
+  make-dmg:
+    needs: [qa, check-release]
+    # One job builds both architectures. Pinned: macos-latest will move to a
+    # macOS whose SDK may drop the MACOSX_DEPLOYMENT_TARGET that the job sets.
+    runs-on: macos-26
+    environment: release
+    permissions:
+      contents: read
+    env:
+      VERSION: ${{ needs.check-release.outputs.version }}
+      # The Info.plist's LSMinimumSystemVersion.
+      MACOSX_DEPLOYMENT_TARGET: "14.0"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Rust
+        # At the version and with the components of rust-toolchain.toml.
+        run: |
+          rustup toolchain install
+          rustup target add aarch64-apple-darwin x86_64-apple-darwin
+      # Without any feature, and with no Rust cache: development-server-urls,
+      # which only the install tests' build has, would read the server's URLs
+      # from the environment. Each architecture against its prebuilt libwebrtc
+      # of scripts/libwebrtc-pin.sh, verified: one build per target, since
+      # LK_CUSTOM_WEBRTC names one directory for a whole build.
+      - name: Build
+        run: |
+          for target in aarch64-apple-darwin x86_64-apple-darwin; do
+            LK_CUSTOM_WEBRTC=$(scripts/fetch-libwebrtc.sh "$target")
+            export LK_CUSTOM_WEBRTC
+            cargo build --release --locked -p cyrano --target "$target"
+          done
+          lipo -create -output "$RUNNER_TEMP/cyrano" target/aarch64-apple-darwin/release/cyrano target/x86_64-apple-darwin/release/cyrano
+      # After the build, so that no build script runs beside the secrets.
+      - name: Set up signing and notarizing
+        env:
+          MACOS_CERTIFICATE_P12_BASE64: ${{ secrets.MACOS_CERTIFICATE_P12_BASE64 }}
+          MACOS_CERTIFICATE_P12_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_P12_PASSWORD }}
+          MACOS_CERTIFICATE_P12_PATH: ${{ runner.temp }}/MacosCertificate.p12
+          MACOS_TEMPORARY_KEYCHAIN_PATH: ${{ runner.temp }}/MacosKeychain.keychain-db
+          MACOS_TEMPORARY_KEYCHAIN_PASSWORD: ${{ secrets.MACOS_TEMPORARY_KEYCHAIN_PASSWORD }}
+          APPLE_API_KEY_BASE64: ${{ secrets.APPLE_API_KEY_BASE64 }}
+          APPLE_API_KEY_PATH: ${{ runner.temp }}/AppleApiKey.p8
+        run: |
+          security create-keychain -p "$MACOS_TEMPORARY_KEYCHAIN_PASSWORD" "$MACOS_TEMPORARY_KEYCHAIN_PATH"
+          security default-keychain -s "$MACOS_TEMPORARY_KEYCHAIN_PATH"
+          security list-keychains -d user -s "$MACOS_TEMPORARY_KEYCHAIN_PATH"
+          # A new keychain locks itself after 5 minutes; notarizing takes longer.
+          security set-keychain-settings -lut 3600 "$MACOS_TEMPORARY_KEYCHAIN_PATH"
+          security unlock-keychain -p "$MACOS_TEMPORARY_KEYCHAIN_PASSWORD" "$MACOS_TEMPORARY_KEYCHAIN_PATH"
+          echo "$MACOS_CERTIFICATE_P12_BASE64" | base64 --decode -o "$MACOS_CERTIFICATE_P12_PATH"
+          security import "$MACOS_CERTIFICATE_P12_PATH" -k "$MACOS_TEMPORARY_KEYCHAIN_PATH" -P "$MACOS_CERTIFICATE_P12_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple: -s -k "$MACOS_TEMPORARY_KEYCHAIN_PASSWORD" "$MACOS_TEMPORARY_KEYCHAIN_PATH"
+          echo "$APPLE_API_KEY_BASE64" | base64 --decode -o "$APPLE_API_KEY_PATH"
+          signing_identity=$(security find-identity -v -p codesigning "$MACOS_TEMPORARY_KEYCHAIN_PATH" | awk -F '"' '/Developer ID Application/ { print $2; exit }')
+          echo "MACOS_SIGNING_IDENTITY=$signing_identity" >> "$GITHUB_ENV"
+      - name: Make the app
+        run: packaging/macos/make-app.sh "$VERSION" "$RUNNER_TEMP/cyrano" "$MACOS_SIGNING_IDENTITY" dist
+      - name: Notarize the app
+        env:
+          APPLE_API_KEY_PATH: ${{ runner.temp }}/AppleApiKey.p8
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+        run: packaging/macos/notarize.sh dist/Cyrano.app
+      - name: Make the disk image
+        run: packaging/macos/make-dmg.sh "$VERSION" dist/Cyrano.app "$MACOS_SIGNING_IDENTITY" dist
+      - name: Notarize the disk image
+        env:
+          APPLE_API_KEY_PATH: ${{ runner.temp }}/AppleApiKey.p8
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+        run: |
+          packaging/macos/notarize.sh "dist/Cyrano-$VERSION.dmg"
+          # The sizes of the universal binary and of the disk image, to follow
+          # from release to release.
+          ls -l "$RUNNER_TEMP/cyrano" "dist/Cyrano-$VERSION.dmg"
+          shasum -a 256 "dist/Cyrano-$VERSION.dmg"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: macos
+          path: dist/Cyrano-${{ env.VERSION }}.dmg
+          if-no-files-found: error
+          # The publish job takes it at once.
+          retention-days: 1
+      - name: Clean up the signing secrets
+        if: always()
+        env:
+          MACOS_TEMPORARY_KEYCHAIN_PATH: ${{ runner.temp }}/MacosKeychain.keychain-db
+          MACOS_CERTIFICATE_P12_PATH: ${{ runner.temp }}/MacosCertificate.p12
+          APPLE_API_KEY_PATH: ${{ runner.temp }}/AppleApiKey.p8
+        run: |
+          security delete-keychain "$MACOS_TEMPORARY_KEYCHAIN_PATH" || true
+          rm -f "$MACOS_CERTIFICATE_P12_PATH" "$APPLE_API_KEY_PATH" || true
+
+  make-deb:
+    needs: [qa, check-release]
+    runs-on: ubuntu-24.04
+    environment: release
+    permissions:
+      contents: read
+    env:
+      VERSION: ${{ needs.check-release.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the system libraries
+        run: packaging/linux/install-build-dependencies.sh
+      - name: Install Rust
+        # At the version and with the components of rust-toolchain.toml.
+        run: rustup toolchain install
+      # Without any feature, and against the verified libwebrtc, as make-dmg
+      # builds.
+      - name: Build
+        run: |
+          LK_CUSTOM_WEBRTC=$(scripts/fetch-libwebrtc.sh)
+          export LK_CUSTOM_WEBRTC
+          cargo build --release --locked -p cyrano
+      # After the build, like make-dmg's secrets. The package installs the
+      # public key, and the publish job serves it beside the repository.
+      - name: Export the apt repository's public key
+        env:
+          APT_SIGNING_KEY: ${{ secrets.APT_SIGNING_KEY }}
+        run: |
+          mkdir -p dist
+          packaging/linux/export-public-key.sh <(printenv APT_SIGNING_KEY) dist/cyrano-archive-keyring.gpg
+      - name: Make the package
+        run: |
+          deb_path=$(packaging/linux/make-deb.sh "$VERSION" target/release/cyrano dist dist/cyrano-archive-keyring.gpg)
+          dpkg-deb --info "$deb_path"
+          dpkg-deb --contents "$deb_path"
+          shasum -a 256 "$deb_path"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: linux
+          path: |
+            dist/cyrano_${{ env.VERSION }}_amd64.deb
+            dist/cyrano-archive-keyring.gpg
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    # After the deployment: the release's desktop app may need what its commit
+    # changed in the relay server.
+    needs: [check-release, deploy, make-dmg, make-deb]
+    runs-on: ubuntu-24.04
+    # Its jobs alone can take the releaser role.
+    environment: release
+    # Each release reads the manifest of the releases and writes it back with
+    # itself added: two at once would lose one.
+    concurrency:
+      group: release-publish
+      cancel-in-progress: false
+    permissions:
+      # Takes the AWS role, without stored credentials.
+      id-token: write
+      # Creates the draft release.
+      contents: write
+    env:
+      VERSION: ${{ needs.check-release.outputs.version }}
+      # A secret: the bucket's name holds the account's ID.
+      DOWNLOADS_BUCKET_NAME: ${{ secrets.DOWNLOADS_BUCKET_NAME }}
+      SITE_DISTRIBUTION_ID: ${{ vars.SITE_DISTRIBUTION_ID }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # By name: the run also holds the deployment's artifact, which this job
+      # has no use for.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: macos
+          path: dist
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: linux
+          path: dist
+      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          role-to-assume: ${{ secrets.AWS_RELEASER_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+          mask-aws-account-id: true
+      - name: Add the release to the manifest
+        run: |
+          mkdir downloads
+          # Before the first release there is no manifest to add to. The
+          # listing of an empty prefix has no Contents (nor, as the CLI pages
+          # it, a KeyCount of 0): count the keys named releases.json instead.
+          # shellcheck disable=SC2016 # The backticks are JMESPath's literals.
+          manifest_count=$(aws s3api list-objects-v2 --bucket "$DOWNLOADS_BUCKET_NAME" --prefix releases.json \
+            --query 'length(Contents[?Key == `releases.json`] || `[]`)' --output text)
+          if [[ "$manifest_count" != 0 ]]; then
+            aws s3 cp "s3://$DOWNLOADS_BUCKET_NAME/releases.json" downloads/releases.json
+          fi
+          packaging/add-release.sh downloads "$VERSION" "$(date -u +%F)" "dist/Cyrano-$VERSION.dmg" "dist/cyrano_${VERSION}_amd64.deb"
+          cat downloads/SHA256SUMS
+      # From the same file as the site's cyrano_amd64.deb. Only this release's
+      # files, uploaded over the earlier releases', whose packages stay in the
+      # pool. GitHub's Ubuntu image has apt-ftparchive.
+      - name: Make the apt repository
+        env:
+          APT_SIGNING_KEY: ${{ secrets.APT_SIGNING_KEY }}
+        run: |
+          packaging/linux/make-apt-repository.sh <(printenv APT_SIGNING_KEY) apt "dist/cyrano_${VERSION}_amd64.deb"
+          cp dist/cyrano-archive-keyring.gpg apt/
+          cat apt/dists/stable/InRelease
+      # The site serves each key at https://cyrano.help/downloads/<key>. A
+      # versioned name never changes; the stable names, the manifest, the
+      # checksums and the apt repository's indexes move with each release, after
+      # the files they name: a client must never read a name that is not there
+      # yet.
+      - name: Publish the downloads
+        run: |
+          versioned_cache_control="public, max-age=31536000, immutable"
+          stable_cache_control="public, max-age=300"
+          dmg_type=application/x-apple-diskimage
+          deb_type=application/vnd.debian.binary-package
+          dmg="dist/Cyrano-$VERSION.dmg"
+          deb="dist/cyrano_${VERSION}_amd64.deb"
+          aws s3 cp "$dmg" "s3://$DOWNLOADS_BUCKET_NAME/Cyrano-$VERSION.dmg" --content-type "$dmg_type" --cache-control "$versioned_cache_control"
+          aws s3 cp "$deb" "s3://$DOWNLOADS_BUCKET_NAME/cyrano_${VERSION}_amd64.deb" --content-type "$deb_type" --cache-control "$versioned_cache_control"
+          aws s3 cp apt/pool "s3://$DOWNLOADS_BUCKET_NAME/apt/pool" --recursive --content-type "$deb_type" --cache-control "$versioned_cache_control"
+          aws s3 cp apt/dists "s3://$DOWNLOADS_BUCKET_NAME/apt/dists" --recursive --exclude "*" --include "*/by-hash/*" --cache-control "$versioned_cache_control"
+          aws s3 cp apt/dists "s3://$DOWNLOADS_BUCKET_NAME/apt/dists" --recursive --exclude "*/by-hash/*" --exclude "stable/*Release*" --cache-control "$stable_cache_control"
+          aws s3 cp apt/dists/stable/Release "s3://$DOWNLOADS_BUCKET_NAME/apt/dists/stable/Release" --cache-control "$stable_cache_control"
+          aws s3 cp apt/dists/stable/Release.gpg "s3://$DOWNLOADS_BUCKET_NAME/apt/dists/stable/Release.gpg" --cache-control "$stable_cache_control"
+          aws s3 cp apt/dists/stable/InRelease "s3://$DOWNLOADS_BUCKET_NAME/apt/dists/stable/InRelease" --cache-control "$stable_cache_control"
+          aws s3 cp apt/cyrano-archive-keyring.gpg "s3://$DOWNLOADS_BUCKET_NAME/apt/cyrano-archive-keyring.gpg" --cache-control "$stable_cache_control"
+          aws s3 cp "$dmg" "s3://$DOWNLOADS_BUCKET_NAME/Cyrano.dmg" --content-type "$dmg_type" --cache-control "$stable_cache_control"
+          aws s3 cp "$deb" "s3://$DOWNLOADS_BUCKET_NAME/cyrano_amd64.deb" --content-type "$deb_type" --cache-control "$stable_cache_control"
+          aws s3 cp downloads/SHA256SUMS "s3://$DOWNLOADS_BUCKET_NAME/SHA256SUMS" --content-type "text/plain; charset=utf-8" --cache-control "$stable_cache_control"
+          aws s3 cp downloads/releases.json "s3://$DOWNLOADS_BUCKET_NAME/releases.json" --content-type application/json --cache-control "$stable_cache_control"
+          aws cloudfront create-invalidation --distribution-id "$SITE_DISTRIBUTION_ID" --paths "/downloads/*"
+      # For the notes only: the installers live in the downloads bucket alone.
+      - name: Create the draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft --verify-tag \
+            --title "Cyrano $VERSION" --generate-notes

@@ -1,0 +1,12 @@
+{
+  "platform": "linux",
+  "scale_factor": 1,
+  "targets": {
+    "send-button": {
+      "x": 274,
+      "y": 496,
+      "width": 96,
+      "height": 38
+    }
+  }
+}

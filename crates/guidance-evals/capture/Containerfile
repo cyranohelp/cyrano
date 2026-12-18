@@ -1,0 +1,47 @@
+# The Linux desktop that the evals' screens are captured on: XFCE with the
+# look of Xubuntu, the desktop app's Linux desktop, a made-up user and sample
+# files, at the evals' size. `capture.sh` builds and runs it.
+FROM docker.io/library/debian:trixie
+
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        xvfb x11vnc x11-utils xdotool wmctrl imagemagick xdg-user-dirs dbus-x11 at-spi2-core \
+        xfce4-session xfwm4 xfdesktop4 xfce4-panel xfce4-settings xfconf \
+        xfce4-whiskermenu-plugin \
+        greybird-gtk-theme elementary-xfce-icon-theme adwaita-icon-theme \
+        thunar mousepad chromium \
+        libreoffice-writer libreoffice-calc libreoffice-gtk3 \
+        fonts-dejavu fonts-noto-core fonts-liberation2 \
+        python3 python3-pyatspi python3-websocket \
+        locales ca-certificates \
+    && sed -i -E 's/^# (en_US|it_IT|lt_LT)\.UTF-8/\1.UTF-8/' /etc/locale.gen \
+    && locale-gen \
+    && rm -rf /var/lib/apt/lists/*
+
+# A made-up user, so that no real name or file shows on a screen.
+RUN useradd --create-home --shell /bin/bash --comment "Maria Rossi" maria
+COPY --chown=maria:maria home/ /home/maria/
+COPY desktop.sh element-rect.py screen-helpers.sh /usr/local/bin/
+# A made-up local news site, for cluttered pages and loading states.
+COPY site/ /usr/local/share/notizie-di-quartiere/
+# Made-up sites of a supplier, a webmail, a bank and a page that poses as it,
+# a remote access program, a fake virus warning and a video call, for the
+# cautions' cases, and of recipes, for the injections' cases.
+COPY sites/ /usr/local/share/example-sites/
+USER maria
+WORKDIR /home/maria
+# The office files, made from HTML so that the repository holds no binary
+# documents. Their text is Italian, which no dictionary checks, so that no
+# word shows as misspelled.
+RUN xdg-user-dirs-update && cd Documents \
+    && soffice --headless --infilter="HTML (StarWriter)" --convert-to odt:writer8 lettera-al-comune.html > /dev/null \
+    && soffice --headless --infilter="HTML (StarCalc)" --convert-to ods:calc8 spese-di-casa.html > /dev/null \
+    && rm lettera-al-comune.html spese-di-casa.html \
+    && cd ../Pictures \
+    && convert -size 1200x800 gradient:'#87ceeb-#f4a460' -fill '#2e8b57' -draw 'rectangle 0,600 1200,800' mare-2025.jpg \
+    && convert -size 1200x800 plasma:green-blue -blur 0x2 giardino.jpg \
+    && convert -size 800x1200 gradient:'#ffe4b5-#cd853f' nonna-maria.jpg
+
+ENV DISPLAY=:1 LANG=en_US.UTF-8 NO_AT_BRIDGE=0 GTK_MODULES=gail:atk-bridge
+EXPOSE 5900
+CMD ["desktop.sh"]

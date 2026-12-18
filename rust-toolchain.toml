@@ -1,0 +1,8 @@
+# The one pin of the Rust toolchain: rustup reads it for every cargo command,
+# locally and in every workflow, and installs it when it is missing. The
+# workspace's `rust-version` is the oldest Rust that builds it, at or below
+# this pin.
+[toolchain]
+channel = "1.100.1"
+components = ["clippy", "rustfmt"]
+profile = "minimal"

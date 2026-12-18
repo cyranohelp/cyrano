@@ -1,0 +1,20 @@
+[package]
+name = "cyrano-ai-support-session"
+description = "The desktop app's logic, which runs one AI support session after another: its public states and commands, and the requirement traits."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dev-dependencies]
+cyrano-scripted-guidance-model.workspace = true
+cyrano-scripted-microphone.workspace = true
+cyrano-scripted-speech-recognizer.workspace = true
+cyrano-scripted-speech-synthesizer.workspace = true
+cyrano-scripted-sound-effect-player.workspace = true
+cyrano-scripted-screen-capturer.workspace = true
+cyrano-scripted-pointer-observer.workspace = true
+cyrano-scripted-key-observer.workspace = true
+cyrano-scripted-clock.workspace = true
+cyrano-scripted-helper-call-receiver.workspace = true

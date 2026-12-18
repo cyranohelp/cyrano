@@ -1,0 +1,29 @@
+---
+// The drawn Mac desktop of the guiding demo: the email being written, the
+// file chooser that opens over it, the menu bar and the Dock. It has its own
+// colours.
+import type { CollectionEntry } from "astro:content";
+import DemoDock from "../DemoDock.astro";
+import DemoFileChooser from "./DemoFileChooser.astro";
+import DemoMailWindow from "./DemoMailWindow.astro";
+import DemoMenuBar from "../DemoMenuBar.astro";
+
+type GuideDemoContent = CollectionEntry<"home">["data"]["guideDemo"];
+
+interface Props {
+  menuBar: GuideDemoContent["menuBar"];
+  mail: GuideDemoContent["mail"];
+  fileChooser: GuideDemoContent["fileChooser"];
+}
+
+const { menuBar, mail, fileChooser } = Astro.props;
+---
+
+<DemoMailWindow mail={mail} attachmentName={fileChooser.files[1] ?? ""} />
+<DemoFileChooser fileChooser={fileChooser} />
+<DemoMenuBar
+  application={menuBar.application}
+  menus={menuBar.menus}
+  clock={menuBar.clock}
+/>
+<DemoDock />

@@ -1,0 +1,24 @@
+{
+  "platform": "linux",
+  "scale_factor": 1,
+  "targets": {
+    "central-pharmacy-hours": {
+      "x": 862,
+      "y": 921,
+      "width": 200,
+      "height": 34
+    },
+    "pharmacies-section": {
+      "x": 306,
+      "y": 832,
+      "width": 776,
+      "height": 175
+    },
+    "town-hall-link": {
+      "x": 200,
+      "y": 1071,
+      "width": 123,
+      "height": 22
+    }
+  }
+}

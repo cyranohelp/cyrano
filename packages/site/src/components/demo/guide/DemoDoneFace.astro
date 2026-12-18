@@ -1,0 +1,19 @@
+---
+// The panel once the photo is attached: done, and what is done.
+interface Props {
+  done: string;
+  doneDetail: string;
+}
+
+const { done, doneDetail } = Astro.props;
+---
+
+<div class="demo-face demo-face-done">
+  <span class="demo-done-mark">
+    <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+  </span>
+  <div>
+    <p class="demo-done-title">{done}</p>
+    <p class="demo-panel-line">{doneDetail}</p>
+  </div>
+</div>

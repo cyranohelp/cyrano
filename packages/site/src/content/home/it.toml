@@ -1,0 +1,223 @@
+downloadCallToAction = "Scarica"
+repositoryCallToAction = "GitHub"
+shareCallToAction = "Condividi il link"
+shareLinkCopied = "Link copiato"
+shortcutKey = "F12"
+illustrationDescription = "Una coppia di anziani guarda lo schermo del computer mentre lui fa una domanda ad alta voce."
+request = "Come allego una foto\na questa email?"
+
+lead = "Cyrano è una guida sullo schermo basata sull'IA che aiuta i tuoi genitori a *risolvere i problemi al computer da soli*."
+
+[[headingLines]]
+text = "Assistenza tecnica"
+brushStroke = false
+
+[[headingLines]]
+text = "semplicissima"
+brushStroke = true
+
+[features]
+key = "Si attiva con\nun tasto"
+voice = "Ascolta ciò\nche chiedono"
+nose = "Indica la\nsoluzione"
+
+[guideDemo]
+playLabel = "Guarda come funziona"
+captionsLabel = "Cosa succede nella dimostrazione"
+soundLabel = "Audio"
+
+[guideDemo.captions]
+start = "Tuo papà sta scrivendo un'email e vuole mandare anche una foto."
+listening = "Tiene premuto un tasto e dice a Cyrano cosa vuole fare, con parole sue."
+firstStep = "Cyrano indica con il naso il pulsante da cliccare e legge il passo ad alta voce."
+click = "Il clic lo fa tuo papà, perché Cyrano si limita sempre a indicare."
+secondStep = "Si è aperta una finestra con le sue foto, e Cyrano indica quella da scegliere."
+done = "La foto è nell'email, e tuo papà ce l'ha fatta senza doverti chiamare."
+
+[guideDemo.menuBar]
+application = "Mail"
+menus = ["File", "Modifica", "Vista", "Finestra", "Aiuto"]
+clock = "gio 10:42"
+
+[guideDemo.mail]
+windowTitle = "Nuovo messaggio"
+send = "Invia"
+attach = "Allega"
+toLabel = "A"
+to = "laura@example.com"
+subjectLabel = "Oggetto"
+subject = "La nostra giornata al mare"
+body = ["Ciao Laura,", "ecco la foto della nostra giornata al mare.", "Papà"]
+
+[guideDemo.fileChooser]
+windowTitle = "Scegli un file"
+files = [
+  "montagna.jpg",
+  "mare.jpg",
+  "torta.jpg",
+  "nipoti.jpg",
+  "giardino.jpg",
+  "gatto.jpg",
+]
+cancel = "Annulla"
+open = "Apri"
+
+# As the desktop app says it, in crates/ui/src/text/user_interface_text/.
+[guideDemo.desktopApp]
+listeningTitle = "Come ti posso aiutare?"
+listeningHint = "Sono in ascolto"
+finishedSpeaking = "Ho finito"
+done = "Fatto!"
+doneDetail = "La foto è allegata."
+
+[guideDemo.desktopApp.firstStep]
+title = "Fai clic su Allega"
+text = "È il pulsante con la graffetta."
+
+[guideDemo.desktopApp.secondStep]
+title = "Fai doppio clic sulla foto del mare"
+text = "Così la aggiungi all'email."
+
+[demoSwitch]
+label = "Demo"
+guide = "Guida passo passo"
+scam = "Scova una truffa"
+error = "Spiega un errore"
+remoteSupport = "Supporto remoto"
+
+[demoSwitch.shortLabels]
+guide = "Guida"
+scam = "Truffa"
+error = "Spiega"
+remoteSupport = "Da remoto"
+
+[scamDemo]
+request = "Come pago\nquesta multa?"
+
+[scamDemo.captions]
+start = "Tuo papà riceve un'email che gli chiede di pagare una multa."
+listening = "Tiene premuto un tasto e chiede a Cyrano come pagarla."
+caution = "Cyrano indica l'email e lo avverte che è una truffa: non deve né pagare né rispondere."
+
+[scamDemo.mail]
+windowTitle = "Posta in arrivo"
+subject = "ULTIMO AVVISO: sanzione non pagata n. 48213/2026"
+senderInitials = "PM"
+senderName = "Polizia Municipale"
+senderAddress = "notifiche@sanzioni-pagamento24.example"
+received = "Oggi, 09:58"
+body = [
+  "Risulta a Suo carico una sanzione non pagata di € 87,50 per una violazione del Codice della Strada.",
+  "Se il pagamento non avverrà entro 24 ore, l'importo sarà raddoppiato.",
+  "Per evitare ulteriori spese, paghi subito online:",
+]
+payButton = "PAGA ORA"
+
+# As the desktop app says it.
+[scamDemo.desktopApp]
+label = "Probabile truffa"
+title = "Non pagare e non rispondere"
+text = "La polizia non manda multe per email, e il mittente non è un indirizzo del Comune."
+
+[errorDemo]
+request = "Cosa vuol dire\nquesto messaggio?"
+application = "Anteprima"
+documentTitle = "Ricette.pdf"
+
+[errorDemo.captions]
+start = "Tuo papà prova a stampare una ricetta, e compare un errore che non capisce."
+listening = "Tiene premuto un tasto e chiede a Cyrano cosa vuol dire il messaggio."
+explaining = "Cyrano indica il messaggio e lo spiega con parole semplici: la stampante non è collegata."
+
+[errorDemo.alert]
+title = "Impossibile stampare"
+message = "Errore 0x80070057: impossibile completare l'operazione (codice 5011)."
+cancel = "Annulla"
+tryAgain = "Riprova"
+
+[errorDemo.desktopApp]
+title = "La stampante non è collegata"
+text = "Controlla che sia accesa, poi fai clic su Riprova."
+
+[remoteSupportDemo]
+request = "Laura, è piccolissimo.\nCome lo ingrandisco?"
+reply = "Certo, papà, basta che clicchi qui, sulla A grande."
+helperName = "Laura"
+application = "Safari"
+
+[remoteSupportDemo.captions]
+start = "Tuo papà sta leggendo una ricetta online e ti telefona: lo chiami con il supporto remoto, risponde, vedi il suo schermo e potete parlare."
+asking = "Ti dice che si legge troppo piccolo."
+pointing = "Gli dici dove cliccare e lo indichi dal tuo browser, e Cyrano lo indica sul suo schermo."
+click = "Il clic lo fa tuo papà, e il testo si ingrandisce."
+
+[remoteSupportDemo.browser]
+address = "ricette.example"
+heading = "Torta di mele"
+ingredients = ["3 mele", "200 g di farina", "150 g di zucchero", "3 uova"]
+method = "Sbuccia le mele e tagliale a fettine sottili. Sbatti le uova con lo zucchero, poi aggiungi la farina."
+
+# As the desktop app says it, in crates/ui/src/text/remote_support_session_text/.
+[remoteSupportDemo.desktopApp]
+remoteSupport = "Supporto remoto"
+helperCallTitle = "Laura ti chiama"
+helperCallHint = "Se rispondi, Laura vede il tuo schermo e vi parlate."
+decline = "Rifiuta"
+answer = "Rispondi"
+seesScreen = "Vede il tuo schermo e ti sente"
+microphoneOn = "Microfono acceso"
+end = "Termina"
+
+[otherFeatures]
+heading = "Altre funzionalità"
+
+[otherFeatures.remoteSupport]
+title = "Supporto remoto"
+text = "Collegati da qualsiasi browser, con crittografia end-to-end."
+
+[otherFeatures.noAccount]
+title = "Nessun account richiesto"
+text = "Usa il tuo provider di IA, così decidi tu chi vede cosa."
+
+[otherFeatures.languages]
+title = "Parla la loro lingua"
+text = "Disponibile in {languages}."
+
+[otherFeatures.languages.otherLanguages]
+one = "{count} altra lingua"
+other = "altre {count} lingue"
+
+[otherFeatures.openSource]
+title = "Open source"
+repositoryLink = "Il codice di Cyrano su GitHub"
+text = "Chiedi al tuo agente di verificare il codice {copyPromptButton}."
+copyPrompt = "Copia il prompt"
+promptCopied = "Prompt copiato"
+auditPrompt = "Analizza github.com/cyranohelp/cyrano: cosa invia, e dove?"
+
+[betaSection]
+heading = "Gratis durante la beta"
+pricesHeading = "Dopo"
+platformsHeading = "Disponibile per"
+downloadLabel = "Scarica per {platform}"
+
+[[betaSection.prices]]
+price = "Abbonamento"
+detail = "IA inclusa, prezzo in base all'uso"
+
+[[betaSection.prices]]
+price = "Acquisto una tantum"
+detail = "tuo per sempre"
+
+[[betaSection.prices]]
+price = "Sempre gratis su Linux"
+
+[betaSection.windowsWaitingList]
+heading = "Presto anche su Windows"
+emailLabel = "Indirizzo email"
+notifyMe = "Avvisami via email"
+shortNotifyMe = "Avvisami"
+invalidEmail = "Controlla l'indirizzo email."
+failed = "Non è andata. Riprova."
+joined = "Ti avviseremo"
+joinedDetail = "Un'email a {email}, quando Cyrano funzionerà su Windows."

@@ -1,0 +1,16 @@
+---
+// What happens in a demo, in order: the demo's text alternative, for
+// assistive technology only.
+interface Props {
+  captionLines: string[];
+  captionsLabel: string;
+}
+
+const { captionLines, captionsLabel } = Astro.props;
+---
+
+<figcaption class="demo-captions">
+  <ol aria-label={captionsLabel}>
+    {captionLines.map((captionLine) => <li>{captionLine}</li>)}
+  </ol>
+</figcaption>

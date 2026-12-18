@@ -1,0 +1,54 @@
+---
+// The mail program's window, with the email the user is writing. The
+// attachment shows once the photo is attached.
+import type { CollectionEntry } from "astro:content";
+import DemoTitleBar from "../DemoTitleBar.astro";
+
+interface Props {
+  mail: CollectionEntry<"home">["data"]["guideDemo"]["mail"];
+  attachmentName: string;
+}
+
+const { mail, attachmentName } = Astro.props;
+---
+
+<div class="demo-window demo-mail">
+  <DemoTitleBar title={mail.windowTitle} />
+  <div class="demo-toolbar">
+    <span class="demo-button demo-button-primary demo-send">
+      <svg viewBox="0 0 24 24"
+        ><path d="M22 2L11 13"></path><path d="M22 2l-7 20-4-9-9-4 20-7z"
+        ></path></svg
+      >
+      {mail.send}
+    </span>
+    <span class="demo-button demo-attach">
+      <svg viewBox="0 0 24 24"
+        ><path
+          d="M21 11.5l-8.6 8.6a5 5 0 0 1-7.1-7.1l8.6-8.6a3.3 3.3 0 0 1 4.7 4.7l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l7.9-7.9"
+        ></path></svg
+      >
+      {mail.attach}
+    </span>
+  </div>
+  <div class="demo-field">
+    <span class="demo-field-label">{mail.toLabel}</span>
+    <span>{mail.to}</span>
+  </div>
+  <div class="demo-field">
+    <span class="demo-field-label">{mail.subjectLabel}</span>
+    <span>{mail.subject}</span>
+  </div>
+  <div class="demo-mail-body">
+    {mail.body.map((line) => <p>{line}</p>)}
+  </div>
+  <div class="demo-attachment">
+    <span class="demo-photo demo-photo-sea"></span>
+    <svg viewBox="0 0 24 24"
+      ><path
+        d="M21 11.5l-8.6 8.6a5 5 0 0 1-7.1-7.1l8.6-8.6a3.3 3.3 0 0 1 4.7 4.7l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l7.9-7.9"
+      ></path></svg
+    >
+    <span>{attachmentName}</span>
+  </div>
+</div>

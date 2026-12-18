@@ -1,0 +1,19 @@
+---
+// The logos of the computers Cyrano is for, side by side, before the label of
+// the header's and the hero's download buttons. Each is a mask, so that it
+// takes the colour of the button's text.
+
+/** The computers, from Simple Icons, in the order the downloads list them. */
+const platforms = ["windows", "linux", "macos"];
+---
+
+<span class="platform-logos" aria-hidden="true">
+  {
+    platforms.map((platform) => (
+      <span
+        data-platform={platform}
+        style={{ "--platform-logo": `url("/assets/platforms/${platform}.svg")` }}
+      />
+    ))
+  }
+</span>

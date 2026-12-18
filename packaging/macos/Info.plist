@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- The localization macOS falls back to when the user prefers none of
+	     the desktop app's languages' .lproj, as the desktop app falls back to
+	     English. -->
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleName</key>
+	<string>Cyrano</string>
+	<key>CFBundleDisplayName</key>
+	<string>Cyrano</string>
+	<key>CFBundleIdentifier</key>
+	<string>help.cyrano.Cyrano</string>
+	<key>CFBundleExecutable</key>
+	<string>cyrano</string>
+	<key>CFBundleIconFile</key>
+	<string>Cyrano</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleShortVersionString</key>
+	<string>@VERSION@</string>
+	<key>CFBundleVersion</key>
+	<string>@VERSION@</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.utilities</string>
+	<!-- ScreenCaptureKit's SCScreenshotManager. -->
+	<key>LSMinimumSystemVersion</key>
+	<string>14.0</string>
+	<!-- No Dock icon: the desktop app lives in the menu bar. -->
+	<key>LSUIElement</key>
+	<true/>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<!-- In the development language; each .lproj's InfoPlist.strings
+	     translates it, and macOS shows the one of the user's language. -->
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Cyrano uses the microphone to hear what you would like to do, and to let your helper hear you in a remote support session. It listens only while you are asking it for help or are in a remote support session.</string>
+	<!-- A remote support session connects to the helper's device directly
+	     when it is on the same network, which macOS asks the user to allow. -->
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>During a remote support session, Cyrano connects directly to your helper's device when it is on the same network as yours.</string>
+</dict>
+</plist>

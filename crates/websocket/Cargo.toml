@@ -1,0 +1,13 @@
+[package]
+name = "cyrano-websocket"
+description = "The WebSockets that the desktop app opens as their client, over rustls, or plain to a local server: those of the live speech APIs and of the relay server."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+rustls.workspace = true
+webpki-roots.workspace = true
+tungstenite.workspace = true
