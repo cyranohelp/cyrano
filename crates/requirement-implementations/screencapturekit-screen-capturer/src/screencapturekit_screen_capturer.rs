@@ -42,7 +42,7 @@ mod platform {
     };
     use objc2_foundation::{NSArray, NSError};
     use objc2_screen_capture_kit::{
-        SCContentFilter, SCRunningApplication, SCScreenshotManager, SCShareableContent, SCStreamConfiguration,
+        SCContentFilter, SCScreenshotManager, SCShareableContent, SCStreamConfiguration, SCWindow,
     };
 
     /// ScreenCaptureKit has been reported to take seconds to list the
@@ -84,7 +84,10 @@ mod platform {
     }
 
     /// Starts the capture of the primary display, leaving out every window of
-    /// this process.
+    /// this process. Window by window, and not as an application: the
+    /// application would be the whole bundle, whose other processes, the
+    /// settings window and the setup wizard, must stay in the screenshot,
+    /// since the user may ask about them.
     fn capture_primary_display(content: &SCShareableContent, sender: SyncSender<Capture>) -> Result<(), String> {
         let main_display_id = CGMainDisplayID();
         // SAFETY: plain reads of the shareable content.
@@ -93,20 +96,19 @@ mod platform {
             .find(|display| unsafe { display.displayID() } == main_display_id)
             .ok_or("ScreenCaptureKit lists no primary display")?;
         let desktop_app_process_id = std::process::id() as i32;
-        let desktop_app_applications: Vec<Retained<SCRunningApplication>> = unsafe { content.applications() }
+        // SAFETY: plain reads of the shareable content.
+        let desktop_app_windows: Vec<Retained<SCWindow>> = unsafe { content.windows() }
             .iter()
-            .filter(|application| unsafe { application.processID() } == desktop_app_process_id)
+            .filter(|window| {
+                unsafe { window.owningApplication() }
+                    .is_some_and(|application| unsafe { application.processID() } == desktop_app_process_id)
+            })
             .collect();
-        let desktop_app_applications = NSArray::from_retained_slice(&desktop_app_applications);
-        // SAFETY: the display and the applications come from the same
-        // shareable content.
+        let desktop_app_windows = NSArray::from_retained_slice(&desktop_app_windows);
+        // SAFETY: the display and the windows come from the same shareable
+        // content.
         let content_filter = unsafe {
-            SCContentFilter::initWithDisplay_excludingApplications_exceptingWindows(
-                SCContentFilter::alloc(),
-                &display,
-                &desktop_app_applications,
-                &NSArray::new(),
-            )
+            SCContentFilter::initWithDisplay_excludingWindows(SCContentFilter::alloc(), &display, &desktop_app_windows)
         };
         let width_in_points = unsafe { display.width() } as f64;
         let height_in_points = unsafe { display.height() } as f64;

@@ -26,10 +26,11 @@ its own.
   tracking area, so that it can be pressed and hovered while the desktop app
   stays inactive.
 - The overlay ignores mouse events, except while it catches clicks during a
-  look, once its screenshot is taken. Both windows sit at the status window
-  level, the panel one level above, on every Space and beside full-screen
-  applications. The desktop app runs with the accessory activation policy: no
-  Dock icon.
+  look, once its screenshot is taken. Both windows sit just above the pop-up
+  menu level, the panel one level above the overlay, so that an open menu, whose
+  item a step may point at, never covers them. They are on every Space and
+  beside full-screen applications. The desktop app runs with the accessory
+  activation policy: no Dock icon.
 - `crates/ui/src/appkit/` is the macOS host: the windows, the view that turns
   AppKit's mouse events into egui's, the wgpu surfaces (Metal, post-multiplied
   alpha for transparency), and frame scheduling: a frame of an animation comes
