@@ -19,7 +19,7 @@ const KEY_CAP_FONT_SIZE: f32 = 34.0;
 impl SetupApp {
     /// The first try: the shortcut as a large key cap, how to use it, and
     /// what to ask, which the desktop app, already running with the saved
-    /// configuration, answers by pointing at "Done".
+    /// configuration, answers by pointing at "Fine".
     ///
     /// Known limit: under Wayland it names the configured shortcut, though
     /// the user may have chosen another trigger in GNOME's dialog, which the

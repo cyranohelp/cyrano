@@ -157,7 +157,7 @@ fn start(desktop_app_arguments: &DesktopAppArguments) -> Result<(), String> {
     if setup_process.is_none()
         && match readiness(&home)? {
             AiProviderReadiness::Ready => false,
-            AiProviderReadiness::NeedsSettings | AiProviderReadiness::Outdated => true,
+            AiProviderReadiness::NeedsSettings | AiProviderReadiness::DesktopAppOutdated => true,
         }
     {
         match run_settings_window_process(settings_page.take().unwrap_or_default()) {
@@ -177,8 +177,8 @@ fn start(desktop_app_arguments: &DesktopAppArguments) -> Result<(), String> {
             // On macOS, only while it runs can its automatic update replace
             // it. On Linux, the package's updates replace it whether it runs
             // or not, and the next start runs the new version.
-            AiProviderReadiness::Outdated if cfg!(target_os = "macos") => {}
-            AiProviderReadiness::Outdated => {
+            AiProviderReadiness::DesktopAppOutdated if cfg!(target_os = "macos") => {}
+            AiProviderReadiness::DesktopAppOutdated => {
                 return Err("this version of Cyrano is no longer served: update it".to_string());
             }
             AiProviderReadiness::NeedsSettings => {

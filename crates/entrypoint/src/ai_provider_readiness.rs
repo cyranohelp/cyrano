@@ -16,7 +16,7 @@ pub(crate) enum AiProviderReadiness {
     /// only a newer version fixes it: on macOS the automatic update, which
     /// installs it while the desktop app runs, and on Linux the package's
     /// updates.
-    Outdated,
+    DesktopAppOutdated,
 }
 
 /// The readiness of `ai_provider`: of the account of `cloud_client` for
@@ -66,7 +66,7 @@ fn account_error_readiness(cloud_error: CloudError) -> AiProviderReadiness {
         CloudError::SignedOut | CloudError::NoPlan | CloudError::AllowanceExhausted => {
             AiProviderReadiness::NeedsSettings
         }
-        CloudError::DesktopAppOutdated => AiProviderReadiness::Outdated,
+        CloudError::DesktopAppOutdated => AiProviderReadiness::DesktopAppOutdated,
         // The server could not tell, as without a network: the desktop app
         // starts, and each AI support session says what it cannot do.
         CloudError::NotFound | CloudError::ConversationExpired | CloudError::Other(_) => {
@@ -86,7 +86,7 @@ mod tests {
         let readiness = account_error_readiness(CloudError::DesktopAppOutdated);
 
         // Verify
-        assert_eq!(readiness, AiProviderReadiness::Outdated);
+        assert_eq!(readiness, AiProviderReadiness::DesktopAppOutdated);
     }
 
     #[test]
