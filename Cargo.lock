@@ -1738,7 +1738,7 @@ dependencies = [
 
 [[package]]
 name = "cyrano"
-version = "0.8.0"
+version = "0.9.0"
 dependencies = [
  "block2 0.6.2",
  "cyrano-ai-support-session",
@@ -1795,7 +1795,7 @@ dependencies = [
 
 [[package]]
 name = "cyrano-ai-support-session"
-version = "0.8.0"
+version = "0.9.0"
 dependencies = [
  "cyrano-scripted-clock",
  "cyrano-scripted-guidance-model",
@@ -1811,7 +1811,7 @@ dependencies = [
 
 [[package]]
 name = "cyrano-cloud-client"
-version = "0.8.0"
+version = "0.9.0"
 dependencies = [
  "base64 0.23.1",
  "cyrano-cloud-protocol",
@@ -1826,7 +1826,7 @@ dependencies = [
 
 [[package]]
 name = "cyrano-cloud-protocol"
-version = "0.8.0"
+version = "0.9.0"
 dependencies = [
  "jsoncompat",
  "schemars",
@@ -1838,7 +1838,7 @@ dependencies = [
 
 [[package]]
 name = "cyrano-configuration"
-version = "0.8.0"
+version = "0.9.0"
 dependencies = [
  "base64 0.23.1",
  "getrandom 0.4.4",
@@ -1854,21 +1854,21 @@ dependencies = [
 
 [[package]]
 name = "cyrano-coregraphics-key-observer"
-version = "0.8.0"
+version = "0.9.0"
 dependencies = [
  "cyrano-ai-support-session",
 ]
 
 [[package]]
 name = "cyrano-coregraphics-pointer-observer"
-version = "0.8.0"
+version = "0.9.0"
 dependencies = [
  "cyrano-ai-support-session",
 ]
 
 [[package]]
 name = "cyrano-cpal-microphone"
-version = "0.8.0"
+version = "0.9.0"
 dependencies = [
  "cpal",
  "cyrano-ai-support-session",
@@ -1876,7 +1876,7 @@ dependencies = [
 
 [[package]]
 name = "cyrano-cpal-sound-effect-player"
-version = "0.8.0"
+version = "0.9.0"
 dependencies = [
  "cpal",
  "cyrano-ai-support-session",
@@ -1884,7 +1884,7 @@ dependencies = [
 
 [[package]]
 name = "cyrano-desktop-portal"
-version = "0.8.0"
+version = "0.9.0"
 dependencies = [
  "async-io",
  "futures-lite",
@@ -1893,7 +1893,7 @@ dependencies = [
 
 [[package]]
 name = "cyrano-fake-server"
-version = "0.8.0"
+version = "0.9.0"
 dependencies = [
  "cyrano-cloud-protocol",
  "serde",
@@ -1904,7 +1904,7 @@ dependencies = [
 
 [[package]]
 name = "cyrano-gemini-guidance-model"
-version = "0.8.0"
+version = "0.9.0"
 dependencies = [
  "base64 0.23.1",
  "cyrano-ai-support-session",
@@ -1916,7 +1916,7 @@ dependencies = [
 
 [[package]]
 name = "cyrano-gemini-speech-recognizer"
-version = "0.8.0"
+version = "0.9.0"
 dependencies = [
  "base64 0.23.1",
  "cyrano-ai-support-session",
@@ -1928,7 +1928,7 @@ dependencies = [
 
 [[package]]
 name = "cyrano-gemini-speech-synthesizer"
-version = "0.8.0"
+version = "0.9.0"
 dependencies = [
  "cyrano-ai-support-session",
  "cyrano-speech-stream",
@@ -1939,7 +1939,7 @@ dependencies = [
 
 [[package]]
 name = "cyrano-gnome-shell-pointer-observer"
-version = "0.8.0"
+version = "0.9.0"
 dependencies = [
  "cyrano-ai-support-session",
  "cyrano-gnome-shell-testing",
@@ -1948,7 +1948,7 @@ dependencies = [
 
 [[package]]
 name = "cyrano-gnome-shell-testing"
-version = "0.8.0"
+version = "0.9.0"
 dependencies = [
  "image",
  "zbus 6.6.0",
@@ -1956,7 +1956,7 @@ dependencies = [
 
 [[package]]
 name = "cyrano-guidance-evals"
-version = "0.8.0"
+version = "0.9.0"
 dependencies = [
  "cyrano-ai-support-session",
  "cyrano-cloud-client",
@@ -1974,7 +1974,7 @@ dependencies = [
 
 [[package]]
 name = "cyrano-guidance-prompt"
-version = "0.8.0"
+version = "0.9.0"
 dependencies = [
  "cyrano-ai-support-session",
  "cyrano-configuration",
@@ -1987,7 +1987,7 @@ dependencies = [
 
 [[package]]
 name = "cyrano-lambda-relay-server"
-version = "0.8.0"
+version = "0.9.0"
 dependencies = [
  "aws-config",
  "aws-sdk-apigatewaymanagement",
@@ -2004,7 +2004,7 @@ dependencies = [
 
 [[package]]
 name = "cyrano-libwebrtc-helper-call-receiver"
-version = "0.8.0"
+version = "0.9.0"
 dependencies = [
  "cyrano-ai-support-session",
  "cyrano-desktop-portal",
@@ -2027,7 +2027,7 @@ dependencies = [
 
 [[package]]
 name = "cyrano-memory"
-version = "0.8.0"
+version = "0.9.0"
 dependencies = [
  "objc2 0.6.5",
  "objc2-foundation 0.3.2",
@@ -2038,7 +2038,7 @@ dependencies = [
 
 [[package]]
 name = "cyrano-openai-guidance-model"
-version = "0.8.0"
+version = "0.9.0"
 dependencies = [
  "base64 0.23.1",
  "cyrano-ai-support-session",
@@ -2052,7 +2052,7 @@ dependencies = [
 
 [[package]]
 name = "cyrano-openai-speech-recognizer"
-version = "0.8.0"
+version = "0.9.0"
 dependencies = [
  "base64 0.23.1",
  "cyrano-ai-support-session",
@@ -2065,7 +2065,7 @@ dependencies = [
 
 [[package]]
 name = "cyrano-openai-speech-synthesizer"
-version = "0.8.0"
+version = "0.9.0"
 dependencies = [
  "base64 0.23.1",
  "cyrano-ai-support-session",
@@ -2078,7 +2078,7 @@ dependencies = [
 
 [[package]]
 name = "cyrano-relay-client"
-version = "0.8.0"
+version = "0.9.0"
 dependencies = [
  "cyrano-relay-server",
  "cyrano-support-protocol",
@@ -2089,7 +2089,7 @@ dependencies = [
 
 [[package]]
 name = "cyrano-relay-server"
-version = "0.8.0"
+version = "0.9.0"
 dependencies = [
  "cyrano-support-protocol",
  "getrandom 0.4.4",
@@ -2100,7 +2100,7 @@ dependencies = [
 
 [[package]]
 name = "cyrano-screen-cast"
-version = "0.8.0"
+version = "0.9.0"
 dependencies = [
  "async-io",
  "futures-lite",
@@ -2111,7 +2111,7 @@ dependencies = [
 
 [[package]]
 name = "cyrano-screen-cast-portal-screen-capturer"
-version = "0.8.0"
+version = "0.9.0"
 dependencies = [
  "cyrano-ai-support-session",
  "cyrano-desktop-portal",
@@ -2124,7 +2124,7 @@ dependencies = [
 
 [[package]]
 name = "cyrano-screencapturekit-screen-capturer"
-version = "0.8.0"
+version = "0.9.0"
 dependencies = [
  "block2 0.6.2",
  "cyrano-ai-support-session",
@@ -2137,77 +2137,77 @@ dependencies = [
 
 [[package]]
 name = "cyrano-scripted-clock"
-version = "0.8.0"
+version = "0.9.0"
 dependencies = [
  "cyrano-ai-support-session",
 ]
 
 [[package]]
 name = "cyrano-scripted-guidance-model"
-version = "0.8.0"
+version = "0.9.0"
 dependencies = [
  "cyrano-ai-support-session",
 ]
 
 [[package]]
 name = "cyrano-scripted-helper-call-receiver"
-version = "0.8.0"
+version = "0.9.0"
 dependencies = [
  "cyrano-ai-support-session",
 ]
 
 [[package]]
 name = "cyrano-scripted-key-observer"
-version = "0.8.0"
+version = "0.9.0"
 dependencies = [
  "cyrano-ai-support-session",
 ]
 
 [[package]]
 name = "cyrano-scripted-microphone"
-version = "0.8.0"
+version = "0.9.0"
 dependencies = [
  "cyrano-ai-support-session",
 ]
 
 [[package]]
 name = "cyrano-scripted-pointer-observer"
-version = "0.8.0"
+version = "0.9.0"
 dependencies = [
  "cyrano-ai-support-session",
 ]
 
 [[package]]
 name = "cyrano-scripted-screen-capturer"
-version = "0.8.0"
+version = "0.9.0"
 dependencies = [
  "cyrano-ai-support-session",
 ]
 
 [[package]]
 name = "cyrano-scripted-sound-effect-player"
-version = "0.8.0"
+version = "0.9.0"
 dependencies = [
  "cyrano-ai-support-session",
 ]
 
 [[package]]
 name = "cyrano-scripted-speech-recognizer"
-version = "0.8.0"
+version = "0.9.0"
 dependencies = [
  "cyrano-ai-support-session",
 ]
 
 [[package]]
 name = "cyrano-scripted-speech-synthesizer"
-version = "0.8.0"
+version = "0.9.0"
 dependencies = [
  "cyrano-ai-support-session",
 ]
 
 [[package]]
 name = "cyrano-settings"
-version = "0.8.0"
+version = "0.9.0"
 dependencies = [
  "cyrano-configuration",
  "cyrano-memory",
@@ -2225,7 +2225,7 @@ dependencies = [
 
 [[package]]
 name = "cyrano-speech-stream"
-version = "0.8.0"
+version = "0.9.0"
 dependencies = [
  "base64 0.23.1",
  "cpal",
@@ -2234,7 +2234,7 @@ dependencies = [
 
 [[package]]
 name = "cyrano-support-protocol"
-version = "0.8.0"
+version = "0.9.0"
 dependencies = [
  "base64 0.23.1",
  "chacha20poly1305",
@@ -2249,7 +2249,7 @@ dependencies = [
 
 [[package]]
 name = "cyrano-support-wasm"
-version = "0.8.0"
+version = "0.9.0"
 dependencies = [
  "cyrano-support-protocol",
  "getrandom 0.4.4",
@@ -2258,14 +2258,14 @@ dependencies = [
 
 [[package]]
 name = "cyrano-system-clock"
-version = "0.8.0"
+version = "0.9.0"
 dependencies = [
  "cyrano-ai-support-session",
 ]
 
 [[package]]
 name = "cyrano-theme"
-version = "0.8.0"
+version = "0.9.0"
 dependencies = [
  "eframe",
  "image",
@@ -2273,7 +2273,7 @@ dependencies = [
 
 [[package]]
 name = "cyrano-transcription-evals"
-version = "0.8.0"
+version = "0.9.0"
 dependencies = [
  "claxon",
  "cyrano-ai-support-session",
@@ -2286,14 +2286,14 @@ dependencies = [
 
 [[package]]
 name = "cyrano-transcription-stream"
-version = "0.8.0"
+version = "0.9.0"
 dependencies = [
  "cyrano-ai-support-session",
 ]
 
 [[package]]
 name = "cyrano-ui"
-version = "0.8.0"
+version = "0.9.0"
 dependencies = [
  "async-io",
  "cyrano-ai-support-session",
@@ -2325,7 +2325,7 @@ dependencies = [
 
 [[package]]
 name = "cyrano-websocket"
-version = "0.8.0"
+version = "0.9.0"
 dependencies = [
  "rustls",
  "tungstenite",
@@ -2334,7 +2334,7 @@ dependencies = [
 
 [[package]]
 name = "cyrano-x11rb-key-observer"
-version = "0.8.0"
+version = "0.9.0"
 dependencies = [
  "cyrano-ai-support-session",
  "x11rb 0.14.0",
@@ -2342,7 +2342,7 @@ dependencies = [
 
 [[package]]
 name = "cyrano-x11rb-pointer-observer"
-version = "0.8.0"
+version = "0.9.0"
 dependencies = [
  "cyrano-ai-support-session",
  "x11rb 0.14.0",
@@ -2350,7 +2350,7 @@ dependencies = [
 
 [[package]]
 name = "cyrano-xcap-screen-capturer"
-version = "0.8.0"
+version = "0.9.0"
 dependencies = [
  "cyrano-ai-support-session",
  "x11rb 0.14.0",
