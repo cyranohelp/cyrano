@@ -503,8 +503,7 @@ must be transparent (on XFCE, with the compositor on).
   pointer's buttons with XTest or posted events. `#[ignore]` marks these tests,
   and only these: it means that a test needs a display.
   `scripts/display-tests.sh` runs them, and the QA runs it on Linux and in CI.
-  CI runs the QA on Ubuntu 24.04 for every commit, and on macOS 27 only when the
-  developer starts the workflow of the macOS tests by hand.
+  CI runs the QA on Ubuntu 24.04 and on macOS 27 for every commit.
 - What runs only under GNOME Shell on Wayland, the pointer observer that calls
   the GNOME Shell extension, the screen capturer that casts the screen, the user
   interface's windows through XWayland and its shortcut through the global
@@ -555,9 +554,8 @@ must be transparent (on XFCE, with the compositor on).
   `CYRANO_LOG_STATES` makes it write to its standard error, and from the
   requests that the fake server received. `scripts/deb-tests.sh` and
   `scripts/macos-app-tests.sh` run both tests, the same AI support session; they
-  need a release build, so CI runs the first only when the desktop app, its
-  packaging or its assets change, and the second only in the workflow of the
-  macOS tests.
+  need a release build, so CI runs them only when the desktop app, its packaging
+  or its assets change.
 - The guidance model evals measure the live model, not the code: a run of
   `mise run guidance-evals` sends real queries, on screenshots captured in a
   container of the Linux desktop, and grades the answers. Nothing runs them on

@@ -14,11 +14,6 @@ ADR. Omit examples.
   minutes. Run it once, before you report a change as done. While the developer
   iterates with you on a change, run only the tests of what you changed between
   rounds.
-- CI checks every commit on Ubuntu only. The checks of macOS run only when the
-  developer starts the workflow `Manual macOS tests`: macOS minutes are the
-  developer's to spend. Never start it, and never make a push, a pull request, a
-  label or a tag run a check on macOS. Say so when a change would deserve the
-  checks of macOS, and leave the decision to the developer.
 - Repository-level commands are mise tasks; pnpm scripts run the TypeScript
   packages' own commands.
 

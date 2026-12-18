@@ -67,11 +67,6 @@ attempt of the run: v0.3.0's found only the `.dmg` of its own attempt. Then
 re-run the job that built the missing one, `gh run rerun --job <job id>`, which
 builds it again and runs the publish job after it.
 
-A release checks nothing on macOS: its QA runs on Ubuntu, and its one job on
-macOS builds the disk image. To check the commit on macOS first, start the
-workflow `Manual macOS tests` on `main` before releasing
-(`gh workflow run manual-macos-tests.yml --ref main`).
-
 ## The protocol snapshot
 
 [`crates/cloud-protocol/released-protocol.json`](../crates/cloud-protocol/released-protocol.json)

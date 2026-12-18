@@ -1,9 +1,7 @@
 name: _qa
 
-# The checks of a commit, on Ubuntu 24.04 or on macOS 27, the desktop app's targets.
-# push-main.yml, push-tag.yml and pull-request.yml call it for Ubuntu. Only
-# manual-macos-tests.yml, which the developer starts by hand, calls it for
-# macOS: no push, pull request or tag ever runs a check on macOS.
+# The checks of a commit, on Ubuntu 24.04 and on macOS 27, the desktop app's
+# targets. push-main.yml, push-tag.yml and pull-request.yml call it.
 #
 # - qa: `mise run qa` (scripts/qa.sh), with the tests that need a display: on
 #   Ubuntu under Xvfb, on macOS on the runner's display, whose job has the
@@ -21,18 +19,18 @@ name: _qa
 #   (packaging/linux/test-apt-repository.sh).
 on:
   workflow_call:
-    inputs:
-      macos:
-        description: Run the checks of macOS, and none of Ubuntu's
-        type: boolean
-        default: false
 
 permissions: {}
 
 jobs:
   qa:
-    # macOS 27 is GitHub's image named after its Xcode.
-    runs-on: ${{ inputs.macos && 'xcode-27' || 'ubuntu-24.04' }}
+    strategy:
+      # A failure on one system still lets the other's checks finish.
+      fail-fast: false
+      matrix:
+        # macOS 27 is GitHub's image named after its Xcode.
+        runner: [ubuntu-24.04, xcode-27]
+    runs-on: ${{ matrix.runner }}
     permissions:
       contents: read
     env:
@@ -71,11 +69,11 @@ jobs:
       - name: QA
         run: mise run qa
 
-  # The install test of the .deb builds the desktop app for release, some 9 minutes
-  # from a cold cache: it runs only when the desktop app, its toolchain, its
-  # packaging or its assets changed, and on every release.
+  # The install tests of the .deb and of the macOS app build the desktop app for
+  # release, on Ubuntu some 9 minutes from a cold cache: they run only when the
+  # desktop app, its toolchain, its packaging or its assets changed, and on
+  # every release.
   check-for-desktop-app-changes:
-    if: ${{ !inputs.macos }}
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -111,7 +109,8 @@ jobs:
             ':(exclude)crates/relay-server' ':(exclude)crates/lambda-relay-server' \
             ':(exclude)crates/support-wasm' ':(exclude)crates/gnome-shell-testing' \
             ':(exclude,glob)crates/**/tests/on_gnome_shell.rs' assets packaging \
-            Cargo.toml Cargo.lock rust-toolchain.toml scripts/deb-tests.sh scripts/smoke-test-ai-support-session.sh \
+            Cargo.toml Cargo.lock rust-toolchain.toml scripts/deb-tests.sh scripts/macos-app-tests.sh \
+            scripts/smoke-test-ai-support-session.sh \
             scripts/fetch-libwebrtc.sh scripts/libwebrtc-pin.sh .github/workflows/_qa.yml)
           if [[ -n "$changed_paths" ]]; then
             echo "$changed_paths"
@@ -146,8 +145,8 @@ jobs:
         run: scripts/deb-tests.sh
 
   macos-app-tests:
-    # Whatever changed: the developer asked for it.
-    if: inputs.macos
+    needs: check-for-desktop-app-changes
+    if: needs.check-for-desktop-app-changes.outputs.found == 'true'
     # macOS 27, on GitHub's image named after its Xcode.
     runs-on: xcode-27
     timeout-minutes: 30
@@ -180,7 +179,6 @@ jobs:
           retention-days: 7
 
   apt-repository:
-    if: ${{ !inputs.macos }}
     runs-on: ubuntu-24.04
     permissions:
       contents: read
