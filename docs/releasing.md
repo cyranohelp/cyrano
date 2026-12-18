@@ -89,7 +89,7 @@ A change to the cloud protocol breaks the installed desktop apps only on
 purpose, through the minimum desktop app version, never through code that keeps
 an old contract alive. A desktop app older than the minimum gets the error code
 `desktop_app_outdated`, with HTTP 426, and tells its user to update Cyrano from
-cyrano.help. It keeps running all the same, so that on macOS its
+cyrano.help. On macOS it keeps running all the same, so that its
 [automatic update](#automatic-updates) replaces it within the hour. Once a
 release no longer needs the old behaviour, remove it from
 `cyrano-cloud-protocol`. The snapshot of that release still describes what only

@@ -26,7 +26,7 @@ pub(crate) fn appkit_frame(rect: Rect, primary_display_frame: NSRect) -> NSRect 
 /// The overlay: transparent, letting clicks through, above every application,
 /// its open menus included, and on every Space, full-screen ones included.
 /// Above the menus, since a step may point at a menu's item, which the
-/// highlight and the arrow must not hide under. While it catches clicks,
+/// target's ring and the mascot must not hide under. While it catches clicks,
 /// during the first look, a click on it leaves the user's application active.
 pub(crate) fn overlay_window(
     main_thread_marker: MainThreadMarker,

@@ -13,8 +13,9 @@ pub(crate) enum AiProviderReadiness {
     NeedsSettings,
     /// With Cyrano as the AI provider: the server no longer serves this version of
     /// the desktop app. The settings window's AI provider page says so, but
-    /// only a newer version fixes it, which the automatic update installs on
-    /// macOS, and the package's updates on Linux, while the desktop app runs.
+    /// only a newer version fixes it: on macOS the automatic update, which
+    /// installs it while the desktop app runs, and on Linux the package's
+    /// updates.
     Outdated,
 }
 

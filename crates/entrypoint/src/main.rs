@@ -21,8 +21,8 @@
 //! desktop app opens the settings window at start instead of waiting for an AI support
 //! session that cannot work; but not after the settings window, which the user has just
 //! seen: each AI support session then says what it cannot do. A desktop app that the
-//! server no longer serves opens it too, then runs all the same, so that its update can
-//! replace it. The settings window can ask
+//! server no longer serves opens it too, then, on macOS, runs all the same, so that its
+//! automatic update can replace it. The settings window can ask
 //! to restart the desktop app, after the user grants a permission that the system tells a
 //! process only when it starts: a new desktop app then waits for this one to end, and
 //! opens the settings window where the user left it.
@@ -154,7 +154,12 @@ fn start(desktop_app_arguments: &DesktopAppArguments) -> Result<(), String> {
         },
         None => None,
     };
-    if setup_process.is_none() && readiness(&home)? != AiProviderReadiness::Ready {
+    if setup_process.is_none()
+        && match readiness(&home)? {
+            AiProviderReadiness::Ready => false,
+            AiProviderReadiness::NeedsSettings | AiProviderReadiness::Outdated => true,
+        }
+    {
         match run_settings_window_process(settings_page.take().unwrap_or_default()) {
             Ok(Some(SettingsWindowOutcome::RestartRequested)) => {
                 // The new desktop app waits for this one to end.
@@ -167,12 +172,20 @@ fn start(desktop_app_arguments: &DesktopAppArguments) -> Result<(), String> {
             Ok(Some(SettingsWindowOutcome::Closed) | None) => {}
             Err(message) => eprintln!("cyrano: {message}"),
         }
-        // An outdated desktop app starts all the same: only while it runs
-        // can its update replace it.
-        if readiness(&home)? == AiProviderReadiness::NeedsSettings {
-            return Err("Cyrano needs an AI provider that can guide: an account with a plan and some of this month's \
-                 allowance left, or a provider key: see `cyrano --settings`"
-                .to_string());
+        match readiness(&home)? {
+            AiProviderReadiness::Ready => {}
+            // On macOS, only while it runs can its automatic update replace
+            // it. On Linux, the package's updates replace it whether it runs
+            // or not, and the next start runs the new version.
+            AiProviderReadiness::Outdated if cfg!(target_os = "macos") => {}
+            AiProviderReadiness::Outdated => {
+                return Err("this version of Cyrano is no longer served: update it".to_string());
+            }
+            AiProviderReadiness::NeedsSettings => {
+                return Err("Cyrano needs an AI provider that can guide: an account with a plan and some of this \
+                     month's allowance left, or a provider key: see `cyrano --settings`"
+                    .to_string());
+            }
         }
     }
     // A missing permission is shown at start, rather than left to fail
