@@ -1,13 +1,13 @@
 use std::sync::{Arc, mpsc};
 use std::thread;
 
-use cyrano_ai_support_session::{AiSupportSession, Language};
+use cyrano_ai_support_session::{AiSupportSession, Language, PublishedState};
 use cyrano_configuration::{Shortcut, ShortcutMode};
 use cyrano_settings::{SettingsPage, SettingsWindowOutcome};
 
-use crate::demo_requirements::demo_requirements;
+use crate::demo::demo_requirements::demo_requirements;
 use crate::desktop_app_configuration::{DesktopAppConfiguration, user_interface_configuration};
-use crate::run;
+use crate::run::run;
 use crate::settings_window::run_settings_window_process::run_settings_window_process;
 
 /// Runs the desktop app with scripted requirements. The settings window that its
@@ -37,5 +37,6 @@ pub(crate) fn start_demo() -> Result<(), String> {
     // configurations' sender is kept until `run` returns, since the end of
     // the configurations ends the user interface.
     let (_user_interface_configuration_sender, user_interface_configurations) = mpsc::channel();
-    run(desktop_app_configuration, open_settings, mpsc::channel().1, user_interface_configurations)
+    let published_state = PublishedState::new(desktop_app_configuration.ai_support_session.state());
+    run(desktop_app_configuration, published_state, open_settings, mpsc::channel().1, user_interface_configurations)
 }

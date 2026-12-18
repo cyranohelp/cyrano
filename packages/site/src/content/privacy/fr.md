@@ -15,7 +15,10 @@ seulement les deux appareils à se trouver grâce à des messages chiffrés de b
 en bout qu’il ne peut pas lire, sans enregistrer d’adresses IP. Tant que
 l’application est ouverte, elle reste connectée au serveur relais pour que vos
 aidants puissent vous appeler : le serveur peut savoir quand Cyrano fonctionne,
-mais pas qui vous êtes.
+mais pas qui vous êtes. Sur un Mac, l’application consulte aussi ce site une
+fois par heure pour trouver une version plus récente, qu’elle installe pendant
+que vous ne l’utilisez pas ; nous comptons chaque vérification comme une visite,
+avec la version de l’application.
 
 Ce site n’utilise ni cookies ni suivi. Nous conservons pendant un an des
 statistiques anonymes de visites et de téléchargements (date, page, navigateur,

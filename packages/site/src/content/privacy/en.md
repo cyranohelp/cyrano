@@ -13,7 +13,9 @@ answered, encrypted and unrecorded. Our relay server only helps the two devices
 find each other using end-to-end encrypted messages it cannot read, without
 recording IP addresses. While the app runs, it stays connected to the relay
 server so that your helpers can call you: the server can tell when Cyrano is
-running, but not who you are.
+running, but not who you are. On a Mac, the app also checks this website once an
+hour for a newer version, and installs it while you are not using it; we count
+each check like a visit, with the app's version.
 
 This website uses no cookies or tracking. We keep anonymous visit and download
 counts (date, page, browser, operating system, and country, never your IP

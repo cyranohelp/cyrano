@@ -14,7 +14,10 @@ Nuestro servidor de retransmisión solo ayuda a que los dos dispositivos se
 encuentren mediante mensajes cifrados de extremo a extremo que no puede leer,
 sin registrar direcciones IP. Mientras la app está abierta, sigue conectada al
 servidor de retransmisión para que tus ayudantes puedan llamarte: el servidor
-puede saber cuándo Cyrano está en marcha, pero no quién eres.
+puede saber cuándo Cyrano está en marcha, pero no quién eres. En un Mac, la app
+también consulta este sitio web una vez por hora en busca de una versión más
+reciente, y la instala mientras no la estás usando; contamos cada consulta como
+una visita, con la versión de la app.
 
 Este sitio web no usa cookies ni rastreo. Guardamos durante un año recuentos
 anónimos de visitas y descargas (fecha, página, navegador, sistema operativo y

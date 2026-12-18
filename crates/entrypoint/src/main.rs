@@ -26,10 +26,12 @@
 //! opens the settings window where the user left it.
 
 mod ai_provider_readiness;
+#[cfg(target_os = "macos")]
+mod automatic_updates;
 mod cloud_client;
 mod cloud_urls;
 mod delete_leftover_responses;
-mod demo_requirements;
+mod demo;
 mod desktop;
 mod desktop_app_arguments;
 mod desktop_app_claim;
@@ -46,32 +48,35 @@ mod real_requirements;
 mod relaunch;
 mod remote_support;
 mod restart_desktop_app;
+mod run;
+#[cfg(any(target_os = "macos", test))]
+mod runs_from_applications;
 mod settings_window;
 mod setup_wizard;
 mod start_ai_support_session_thread;
-mod start_demo;
 mod window_capabilities;
 
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 use std::sync::{Arc, mpsc};
 
-use cyrano_ai_support_session::{AiSupportSession, PublishedState};
+use cyrano_ai_support_session::PublishedState;
 use cyrano_configuration::{AiProvider, ConfigurationDirectory, ConfigurationFile};
 use cyrano_settings::{SettingsPage, SettingsWindowOutcome, SetupWizardOutcome};
-use cyrano_ui::{UserInterfaceConfiguration, run_user_interface};
 
 use crate::ai_provider_readiness::{AiProviderReadiness, ai_provider_readiness};
+#[cfg(target_os = "macos")]
+use crate::automatic_updates::start_automatic_updates::start_automatic_updates;
 use crate::cloud_client::cloud_client;
 use crate::delete_leftover_responses::delete_leftover_responses;
+use crate::demo::start_demo::start_demo;
 use crate::desktop_app_arguments::{DesktopAppArguments, SETTINGS_PAGE_ARGUMENT, settings_page_argument};
 use crate::desktop_app_claim::DesktopAppClaim;
 use crate::desktop_app_configuration::DesktopAppConfiguration;
 use crate::desktop_app_mode::DesktopAppMode;
 use crate::diagnostics::log_file::LogFile;
-use crate::diagnostics::log_published_states::log_published_states;
-use crate::diagnostics::logged_command_channel::logged_command_channel;
 use crate::restart_desktop_app::{RESTART_EXIT_CODE, restart_desktop_app};
+use crate::run::run;
 use crate::settings_window::run_settings_window_process::run_settings_window_process;
 use crate::settings_window::settings_window_opener::SettingsWindowOpener;
 use crate::settings_window::settings_window_requests::settings_window_requests;
@@ -80,8 +85,6 @@ use crate::settings_window::start_settings_window::start_settings_window;
 use crate::setup_wizard::setup_event::SetupEvent;
 use crate::setup_wizard::setup_process::{SetupProcess, restart_to_preferences};
 use crate::setup_wizard::start_setup_wizard::start_setup_wizard;
-use crate::start_ai_support_session_thread::start_ai_support_session_thread;
-use crate::start_demo::start_demo;
 use crate::window_capabilities::native_permissions::permission_missing;
 
 fn main() -> ExitCode {
@@ -191,8 +194,12 @@ fn start(desktop_app_arguments: &DesktopAppArguments) -> Result<(), String> {
     } else if let Some(settings_page) = settings_page {
         settings_window_opener.open(settings_page);
     }
+    let published_state = PublishedState::new(desktop_app_configuration.ai_support_session.state());
+    #[cfg(target_os = "macos")]
+    start_automatic_updates(&published_state);
     run(
         desktop_app_configuration,
+        published_state,
         Arc::new(move || settings_window_opener.open(SettingsPage::default())),
         ai_support_session_receiver,
         user_interface_configuration_receiver,
@@ -213,35 +220,4 @@ fn readiness(home: &Path) -> Result<AiProviderReadiness, String> {
 
 fn home() -> Result<PathBuf, String> {
     std::env::var_os("HOME").map(PathBuf::from).ok_or("HOME is not set".to_string())
-}
-
-/// Runs `AiSupportSession` on its own thread and the windows on this one, until the
-/// user quits. The tray menu's settings item calls `open_settings`; each
-/// `AiSupportSession` and user interface configuration received replaces the running
-/// one.
-pub(crate) fn run(
-    desktop_app_configuration: DesktopAppConfiguration,
-    open_settings: Arc<dyn Fn() + Send + Sync>,
-    ai_support_sessions: mpsc::Receiver<AiSupportSession>,
-    user_interface_configurations: mpsc::Receiver<UserInterfaceConfiguration>,
-) -> Result<(), String> {
-    let DesktopAppConfiguration { ai_support_session, user_interface_configuration } = desktop_app_configuration;
-    let published_state = PublishedState::new(ai_support_session.state());
-    log_published_states(&published_state);
-    let (command_sender, command_receiver) = logged_command_channel()?;
-    start_ai_support_session_thread(
-        ai_support_session,
-        ai_support_sessions,
-        command_receiver,
-        published_state.clone(),
-    )?;
-    run_user_interface(
-        published_state,
-        command_sender,
-        user_interface_configuration,
-        user_interface_configurations,
-        open_settings,
-        #[cfg(target_os = "linux")]
-        desktop_portal_connection::user_interface_desktop_portal_connection(),
-    )
 }

@@ -12,8 +12,6 @@ pub(crate) mod native_permissions;
 pub(crate) mod native_start_at_login;
 #[cfg(target_os = "macos")]
 pub(crate) mod recording_microphone_test;
-#[cfg(any(target_os = "macos", test))]
-pub(crate) mod runs_from_applications;
 pub(crate) mod ureq_provider_key_check;
 // Its tests run on every system, as they write only in a temporary directory.
 #[cfg(any(target_os = "linux", test))]

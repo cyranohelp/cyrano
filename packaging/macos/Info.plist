@@ -43,5 +43,26 @@
 	     when it is on the same network, which macOS asks the user to allow. -->
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>During a remote support session, Cyrano connects directly to your helper's device when it is on the same network as yours.</string>
+	<!-- Automatic updates, through Sparkle, from the appcast that each release
+	     publishes. make-app.sh adds SUPublicEDKey, the key whose private key
+	     signs the updates. -->
+	<key>SUFeedURL</key>
+	<string>https://cyrano.help/downloads/appcast.xml</string>
+	<!-- Checks without asking the user first. -->
+	<key>SUEnableAutomaticChecks</key>
+	<true/>
+	<!-- Every hour, Sparkle's shortest: an update found while the desktop app
+	     is not idle installs at the first check after it is idle again. -->
+	<key>SUScheduledCheckInterval</key>
+	<integer>3600</integer>
+	<!-- The same for an update waiting to install, which Sparkle otherwise
+	     checks again only a week after the desktop app put it off. -->
+	<key>SUScheduledImpatientCheckInterval</key>
+	<integer>3600</integer>
+	<!-- Checks the downloaded disk image before mounting it, rather than the
+	     app in it after: by its EdDSA signature, or else by the Developer ID
+	     signature of the disk image itself. -->
+	<key>SUVerifyUpdateBeforeExtraction</key>
+	<true/>
 </dict>
 </plist>

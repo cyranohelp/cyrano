@@ -2,7 +2,7 @@ use cyrano_configuration::ConfigurationDirectory;
 use cyrano_settings::{StartAtLogin, StartAtLoginProblem};
 use objc2_service_management::{SMAppService, SMAppServiceStatus};
 
-use crate::window_capabilities::runs_from_applications::runs_from_applications;
+use crate::runs_from_applications::runs_from_applications;
 
 /// Start at login on macOS: the app's login item, `SMAppService.mainApp`,
 /// which System Settings → General → Login Items lists and switches too. Only
