@@ -117,8 +117,8 @@ export LK_CUSTOM_WEBRTC
 cargo build --release --locked -p cyrano --features development-server-urls
 cargo build --release --locked -p cyrano-fake-server
 sparkle_directory=$(scripts/fetch-sparkle.sh)
-# The app is never released: its version does not matter. Without Sparkle's
-# public key, it installs no update.
+# The app is never released: its version does not matter. Signed ad hoc, it
+# cannot load Sparkle, and needs no public key.
 packaging/macos/make-app.sh 0.0.0 target/release/cyrano - "$sparkle_directory" - "$work_directory"
 dmg_path=$(packaging/macos/make-dmg.sh 0.0.0 "$work_directory/Cyrano.app" - "$work_directory")
 # The sizes of the binary and of the disk image, to follow in CI's log.

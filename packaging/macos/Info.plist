@@ -43,7 +43,7 @@
 	     when it is on the same network, which macOS asks the user to allow. -->
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>During a remote support session, Cyrano connects directly to your helper's device when it is on the same network as yours.</string>
-	<!-- Sparkle's automatic updates, from the appcast that each release
+	<!-- Automatic updates, through Sparkle, from the appcast that each release
 	     publishes. make-app.sh adds SUPublicEDKey, the key whose private key
 	     signs the updates. -->
 	<key>SUFeedURL</key>
@@ -52,7 +52,7 @@
 	<key>SUEnableAutomaticChecks</key>
 	<true/>
 	<!-- Every hour, Sparkle's shortest: an update found while the desktop app
-	     is busy installs at the first check after it is idle again. -->
+	     is not idle installs at the first check after it is idle again. -->
 	<key>SUScheduledCheckInterval</key>
 	<integer>3600</integer>
 </dict>

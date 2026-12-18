@@ -1,9 +1,10 @@
 use std::path::Path;
 
 /// Whether `executable` is that of an app bundle in /Applications. Only such
-/// an app keeps a login item: one started from the disk image, or from the
-/// copy that Gatekeeper translocates, would leave a login item for an app that
-/// is gone or moves, and a development build must never register one on the
+/// an app keeps a login item and installs updates: one started from the disk
+/// image, or from the copy that Gatekeeper translocates, would leave a login
+/// item for an app that is gone or moves, or update a copy that the next start
+/// does not run, and a development build must never do either on the
 /// developer's Mac.
 pub(crate) fn runs_from_applications(executable: &Path) -> bool {
     let macos_directory = executable.parent().filter(|macos_directory| macos_directory.ends_with("Contents/MacOS"));

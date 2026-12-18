@@ -7,8 +7,8 @@
 # Developer ID Application certificate's name, or "-" to sign ad hoc for a
 # local check. The Sparkle public key, which
 # packaging/macos/sparkle-public-key.swift derives, is the one whose private
-# key signs the updates that the app installs; "-" leaves it out, and the app
-# then installs none.
+# key signs the updates that the app installs; "-" leaves it out, for an app
+# signed ad hoc, which cannot load Sparkle anyway.
 set -euo pipefail
 
 version=$1

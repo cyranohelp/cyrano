@@ -156,8 +156,10 @@ On macOS, the desktop app updates itself through
 `Cyrano-<version>.dmg`. When the release is newer than its own version, it
 downloads the disk image, checks it, and installs it while it is idle, which
 quits it and starts the new version. It shows nothing on the way. Sparkle
-installs only a disk image whose EdDSA signature matches the public key in the
-app's `Info.plist`.
+installs an update only when the public key in the app's `Info.plist` verifies
+its EdDSA signature, or when the app in it carries the same Developer ID
+signature as the installed one. Either suffices, which lets the signing key
+change.
 
 The app updates only from `/Applications`, and only when the user may replace it
 without an administrator's password. Otherwise the user installs each release by
@@ -176,7 +178,7 @@ random bytes, as Sparkle's `generate_keys -x` exports it. Each release derives
 the public key from it, with
 [`packaging/macos/sparkle-public-key.swift`](../packaging/macos/sparkle-public-key.swift),
 and writes it in the app's `Info.plist`: no file in this Git repository holds
-it. Every installed app trusts only the key of the release it came from.
+it. Every installed app trusts the key of the release it came from.
 
 It has two copies: the secret, and an offline one, in the password manager.
 Create it with:
@@ -191,8 +193,10 @@ Store the file's content in the password manager, with the public key that the
 last command prints, then delete the file.
 
 To replace a key that is lost or stolen, create a new one as above and release.
-The installed apps cannot verify updates signed with it, so they may get no more
-updates until their users install the disk image by hand: tell them.
+The installed apps cannot verify the release's EdDSA signature with their key,
+and take it through its Developer ID signature instead; from then on they trust
+the new key. A stolen key still lets whoever holds it, and can serve the
+appcast, sign an update for the apps that have not taken that release yet.
 
 ## Apt repository
 

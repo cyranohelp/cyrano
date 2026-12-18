@@ -49,6 +49,8 @@ mod relaunch;
 mod remote_support;
 mod restart_desktop_app;
 mod run;
+#[cfg(any(target_os = "macos", test))]
+mod runs_from_applications;
 mod settings_window;
 mod setup_wizard;
 mod start_ai_support_session_thread;

@@ -276,8 +276,8 @@ that the code past it trusts:
   release has, reads those of the server and its sign-in pages at all, and only
   it lets the configuration choose Cyrano as the AI provider;
 - on macOS, Sparkle's appcast and the disk image that it names, which Sparkle
-  installs only with an EdDSA signature that the public key in the app's
-  `Info.plist` verifies;
+  installs only when the public key in the app's `Info.plist` verifies its EdDSA
+  signature, or when its app carries the installed app's Developer ID signature;
 - the requests that the relay server receives;
 - the room messages and pairing payloads that the desktop app and the support
   app open, and, in the support app, the relay server's messages;

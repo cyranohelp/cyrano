@@ -36,6 +36,6 @@ pub(crate) fn run(
         user_interface_configurations,
         open_settings,
         #[cfg(target_os = "linux")]
-        desktop_portal_connection::user_interface_desktop_portal_connection(),
+        crate::desktop_portal_connection::user_interface_desktop_portal_connection(),
     )
 }

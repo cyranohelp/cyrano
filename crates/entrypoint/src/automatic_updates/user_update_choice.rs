@@ -21,20 +21,30 @@ impl UserUpdateChoice {
     /// that is ready installs as [`UserUpdateChoice::for_ready_update`] says.
     /// An information-only update, which Sparkle may not install, and which
     /// would only point the user at a page, is dismissed.
-    pub(crate) fn for_found_update(information_only: bool, ready_to_install: bool, phase: &Phase) -> UserUpdateChoice {
+    pub(crate) fn for_found_update(
+        information_only: bool,
+        ready_to_install: bool,
+        phase: &Phase,
+        settings_window_or_setup_wizard_open: bool,
+    ) -> UserUpdateChoice {
         if information_only {
             UserUpdateChoice::Dismiss
         } else if ready_to_install {
-            UserUpdateChoice::for_ready_update(phase)
+            UserUpdateChoice::for_ready_update(phase, settings_window_or_setup_wizard_open)
         } else {
             UserUpdateChoice::Install
         }
     }
 
     /// The choice for an update that is ready to install: installed only
-    /// while the desktop app is idle, since installing quits it.
-    pub(crate) fn for_ready_update(phase: &Phase) -> UserUpdateChoice {
-        if *phase == Phase::Idle { UserUpdateChoice::Install } else { UserUpdateChoice::Dismiss }
+    /// while the desktop app is idle and neither the settings window nor the
+    /// setup wizard is open, since installing quits every process of the app.
+    pub(crate) fn for_ready_update(phase: &Phase, settings_window_or_setup_wizard_open: bool) -> UserUpdateChoice {
+        if *phase == Phase::Idle && !settings_window_or_setup_wizard_open {
+            UserUpdateChoice::Install
+        } else {
+            UserUpdateChoice::Dismiss
+        }
     }
 }
 
@@ -45,7 +55,7 @@ mod tests {
     #[test]
     fn an_update_ready_to_install_installs_while_the_desktop_app_is_idle() {
         // Exercise
-        let user_update_choice = UserUpdateChoice::for_ready_update(&Phase::Idle);
+        let user_update_choice = UserUpdateChoice::for_ready_update(&Phase::Idle, false);
 
         // Verify
         assert_eq!(user_update_choice, UserUpdateChoice::Install);
@@ -54,7 +64,16 @@ mod tests {
     #[test]
     fn an_update_ready_to_install_waits_while_an_ai_support_session_runs() {
         // Exercise
-        let user_update_choice = UserUpdateChoice::for_ready_update(&Phase::Transcribing);
+        let user_update_choice = UserUpdateChoice::for_ready_update(&Phase::Transcribing, false);
+
+        // Verify
+        assert_eq!(user_update_choice, UserUpdateChoice::Dismiss);
+    }
+
+    #[test]
+    fn an_update_ready_to_install_waits_while_the_settings_window_is_open() {
+        // Exercise
+        let user_update_choice = UserUpdateChoice::for_ready_update(&Phase::Idle, true);
 
         // Verify
         assert_eq!(user_update_choice, UserUpdateChoice::Dismiss);
@@ -63,7 +82,7 @@ mod tests {
     #[test]
     fn a_found_update_downloads_even_while_an_ai_support_session_runs() {
         // Exercise
-        let user_update_choice = UserUpdateChoice::for_found_update(false, false, &Phase::Transcribing);
+        let user_update_choice = UserUpdateChoice::for_found_update(false, false, &Phase::Transcribing, false);
 
         // Verify
         assert_eq!(user_update_choice, UserUpdateChoice::Install);
@@ -72,7 +91,7 @@ mod tests {
     #[test]
     fn a_found_update_ready_to_install_waits_while_an_ai_support_session_runs() {
         // Exercise
-        let user_update_choice = UserUpdateChoice::for_found_update(false, true, &Phase::Transcribing);
+        let user_update_choice = UserUpdateChoice::for_found_update(false, true, &Phase::Transcribing, false);
 
         // Verify
         assert_eq!(user_update_choice, UserUpdateChoice::Dismiss);
@@ -81,7 +100,7 @@ mod tests {
     #[test]
     fn a_found_update_ready_to_install_installs_while_the_desktop_app_is_idle() {
         // Exercise
-        let user_update_choice = UserUpdateChoice::for_found_update(false, true, &Phase::Idle);
+        let user_update_choice = UserUpdateChoice::for_found_update(false, true, &Phase::Idle, false);
 
         // Verify
         assert_eq!(user_update_choice, UserUpdateChoice::Install);
@@ -90,7 +109,7 @@ mod tests {
     #[test]
     fn an_information_only_update_is_dismissed() {
         // Exercise
-        let user_update_choice = UserUpdateChoice::for_found_update(true, false, &Phase::Idle);
+        let user_update_choice = UserUpdateChoice::for_found_update(true, false, &Phase::Idle, false);
 
         // Verify
         assert_eq!(user_update_choice, UserUpdateChoice::Dismiss);

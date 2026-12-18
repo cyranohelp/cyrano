@@ -3,7 +3,7 @@ use cyrano_ai_support_session::{Phase, PublishedState};
 use objc2::rc::{Allocated, Retained};
 use objc2::runtime::{AnyClass, AnyObject, Bool, NSObject};
 use objc2::{DefinedClass, MainThreadMarker, MainThreadOnly, define_class, msg_send};
-use objc2_foundation::NSError;
+use objc2_foundation::{NSArray, NSBundle, NSError};
 
 use crate::automatic_updates::user_update_choice::UserUpdateChoice;
 
@@ -61,6 +61,7 @@ define_class!(
                 information_only,
                 stage == USER_UPDATE_STAGE_INSTALLING,
                 &self.phase(),
+                settings_window_or_setup_wizard_open(),
             );
             reply.call((user_update_choice as isize,));
         }
@@ -99,7 +100,8 @@ define_class!(
 
         #[unsafe(method(showReadyToInstallAndRelaunch:))]
         fn show_ready_to_install_and_relaunch(&self, reply: &Block<dyn Fn(isize)>) {
-            let user_update_choice = UserUpdateChoice::for_ready_update(&self.phase());
+            let user_update_choice =
+                UserUpdateChoice::for_ready_update(&self.phase(), settings_window_or_setup_wizard_open());
             if user_update_choice == UserUpdateChoice::Install {
                 eprintln!("cyrano: automatic updates: installing an update, and starting it");
             }
@@ -135,4 +137,25 @@ impl SilentUserDriver {
     fn phase(&self) -> Phase {
         self.ivars().published_state.current().phase
     }
+}
+
+/// Whether the settings window or the setup wizard is open: the processes of
+/// the app other than the desktop app's, which installing would quit with it,
+/// losing what the user was doing there.
+fn settings_window_or_setup_wizard_open() -> bool {
+    let Some(bundle_identifier) = NSBundle::mainBundle().bundleIdentifier() else {
+        return false;
+    };
+    let Some(running_application_class) = AnyClass::get(c"NSRunningApplication") else {
+        return false;
+    };
+    // SAFETY: NSRunningApplication's class method.
+    let running_applications: Retained<NSArray<AnyObject>> =
+        unsafe { msg_send![running_application_class, runningApplicationsWithBundleIdentifier: &*bundle_identifier] };
+    let own_process_identifier = std::process::id().cast_signed();
+    running_applications.iter().any(|running_application| {
+        // SAFETY: NSRunningApplication's pid_t property.
+        let process_identifier: i32 = unsafe { msg_send![&*running_application, processIdentifier] };
+        process_identifier != own_process_identifier
+    })
 }

@@ -12,7 +12,7 @@ use objc2::{MainThreadMarker, msg_send};
 use objc2_foundation::{NSBundle, NSError, NSString};
 
 use crate::automatic_updates::silent_user_driver::silent_user_driver;
-use crate::window_capabilities::runs_from_applications::runs_from_applications;
+use crate::runs_from_applications::runs_from_applications;
 
 thread_local! {
     /// Sparkle's updater, for as long as the desktop app runs: Sparkle stops
@@ -23,8 +23,7 @@ thread_local! {
 /// Starts Sparkle's updater once AppKit's run loop runs, which then checks for
 /// a newer release every hour, and installs it while `published_state`'s
 /// phase is idle. Only an app in /Applications that the user may replace
-/// starts it, and only with a public key in its Info.plist, as the release's
-/// has: Sparkle refuses to start without one.
+/// starts it.
 pub(crate) fn start_automatic_updates(published_state: &PublishedState) {
     let published_state = published_state.clone();
     DispatchQueue::main().exec_async(move || {
@@ -119,8 +118,14 @@ mod tests {
 
     #[test]
     fn an_app_that_the_user_does_not_own_is_not_replaceable() {
+        // Setup SUT
+        let folder = tempfile::tempdir().unwrap();
+        let app_bundle = folder.path().join("Cyrano.app");
+        // In a folder of the user's, a bundle that root owns.
+        std::os::unix::fs::symlink("/System/Applications/Calculator.app", &app_bundle).unwrap();
+
         // Exercise
-        let replaceable = replaceable_by_user(Path::new("/System/Applications/Calculator.app"));
+        let replaceable = replaceable_by_user(&app_bundle);
 
         // Verify
         assert!(!replaceable);
