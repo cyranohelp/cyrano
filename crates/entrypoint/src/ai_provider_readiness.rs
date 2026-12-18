@@ -6,12 +6,16 @@ use cyrano_configuration::{AiProvider, KeyedAiProvider, ProviderKey};
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum AiProviderReadiness {
     Ready,
-    /// With Cyrano as the AI provider: no account is signed in, it has no plan, its
-    /// family has used this month's allowance, or the server no longer serves
-    /// this version of the desktop app. With a provider key: none is in the
-    /// keychain. The settings window's AI provider page says which, and only
-    /// it can fix most of them.
+    /// With Cyrano as the AI provider: no account is signed in, it has no plan, or
+    /// its family has used this month's allowance. With a provider key: none is
+    /// in the keychain. The settings window's AI provider page says which, and
+    /// only it can fix them.
     NeedsSettings,
+    /// With Cyrano as the AI provider: the server no longer serves this version of
+    /// the desktop app. The settings window's AI provider page says so, but
+    /// only a newer version fixes it, which the automatic update installs on
+    /// macOS, and the package's updates on Linux, while the desktop app runs.
+    Outdated,
 }
 
 /// The readiness of `ai_provider`: of the account of `cloud_client` for
@@ -51,17 +55,45 @@ fn cyrano_account_readiness(cloud_client: &CloudClient) -> AiProviderReadiness {
             Plan::Beta if account.usage_micro_usd >= account.allowance_micro_usd => AiProviderReadiness::NeedsSettings,
             Plan::Beta => AiProviderReadiness::Ready,
         },
-        Err(
-            CloudError::SignedOut
-            | CloudError::NoPlan
-            | CloudError::AllowanceExhausted
-            | CloudError::DesktopAppOutdated,
-        ) => AiProviderReadiness::NeedsSettings,
+        Err(cloud_error) => account_error_readiness(cloud_error),
+    }
+}
+
+/// The readiness that the error of the account's check says.
+fn account_error_readiness(cloud_error: CloudError) -> AiProviderReadiness {
+    match cloud_error {
+        CloudError::SignedOut | CloudError::NoPlan | CloudError::AllowanceExhausted => {
+            AiProviderReadiness::NeedsSettings
+        }
+        CloudError::DesktopAppOutdated => AiProviderReadiness::Outdated,
         // The server could not tell, as without a network: the desktop app
         // starts, and each AI support session says what it cannot do.
-        Err(cloud_error @ (CloudError::NotFound | CloudError::ConversationExpired | CloudError::Other(_))) => {
+        CloudError::NotFound | CloudError::ConversationExpired | CloudError::Other(_) => {
             eprintln!("cyrano: the account cannot be checked: {cloud_error}");
             AiProviderReadiness::Ready
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_desktop_app_that_the_server_no_longer_serves_is_outdated() {
+        // Exercise
+        let readiness = account_error_readiness(CloudError::DesktopAppOutdated);
+
+        // Verify
+        assert_eq!(readiness, AiProviderReadiness::Outdated);
+    }
+
+    #[test]
+    fn a_signed_out_account_needs_the_settings() {
+        // Exercise
+        let readiness = account_error_readiness(CloudError::SignedOut);
+
+        // Verify
+        assert_eq!(readiness, AiProviderReadiness::NeedsSettings);
     }
 }

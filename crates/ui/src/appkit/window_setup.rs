@@ -2,8 +2,8 @@ use eframe::egui::Rect;
 use objc2::MainThreadOnly;
 use objc2::rc::Retained;
 use objc2_app_kit::{
-    NSBackingStoreType, NSColor, NSPanel, NSScreen, NSStatusWindowLevel, NSView, NSWindow, NSWindowCollectionBehavior,
-    NSWindowStyleMask,
+    NSBackingStoreType, NSColor, NSPanel, NSPopUpMenuWindowLevel, NSScreen, NSView, NSWindow,
+    NSWindowCollectionBehavior, NSWindowStyleMask,
 };
 use objc2_foundation::{MainThreadMarker, NSPoint, NSRect, NSSize, NSString};
 
@@ -23,8 +23,10 @@ pub(crate) fn appkit_frame(rect: Rect, primary_display_frame: NSRect) -> NSRect 
     )
 }
 
-/// The overlay: transparent, letting clicks through, above every application
-/// and on every Space, full-screen ones included. While it catches clicks,
+/// The overlay: transparent, letting clicks through, above every application,
+/// its open menus included, and on every Space, full-screen ones included.
+/// Above the menus, since a step may point at a menu's item, which the
+/// highlight and the arrow must not hide under. While it catches clicks,
 /// during the first look, a click on it leaves the user's application active.
 pub(crate) fn overlay_window(
     main_thread_marker: MainThreadMarker,
@@ -34,7 +36,7 @@ pub(crate) fn overlay_window(
 ) -> Retained<NSWindow> {
     let window = non_activating_panel(main_thread_marker, frame, view, title);
     window.setIgnoresMouseEvents(true);
-    window.setLevel(NSStatusWindowLevel);
+    window.setLevel(NSPopUpMenuWindowLevel + 1);
     window
 }
 
@@ -42,7 +44,7 @@ pub(crate) fn overlay_window(
 pub(crate) fn panel_window(main_thread_marker: MainThreadMarker, view: &NSView, title: &str) -> Retained<NSWindow> {
     let window =
         non_activating_panel(main_thread_marker, NSRect::new(NSPoint::ZERO, NSSize::new(1.0, 1.0)), view, title);
-    window.setLevel(NSStatusWindowLevel + 1);
+    window.setLevel(NSPopUpMenuWindowLevel + 2);
     window
 }
 

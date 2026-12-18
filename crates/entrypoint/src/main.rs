@@ -20,7 +20,9 @@
 //! and some of this month's allowance left, or for OpenAI without a provider key, the
 //! desktop app opens the settings window at start instead of waiting for an AI support
 //! session that cannot work; but not after the settings window, which the user has just
-//! seen: each AI support session then says what it cannot do. The settings window can ask
+//! seen: each AI support session then says what it cannot do. A desktop app that the
+//! server no longer serves opens it too, then runs all the same, so that its update can
+//! replace it. The settings window can ask
 //! to restart the desktop app, after the user grants a permission that the system tells a
 //! process only when it starts: a new desktop app then waits for this one to end, and
 //! opens the settings window where the user left it.
@@ -152,7 +154,7 @@ fn start(desktop_app_arguments: &DesktopAppArguments) -> Result<(), String> {
         },
         None => None,
     };
-    if setup_process.is_none() && readiness(&home)? == AiProviderReadiness::NeedsSettings {
+    if setup_process.is_none() && readiness(&home)? != AiProviderReadiness::Ready {
         match run_settings_window_process(settings_page.take().unwrap_or_default()) {
             Ok(Some(SettingsWindowOutcome::RestartRequested)) => {
                 // The new desktop app waits for this one to end.
@@ -165,9 +167,11 @@ fn start(desktop_app_arguments: &DesktopAppArguments) -> Result<(), String> {
             Ok(Some(SettingsWindowOutcome::Closed) | None) => {}
             Err(message) => eprintln!("cyrano: {message}"),
         }
+        // An outdated desktop app starts all the same: only while it runs
+        // can its update replace it.
         if readiness(&home)? == AiProviderReadiness::NeedsSettings {
             return Err("Cyrano needs an AI provider that can guide: an account with a plan and some of this month's \
-                 allowance left, and a version the server still serves, or a provider key: see `cyrano --settings`"
+                 allowance left, or a provider key: see `cyrano --settings`"
                 .to_string());
         }
     }
