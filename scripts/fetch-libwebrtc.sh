@@ -55,8 +55,11 @@ esac
 
 # The tag that the locked webrtc-sys-build downloads, and whose libwebrtc its
 # bindings are written against.
+# On Windows the paths are Windows's, whose backslashes JSON doubles: made
+# forward slashes, which Git Bash and Windows both take.
 webrtc_sys_build_manifests=$(cargo metadata --format-version 1 --locked |
-    { grep -o '"manifest_path":"[^"]*/webrtc-sys-build-[0-9][^"/]*/Cargo.toml"' || true; } | sort -u)
+    { grep -o '"manifest_path":"[^"]*webrtc-sys-build-[0-9][^"]*Cargo.toml"' || true; } |
+    sed 's#\\\\#/#g' | { grep '/webrtc-sys-build-[0-9][^"/]*/Cargo.toml"$' || true; } | sort -u)
 if [[ $(grep -c . <<< "$webrtc_sys_build_manifests") -ne 1 ]]; then
     fail "Cargo.lock does not lock one webrtc-sys-build of crates.io: check how libwebrtc's bindings find libwebrtc now, and this script against it"
 fi
