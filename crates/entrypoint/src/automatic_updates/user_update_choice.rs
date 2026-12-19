@@ -1,4 +1,4 @@
-use cyrano_ai_support_session::Phase;
+use cyrano_ai_support_session::{Phase, Problem};
 
 /// Sparkle's `SPUUserUpdateChoice`, with its values: what the user driver
 /// answers when Sparkle shows it an update. Its third choice, skipping a
@@ -41,10 +41,13 @@ impl UserUpdateChoice {
     }
 
     /// The choice for an update that is ready to install: installed only
-    /// while the desktop app is idle and neither the settings window nor the
-    /// setup wizard is open, since installing quits every process of the app.
+    /// while the desktop app is idle, or shows that the server no longer
+    /// serves it, which only the update can end, and neither the settings
+    /// window nor the setup wizard is open, since installing quits every
+    /// process of the app.
     pub(crate) fn for_ready_update(phase: &Phase, settings_window_or_setup_wizard_open: bool) -> UserUpdateChoice {
-        if *phase == Phase::Idle && !settings_window_or_setup_wizard_open {
+        let interruptible = *phase == Phase::Idle || *phase == Phase::Problem { problem: Problem::DesktopAppOutdated };
+        if interruptible && !settings_window_or_setup_wizard_open {
             UserUpdateChoice::Install
         } else {
             UserUpdateChoice::Dismiss
@@ -72,6 +75,16 @@ mod tests {
 
         // Verify
         assert_eq!(user_update_choice, UserUpdateChoice::Dismiss);
+    }
+
+    #[test]
+    fn an_update_ready_to_install_installs_while_the_desktop_app_shows_that_it_is_outdated() {
+        // Exercise
+        let user_update_choice =
+            UserUpdateChoice::for_ready_update(&Phase::Problem { problem: Problem::DesktopAppOutdated }, false);
+
+        // Verify
+        assert_eq!(user_update_choice, UserUpdateChoice::Install);
     }
 
     #[test]

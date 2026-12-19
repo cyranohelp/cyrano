@@ -91,6 +91,7 @@ fn a_pressed_left_button_is_seen_down_where_the_pointer_is() {
             position: PixelPoint { x: 300.0, y: 200.0 },
             primary_button_down: true,
             other_button_down: false,
+            press_counts: None,
         },
     );
 
@@ -100,7 +101,8 @@ fn a_pressed_left_button_is_seen_down_where_the_pointer_is() {
         Ok(PointerSnapshot {
             position: PixelPoint { x: 300.0, y: 200.0 },
             primary_button_down: true,
-            other_button_down: false
+            other_button_down: false,
+            press_counts: None
         })
     );
 }
@@ -121,6 +123,7 @@ fn a_released_left_button_is_seen_up_where_the_pointer_is() {
         position: PixelPoint { x: 400.0, y: 250.0 },
         primary_button_down: true,
         other_button_down: false,
+        press_counts: None,
     };
     assert_eq!(pointer_once(&pointer_observer, pressed_pointer_snapshot), Ok(pressed_pointer_snapshot));
 
@@ -132,6 +135,7 @@ fn a_released_left_button_is_seen_up_where_the_pointer_is() {
             position: PixelPoint { x: 400.0, y: 250.0 },
             primary_button_down: false,
             other_button_down: false,
+            press_counts: None,
         },
     );
 
@@ -141,7 +145,8 @@ fn a_released_left_button_is_seen_up_where_the_pointer_is() {
         Ok(PointerSnapshot {
             position: PixelPoint { x: 400.0, y: 250.0 },
             primary_button_down: false,
-            other_button_down: false
+            other_button_down: false,
+            press_counts: None
         })
     );
 }
@@ -163,6 +168,7 @@ fn a_pressed_right_button_is_seen_as_another_button_down_where_the_pointer_is() 
             position: PixelPoint { x: 350.0, y: 220.0 },
             primary_button_down: false,
             other_button_down: true,
+            press_counts: None,
         },
     );
 
@@ -172,7 +178,8 @@ fn a_pressed_right_button_is_seen_as_another_button_down_where_the_pointer_is() 
         Ok(PointerSnapshot {
             position: PixelPoint { x: 350.0, y: 220.0 },
             primary_button_down: false,
-            other_button_down: true
+            other_button_down: true,
+            press_counts: None
         })
     );
 }
@@ -193,6 +200,7 @@ fn at_a_scale_of_two_in_logical_pixels_the_position_is_in_the_displays_pixels() 
             position: PixelPoint { x: 600.0, y: 400.0 },
             primary_button_down: false,
             other_button_down: false,
+            press_counts: None,
         },
     );
 
@@ -219,6 +227,7 @@ fn at_a_scale_of_one_and_a_half_in_logical_pixels_the_position_is_in_the_display
             position: PixelPoint { x: 450.0, y: 300.0 },
             primary_button_down: false,
             other_button_down: false,
+            press_counts: None,
         },
     );
 
@@ -245,6 +254,7 @@ fn at_a_scale_of_two_in_physical_pixels_the_position_is_in_the_displays_pixels()
             position: PixelPoint { x: 600.0, y: 400.0 },
             primary_button_down: false,
             other_button_down: false,
+            press_counts: None,
         },
     );
 
@@ -275,6 +285,7 @@ fn the_position_is_measured_from_the_corner_of_the_primary_display() {
             position: PixelPoint { x: 300.0, y: 200.0 },
             primary_button_down: false,
             other_button_down: false,
+            press_counts: None,
         },
     );
 
@@ -301,6 +312,7 @@ fn the_position_is_measured_from_the_corner_of_a_primary_display_at_a_scale_of_t
             position: PixelPoint { x: 600.0, y: 400.0 },
             primary_button_down: false,
             other_button_down: false,
+            press_counts: None,
         },
     );
 

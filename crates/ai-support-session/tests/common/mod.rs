@@ -150,7 +150,12 @@ pub fn click_at(
     position: PixelPoint,
 ) {
     for primary_button_down in [false, true, false] {
-        pointer_observer.set(PointerSnapshot { position, primary_button_down, other_button_down: false });
+        pointer_observer.set(PointerSnapshot {
+            position,
+            primary_button_down,
+            other_button_down: false,
+            press_counts: None,
+        });
         ai_support_session.advance();
     }
 }
@@ -163,7 +168,12 @@ pub fn right_click_at(
     position: PixelPoint,
 ) {
     for other_button_down in [false, true, false] {
-        pointer_observer.set(PointerSnapshot { position, primary_button_down: false, other_button_down });
+        pointer_observer.set(PointerSnapshot {
+            position,
+            primary_button_down: false,
+            other_button_down,
+            press_counts: None,
+        });
         ai_support_session.advance();
     }
 }

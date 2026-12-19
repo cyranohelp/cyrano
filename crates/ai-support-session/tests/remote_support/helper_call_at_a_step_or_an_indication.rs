@@ -507,6 +507,7 @@ fn a_press_made_before_a_helper_call_rang_at_a_click_step_and_released_while_it_
         position: PixelPoint { x: 900.0, y: 100.0 },
         primary_button_down: false,
         other_button_down: false,
+        press_counts: None,
     });
     ai_support_session.advance();
 
@@ -515,6 +516,7 @@ fn a_press_made_before_a_helper_call_rang_at_a_click_step_and_released_while_it_
         position: PixelPoint { x: 900.0, y: 100.0 },
         primary_button_down: true,
         other_button_down: false,
+        press_counts: None,
     });
     ai_support_session.advance();
     mocks.helper_call_receiver.receive_helper_call(Helper {
@@ -527,6 +529,7 @@ fn a_press_made_before_a_helper_call_rang_at_a_click_step_and_released_while_it_
         position: PixelPoint { x: 900.0, y: 100.0 },
         primary_button_down: false,
         other_button_down: false,
+        press_counts: None,
     });
     ai_support_session.advance();
     ai_support_session.handle(Command::DeclineHelperCall);
@@ -972,6 +975,7 @@ fn a_press_made_before_a_helper_call_rang_at_an_indication_and_released_while_it
         position: PixelPoint { x: 300.0, y: 500.0 },
         primary_button_down: false,
         other_button_down: false,
+        press_counts: None,
     });
     ai_support_session.advance();
 
@@ -980,6 +984,7 @@ fn a_press_made_before_a_helper_call_rang_at_an_indication_and_released_while_it
         position: PixelPoint { x: 300.0, y: 500.0 },
         primary_button_down: true,
         other_button_down: false,
+        press_counts: None,
     });
     ai_support_session.advance();
     mocks.helper_call_receiver.receive_helper_call(Helper {
@@ -992,6 +997,7 @@ fn a_press_made_before_a_helper_call_rang_at_an_indication_and_released_while_it
         position: PixelPoint { x: 300.0, y: 500.0 },
         primary_button_down: false,
         other_button_down: false,
+        press_counts: None,
     });
     ai_support_session.advance();
     ai_support_session.handle(Command::DeclineHelperCall);

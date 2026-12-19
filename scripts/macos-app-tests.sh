@@ -62,8 +62,20 @@ cleanup() {
     echo "== the fake server's log"
     cat "$fake_server_log" 2> /dev/null || true
     if [[ $status -ne 0 ]]; then
+        # Its own log, cyrano.log, holds the same lines as its standard error,
+        # each after the time it was written at, which shows when what
+        # happened against the steps of this script. The standard error
+        # instead, should the app have stopped before starting its log. A
+        # desktop app that started again, as after a panic of the AI support
+        # session's thread, kept the log of the one before, with the panic,
+        # as cyrano.previous.log: it comes first.
+        local configuration_directory="$desktop_app_home/.config/cyrano"
+        if [[ -f "$configuration_directory/cyrano.previous.log" ]]; then
+            echo "== the log of the desktop app that ran before"
+            cat "$configuration_directory/cyrano.previous.log"
+        fi
         echo "== the desktop app's log"
-        cat "$desktop_app_log" 2> /dev/null || true
+        cat "$configuration_directory/cyrano.log" 2> /dev/null || cat "$desktop_app_log" 2> /dev/null || true
     fi
     rm -rf "$work_directory"
 }

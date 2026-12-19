@@ -37,7 +37,8 @@ fn a_pressed_left_button_is_seen_down_where_the_pointer_is() {
         Ok(PointerSnapshot {
             position: PixelPoint { x: 300.0, y: 200.0 },
             primary_button_down: true,
-            other_button_down: false
+            other_button_down: false,
+            press_counts: None
         })
     );
 }
@@ -64,7 +65,8 @@ fn a_released_left_button_is_seen_up_where_the_pointer_is() {
         Ok(PointerSnapshot {
             position: PixelPoint { x: 400.0, y: 250.0 },
             primary_button_down: false,
-            other_button_down: false
+            other_button_down: false,
+            press_counts: None
         })
     );
 }
@@ -93,7 +95,8 @@ fn a_pressed_right_button_is_seen_as_another_button_down_where_the_pointer_is() 
         Ok(PointerSnapshot {
             position: PixelPoint { x: 350.0, y: 220.0 },
             primary_button_down: false,
-            other_button_down: true
+            other_button_down: true,
+            press_counts: None
         })
     );
 }
