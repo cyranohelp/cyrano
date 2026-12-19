@@ -149,13 +149,15 @@ impl GuidanceConversation for OpenAiGuidanceConversation {
             };
             let model_answer = guidance_endpoint.answer(&model_query)?;
             remember_exchange(&memory_record, &model_query, &remembered_query_text, &model_answer);
-            let (response_id, answer_text) = match model_answer {
-                ModelAnswer::Answered { response_id, answer_text } => (response_id, answer_text),
-                ModelAnswer::Refused => {
+            let (response_id, answer_text, query_tokens) = match model_answer {
+                ModelAnswer::Answered { response_id, answer_text, query_tokens } => {
+                    (response_id, answer_text, query_tokens)
+                }
+                ModelAnswer::Refused { query_tokens } => {
                     remember_answer(&memory_record, &model_query.reason, &Guidance::CannotHelp, None);
                     // A refusal writes nothing: the AI support session keeps the language it asked for.
                     let language = guidance_query.language;
-                    return Ok(GuidanceInLanguage { guidance: Guidance::CannotHelp, language });
+                    return Ok(GuidanceInLanguage { guidance: Guidance::CannotHelp, language, query_tokens });
                 }
             };
             response_chain
@@ -174,10 +176,14 @@ impl GuidanceConversation for OpenAiGuidanceConversation {
             remember_answer(
                 &memory_record,
                 &model_query.reason,
-                &parsed_guidance_answer.guidance_in_language.guidance,
+                &parsed_guidance_answer.guidance,
                 parsed_guidance_answer.session_summary.as_deref(),
             );
-            Ok(parsed_guidance_answer.guidance_in_language)
+            Ok(GuidanceInLanguage {
+                guidance: parsed_guidance_answer.guidance,
+                language: parsed_guidance_answer.language,
+                query_tokens,
+            })
         })
     }
 
@@ -197,7 +203,7 @@ fn remember_exchange(
 ) {
     let answer_text = match model_answer {
         ModelAnswer::Answered { answer_text, .. } => Some(answer_text),
-        ModelAnswer::Refused => None,
+        ModelAnswer::Refused { .. } => None,
     };
     memory_record.append_exchange(
         &model_query.instructions,

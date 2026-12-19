@@ -3,6 +3,7 @@
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 import { defineCollection } from "astro:content";
+import benchmarksPageSchema from "./benchmarks/benchmarksPageSchema.ts";
 import errorDemoSchema from "./homeSchemas/errorDemoSchema.ts";
 import guideDemoSchema from "./homeSchemas/guideDemoSchema.ts";
 import remoteSupportDemoSchema from "./homeSchemas/remoteSupportDemoSchema.ts";
@@ -192,4 +193,13 @@ const privacy = defineCollection({
   }),
 });
 
-export const collections = { home, privacy };
+/**
+ * The benchmarks page: a run of the guidance model evals, for those who pick a
+ * model for Cyrano or follow how models do at pointing on a screen.
+ */
+const benchmarks = defineCollection({
+  loader: glob({ pattern: "*.toml", base: "src/content/benchmarks" }),
+  schema: benchmarksPageSchema,
+});
+
+export const collections = { home, privacy, benchmarks };

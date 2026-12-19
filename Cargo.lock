@@ -1966,9 +1966,11 @@ dependencies = [
  "cyrano-guidance-prompt",
  "cyrano-memory",
  "cyrano-openai-guidance-model",
+ "cyrano-ui",
  "image",
  "serde",
  "serde_json",
+ "sha2 0.11.3",
  "uuid",
  "whatlang",
 ]

@@ -91,6 +91,8 @@ jobs:
       # Node.js, pnpm and wasm-bindgen, at the versions that mise.toml pins.
       - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
       - name: Build the site
+        # With the benchmarks page's images, which the guidance model's evals
+        # paint with the desktop app's own code, so with Rust.
         run: mise run site:build
       - name: Build the support app
         # With the support protocol's WebAssembly bindings, which need Rust.

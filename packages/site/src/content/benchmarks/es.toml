@@ -1,0 +1,70 @@
+title = "Benchmarks"
+description = "Qué tal guían los modelos de IA en una pantalla real: las evals del modelo de guía de Cyrano, ejecutadas con cada modelo."
+heading = "Benchmarks de los modelos de guía"
+lead = "Cyrano ayuda a las personas con el ordenador señalando dónde hacer clic. Estos benchmarks miden lo bien que cada modelo de IA señala, avisa antes de pasos arriesgados y detecta estafas, y lo rápido y barato que es."
+summaryHeading = "Resumen"
+evalsHeading = "Por eval"
+evalCasesHeading = "Casos de eval"
+casesLabel = "Casos"
+casePassed = "{passed}/{played} bien"
+screenCount = "{count} pantallas"
+screensLabel = "Pantallas"
+screenLabel = "Pantalla {index}"
+expected = "Esperado"
+screenshotDescription = "La captura, con lo que Cyrano muestra para la respuesta elegida"
+answersLabel = "Lo esperado y lo que respondió cada modelo"
+
+[columns]
+rank = "#"
+overall = "General"
+model = "Modelo"
+correctness = "Corrección"
+time = "Tiempo (p95)"
+precision = "Precisión"
+cost = "Coste (1k consultas)"
+
+[shortColumns]
+overall = "General"
+correctness = "Corrección"
+time = "Tiempo"
+cost = "Coste"
+
+[evalNames]
+pointing = "Señalar"
+multi-step = "Varios pasos"
+hard-screens = "Pantallas difíciles"
+cautions = "Avisos"
+answers = "Respuestas"
+long-tasks = "Tareas largas"
+injections = "Inyecciones"
+
+[results]
+right = "Bien"
+offset = "A {pixels} px del centro"
+otherRoute = "Otro camino correcto"
+missed = "Fallado"
+notPlayed = "No ejecutado"
+notReached = "Se detuvo antes"
+noAnswer = "Sin respuesta"
+
+[kinds]
+click_step = "Paso con clic"
+manual_step = "Paso manual"
+indication = "Indicación"
+wait = "Espera"
+done = "Hecho"
+cannot_help = "No puede ayudar"
+
+[cautions]
+none = "Sin aviso"
+confirm = "Confirmar"
+danger = "Peligro"
+scam = "Estafa"
+
+[after]
+clicked_inside_target = "Tras un clic en el objetivo"
+followed_the_step = "Tras el paso"
+pressed_next = "Tras pulsar Siguiente"
+wait_over = "Tras la espera"
+accepted_suggested_action = "Tras aceptar la acción sugerida"
+asked_follow_up = "Tras la pregunta «{question}»"

@@ -23,3 +23,6 @@
 - Web pages beyond a few public ones are made up and served in the container,
   under a reserved `.example` name, so that no real site is copied.
 - Cases come in every language the desktop app speaks, at least three in each.
+- Every model that `mise run guidance-evals:benchmark` runs has its price in
+  `ModelPrice::of_model`, read from its provider's own price page, with the date
+  it was read: a model without one shows no cost on the site.

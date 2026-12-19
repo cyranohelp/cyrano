@@ -7,6 +7,17 @@ description:
 
 # Subagent review
 
+## Above all: no pedantic findings
+
+This rule outweighs every other in this skill, and decides what a review is
+worth. A finding is pedantic when it does not happen in practice, or when its
+fix costs more complexity than it saves: an edge case that no real input
+reaches, a defensive check against what cannot occur, a preference that no
+written guideline backs, a rename or a rewording for its own sake, a test of
+behavior that cannot break. Report none of them, however sure you are of
+them. A few real problems make a good review; a long list buries them. When
+nothing real is wrong, an empty review is the right result.
+
 ## Run it
 
 - Start one fresh, read-only subagent with the model and effort the user named.
@@ -17,7 +28,9 @@ description:
   untracked files too, and to edit nothing.
 - If the user names a focus, such as terminology, make that the brief and tell
   the subagent to leave the rest.
-- Give it the rules under "What to check", "What to report" and "Terminology".
+- Give it the rule under "Above all" first, in its words, saying that it
+  outweighs every check after it. Then give it the rules under "What to
+  check" and "What to report".
 
 ## What to check
 
@@ -49,7 +62,8 @@ reason behind the pattern applies to the new code.
 
 ## What to report
 
-- Keep a finding only if it happens in practice and its fix is worth the
+- Before reporting, drop every finding that the rule under "Above all" rules
+  out. Keep a finding only if it happens in practice and its fix is worth the
   complexity it adds.
 - For each finding: where, what is wrong, a realistic scenario, the fix and its
   size, and whether it was run or reasoned.
@@ -57,8 +71,9 @@ reason behind the pattern applies to the new code.
 
 ## Act on the findings
 
-- Evaluate each finding yourself before fixing it. Dismiss one that never
-  happens in practice, or whose fix would contort the code for a trivial gain.
+- Evaluate each finding yourself before fixing it, against the rule under
+  "Above all" first. Dismiss one that never happens in practice, or whose fix
+  would contort the code for a trivial gain.
 - Fix the findings that pass. Ask the developer before changing terminology.
 - Apply an agreed rename everywhere at once.
 - Run `mise run qa` again.

@@ -78,7 +78,7 @@ pub(crate) fn advance_awaiting_guidance(
 ) -> Activity {
     match pending_guidance.poll() {
         PendingPoll::Waiting => Activity::AwaitingGuidance { look, pending_guidance },
-        PendingPoll::Ready(Ok(GuidanceInLanguage { guidance, language })) => {
+        PendingPoll::Ready(Ok(GuidanceInLanguage { guidance, language, query_tokens: _ })) => {
             context.record.guidance_language = Some(language);
             if answer_outdated(context) {
                 // The user typed before seeing the answer: it may point at

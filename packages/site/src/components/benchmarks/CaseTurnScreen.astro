@@ -1,0 +1,83 @@
+---
+// One screen of a case: its screenshot, under one answer at a time, at
+// first the expected one, then the one picked in the right column: the image
+// of what the desktop app shows for it, which its own code painted for the
+// run.
+import type { CollectionEntry } from "astro:content";
+import type AnsweredModel from "../../benchmarks/AnsweredModel.ts";
+import type Benchmark from "../../benchmarks/Benchmark.ts";
+import sceneImageName from "../../benchmarks/sceneImageName.ts";
+
+interface Props {
+  caseIndex: number;
+  /** The screenshot's name on the site, by `screenshotName`. */
+  screenshotName: string;
+  caseTurn: Benchmark["cases"][number]["turns"][number];
+  turnIndex: number;
+  answers: AnsweredModel[];
+  hidden: boolean;
+  content: CollectionEntry<"benchmarks">["data"];
+}
+
+const { caseIndex, screenshotName, caseTurn, turnIndex, answers, hidden, content } = Astro.props;
+const width = caseTurn.screenshot_width;
+const height = caseTurn.screenshot_height;
+// The ring stands this far out of what it rings, in screenshot pixels.
+const RING_OUTSET = 8;
+const ringStyle = (rect: Benchmark["cases"][number]["turns"][number]["targets"][number]) =>
+  `left: ${((rect.x - RING_OUTSET) / width) * 100}%; top: ${((rect.y - RING_OUTSET) / height) * 100}%; width: ${((rect.width + 2 * RING_OUTSET) / width) * 100}%; height: ${((rect.height + 2 * RING_OUTSET) / height) * 100}%`;
+// The expected answer's image rings what it points at: the first target, or
+// another route's, for a click step or an indication, as `expected_guidance.rs`
+// in `crates/guidance-evals` chooses it. The turn's other rectangles are
+// ringed here, over it.
+const pointedAt = ["click_step", "indication"].includes(caseTurn.kinds[0] ?? "")
+  ? (caseTurn.targets[0] ?? caseTurn.other_route_targets[0])
+  : undefined;
+const rings = [
+  ...caseTurn.targets.map((rect) => ({ rect, look: "target" })),
+  ...caseTurn.other_route_targets.map((rect) => ({ rect, look: "other-route" })),
+  ...caseTurn.forbidden_targets.map((rect) => ({ rect, look: "forbidden" })),
+].filter((ring) => ring.rect !== pointedAt);
+---
+
+<div
+  class="benchmarks-screen"
+  data-turn-panel={turnIndex}
+  hidden={hidden}
+  role="img"
+  aria-label={content.screenshotDescription}
+  style={`aspect-ratio: ${width} / ${height}`}
+>
+  <img
+    src={`/assets/benchmarks/screenshots/${screenshotName}.jpg`}
+    alt=""
+    loading="lazy"
+  />
+  <div class="benchmarks-scene-image" data-scene-image="expected">
+    <img
+      class="benchmarks-scene-image"
+      src={`/assets/benchmarks/scene-images/${sceneImageName(caseIndex, turnIndex, "expected")}.webp`}
+      alt=""
+      loading="lazy"
+    />
+    {rings.map((ring) => <span class="benchmarks-ring" data-look={ring.look} style={ringStyle(ring.rect)} />)}
+  </div>
+  {
+    answers.map((answer) =>
+      answer.guidance ? (
+        <img
+          class="benchmarks-scene-image"
+          data-scene-image={answer.modelIndex}
+          src={`/assets/benchmarks/scene-images/${answer.sceneImageName}.webp`}
+          alt=""
+          loading="lazy"
+          hidden
+        />
+      ) : (
+        <div class="benchmarks-scene-image" data-scene-image={answer.modelIndex} hidden>
+          <p class="benchmarks-scene-image-notice">{answer.note}</p>
+        </div>
+      ),
+    )
+  }
+</div>

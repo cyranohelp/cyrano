@@ -154,6 +154,7 @@ mod tests {
                     "clock".to_string(),
                     PixelRect { x: 1560.0, y: 0.0, width: 97.0, height: 28.0 },
                 )]),
+                sha256: String::new(),
             },
         )]);
 
@@ -177,6 +178,7 @@ mod tests {
                     "clock".to_string(),
                     PixelRect { x: 1560.0, y: 0.0, width: 97.0, height: 28.0 },
                 )]),
+                sha256: String::new(),
             },
         )]);
 
@@ -200,6 +202,7 @@ mod tests {
                     "clock".to_string(),
                     PixelRect { x: 1560.0, y: 0.0, width: 97.0, height: 28.0 },
                 )]),
+                sha256: String::new(),
             },
         )]);
 
@@ -223,6 +226,7 @@ mod tests {
                 screenshot: Screenshot { width: 1, height: 1, rgba: Arc::from([0u8; 4].as_slice()), scale_factor: 1.0 },
                 platform: Platform::Linux,
                 targets: HashMap::new(),
+                sha256: String::new(),
             },
         )]);
 
@@ -249,6 +253,7 @@ mod tests {
                     "clock".to_string(),
                     PixelRect { x: 1560.0, y: 0.0, width: 97.0, height: 28.0 },
                 )]),
+                sha256: String::new(),
             },
         )]);
 
@@ -269,6 +274,7 @@ mod tests {
                 screenshot: Screenshot { width: 1, height: 1, rgba: Arc::from([0u8; 4].as_slice()), scale_factor: 1.0 },
                 platform: Platform::Linux,
                 targets: HashMap::new(),
+                sha256: String::new(),
             },
         )]);
 
@@ -293,6 +299,7 @@ mod tests {
                 screenshot: Screenshot { width: 1, height: 1, rgba: Arc::from([0u8; 4].as_slice()), scale_factor: 1.0 },
                 platform: Platform::Linux,
                 targets: HashMap::new(),
+                sha256: String::new(),
             },
         )]);
 

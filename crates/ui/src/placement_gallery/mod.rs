@@ -5,8 +5,6 @@ mod long_text_cases;
 mod paint_made_up_screen;
 mod panel_cases;
 mod render_gallery_case;
-mod software_framebuffer;
-mod software_textures;
 mod target_cases;
 mod write_placement_gallery;
 

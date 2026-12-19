@@ -28,4 +28,18 @@ impl CaseLanguage {
             CaseLanguage::Polish => Language::Polish,
         }
     }
+
+    /// Its ISO 639-1 code, as the benchmark names it.
+    pub(crate) fn code(self) -> &'static str {
+        match self {
+            CaseLanguage::Italian => "it",
+            CaseLanguage::English => "en",
+            CaseLanguage::Lithuanian => "lt",
+            CaseLanguage::Spanish => "es",
+            CaseLanguage::French => "fr",
+            CaseLanguage::German => "de",
+            CaseLanguage::Portuguese => "pt",
+            CaseLanguage::Polish => "pl",
+        }
+    }
 }

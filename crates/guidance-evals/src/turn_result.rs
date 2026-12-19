@@ -1,6 +1,6 @@
 use std::time::Duration;
 
-use cyrano_ai_support_session::Guidance;
+use cyrano_ai_support_session::{Guidance, QueryTokens};
 
 use crate::grading::TurnGrade;
 
@@ -9,6 +9,9 @@ pub(crate) struct TurnResult {
     pub(crate) screenshot: String,
     /// From the queries to the last answer, of all the votes.
     pub(crate) latency: Duration,
+    /// The tokens of each of the turn's queries, one a vote, whose AI
+    /// provider counted them.
+    pub(crate) vote_tokens: Vec<QueryTokens>,
     /// The voted guidance, or none when no query got one: the grade's
     /// failure then holds the errors.
     pub(crate) guidance: Option<Guidance>,

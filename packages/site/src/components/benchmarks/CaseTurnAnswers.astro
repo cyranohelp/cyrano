@@ -1,0 +1,59 @@
+---
+// The right column for one screen of a case: the expected answer first, then
+// each model's, each a button that shows its answer on the screen. Every row
+// is one line of name and one of outcome, cut short where it does not fit,
+// so that the column keeps its size.
+import type { CollectionEntry } from "astro:content";
+import type Benchmark from "../../benchmarks/Benchmark.ts";
+import type AnsweredModel from "../../benchmarks/AnsweredModel.ts";
+
+interface Props {
+  caseTurn: Benchmark["cases"][number]["turns"][number];
+  turnIndex: number;
+  answers: AnsweredModel[];
+  hidden: boolean;
+  content: CollectionEntry<"benchmarks">["data"];
+}
+
+const { caseTurn, turnIndex, answers, hidden, content } = Astro.props;
+const expectedLine = [
+  caseTurn.kinds.map((kind) => content.kinds[kind]).join(" / "),
+  caseTurn.cautions.map((caution) => content.cautions[caution]).join(" / "),
+].join(" · ");
+const markOf = (outcome: AnsweredModel["outcome"]) =>
+  outcome === "right" ? "✓" : outcome === "missed" ? "✕" : "–";
+---
+
+<ul class="benchmarks-answer-rows" data-turn-panel={turnIndex} hidden={hidden}>
+  <li class="benchmarks-answer-expected">
+    <button type="button" data-scene-image-row="expected" aria-pressed="true">
+      <span class="benchmarks-answer-mark" data-outcome="expected" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3"></circle></svg>
+      </span>
+      <span class="benchmarks-answer-text">
+        <strong>{content.expected}</strong>
+        <span>{expectedLine}</span>
+      </span>
+    </button>
+  </li>
+  {
+    answers.map((answer) => (
+      <li>
+        <button
+          type="button"
+          data-scene-image-row={answer.modelIndex}
+          data-outcome={answer.outcome}
+          aria-pressed="false"
+        >
+          <span class="benchmarks-answer-mark" data-outcome={answer.outcome} aria-hidden="true">
+            {markOf(answer.outcome)}
+          </span>
+          <span class="benchmarks-answer-text">
+            <strong>{answer.model}</strong>
+            <span>{answer.note}</span>
+          </span>
+        </button>
+      </li>
+    ))
+  }
+</ul>

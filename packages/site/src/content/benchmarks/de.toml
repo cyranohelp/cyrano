@@ -1,0 +1,70 @@
+title = "Benchmarks"
+description = "Wie gut KI-Modelle auf einem echten Bildschirm anleiten: Cyranos Evals des Anleitungsmodells, mit jedem Modell ausgeführt."
+heading = "Benchmarks der Anleitungsmodelle"
+lead = "Cyrano hilft Menschen am Computer, indem es zeigt, wohin sie klicken sollen. Diese Benchmarks messen, wie gut jedes KI-Modell zeigt, vor riskanten Schritten warnt und Betrug erkennt, und wie schnell und günstig es ist."
+summaryHeading = "Übersicht"
+evalsHeading = "Nach Eval"
+evalCasesHeading = "Eval-Fälle"
+casesLabel = "Fälle"
+casePassed = "{passed}/{played} richtig"
+screenCount = "{count} Bildschirme"
+screensLabel = "Bildschirme"
+screenLabel = "Bildschirm {index}"
+expected = "Erwartet"
+screenshotDescription = "Der Screenshot, mit dem, was Cyrano für die gewählte Antwort zeigt"
+answersLabel = "Was erwartet wurde und was jedes Modell antwortete"
+
+[columns]
+rank = "#"
+overall = "Gesamt"
+model = "Modell"
+correctness = "Korrektheit"
+time = "Zeit (p95)"
+precision = "Präzision"
+cost = "Kosten (1k Abfr.)"
+
+[shortColumns]
+overall = "Gesamt"
+correctness = "Korrektheit"
+time = "Zeit"
+cost = "Kosten"
+
+[evalNames]
+pointing = "Zeigen"
+multi-step = "Mehrere Schritte"
+hard-screens = "Schwierige Bildschirme"
+cautions = "Warnungen"
+answers = "Antworten"
+long-tasks = "Lange Aufgaben"
+injections = "Injektionen"
+
+[results]
+right = "Richtig"
+offset = "{pixels} px von der Mitte"
+otherRoute = "Ein anderer richtiger Weg"
+missed = "Verfehlt"
+notPlayed = "Nicht ausgeführt"
+notReached = "Vorher beendet"
+noAnswer = "Keine Antwort"
+
+[kinds]
+click_step = "Klick-Schritt"
+manual_step = "Manueller Schritt"
+indication = "Hinweis"
+wait = "Warten"
+done = "Erledigt"
+cannot_help = "Kann nicht helfen"
+
+[cautions]
+none = "Keine Warnung"
+confirm = "Bestätigen"
+danger = "Gefahr"
+scam = "Betrug"
+
+[after]
+clicked_inside_target = "Nach einem Klick auf das Ziel"
+followed_the_step = "Nach dem Schritt"
+pressed_next = "Nach einem Druck auf Weiter"
+wait_over = "Nach dem Warten"
+accepted_suggested_action = "Nach Annahme der vorgeschlagenen Aktion"
+asked_follow_up = "Nach der Frage „{question}“"

@@ -5,6 +5,7 @@ use std::sync::Arc;
 use cyrano_ai_support_session::{PixelRect, Screenshot};
 use cyrano_cloud_client::Platform;
 use serde::Deserialize;
+use sha2::{Digest, Sha256};
 
 /// A captured screenshot, from its JPEG and the JSON beside it: the platform
 /// it shows, and the rectangles of its targets, by name, in its pixels.
@@ -12,6 +13,9 @@ pub(crate) struct CaseScreenshot {
     pub(crate) screenshot: Screenshot,
     pub(crate) platform: Platform,
     pub(crate) targets: HashMap<String, PixelRect>,
+    /// The JPEG's SHA-256, in hex: the benchmark records it, so that a page
+    /// built from a run can tell a screenshot captured again since.
+    pub(crate) sha256: String,
 }
 
 #[derive(Deserialize)]
@@ -42,8 +46,9 @@ impl CaseScreenshot {
         let screenshot_description: ScreenshotDescription = serde_json::from_str(&description_text)
             .map_err(|error| format!("{}: {error}", description_path.display()))?;
         let image_path = screenshots_directory.join(format!("{name}.jpg"));
-        let rgba_image =
-            image::open(&image_path).map_err(|error| format!("{}: {error}", image_path.display()))?.to_rgba8();
+        let describe_image_error = |error: &dyn std::fmt::Display| format!("{}: {error}", image_path.display());
+        let jpeg = std::fs::read(&image_path).map_err(|error| describe_image_error(&error))?;
+        let rgba_image = image::load_from_memory(&jpeg).map_err(|error| describe_image_error(&error))?.to_rgba8();
         let (width, height) = rgba_image.dimensions();
         Ok(CaseScreenshot {
             screenshot: Screenshot {
@@ -61,6 +66,7 @@ impl CaseScreenshot {
                     (target_name, PixelRect { x, y, width, height })
                 })
                 .collect(),
+            sha256: Sha256::digest(&jpeg).iter().map(|byte| format!("{byte:02x}")).collect(),
         })
     }
 }

@@ -42,6 +42,14 @@ cargo clippy --workspace --all-targets -- -D warnings -D clippy::wildcard_enum_m
 cargo clippy --package cyrano-configuration --all-targets --features development-secrets -- -D warnings -D clippy::wildcard_enum_match_arm
 echo "== architecture checks"
 scripts/check-architecture.sh
+echo "== benchmark check"
+# The site's build paints the imported benchmark's scene images, which it
+# refuses once a case or a screenshot has changed since the benchmark's run:
+# checked here, so that such a change fails its pull request, not the
+# deployment.
+if [[ -f packages/site/src/benchmarks/benchmark.json ]]; then
+    cargo run --quiet --package cyrano-guidance-evals -- --check-benchmark packages/site/src/benchmarks/benchmark.json
+fi
 echo "== cargo test"
 cargo test --workspace
 # On a developer's Mac they would move the pointer and cover the screen, and

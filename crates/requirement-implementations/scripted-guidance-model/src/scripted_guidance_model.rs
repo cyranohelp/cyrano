@@ -135,6 +135,7 @@ impl GuidanceConversation for ScriptedGuidanceConversation {
             .map(|scripted_guidance| GuidanceInLanguage {
                 guidance: scripted_guidance.guidance,
                 language: scripted_guidance.language.unwrap_or(asked_language),
+                query_tokens: None,
             });
         if self.delay.is_zero() {
             Pending::ready(answer)

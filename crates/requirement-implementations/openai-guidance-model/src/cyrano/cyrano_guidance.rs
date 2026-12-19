@@ -22,9 +22,12 @@ pub(crate) fn cyrano_guidance(
         screenshot_jpeg_base64: model_query.screenshot_jpeg_base64.clone(),
         query_text: model_query.query_text.clone(),
     };
+    // Cyrano's server does not pass on the tokens that OpenAI counted.
     match cloud_client.guidance(&guidance_request).map_err(cloud_requirement_error)? {
-        GuidanceAnswer::Answered { response_id, answer_text } => Ok(ModelAnswer::Answered { response_id, answer_text }),
-        GuidanceAnswer::Refused => Ok(ModelAnswer::Refused),
+        GuidanceAnswer::Answered { response_id, answer_text } => {
+            Ok(ModelAnswer::Answered { response_id, answer_text, query_tokens: None })
+        }
+        GuidanceAnswer::Refused => Ok(ModelAnswer::Refused { query_tokens: None }),
     }
 }
 

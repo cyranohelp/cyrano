@@ -282,6 +282,10 @@ for dependency in $(workspace_dependencies crates/guidance-evals/Cargo.toml); do
     case "$dependency" in
         cyrano-ai-support-session | cyrano-configuration | cyrano-cloud-client | cyrano-openai-guidance-model) ;;
         cyrano-gemini-guidance-model | cyrano-guidance-prompt | cyrano-memory) ;;
+        # The desktop app's own painting, for the images of what it shows
+        # for each answer, which the site's benchmarks page lays over the
+        # screenshots.
+        cyrano-ui) ;;
         *) fail "cyrano-guidance-evals must not depend on $dependency" ;;
     esac
 done

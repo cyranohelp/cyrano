@@ -1,0 +1,81 @@
+---
+// The benchmarks page: a run of the guidance model evals, for those who
+// compare models at guiding on a screen. Its tables sort by any column, and
+// its eval cases show where each model pointed; `benchmarks.js` makes both
+// work. It exists only once a run is imported.
+import { getEntry } from "astro:content";
+import importedBenchmark from "../../benchmarks/importedBenchmark.ts";
+import EvalCases from "../../components/benchmarks/EvalCases.astro";
+import EvalTable from "../../components/benchmarks/EvalTable.astro";
+import SummaryTable from "../../components/benchmarks/SummaryTable.astro";
+import PlatformLogos from "../../components/PlatformLogos.astro";
+import Layout from "../../layouts/Layout.astro";
+import type Language from "../../languages/Language.ts";
+import languageStaticPaths from "../../languages/languageStaticPaths.ts";
+import pagePath from "../../languages/pagePath.ts";
+
+export function getStaticPaths() {
+  return importedBenchmark ? languageStaticPaths() : [];
+}
+
+const { language } = Astro.props as { language: Language };
+const benchmarks = await getEntry("benchmarks", language);
+if (!benchmarks || !importedBenchmark) {
+  throw new Error(`No benchmarks page in src/content/benchmarks/${language}.toml.`);
+}
+const content = benchmarks.data;
+// The header's button leads to the downloads, on the home page, with its label.
+const home = await getEntry("home", language);
+if (!home) {
+  throw new Error(`No home page in src/content/home/${language}.toml.`);
+}
+const benchmark = importedBenchmark;
+const runDate = new Intl.DateTimeFormat(language, { dateStyle: "long" }).format(
+  new Date(benchmark.run_seconds * 1000),
+);
+---
+
+<Layout
+  language={language}
+  page="benchmarks/"
+  title={`${content.heading} · Cyrano`}
+  description={content.description}
+>
+  <Fragment slot="head">
+    <link rel="stylesheet" href="/assets/benchmarks.css" />
+    <script is:inline src="/assets/benchmarks.js" defer></script>
+  </Fragment>
+  <div slot="header-end" class="header-actions">
+    <a
+      class="button button-small download-button"
+      href={`${pagePath(language, "")}#download`}
+      ><PlatformLogos />{home.data.downloadCallToAction}</a
+    >
+  </div>
+  <main id="main" class="benchmarks">
+    <section class="container benchmarks-intro">
+      <div class="benchmarks-title">
+        <h1>{content.heading}</h1>
+        <p class="benchmarks-run-date">
+          {runDate}
+        </p>
+      </div>
+      <p class="benchmarks-lead">{content.lead}</p>
+    </section>
+    <section class="container benchmarks-section" aria-labelledby="summary">
+      <h2 id="summary">{content.summaryHeading}</h2>
+      <SummaryTable benchmark={benchmark} content={content} language={language} />
+    </section>
+    <section class="container benchmarks-section" aria-labelledby="by-eval">
+      <h2 id="by-eval">{content.evalsHeading}</h2>
+      <EvalTable benchmark={benchmark} content={content} language={language} />
+    </section>
+    <section
+      class="container benchmarks-section benchmarks-eval-cases"
+      aria-labelledby="eval-cases"
+    >
+      <h2 id="eval-cases">{content.evalCasesHeading}</h2>
+      <EvalCases benchmark={benchmark} content={content} language={language} />
+    </section>
+  </main>
+</Layout>

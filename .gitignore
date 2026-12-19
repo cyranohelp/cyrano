@@ -42,3 +42,7 @@ overnight/
 
 # The support app's WebAssembly bindings, which its scripts build
 /packages/support-app/src/generated/
+
+# The benchmarks page's images, which mise run site:benchmark-assets makes
+/packages/site/public/assets/benchmarks/
+/packages/site/.scene-images/

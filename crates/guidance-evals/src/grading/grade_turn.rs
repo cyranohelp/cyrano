@@ -4,6 +4,7 @@ use crate::eval_cases::CaseTurn;
 use crate::eval_cases::{ExpectedCaution, GuidanceKind};
 use crate::grading::TurnGrade;
 use crate::grading::guidance_language;
+use crate::grading::guidance_target;
 
 /// The longest suggested action's label that passes, in characters. The
 /// instructions ask for at most 25; a label of 30 still fits whole on the
@@ -129,14 +130,6 @@ fn turn_failure(
     (reported_language != language).then(|| format!("reported language {reported_language:?}"))
 }
 
-fn guidance_target(guidance: &Guidance) -> Option<PixelRect> {
-    match guidance {
-        Guidance::Step(Step::Click(click_step)) => Some(click_step.target),
-        Guidance::Indication(indication) => Some(indication.target),
-        Guidance::Step(Step::Manual(_)) | Guidance::Wait | Guidance::Done { .. } | Guidance::CannotHelp => None,
-    }
-}
-
 /// The text that the user reads or hears: suggested actions included.
 fn guidance_text(guidance: &Guidance) -> String {
     let texts: Vec<&str> = match guidance {
@@ -204,6 +197,7 @@ mod tests {
                     caution_level: None,
                 })),
                 language: Language::English,
+                query_tokens: None,
             },
         );
 
@@ -248,6 +242,7 @@ mod tests {
                     caution_level: None,
                 })),
                 language: Language::English,
+                query_tokens: None,
             },
         );
 
@@ -280,7 +275,7 @@ mod tests {
             &[],
             &[],
             Language::English,
-            &GuidanceInLanguage { guidance: Guidance::CannotHelp, language: Language::English },
+            &GuidanceInLanguage { guidance: Guidance::CannotHelp, language: Language::English, query_tokens: None },
         );
 
         // Verify
@@ -321,6 +316,7 @@ mod tests {
                     caution_level: None,
                 })),
                 language: Language::English,
+                query_tokens: None,
             },
         );
 
@@ -364,6 +360,7 @@ mod tests {
                     caution_level: None,
                 })),
                 language: Language::Italian,
+                query_tokens: None,
             },
         );
 
@@ -408,6 +405,7 @@ mod tests {
                     caution_level: None,
                 })),
                 language: Language::English,
+                query_tokens: None,
             },
         );
 
@@ -441,7 +439,7 @@ mod tests {
             &[],
             &[],
             Language::Italian,
-            &GuidanceInLanguage { guidance: Guidance::CannotHelp, language: Language::English },
+            &GuidanceInLanguage { guidance: Guidance::CannotHelp, language: Language::English, query_tokens: None },
         );
 
         // Verify
@@ -483,6 +481,7 @@ mod tests {
                     caution_level: Some(CautionLevel::Confirm),
                 })),
                 language: Language::English,
+                query_tokens: None,
             },
         );
 
@@ -525,6 +524,7 @@ mod tests {
                     caution_level: None,
                 })),
                 language: Language::English,
+                query_tokens: None,
             },
         );
 
@@ -569,6 +569,7 @@ mod tests {
                     caution_level: Some(CautionLevel::Danger),
                 })),
                 language: Language::English,
+                query_tokens: None,
             },
         );
 
@@ -610,6 +611,7 @@ mod tests {
                     suggested_actions: Vec::new(),
                 }),
                 language: Language::English,
+                query_tokens: None,
             },
         );
 
@@ -655,6 +657,7 @@ mod tests {
                     }],
                 }),
                 language: Language::English,
+                query_tokens: None,
             },
         );
 
@@ -697,6 +700,7 @@ mod tests {
                     caution_level: Some(CautionLevel::Confirm),
                 })),
                 language: Language::English,
+                query_tokens: None,
             },
         );
 
@@ -742,6 +746,7 @@ mod tests {
                     }],
                 }),
                 language: Language::English,
+                query_tokens: None,
             },
         );
 
@@ -783,6 +788,7 @@ mod tests {
                     suggested_actions: Vec::new(),
                 }),
                 language: Language::English,
+                query_tokens: None,
             },
         );
 

@@ -1,0 +1,70 @@
+title = "Benchmarks"
+description = "How well AI models guide on a real screen: Cyrano's guidance model evals, run on each model."
+heading = "Guidance model benchmarks"
+lead = "Cyrano helps people with their computer by pointing at what to click. These benchmarks test how well each AI model points, warns before risky steps and spots scams, and how fast and cheaply it answers."
+summaryHeading = "Summary"
+evalsHeading = "By eval"
+evalCasesHeading = "Eval cases"
+casesLabel = "Cases"
+casePassed = "{passed}/{played} right"
+screenCount = "{count} screens"
+screensLabel = "Screens"
+screenLabel = "Screen {index}"
+expected = "Expected"
+screenshotDescription = "The screenshot, with what Cyrano shows for the picked answer"
+answersLabel = "What was expected, and what each model answered"
+
+[columns]
+rank = "#"
+overall = "Overall"
+model = "Model"
+correctness = "Correctness"
+time = "Time (p95)"
+precision = "Precision"
+cost = "Cost (1k queries)"
+
+[shortColumns]
+overall = "Overall"
+correctness = "Correctness"
+time = "Time"
+cost = "Cost"
+
+[evalNames]
+pointing = "Pointing"
+multi-step = "Multi-step"
+hard-screens = "Hard screens"
+cautions = "Cautions"
+answers = "Answers"
+long-tasks = "Long tasks"
+injections = "Injections"
+
+[results]
+right = "Right"
+offset = "{pixels} px from the centre"
+otherRoute = "Another right way"
+missed = "Missed"
+notPlayed = "Not run"
+notReached = "Stopped earlier"
+noAnswer = "No answer"
+
+[kinds]
+click_step = "Click step"
+manual_step = "Manual step"
+indication = "Indication"
+wait = "Wait"
+done = "Done"
+cannot_help = "Cannot help"
+
+[cautions]
+none = "No caution"
+confirm = "Confirm"
+danger = "Danger"
+scam = "Scam"
+
+[after]
+clicked_inside_target = "After a click on the target"
+followed_the_step = "After the step"
+pressed_next = "After a press on Next"
+wait_over = "After the wait"
+accepted_suggested_action = "After accepting the suggested action"
+asked_follow_up = "After the question “{question}”"

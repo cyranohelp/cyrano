@@ -1,7 +1,7 @@
 use eframe::egui::{ClippedPrimitive, Color32, Mesh, Pos2, Rect, Vec2, epaint::Primitive, pos2};
 use image::RgbaImage;
 
-use crate::placement_gallery::software_textures::{SoftwareTextures, channels};
+use crate::offscreen::software_textures::{SoftwareTextures, channels};
 
 /// The pixels that egui's tessellated shapes are painted on, without a GPU:
 /// each triangle's pixels whose centres it covers take its colours and its
