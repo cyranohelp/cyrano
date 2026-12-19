@@ -46,8 +46,6 @@ https://github.com/user-attachments/assets/eb735252-4914-48e5-9360-ab777f7ec638
   so you control who sees what.
 - **Speaks their language:** Available in English, Italian, Lithuanian, Spanish,
   French, German, Portuguese, and Polish.
-- **Open source:** Audit the code yourself, or ask your agent:
-  `Audit github.com/cyranohelp/cyrano: what does it send, and where?`
 
 ## Install
 
