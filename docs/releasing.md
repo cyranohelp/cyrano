@@ -57,8 +57,7 @@ the tag's, `.github/workflows/push-tag.yml`, which:
    [attests the provenance](#provenance) of the three, then uploads them to the
    downloads bucket, under their versioned names and under `Cyrano.dmg`,
    `cyrano_amd64.deb` and `CyranoSetup.exe`, which the site links to, adds the
-   `.deb` to the apt
-   repository, uploads the appcast, then uploads the
+   `.deb` to the apt repository, uploads the appcast, then uploads the
    [manifest of the releases and their checksums](#downloads) with this release
    added: they are live at `https://cyrano.help/downloads/<name>` as soon as the
    job ends;

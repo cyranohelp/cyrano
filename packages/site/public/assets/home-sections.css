@@ -381,7 +381,9 @@
 }
 
 :root[data-windows-released] .beta-waiting-list-item,
-:root:not([data-windows-released]) .beta-other-downloads li[data-platform="windows"]:not(.beta-waiting-list-item) {
+:root:not([data-windows-released])
+  .beta-other-downloads
+  li[data-platform="windows"]:not(.beta-waiting-list-item) {
   display: none;
 }
 
@@ -401,7 +403,8 @@
 
 [data-platform="macos"] .beta-download[data-platform="macos"],
 [data-platform="linux"] .beta-download[data-platform="linux"],
-:root[data-windows-released][data-platform="windows"] .beta-download[data-platform="windows"] {
+:root[data-windows-released][data-platform="windows"]
+  .beta-download[data-platform="windows"] {
   display: flex;
 }
 
