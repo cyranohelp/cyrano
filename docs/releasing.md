@@ -162,8 +162,9 @@ Sigstore's public transparency log records it. The repository lists them under
 its attestations. They cover the files as published, the disk image stapled,
 from the first release after 0.11.0.
 
-To verify a download, under its versioned or its stable name, with the GitHub
-CLI, signed in, and the commit of the tag from a clone of the repository:
+To verify a download, with the GitHub CLI, signed in, and the commit of the tag
+from a clone of the repository; a download under a stable name takes its version
+from `SHA256SUMS`, as above:
 
 ```sh
 version=<version>
