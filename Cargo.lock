@@ -2345,6 +2345,7 @@ dependencies = [
  "async-io",
  "cyrano-ai-support-session",
  "cyrano-desktop-portal",
+ "cyrano-gdi-screen-capturer",
  "cyrano-gnome-shell-testing",
  "cyrano-screen-cast",
  "cyrano-screen-cast-portal-screen-capturer",

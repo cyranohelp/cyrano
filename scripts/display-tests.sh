@@ -45,7 +45,21 @@ case "$(uname -s)" in
         cargo test --workspace --tests -- --ignored --test-threads=1
         ;;
     MINGW* | MSYS*)
-        cargo test --workspace --tests -- --ignored --test-threads=1
+        cargo test --workspace --exclude cyrano-ui --tests -- --ignored --test-threads=1
+        # The tests of the user interface's windows, each in a process of its
+        # own, since winit makes one event loop per process. The list is
+        # taken apart from the loop: a command substitution in the loop's word
+        # list fails without stopping the script, which would then run no test
+        # and succeed.
+        ui_tests=(cargo test --quiet --package cyrano-ui --test on_the_windows_display -- --ignored)
+        test_names=$("${ui_tests[@]}" --list --format=terse | tr -d '\r' | sed -n 's/: test$//p')
+        if [[ -z "$test_names" ]]; then
+            echo "display tests: the user interface's tests of the Windows display list no test" >&2
+            exit 1
+        fi
+        for test_name in $test_names; do
+            "${ui_tests[@]}" --exact "$test_name"
+        done
         ;;
     *)
         echo "display tests: no display tests for $(uname -s)" >&2
