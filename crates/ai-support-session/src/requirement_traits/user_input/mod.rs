@@ -4,7 +4,9 @@
 mod key_observer;
 mod pointer_observer;
 mod pointer_snapshot;
+mod press_counts;
 
 pub use key_observer::KeyObserver;
 pub use pointer_observer::PointerObserver;
 pub use pointer_snapshot::PointerSnapshot;
+pub use press_counts::PressCounts;

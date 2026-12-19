@@ -220,6 +220,7 @@ fn a_press_on_the_panel_released_after_the_panel_moved_away_keeps_the_indication
             position: on_the_panel,
             primary_button_down,
             other_button_down: false,
+            press_counts: None,
         });
         ai_support_session.advance();
     }
@@ -228,6 +229,7 @@ fn a_press_on_the_panel_released_after_the_panel_moved_away_keeps_the_indication
         position: on_the_panel,
         primary_button_down: false,
         other_button_down: false,
+        press_counts: None,
     });
     ai_support_session.advance();
 

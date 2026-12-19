@@ -219,7 +219,13 @@ impl PointerObserver for GnomeShellPointerObserver {
             ))
             .and_then(|reply| reply.body().deserialize())
             .map_err(|error| RequirementError::new(format!("Cyrano's GNOME Shell extension: {error}")))?;
-        Ok(PointerSnapshot { position: PixelPoint { x, y }, primary_button_down, other_button_down })
+        // GNOME Shell keeps no press counts.
+        Ok(PointerSnapshot {
+            position: PixelPoint { x, y },
+            primary_button_down,
+            other_button_down,
+            press_counts: None,
+        })
     }
 }
 

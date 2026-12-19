@@ -33,4 +33,4 @@ pub use sound_effect_player::SoundEffectPlayer;
 pub use speech_recognizer::SpeechRecognizer;
 pub use speech_synthesizer::SpeechSynthesizer;
 pub use transcription::Transcription;
-pub use user_input::{KeyObserver, PointerObserver, PointerSnapshot};
+pub use user_input::{KeyObserver, PointerObserver, PointerSnapshot, PressCounts};

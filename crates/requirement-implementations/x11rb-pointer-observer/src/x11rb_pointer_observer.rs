@@ -36,6 +36,8 @@ impl PointerObserver for X11rbPointerObserver {
             },
             primary_button_down: reply.mask.contains(KeyButMask::BUTTON1),
             other_button_down: other_button_down(reply.mask),
+            // X11 keeps no press counts.
+            press_counts: None,
         })
     }
 }

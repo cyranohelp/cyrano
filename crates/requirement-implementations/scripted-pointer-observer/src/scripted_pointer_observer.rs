@@ -16,6 +16,7 @@ impl ScriptedPointerObserver {
                 position: PixelPoint { x: 0.0, y: 0.0 },
                 primary_button_down: false,
                 other_button_down: false,
+                press_counts: None,
             })),
         }
     }

@@ -4,8 +4,8 @@ use std::time::Duration;
 
 use common::{Mocks, advance_for, advance_until, click_at, right_click_at};
 use cyrano_ai_support_session::{
-    ClickStep, Command, Guidance, Language, Phase, PixelPoint, PixelRect, PointerSnapshot, QueryReason, Screenshot,
-    Step, StepOutcome, Voice,
+    ClickStep, Command, Guidance, Language, Phase, PixelPoint, PixelRect, PointerSnapshot, PressCounts, QueryReason,
+    Screenshot, Step, StepOutcome, Voice,
 };
 
 #[test]
@@ -433,6 +433,7 @@ fn a_press_on_the_panel_released_after_the_panel_moved_away_is_not_taken_for_the
             position: on_the_panel,
             primary_button_down,
             other_button_down: false,
+            press_counts: None,
         });
         ai_support_session.advance();
     }
@@ -441,6 +442,104 @@ fn a_press_on_the_panel_released_after_the_panel_moved_away_is_not_taken_for_the
         position: on_the_panel,
         primary_button_down: false,
         other_button_down: false,
+        press_counts: None,
+    });
+    ai_support_session.advance();
+
+    // Verify
+    assert!(matches!(ai_support_session.state().phase, Phase::ClickStep { .. }));
+}
+
+#[test]
+fn a_click_made_between_two_polls_of_the_pointer_inside_the_target_hides_the_desktop_app_to_look_again() {
+    // Setup mocks
+    let mocks = Mocks::new();
+    mocks.speech_recognizer.push_text("Voglio scansionare un documento");
+    mocks.screen_capturer.push_screenshot(Screenshot {
+        width: 4,
+        height: 4,
+        rgba: vec![0; 64].into(),
+        scale_factor: 1.0,
+    });
+    mocks.guidance_model.push_guidance(Guidance::Step(Step::Click(ClickStep {
+        instruction: "Clicca su «Scansiona»".to_string(),
+        detail: None,
+        target: PixelRect { x: 100.0, y: 100.0, width: 50.0, height: 20.0 },
+        recovery: false,
+        completes_request: false,
+        caution_level: None,
+    })));
+    mocks.pointer_observer.set(PointerSnapshot {
+        position: PixelPoint { x: 120.0, y: 110.0 },
+        primary_button_down: false,
+        other_button_down: false,
+        press_counts: Some(PressCounts { primary: 41, other: 7 }),
+    });
+
+    // Setup SUT
+    let mut ai_support_session = mocks.ai_support_session(Language::Italian, "");
+    ai_support_session.handle(Command::StartAiSupportSession);
+    ai_support_session.handle(Command::FinishSpeaking);
+    advance_until(&mut ai_support_session, &mocks.clock, |phase| matches!(phase, Phase::ClickStep { .. }));
+    // The step's first poll of the pointer, which sees the counts before the
+    // click.
+    ai_support_session.advance();
+
+    // Exercise
+    mocks.pointer_observer.set(PointerSnapshot {
+        position: PixelPoint { x: 120.0, y: 110.0 },
+        primary_button_down: false,
+        other_button_down: false,
+        press_counts: Some(PressCounts { primary: 42, other: 7 }),
+    });
+    ai_support_session.advance();
+
+    // Verify
+    assert_eq!(ai_support_session.state().phase, Phase::Hidden);
+}
+
+#[test]
+fn a_click_made_between_two_polls_of_the_pointer_on_the_panel_is_not_taken_for_the_users_click() {
+    // Setup mocks
+    let mocks = Mocks::new();
+    mocks.speech_recognizer.push_text("Voglio scansionare un documento");
+    mocks.screen_capturer.push_screenshot(Screenshot {
+        width: 4,
+        height: 4,
+        rgba: vec![0; 64].into(),
+        scale_factor: 1.0,
+    });
+    mocks.guidance_model.push_guidance(Guidance::Step(Step::Click(ClickStep {
+        instruction: "Clicca su «Scansiona»".to_string(),
+        detail: None,
+        target: PixelRect { x: 100.0, y: 100.0, width: 50.0, height: 20.0 },
+        recovery: false,
+        completes_request: false,
+        caution_level: None,
+    })));
+    mocks.pointer_observer.set(PointerSnapshot {
+        position: PixelPoint { x: 120.0, y: 110.0 },
+        primary_button_down: false,
+        other_button_down: false,
+        press_counts: Some(PressCounts { primary: 41, other: 7 }),
+    });
+
+    // Setup SUT
+    let mut ai_support_session = mocks.ai_support_session(Language::Italian, "");
+    ai_support_session.handle(Command::SetPanelArea(PixelRect { x: 100.0, y: 90.0, width: 400.0, height: 200.0 }));
+    ai_support_session.handle(Command::StartAiSupportSession);
+    ai_support_session.handle(Command::FinishSpeaking);
+    advance_until(&mut ai_support_session, &mocks.clock, |phase| matches!(phase, Phase::ClickStep { .. }));
+    // The step's first poll of the pointer, which sees the counts before the
+    // click.
+    ai_support_session.advance();
+
+    // Exercise
+    mocks.pointer_observer.set(PointerSnapshot {
+        position: PixelPoint { x: 120.0, y: 110.0 },
+        primary_button_down: false,
+        other_button_down: false,
+        press_counts: Some(PressCounts { primary: 42, other: 7 }),
     });
     ai_support_session.advance();
 
@@ -471,6 +570,7 @@ fn releasing_a_button_held_before_the_step_appeared_is_not_a_click() {
         position: PixelPoint { x: 120.0, y: 110.0 },
         primary_button_down: true,
         other_button_down: false,
+        press_counts: None,
     });
 
     // Setup SUT
@@ -485,6 +585,7 @@ fn releasing_a_button_held_before_the_step_appeared_is_not_a_click() {
         position: PixelPoint { x: 120.0, y: 110.0 },
         primary_button_down: false,
         other_button_down: false,
+        press_counts: None,
     });
     ai_support_session.advance();
 
