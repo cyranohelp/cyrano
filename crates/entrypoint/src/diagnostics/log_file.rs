@@ -1,6 +1,5 @@
 use std::fs::File;
 use std::io::{BufRead, BufReader, Write};
-use std::os::fd::{AsRawFd, FromRawFd, OwnedFd};
 use std::process::Stdio;
 use std::sync::{Mutex, OnceLock, PoisonError};
 use std::thread::{self, JoinHandle};
@@ -9,6 +8,7 @@ use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 use cyrano_configuration::ConfigurationDirectory;
 
 use crate::diagnostics::log_panics::log_panics;
+use crate::diagnostics::redirected_standard_error::RedirectedStandardError;
 
 /// Past this size the log stops growing, and says so once: a loop that writes
 /// the same line would otherwise fill the disk.
@@ -29,8 +29,8 @@ const FINISH_WITHIN: Duration = Duration::from_secs(1);
 pub(crate) struct LogFile {
     file: File,
     written_bytes: u64,
-    /// The standard error as it was before the log took its place.
-    original_standard_error: File,
+    /// The standard error, which the log has taken the place of.
+    redirected_standard_error: RedirectedStandardError,
 }
 
 impl LogFile {
@@ -52,24 +52,16 @@ impl LogFile {
         // A first run has no previous log.
         let _ = std::fs::rename(&log_path, configuration_directory.previous_log_file());
         let file = File::create(&log_path).map_err(describe)?;
-        let (pipe_reader, pipe_writer) = std::io::pipe().map_err(describe)?;
-        // SAFETY: `dup` returns a new descriptor, or -1, checked before it is owned.
-        let original_standard_error_descriptor = unsafe { libc::dup(libc::STDERR_FILENO) };
-        if original_standard_error_descriptor < 0 {
-            return Err(describe(std::io::Error::last_os_error()));
+        if LOG_FILE.get().is_some() {
+            return Err("the log was already started".to_string());
         }
-        // SAFETY: the descriptor was just duplicated and nothing else owns it.
-        let original_standard_error = File::from(unsafe { OwnedFd::from_raw_fd(original_standard_error_descriptor) });
-        let log_file = LogFile { file, written_bytes: 0, original_standard_error };
+        let (pipe_reader, pipe_writer) = std::io::pipe().map_err(describe)?;
+        // The thread below reads the pipe.
+        let redirected_standard_error = RedirectedStandardError::redirect_to(pipe_writer).map_err(describe)?;
+        let log_file = LogFile { file, written_bytes: 0, redirected_standard_error };
         if LOG_FILE.set(Mutex::new(log_file)).is_err() {
             return Err("the log was already started".to_string());
         }
-        // SAFETY: both descriptors are open; `dup2` replaces the standard
-        // error with the pipe, which the thread below reads.
-        if unsafe { libc::dup2(pipe_writer.as_raw_fd(), libc::STDERR_FILENO) } < 0 {
-            return Err(describe(std::io::Error::last_os_error()));
-        }
-        drop(pipe_writer);
         let log_thread = thread::Builder::new()
             .name("log".to_string())
             .spawn(move || {
@@ -91,12 +83,7 @@ impl LogFile {
         let Some(log_file) = LOG_FILE.get() else {
             return;
         };
-        let original_standard_error_descriptor =
-            log_file.lock().unwrap_or_else(PoisonError::into_inner).original_standard_error.as_raw_fd();
-        // SAFETY: both descriptors are open; replacing the standard error
-        // closes the pipe's last writer, as the processes started meanwhile
-        // were given the original one, and the thread then reads its end.
-        unsafe { libc::dup2(original_standard_error_descriptor, libc::STDERR_FILENO) };
+        log_file.lock().unwrap_or_else(PoisonError::into_inner).redirected_standard_error.restore();
         let Some(log_thread) = LOG_THREAD.lock().unwrap_or_else(PoisonError::into_inner).take() else {
             return;
         };
@@ -112,14 +99,17 @@ impl LogFile {
     /// The standard error for a process that the desktop app starts: the
     /// original one, not the pipe of the log, whose reader ends with this
     /// process, while the settings window or the setup wizard may still be
-    /// open and write. Their lines are not in the log.
+    /// open and write. Their lines are not in the log. None where the
+    /// process had no standard error, as a release on Windows.
     pub(crate) fn standard_error_for_child() -> Stdio {
-        LOG_FILE
-            .get()
-            .and_then(|log_file| {
-                log_file.lock().unwrap_or_else(PoisonError::into_inner).original_standard_error.try_clone().ok()
-            })
-            .map_or_else(Stdio::inherit, Stdio::from)
+        let Some(log_file) = LOG_FILE.get() else {
+            return Stdio::inherit();
+        };
+        let log_file = log_file.lock().unwrap_or_else(PoisonError::into_inner);
+        match log_file.redirected_standard_error.original() {
+            Some(original) => original.try_clone().map_or_else(|_| Stdio::inherit(), Stdio::from),
+            None => Stdio::null(),
+        }
     }
 
     /// Writes `line` to the log at once, or to the standard error when the
@@ -134,7 +124,9 @@ impl LogFile {
 
     fn write_line(&mut self, line: &str) {
         // Failed writes are dropped: there is nowhere left to tell them.
-        let _ = self.original_standard_error.write_all(format!("{line}\n").as_bytes());
+        if let Some(mut original_standard_error) = self.redirected_standard_error.original() {
+            let _ = original_standard_error.write_all(format!("{line}\n").as_bytes());
+        }
         let timestamped_line = format!("{} {line}\n", utc_time(SystemTime::now()));
         if self.written_bytes >= MAXIMUM_LOG_SIZE {
             return;

@@ -26,8 +26,9 @@ pub(crate) enum MicrophoneTestState {
 /// What the permissions page knows and does.
 pub(crate) struct PermissionsState {
     pub(crate) permissions: Arc<dyn Permissions>,
-    /// Read once: the system tells a process only once.
-    pub(crate) screen_recording: bool,
+    /// Read once: the system tells a process only once. `None` where the
+    /// system asks no permission to record the screen.
+    pub(crate) screen_recording: Option<bool>,
     microphone_request: Option<BackgroundCall<MicrophonePermission>>,
     pub(crate) microphone_test: Option<MicrophoneTestState>,
     /// Whether the user has opened the system's settings for screen
@@ -68,7 +69,7 @@ impl PermissionsState {
     /// instead, the system's prompt, which offers to open them too, would
     /// show beside them.
     pub(crate) fn request_screen_recording(&mut self) {
-        if !self.screen_recording && !self.screen_recording_requested {
+        if self.screen_recording == Some(false) && !self.screen_recording_requested {
             self.permissions.request_screen_recording();
             self.screen_recording_requested = true;
         }

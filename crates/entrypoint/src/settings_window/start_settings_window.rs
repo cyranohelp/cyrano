@@ -8,7 +8,7 @@ use cyrano_settings::{
 };
 
 use crate::cloud_client::cloud_client;
-use crate::home;
+use crate::home::home;
 use crate::remote_support::configured_helper_list::ConfiguredHelperList;
 use crate::remote_support::relay_url::relay_url;
 use crate::settings_window::cloud_client_account::CloudClientAccount;

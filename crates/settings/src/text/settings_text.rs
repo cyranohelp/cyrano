@@ -53,6 +53,10 @@ pub(crate) struct SettingsText {
     /// After `not_saved`, when no autostart entry runs Cyrano, so that
     /// start at login cannot be switched on.
     pub(crate) no_autostart_entry: &'static str,
+    /// After `not_saved`, on Windows, when the run key holds no value that
+    /// starts Cyrano, which only its setup program writes, so that start at
+    /// login cannot be switched on.
+    pub(crate) no_run_value: &'static str,
     /// After `not_saved`, when only the user can switch the login item on
     /// again, in the system's settings, which have just opened. They name
     /// System Settings' pages as macOS does in the language.

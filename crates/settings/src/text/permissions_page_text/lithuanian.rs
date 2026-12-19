@@ -16,4 +16,7 @@ pub(crate) const LITHUANIAN: PermissionsPageText = PermissionsPageText {
     open_system_settings: "Atidaryti „System Settings“",
     then_restart: "Tada paleiskite Cyrano iš naujo",
     restart: "Paleisti Cyrano iš naujo",
+    open_windows_settings: "Atidaryti „Parametrus“",
+    switch_on_microphone_in: "Įjunkite prieigą prie mikrofono programėlėms ir kompiuterio programoms skiltyje",
+    microphone_place: "„Privatumas ir sauga“ › „Mikrofonas“",
 };

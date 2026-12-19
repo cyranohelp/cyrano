@@ -9,5 +9,10 @@ publish.workspace = true
 
 [dependencies]
 cyrano-ai-support-session.workspace = true
+
 # The monotonic clock that counts the time the computer sleeps.
+[target.'cfg(unix)'.dependencies]
 libc.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { workspace = true, features = ["Win32_System_WindowsProgramming"] }

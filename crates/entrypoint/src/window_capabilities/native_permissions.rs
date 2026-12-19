@@ -18,6 +18,13 @@ pub(crate) fn native_permissions(screen_recording_denied_to_desktop_app: bool) -
     }))
 }
 
+/// Windows asks a permission for the microphone alone, which the user grants
+/// in its Settings.
+#[cfg(target_os = "windows")]
+pub(crate) fn native_permissions(_screen_recording_denied_to_desktop_app: bool) -> Option<Arc<dyn Permissions>> {
+    Some(Arc::new(crate::window_capabilities::windows_permissions::WindowsPermissions))
+}
+
 /// Linux asks no permission for the microphone, nor X11 for the screen.
 /// Under Wayland the desktop portal asks for the screen and the shortcuts in
 /// its own dialogs, which the setup wizard brings up on a page of its own:
@@ -41,8 +48,8 @@ pub(crate) fn native_portal_permissions(home: &Path) -> Option<Arc<dyn PortalPer
     }
 }
 
-/// macOS asks through its own permissions.
-#[cfg(target_os = "macos")]
+/// macOS and Windows ask through their own permissions.
+#[cfg(any(target_os = "macos", target_os = "windows"))]
 pub(crate) fn native_portal_permissions(_home: &Path) -> Option<Arc<dyn PortalPermissions>> {
     None
 }
@@ -54,9 +61,10 @@ pub(crate) fn screen_recording_granted() -> bool {
     objc2_core_graphics::CGPreflightScreenCaptureAccess()
 }
 
-/// X11 lets every process record the screen, and under Wayland the screen
-/// cast portal asks at the cast itself: no process waits for a restart.
-#[cfg(target_os = "linux")]
+/// X11 and Windows let every process record the screen, and under Wayland
+/// the screen cast portal asks at the cast itself: no process waits for a
+/// restart.
+#[cfg(any(target_os = "linux", target_os = "windows"))]
 pub(crate) fn screen_recording_granted() -> bool {
     true
 }
@@ -67,6 +75,6 @@ pub(crate) fn screen_recording_granted() -> bool {
 pub(crate) fn permission_missing() -> bool {
     native_permissions(false).is_some_and(|permissions| {
         let microphone_missing = !microphone_scripted() && permissions.microphone() != MicrophonePermission::Granted;
-        microphone_missing || !permissions.screen_recording()
+        microphone_missing || permissions.screen_recording() == Some(false)
     })
 }

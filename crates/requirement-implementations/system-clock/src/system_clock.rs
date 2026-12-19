@@ -36,12 +36,26 @@ impl Clock for SystemClock {
 }
 
 /// The time of `CLOCK_ID`, from some point before the desktop app started.
+#[cfg(unix)]
 fn since_boot() -> Duration {
     let mut timespec = libc::timespec { tv_sec: 0, tv_nsec: 0 };
     // SAFETY: a valid clock and a timespec to write to; it fails only for an
     // invalid clock, which CLOCK_ID is not.
     unsafe { libc::clock_gettime(CLOCK_ID, &mut timespec) };
     Duration::new(timespec.tv_sec.unsigned_abs(), timespec.tv_nsec.unsigned_abs() as u32)
+}
+
+/// Windows's interrupt time, which counts the time the computer sleeps or
+/// hibernates, unlike its unbiased interrupt time, from the start of the
+/// computer, in units of 100 nanoseconds.
+#[cfg(windows)]
+fn since_boot() -> Duration {
+    use windows_sys::Win32::System::WindowsProgramming::QueryInterruptTimePrecise;
+
+    let mut interrupt_time = 0;
+    // SAFETY: a valid place to write the time to; the call cannot fail.
+    unsafe { QueryInterruptTimePrecise(&mut interrupt_time) };
+    Duration::from_nanos(interrupt_time.saturating_mul(100))
 }
 
 #[cfg(test)]

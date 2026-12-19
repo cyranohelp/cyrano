@@ -16,6 +16,13 @@ pub(crate) fn native_update_installer(update_installation: UpdateInstallation) -
     Some(Box::new(cyrano_sparkle_update_installer::SparkleUpdateInstaller::new(asks_first)))
 }
 
+/// None on Windows, for now: the user installs each release from the site,
+/// and a desktop app that the server no longer serves says so.
+#[cfg(target_os = "windows")]
+pub(crate) fn native_update_installer(_update_installation: UpdateInstallation) -> Option<Box<dyn UpdateInstaller>> {
+    None
+}
+
 /// None on Linux: apt installs the updates, whatever `update_installation`
 /// says.
 #[cfg(target_os = "linux")]

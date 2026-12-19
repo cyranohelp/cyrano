@@ -49,6 +49,7 @@ case "$target" in
     x86_64-unknown-linux-gnu) webrtc_triple=linux-x64-release ;;
     aarch64-apple-darwin) webrtc_triple=mac-arm64-release ;;
     x86_64-apple-darwin) webrtc_triple=mac-x64-release ;;
+    x86_64-pc-windows-msvc) webrtc_triple=win-x64-release ;;
     *) fail "scripts/libwebrtc-pin.sh pins no libwebrtc for the target '$target'" ;;
 esac
 
@@ -74,7 +75,15 @@ if [[ ! "$pinned_sha256" =~ ^[0-9a-f]{64}$ ]]; then
     fail "scripts/libwebrtc-pin.sh pins no SHA-256 for $archive_name"
 fi
 archive_url=https://github.com/livekit/rust-sdks/releases/download/$libwebrtc_tag/$archive_name
-archive_directory=$PWD/target/libwebrtc/$libwebrtc_tag
+# In Git Bash on Windows, a path that Windows programs read too, such as
+# webrtc-sys's build script, which takes LK_CUSTOM_WEBRTC as it is: C:/a/b
+# rather than Git Bash's /c/a/b, which only its own programs understand.
+if command -v cygpath > /dev/null; then
+    repository_directory=$(cygpath --mixed "$PWD")
+else
+    repository_directory=$PWD
+fi
+archive_directory=$repository_directory/target/libwebrtc/$libwebrtc_tag
 archive=$archive_directory/$archive_name
 # Named after the pin too, so that LK_CUSTOM_WEBRTC changes with it, and cargo
 # builds the bindings again: it watches the variable, not the files.

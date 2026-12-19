@@ -43,8 +43,9 @@ pub(crate) fn demo_requirements() -> Result<Requirements, RequirementError> {
     }
     let screen_capturer = ScriptedScreenCapturer::new();
     // The demo runs the real windows, so it hides them before captures only
-    // where the real capturer would.
-    screen_capturer.set_shows_desktop_app(!cfg!(target_os = "macos"));
+    // where the real capturer would: on Linux alone, as macOS and Windows
+    // leave them out of a capture.
+    screen_capturer.set_shows_desktop_app(cfg!(target_os = "linux"));
     screen_capturer.push_screenshot(blank_screenshot(&primary_display));
     Ok(Requirements {
         guidance_model: Box::new(guidance_model),

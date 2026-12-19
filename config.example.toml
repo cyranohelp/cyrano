@@ -24,7 +24,7 @@ sound_effects = true
 # The keys that ask for help from anywhere, besides the tray menu's "Ask for
 # help": modifiers (Ctrl, Alt, Shift, Super; on macOS Alt is Option and Super
 # is Command) and a key name such as F12, Space or KeyH, joined by "+". F12 by
-# default. Under Wayland GNOME asks, the first time, whether to add it, and
+# default, and F8 on Windows, which reserves F12 for debuggers. Under Wayland GNOME asks, the first time, whether to add it, and
 # keeps the keys chosen in its dialog, which its Settings change since: this
 # only proposes them.
 shortcut = "F12"

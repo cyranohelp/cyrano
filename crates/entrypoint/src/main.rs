@@ -27,6 +27,11 @@
 //! process only when it starts: a new desktop app then waits for this one to end, and
 //! opens the settings window where the user left it.
 
+// A release opens no console window on Windows: started at login or from the
+// Start menu, the desktop app sits in the notification area, and writes its
+// log. A development build keeps the console of the terminal that runs it.
+#![cfg_attr(all(target_os = "windows", not(debug_assertions)), windows_subsystem = "windows")]
+
 mod ai_provider_readiness;
 mod cloud_client;
 mod cloud_urls;
@@ -40,6 +45,7 @@ mod desktop_app_mode;
 #[cfg(target_os = "linux")]
 mod desktop_portal_connection;
 mod diagnostics;
+mod home;
 mod languages;
 mod native_requirements;
 mod platform;
@@ -56,7 +62,7 @@ mod setup_wizard;
 mod start_ai_support_session_thread;
 mod window_capabilities;
 
-use std::path::{Path, PathBuf};
+use std::path::Path;
 use std::process::ExitCode;
 use std::sync::{Arc, mpsc};
 
@@ -73,6 +79,7 @@ use crate::desktop_app_claim::DesktopAppClaim;
 use crate::desktop_app_configuration::DesktopAppConfiguration;
 use crate::desktop_app_mode::DesktopAppMode;
 use crate::diagnostics::log_file::LogFile;
+use crate::home::home;
 use crate::restart_desktop_app::{RESTART_EXIT_CODE, restart_desktop_app};
 use crate::run::run;
 use crate::settings_window::run_settings_window_process::run_settings_window_process;
@@ -240,8 +247,4 @@ fn readiness(home: &Path) -> Result<AiProviderReadiness, String> {
         .and_then(|configuration_file| configuration_file.ai_provider)
         .unwrap_or_default();
     Ok(ai_provider_readiness(ai_provider, &cloud_client(home)?))
-}
-
-fn home() -> Result<PathBuf, String> {
-    std::env::var_os("HOME").map(PathBuf::from).ok_or("HOME is not set".to_string())
 }

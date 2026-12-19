@@ -16,4 +16,7 @@ pub(crate) const ITALIAN: PermissionsPageText = PermissionsPageText {
     open_system_settings: "Apri Impostazioni di Sistema",
     then_restart: "Poi riavvia Cyrano",
     restart: "Riavvia Cyrano",
+    open_windows_settings: "Apri Impostazioni",
+    switch_on_microphone_in: "Attiva l’accesso al microfono, per le app e per le app desktop, in",
+    microphone_place: "Privacy e sicurezza › Microfono",
 };

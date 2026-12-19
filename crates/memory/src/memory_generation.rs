@@ -1,5 +1,6 @@
 use std::fs::{DirBuilder, OpenOptions};
 use std::io::{ErrorKind, Write};
+#[cfg(unix)]
 use std::os::unix::fs::{DirBuilderExt, OpenOptionsExt};
 use std::path::Path;
 
@@ -25,9 +26,16 @@ impl MemoryGeneration {
     /// by the user alone and excluded from backups, with a generation of its
     /// own when it has none. A directory that cannot be excluded is an error,
     /// so that no record writes its session summary or its screenshots where
-    /// a backup takes them.
+    /// a backup takes them. On Windows, which gives files no mode, the
+    /// directory and its files take the access list of the user's Local
+    /// AppData, which already lets only the user, the system and the
+    /// administrators in.
     pub(crate) fn make(directory: &Path) -> std::io::Result<MemoryGeneration> {
-        DirBuilder::new().recursive(true).mode(0o700).create(directory)?;
+        let mut directory_builder = DirBuilder::new();
+        directory_builder.recursive(true);
+        #[cfg(unix)]
+        directory_builder.mode(0o700);
+        directory_builder.create(directory)?;
         exclude_from_backups(directory)?;
         match MemoryGeneration::of(directory) {
             Err(error) if error.kind() == ErrorKind::NotFound => {}
@@ -37,7 +45,11 @@ impl MemoryGeneration {
         // only one of two records starting at once gets: the other reads it.
         let new_generation = Uuid::new_v4().to_string();
         let new_file = directory.join(format!("{MEMORY_GENERATION_FILE}.{new_generation}"));
-        let mut file = OpenOptions::new().write(true).create_new(true).mode(0o600).open(&new_file)?;
+        let mut open_options = OpenOptions::new();
+        open_options.write(true).create_new(true);
+        #[cfg(unix)]
+        open_options.mode(0o600);
+        let mut file = open_options.open(&new_file)?;
         file.write_all(new_generation.as_bytes())?;
         let linked = std::fs::hard_link(&new_file, directory.join(MEMORY_GENERATION_FILE));
         std::fs::remove_file(&new_file)?;

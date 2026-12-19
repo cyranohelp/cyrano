@@ -96,6 +96,7 @@ fn guidance_model(
     let desktop = match platform {
         Platform::Macos => Desktop::Macos,
         Platform::Linux => Desktop::Linux,
+        Platform::Windows => Desktop::Windows,
     };
     let keyed_ai_provider = model_provider(model);
     let provider_key = provider_keys.provider_key(keyed_ai_provider).to_string();

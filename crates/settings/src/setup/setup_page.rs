@@ -26,6 +26,9 @@ pub(crate) enum PermissionPages {
     /// The system's, on macOS, with whether this process may record the
     /// screen.
     System { screen_recording: bool },
+    /// The system's microphone alone, on Windows, which asks no permission
+    /// to record the screen.
+    Microphone,
     /// The desktop portal's, under Wayland.
     Portal,
 }
@@ -68,12 +71,18 @@ impl SetupPage {
     pub(crate) fn next(self, permission_pages: PermissionPages) -> Option<SetupPage> {
         match (self, permission_pages) {
             (SetupPage::AiProvider, PermissionPages::Absent) => Some(SetupPage::Preferences),
-            (SetupPage::AiProvider, PermissionPages::System { .. }) => Some(SetupPage::Microphone),
+            (SetupPage::AiProvider, PermissionPages::System { .. } | PermissionPages::Microphone) => {
+                Some(SetupPage::Microphone)
+            }
             (SetupPage::AiProvider, PermissionPages::Portal) => Some(SetupPage::PortalPermissions),
             (SetupPage::Microphone, PermissionPages::System { screen_recording: true }) => {
                 Some(SetupPage::ScreenRecordingGranted)
             }
-            (SetupPage::Microphone, _) => Some(SetupPage::ScreenRecording),
+            (SetupPage::Microphone, PermissionPages::Microphone) => Some(SetupPage::Preferences),
+            (
+                SetupPage::Microphone,
+                PermissionPages::System { screen_recording: false } | PermissionPages::Absent | PermissionPages::Portal,
+            ) => Some(SetupPage::ScreenRecording),
             // Only the restart leaves the screens that grant screen recording.
             (SetupPage::ScreenRecording, _) => None,
             (SetupPage::PortalPermissions | SetupPage::ScreenRecordingGranted, _) => Some(SetupPage::Preferences),
@@ -98,7 +107,12 @@ impl SetupPage {
                 SetupPage::Microphone | SetupPage::ScreenRecording | SetupPage::ScreenRecordingGranted,
                 PermissionPages::Portal,
             ) => SetupPage::PortalPermissions,
-            (SetupPage::PortalPermissions, PermissionPages::System { .. }) => SetupPage::Microphone,
+            (SetupPage::PortalPermissions, PermissionPages::System { .. } | PermissionPages::Microphone) => {
+                SetupPage::Microphone
+            }
+            (SetupPage::ScreenRecording | SetupPage::ScreenRecordingGranted, PermissionPages::Microphone) => {
+                SetupPage::Preferences
+            }
             (
                 SetupPage::ScreenRecordingGranted | SetupPage::Preferences | SetupPage::FirstTry,
                 PermissionPages::System { screen_recording: false },
@@ -106,6 +120,7 @@ impl SetupPage {
             (SetupPage::AiProvider | SetupPage::Preferences | SetupPage::FirstTry, _)
             | (SetupPage::PortalPermissions, PermissionPages::Portal)
             | (SetupPage::Microphone | SetupPage::ScreenRecording, PermissionPages::System { .. })
+            | (SetupPage::Microphone, PermissionPages::Microphone)
             | (SetupPage::ScreenRecordingGranted, PermissionPages::System { screen_recording: true }) => self,
         }
     }
@@ -118,6 +133,7 @@ impl SetupPage {
             (SetupPage::ScreenRecording | SetupPage::ScreenRecordingGranted, _) => Some(SetupPage::Microphone),
             (SetupPage::Preferences, PermissionPages::Absent) => Some(SetupPage::AiProvider),
             (SetupPage::Preferences, PermissionPages::Portal) => Some(SetupPage::PortalPermissions),
+            (SetupPage::Preferences, PermissionPages::Microphone) => Some(SetupPage::Microphone),
             (SetupPage::Preferences, PermissionPages::System { screen_recording: true }) => {
                 Some(SetupPage::ScreenRecordingGranted)
             }
@@ -234,5 +250,32 @@ mod tests {
 
         // Verify
         assert_eq!(previous_page, Some(SetupPage::PortalPermissions));
+    }
+
+    #[test]
+    fn with_the_microphone_alone_the_microphone_leads_to_the_preferences() {
+        // Exercise
+        let next_page = SetupPage::Microphone.next(PermissionPages::Microphone);
+
+        // Verify
+        assert_eq!(next_page, Some(SetupPage::Preferences));
+    }
+
+    #[test]
+    fn with_the_microphone_alone_going_back_from_the_preferences_shows_the_microphone() {
+        // Exercise
+        let previous_page = SetupPage::Preferences.back(PermissionPages::Microphone);
+
+        // Verify
+        assert_eq!(previous_page, Some(SetupPage::Microphone));
+    }
+
+    #[test]
+    fn with_the_microphone_alone_a_screen_recording_page_opens_on_the_preferences() {
+        // Exercise
+        let opening_page = SetupPage::ScreenRecording.opening(PermissionPages::Microphone);
+
+        // Verify
+        assert_eq!(opening_page, SetupPage::Preferences);
     }
 }

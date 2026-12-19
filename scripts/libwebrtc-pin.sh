@@ -10,7 +10,8 @@
 # - linux-x64: CI's Ubuntu runners, and the release's .deb;
 # - mac-arm64: the developer's Mac, GitHub's macOS runners, and the release's
 #   universal app;
-# - mac-x64: the release's universal app.
+# - mac-x64: the release's universal app;
+# - win-x64: CI's Windows runners, and the release's setup program.
 #
 # docs/releasing.md says how to pin another.
 libwebrtc_tag=webrtc-a6e4448
@@ -19,4 +20,5 @@ a64d2f14e125e51ceb7a855527401df0d3fce21772c67e2aef95afff0caebdf3  webrtc-linux-a
 f132b5744dc5b3d0a4a5cf5e06b8331a0a71fc955e73901cacb9f0ca027031fa  webrtc-linux-x64-release.zip
 60a360bf5789ba95d3291b5f6686c4356cf64592f4bd41373ee59c6f45044546  webrtc-mac-arm64-release.zip
 201fcf2792e0a76bb8a33d3d64f455fbb1984b1da48dadb3ae812352966f229a  webrtc-mac-x64-release.zip
+464c2aff2ff84f78e08c205a21cff82ef093a2532cf0bd800bb34347a0f0360c  webrtc-win-x64-release.zip
 "

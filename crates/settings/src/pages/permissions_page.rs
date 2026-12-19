@@ -1,10 +1,10 @@
 use cyrano_theme::{SECONDARY_TEXT, TEXT, Typeface};
-use eframe::egui::text::LayoutJob;
-use eframe::egui::{Align, FontId, Label, Layout, RichText, TextFormat, Ui};
+use eframe::egui::{Align, Label, Layout, RichText, Ui};
 
 use crate::MicrophonePermission;
 use crate::pages::row_frame::{name_and_detail, row_frame};
 use crate::permission::permissions_state::{MicrophoneTestState, PermissionsState};
+use crate::permission::place_instruction::place_instruction;
 use crate::settings_app::SettingsApp;
 use crate::settings_theme::{BODY_SIZE, DETAIL_SIZE};
 use crate::text::{PermissionsPageText, SettingsText};
@@ -15,8 +15,8 @@ use crate::widgets::{ButtonLook, StatusDisc, level_bars, numbered_instruction, s
 const INSTRUCTIONS_INDENT: f32 = 52.0;
 
 impl SettingsApp {
-    /// The microphone and screen recording, each in a row with the status
-    /// disc of its state: the granted microphone shows its levels, and a
+    /// The microphone and, where the system asks for it, screen recording,
+    /// each in a row with the status disc of its state: the granted microphone shows its levels, and a
     /// missing permission comes with what grants it.
     pub(crate) fn permissions_page(&mut self, ui: &mut Ui, text: &SettingsText) {
         let Some(permissions_state) = &mut self.permissions else {
@@ -26,7 +26,9 @@ impl SettingsApp {
         permissions_state.request_screen_recording();
         ui.spacing_mut().item_spacing.y = 10.0;
         microphone_row(ui, permissions_state, permissions_text);
-        if screen_recording_section(ui, permissions_state, permissions_text) {
+        if let Some(screen_recording) = permissions_state.screen_recording
+            && screen_recording_section(ui, permissions_state, screen_recording, permissions_text)
+        {
             self.restart(ui.ctx());
         }
     }
@@ -57,8 +59,8 @@ fn microphone_row(ui: &mut Ui, permissions_state: &mut PermissionsState, permiss
                     }
                 }
                 MicrophonePermission::Denied => {
-                    let open_system_settings = permissions_text.open_system_settings;
-                    if settings_button(ui, open_system_settings, ButtonLook::Secondary, true).clicked() {
+                    let open_microphone_settings = permissions_text.open_microphone_settings();
+                    if settings_button(ui, open_microphone_settings, ButtonLook::Secondary, true).clicked() {
                         permissions_state.permissions.open_microphone_settings();
                     }
                 }
@@ -72,15 +74,28 @@ fn microphone_row(ui: &mut Ui, permissions_state: &mut PermissionsState, permiss
             permission_name_and_status(ui, permissions_text.microphone, status);
         });
     });
+    if microphone_permission == MicrophonePermission::Denied
+        && let Some(microphone_place) = permissions_text.microphone_place()
+    {
+        ui.horizontal(|ui| {
+            ui.add_space(INSTRUCTIONS_INDENT);
+            ui.add(
+                Label::new(place_instruction(permissions_text.switch_on_microphone_in, microphone_place, Align::LEFT))
+                    .wrap(),
+            );
+        });
+    }
 }
 
+/// Screen recording, `screen_recording` saying whether it is granted.
 /// Returns whether the user asked to restart.
 fn screen_recording_section(
     ui: &mut Ui,
     permissions_state: &mut PermissionsState,
+    screen_recording: bool,
     permissions_text: &PermissionsPageText,
 ) -> bool {
-    let (status_disc, status) = if permissions_state.screen_recording {
+    let (status_disc, status) = if screen_recording {
         (StatusDisc::Success, permissions_text.screen_recording_granted)
     } else {
         (StatusDisc::Failure, permissions_text.screen_recording_denied)
@@ -89,7 +104,7 @@ fn screen_recording_section(
         status_disc.show(ui);
         permission_name_and_status(ui, permissions_text.screen_recording, status);
     });
-    if permissions_state.screen_recording {
+    if screen_recording {
         return false;
     }
     ui.add_space(6.0);
@@ -102,15 +117,14 @@ fn screen_recording_section(
             // system's settings, then, once they are open, restarting.
             let opened = permissions_state.system_settings_opened;
             numbered_instruction(ui, 1, |ui| {
-                let mut place_layout_job = LayoutJob::default();
-                let format = |font_id: FontId| TextFormat { font_id, color: TEXT, ..TextFormat::default() };
-                place_layout_job.append(permissions_text.switch_on_in, 0.0, format(Typeface::regular(BODY_SIZE)));
-                place_layout_job.append(
-                    permissions_text.screen_recording_place,
-                    6.0,
-                    format(Typeface::bold(BODY_SIZE)),
+                ui.add(
+                    Label::new(place_instruction(
+                        permissions_text.switch_on_in,
+                        permissions_text.screen_recording_place,
+                        Align::LEFT,
+                    ))
+                    .wrap(),
                 );
-                ui.add(Label::new(place_layout_job).wrap());
                 let button_look = if opened { ButtonLook::Secondary } else { ButtonLook::Primary };
                 if settings_button(ui, permissions_text.open_system_settings, button_look, true).clicked() {
                     permissions_state.permissions.open_screen_recording_settings();

@@ -17,7 +17,7 @@ use crate::{StartAtLogin, StartAtLoginProblem};
 #[derive(Clone, PartialEq)]
 pub(crate) struct SettingsForm {
     pub(crate) configuration_file: ConfigurationFile,
-    /// The shortcut that asks for help: blank keeps F12.
+    /// The shortcut that asks for help: blank keeps the default one.
     pub(crate) shortcut: String,
     /// `None` when they could not be read. The window then neither shows nor
     /// saves them, so that saving never replaces instructions it has not read.
@@ -156,6 +156,7 @@ impl SettingsForm {
         match self.start_at_login.as_mut().map_or(Ok(()), StartAtLoginField::save) {
             Ok(()) => SaveOutcome::Saved,
             Err(StartAtLoginProblem::NoAutostartEntry) => SaveOutcome::NoAutostartEntry,
+            Err(StartAtLoginProblem::NoRunValue) => SaveOutcome::NoRunValue,
             Err(StartAtLoginProblem::RequiresSystemApproval) => SaveOutcome::RequiresSystemApproval,
             Err(StartAtLoginProblem::Other(message)) => SaveOutcome::Failed(message),
         }

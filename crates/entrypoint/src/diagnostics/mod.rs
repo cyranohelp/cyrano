@@ -5,3 +5,4 @@ pub(crate) mod log_file;
 pub(crate) mod log_panics;
 pub(crate) mod log_published_states;
 pub(crate) mod logged_command_channel;
+pub(crate) mod redirected_standard_error;

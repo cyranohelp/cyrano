@@ -9,4 +9,6 @@ pub enum Platform {
     Macos,
     /// `"linux"`: Ubuntu with the XFCE desktop.
     Linux,
+    /// `"windows"`: Windows 11.
+    Windows,
 }

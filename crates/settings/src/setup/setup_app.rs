@@ -95,9 +95,10 @@ impl SetupApp {
     /// The pages that grant the permissions here.
     pub(crate) fn permission_pages(&self) -> PermissionPages {
         match (&self.permissions, &self.portal_permissions) {
-            (Some(permissions_state), _) => {
-                PermissionPages::System { screen_recording: permissions_state.screen_recording }
-            }
+            (Some(permissions_state), _) => match permissions_state.screen_recording {
+                Some(screen_recording) => PermissionPages::System { screen_recording },
+                None => PermissionPages::Microphone,
+            },
             (None, Some(_)) => PermissionPages::Portal,
             (None, None) => PermissionPages::Absent,
         }

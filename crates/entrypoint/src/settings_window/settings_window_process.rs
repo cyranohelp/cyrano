@@ -54,17 +54,41 @@ impl SettingsWindowProcess {
 mod tests {
     use super::*;
 
+    /// A command that ends with `code` once it reads a line of its input, and
+    /// with 1 at the end of its input.
+    fn exits_after_a_line_with(code: u8) -> Command {
+        #[cfg(unix)]
+        let (program, arguments) = ("sh", ["-c".to_string(), format!("read request && exit {code}")]);
+        #[cfg(windows)]
+        let (program, arguments) = (
+            "powershell",
+            ["-Command".to_string(), format!("if ($null -ne [Console]::In.ReadLine()) {{ exit {code} }}; exit 1")],
+        );
+        let mut command = Command::new(program);
+        command.args(arguments);
+        command
+    }
+
+    /// A command that ends at once with `code`.
+    fn exits_with(code: u8) -> Command {
+        #[cfg(unix)]
+        let (program, arguments) = ("sh", ["-c".to_string(), format!("exit {code}")]);
+        #[cfg(windows)]
+        let (program, arguments) = ("cmd", ["/C".to_string(), format!("exit {code}")]);
+        let mut command = Command::new(program);
+        command.args(arguments);
+        command
+    }
+
     #[test]
     fn starting_while_the_settings_window_runs_asks_it_to_come_to_the_front_instead() {
         // Setup SUT
         let settings_window_process = SettingsWindowProcess::new();
-        let mut first_command = Command::new("sh");
-        // Ends with 7 once it reads a request, with 1 at the end of its input.
-        first_command.args(["-c", "read request && exit 7"]);
-        let mut first_child = settings_window_process.start_or_bring_to_front(first_command).unwrap().unwrap();
+        let mut first_child =
+            settings_window_process.start_or_bring_to_front(exits_after_a_line_with(7)).unwrap().unwrap();
 
         // Exercise
-        let second_child = settings_window_process.start_or_bring_to_front(Command::new("false")).unwrap();
+        let second_child = settings_window_process.start_or_bring_to_front(exits_with(1)).unwrap();
 
         // Verify
         assert!(second_child.is_none());
@@ -76,12 +100,10 @@ mod tests {
     fn running_after_the_settings_window_ended_starts_a_new_one() {
         // Setup SUT
         let settings_window_process = SettingsWindowProcess::new();
-        settings_window_process.run_or_bring_to_front(Command::new("true")).unwrap();
+        settings_window_process.run_or_bring_to_front(exits_with(0)).unwrap();
 
         // Exercise
-        let mut second_command = Command::new("sh");
-        second_command.args(["-c", "exit 3"]);
-        let second_status = settings_window_process.run_or_bring_to_front(second_command).unwrap();
+        let second_status = settings_window_process.run_or_bring_to_front(exits_with(3)).unwrap();
 
         // Verify
         assert_eq!(second_status.and_then(|status| status.code()), Some(3));

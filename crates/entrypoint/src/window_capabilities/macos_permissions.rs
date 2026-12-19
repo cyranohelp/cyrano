@@ -50,8 +50,8 @@ impl Permissions for MacosPermissions {
         Ok(Box::new(RecordingMicrophoneTest::new(recording)))
     }
 
-    fn screen_recording(&self) -> bool {
-        !self.screen_recording_denied_to_desktop_app && CGPreflightScreenCaptureAccess()
+    fn screen_recording(&self) -> Option<bool> {
+        Some(!self.screen_recording_denied_to_desktop_app && CGPreflightScreenCaptureAccess())
     }
 
     fn open_microphone_settings(&self) {

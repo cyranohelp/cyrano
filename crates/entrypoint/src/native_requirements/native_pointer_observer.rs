@@ -11,6 +11,14 @@ pub(crate) fn native_pointer_observer() -> Result<Option<Box<dyn PointerObserver
     Ok(Some(Box::new(cyrano_coregraphics_pointer_observer::CoreGraphicsPointerObserver::new())))
 }
 
+/// Windows hides the buttons from the desktop app while a program run as an
+/// administrator is in front: the observer's polls then fail, and click
+/// steps end with the next button.
+#[cfg(target_os = "windows")]
+pub(crate) fn native_pointer_observer() -> Result<Option<Box<dyn PointerObserver>>, RequirementError> {
+    Ok(Some(Box::new(cyrano_win32_pointer_observer::Win32PointerObserver::start()?)))
+}
+
 #[cfg(target_os = "linux")]
 pub(crate) fn native_pointer_observer() -> Result<Option<Box<dyn PointerObserver>>, RequirementError> {
     match DisplayServer::of_desktop_session() {

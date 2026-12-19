@@ -1,11 +1,16 @@
 use std::fs::{File, OpenOptions, TryLockError};
 use std::io::ErrorKind;
+#[cfg(unix)]
 use std::os::unix::net::{UnixListener, UnixStream};
 use std::sync::Arc;
 use std::thread;
 
 use cyrano_configuration::ConfigurationDirectory;
 use cyrano_settings::SettingsPage;
+// Windows's own Unix domain sockets, which the standard library does not
+// offer there.
+#[cfg(windows)]
+use uds_windows::{UnixListener, UnixStream};
 
 use crate::settings_window::settings_window_opener::SettingsWindowOpener;
 
@@ -15,8 +20,12 @@ use crate::settings_window::settings_window_opener::SettingsWindowOpener;
 /// claim ends with the process, whose files the system closes, the lock with
 /// them.
 pub(crate) struct DesktopAppClaim {
-    _lock_file: File,
+    /// Declared first, so that it closes before the lock is released, as
+    /// fields drop in order: the desktop app that waits for the lock then
+    /// removes the socket and binds its own, which Windows refuses while this
+    /// one's handle is open.
     listener: UnixListener,
+    _lock_file: File,
 }
 
 impl DesktopAppClaim {

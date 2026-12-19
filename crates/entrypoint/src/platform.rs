@@ -4,5 +4,7 @@ use cyrano_cloud_client::Platform;
 /// desktop app's user agent.
 #[cfg(target_os = "macos")]
 pub(crate) const PLATFORM: Platform = Platform::Macos;
-#[cfg(not(target_os = "macos"))]
+#[cfg(target_os = "linux")]
 pub(crate) const PLATFORM: Platform = Platform::Linux;
+#[cfg(target_os = "windows")]
+pub(crate) const PLATFORM: Platform = Platform::Windows;

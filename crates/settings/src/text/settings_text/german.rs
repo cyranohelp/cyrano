@@ -14,6 +14,7 @@ pub(super) const GERMAN: SettingsText = SettingsText {
     not_saved: "Nicht gespeichert:",
     invalid_shortcut: "Das Tastenkürzel ist keine gültige Tastenkombination.",
     no_autostart_entry: "Kein Autostart-Eintrag startet Cyrano: Installieren Sie es mit seinem Paket.",
+    no_run_value: "Cyrano fehlt in den Autostart-Apps von Windows: Installieren Sie es über cyrano.help neu.",
     switch_on_in_login_items: "Aktivieren Sie Cyrano in den Systemeinstellungen → Allgemein → Anmeldeobjekte.",
     configuration_load_problem: "Die Einstellungen konnten nicht gelesen werden, deshalb ist das Formular leer; \
                                  beim Speichern werden sie ersetzt.",

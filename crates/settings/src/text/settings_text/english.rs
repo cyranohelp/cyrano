@@ -14,6 +14,7 @@ pub(super) const ENGLISH: SettingsText = SettingsText {
     not_saved: "Not saved:",
     invalid_shortcut: "the shortcut is not a valid key combination.",
     no_autostart_entry: "no autostart entry starts Cyrano: install it with its package.",
+    no_run_value: "Cyrano is not among the startup apps of Windows: reinstall it from cyrano.help.",
     switch_on_in_login_items: "switch Cyrano on in System Settings → General → Login Items.",
     configuration_load_problem: "The settings could not be read, so the form starts empty; saving replaces them.",
     close: "Close",

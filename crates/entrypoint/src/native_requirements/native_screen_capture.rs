@@ -26,6 +26,19 @@ impl NativeScreenCapture {
         })
     }
 
+    /// GDI leaves out the desktop app's windows, which exclude themselves
+    /// from screen captures, so the desktop app need not hide to capture.
+    /// libwebrtc's capturer gives the helper the screen with them.
+    #[cfg(target_os = "windows")]
+    pub(crate) fn of_this_system(
+        _configuration_directory: &ConfigurationDirectory,
+    ) -> Result<NativeScreenCapture, RequirementError> {
+        Ok(NativeScreenCapture {
+            screen_capturer: Box::new(cyrano_gdi_screen_capturer::GdiScreenCapturer::new()),
+            screen_video_source: ScreenVideoSource::LibwebrtcCapturer,
+        })
+    }
+
     /// Neither X11 nor a screen cast can leave a window out of a capture:
     /// the AI support session hides the desktop app first. On X11, xcap
     /// captures the screen, and libwebrtc's own capturer the video. Under

@@ -5,7 +5,7 @@ use cyrano_settings::{BoundTriggers, SettingsPage, SettingsWindowOutcome};
 
 use crate::desktop_app_arguments::{SETTINGS_PAGE_ARGUMENT, settings_page_argument};
 use crate::desktop_app_claim::DesktopAppClaim;
-use crate::home;
+use crate::home::home;
 use crate::relaunch::relaunch;
 use crate::settings_window::start_settings_window::start_settings_window;
 
