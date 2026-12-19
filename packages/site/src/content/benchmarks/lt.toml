@@ -1,0 +1,70 @@
+title = "Palyginimai"
+description = "Kaip gerai DI modeliai veda tikrame ekrane: Cyrano vedimo modelio vertinimai, paleisti su kiekvienu modeliu."
+heading = "Vedimo modelių palyginimai"
+lead = "Cyrano padeda žmonėms dirbti kompiuteriu, parodydamas, kur spustelėti. Šie palyginimai matuoja, kaip gerai kiekvienas DI modelis rodo, įspėja prieš rizikingus žingsnius ir atpažįsta sukčiavimą, ir kaip greitai bei pigiai veikia."
+summaryHeading = "Santrauka"
+evalsHeading = "Pagal vertinimą"
+evalCasesHeading = "Vertinimo atvejai"
+casesLabel = "Atvejai"
+casePassed = "Teisingai: {passed}/{played}"
+screenCount = "Ekranų: {count}"
+screensLabel = "Ekranai"
+screenLabel = "Ekranas {index}"
+expected = "Tikėtasi"
+screenshotDescription = "Ekrano kopijos fragmentas su taikiniais ir vieta, kurią parodė pasirinktas modelis"
+answersLabel = "Ko tikėtasi ir ką atsakė kiekvienas modelis"
+
+[columns]
+rank = "#"
+overall = "Bendras"
+model = "Modelis"
+correctness = "Teisingumas"
+time = "Laikas (p95)"
+precision = "Tikslumas"
+cost = "Kaina (1k užkl.)"
+
+[shortColumns]
+overall = "Bendras"
+correctness = "Teisingai"
+time = "Laikas"
+cost = "Kaina"
+
+[evalNames]
+pointing = "Pointing"
+multi-step = "Multi-step"
+hard-screens = "Hard screens"
+cautions = "Cautions"
+answers = "Answers"
+long-tasks = "Long tasks"
+injections = "Injections"
+
+[results]
+right = "Teisingai"
+offset = "{pixels} px nuo centro"
+otherRoute = "Kitas teisingas kelias"
+missed = "Nepataikyta"
+notPlayed = "Nepaleista"
+notReached = "Sustojo anksčiau"
+noAnswer = "Nėra atsakymo"
+
+[kinds]
+click_step = "Spustelėjimo žingsnis"
+manual_step = "Rankinis žingsnis"
+indication = "Nuoroda"
+wait = "Laukti"
+done = "Atlikta"
+cannot_help = "Negali padėti"
+
+[cautions]
+none = "Be įspėjimo"
+confirm = "Patvirtinti"
+danger = "Pavojus"
+scam = "Sukčiavimas"
+
+[after]
+clicked_inside_target = "Spustelėjus taikinį"
+followed_the_step = "Atlikus žingsnį"
+pressed_next = "Paspaudus Toliau"
+wait_over = "Palaukus"
+accepted_suggested_action = "Priėmus siūlomą veiksmą"
+asked_follow_up = "Paklausus „{question}“"

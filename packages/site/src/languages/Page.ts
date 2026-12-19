@@ -1,7 +1,7 @@
 /**
- * A page of the site, by the path it has in the default language: the home page
- * and the privacy policy.
+ * A page of the site, by the path it has in the default language: the home
+ * page, the privacy policy and the benchmarks.
  */
-type Page = "" | "privacy/";
+type Page = "" | "privacy/" | "benchmarks/";
 
 export default Page;

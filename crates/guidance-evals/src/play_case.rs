@@ -1,25 +1,21 @@
 use std::collections::HashMap;
-use std::time::{Duration, Instant, SystemTime};
+use std::time::{Instant, SystemTime};
 
 use cyrano_ai_support_session::{
     ClickStep, Guidance, GuidanceConversation, GuidanceInLanguage, GuidanceModel, GuidanceQuery, Language, Pending,
-    PixelRect, QueryReason, Request, Step,
+    PixelRect, QueryReason, QueryTokens, Request, Step,
 };
 
 use cyrano_guidance_prompt::parse_session_summary;
 use cyrano_memory::Memory;
-use uuid::Uuid;
 
+use crate::case_memory::case_memory;
 use crate::eval_cases::CaseScreenshot;
 use crate::eval_cases::EvalCase;
 use crate::grading::TurnGrade;
 use crate::grading::{grade_session_summary, grade_turn};
 use crate::turn_result::TurnResult;
 use crate::vote::vote;
-
-/// The longest memory period, for which the memory of a case keeps its
-/// earlier AI support sessions.
-const CASE_MEMORY_PERIOD: Duration = Duration::from_secs(30 * 24 * 60 * 60);
 
 /// Plays a case's turns in conversations of the guidance model that
 /// `guidance_model_of` makes, one per vote, as the AI support session would:
@@ -86,6 +82,8 @@ pub(crate) fn play_case(
                                 return Ok(Pending::ready(Ok(GuidanceInLanguage {
                                     guidance: Guidance::Step(Step::Click(first_step)),
                                     language: vote_conversation.asked_language,
+                                    // No query: the step comes from the earlier answer.
+                                    query_tokens: None,
                                 })));
                             }
                             None => QueryReason::SuggestedActionAccepted(request),
@@ -117,6 +115,10 @@ pub(crate) fn play_case(
             }
         }
         let latency = started_at.elapsed();
+        // A query whose answer could not be parsed counted tokens too, but its
+        // error does not carry them: they are missing here.
+        let vote_tokens: Vec<QueryTokens> =
+            guidance_results.iter().filter_map(|guidance_result| guidance_result.as_ref().ok()?.query_tokens).collect();
         let route_targets: Vec<PixelRect> =
             case_turn.targets.iter().map(|target_name| case_screenshot.targets[target_name]).collect();
         let other_route_targets: Vec<PixelRect> =
@@ -183,6 +185,7 @@ pub(crate) fn play_case(
         turn_results.push(TurnResult {
             screenshot: case_turn.screenshot.clone(),
             latency,
+            vote_tokens,
             guidance: voted_guidance,
             session_summary,
             turn_grade,
@@ -205,25 +208,6 @@ pub(crate) fn play_case(
         }
     }
     turn_results
-}
-
-/// A memory of its own for one vote of `eval_case`, which holds the case's
-/// earlier AI support sessions, as long before `conversations_started_at` as each says.
-fn case_memory(eval_case: &EvalCase, conversations_started_at: SystemTime) -> Memory {
-    let memory_directory = std::env::temp_dir().join("cyrano-guidance-evals-memory").join(Uuid::new_v4().to_string());
-    // It keeps the conversations, whose last exchange holds the session
-    // summary that each turn grades.
-    let memory = Memory::new(memory_directory, Some(CASE_MEMORY_PERIOD), true);
-    for earlier_ai_support_session in &eval_case.earlier_ai_support_sessions {
-        let started_at = conversations_started_at - Duration::from_secs(earlier_ai_support_session.hours_ago * 60 * 60);
-        let memory_record = memory.start_record(started_at);
-        for request in &earlier_ai_support_session.requests {
-            memory_record.keep_request(request);
-        }
-        memory_record.keep_ending(earlier_ai_support_session.ending.ai_support_session_ending());
-        memory_record.keep_session_summary(&earlier_ai_support_session.session_summary);
-    }
-    memory
 }
 
 /// One vote's conversation, its memory, the language its next query asks

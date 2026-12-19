@@ -1,0 +1,855 @@
+/*
+ * The benchmarks page: two tables that sort by any column, and the eval
+ * cases, in three columns: every case, the picked case's screen with what
+ * the desktop app shows for the picked answer, and the answers to pick from. The type
+ * stays at 20 pixels and over, as in the home page's sections; the tables'
+ * figures and titles are a little smaller.
+ */
+
+.benchmarks {
+  padding-bottom: 3rem;
+}
+
+/* The title, the run's date on its line, and the lead: short, so that the
+   summary starts above the fold. */
+.benchmarks-intro {
+  padding-top: 1.6rem;
+}
+
+.benchmarks-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.benchmarks-title h1 {
+  margin: 0;
+  font-size: clamp(1.6rem, 3.5vw, 2.1rem);
+}
+
+/* The run's date, a pill beside the title. */
+.benchmarks-run-date {
+  margin: 0;
+  padding: 0.1rem 0.7rem;
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  color: var(--secondary-text);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.benchmarks-lead {
+  max-width: 46em;
+  margin: 0;
+  color: var(--secondary-text);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.benchmarks-section {
+  padding-top: 2.6rem;
+}
+
+.benchmarks-section h2 {
+  margin-bottom: 0.5em;
+  font-size: 1.3rem;
+}
+
+/* The tables: in a rounded box of the surface, which scrolls sideways on a
+   narrow screen. */
+.benchmarks-table-box {
+  overflow-x: auto;
+  padding: 0.5rem 0.7rem;
+  border-radius: 1rem;
+  background: var(--surface);
+}
+
+.benchmarks-table-box table {
+  width: 100%;
+  min-width: 42rem;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.9rem;
+}
+
+.benchmarks-table-box th,
+.benchmarks-table-box td {
+  padding: 0.6rem 0.55rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.benchmarks-table-box tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.benchmarks-table-box thead th {
+  color: var(--secondary-text);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* A column's title sorts by it: the sorted one is yellow, with an arrow that
+   points the way it sorts. Every title keeps the arrow's room, hidden, so
+   that no column changes width as the sorting moves. */
+/* A tap on a title sorts, and selects none of its text. */
+.benchmarks-table-box thead button {
+  min-height: 2.2rem;
+  padding: 0;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.benchmarks-table-box th[aria-sort="ascending"],
+.benchmarks-table-box th[aria-sort="descending"] {
+  color: var(--yellow);
+}
+
+.benchmarks-table-box thead button::after {
+  content: " ↓";
+  visibility: hidden;
+}
+
+.benchmarks-table-box th[aria-sort="descending"] button::after {
+  visibility: visible;
+}
+
+.benchmarks-table-box th[aria-sort="ascending"] button::after {
+  content: " ↑";
+  visibility: visible;
+}
+
+/* A right-aligned title has its arrow at its start, by the edge the label
+   leaves free, so that the label stays aligned with its figures. */
+.benchmarks-table-box thead .benchmarks-number button::after {
+  content: none;
+}
+
+.benchmarks-table-box thead .benchmarks-number button::before {
+  content: "↓ ";
+  visibility: hidden;
+}
+
+.benchmarks-table-box
+  th[aria-sort="descending"].benchmarks-number
+  button::before {
+  visibility: visible;
+}
+
+.benchmarks-table-box
+  th[aria-sort="ascending"].benchmarks-number
+  button::before {
+  content: "↑ ";
+  visibility: visible;
+}
+
+/* The figures: right-aligned, in columns as narrow as they fit, which leave
+   the rest of the width to the model's name. */
+.benchmarks-table-box .benchmarks-number {
+  width: 1%;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Where a table scrolls sideways, on a phone, the model's name stays at its
+   start and the overall score at its end, over the columns that scroll
+   under them, each on a ground of its own; the rank scrolls away. */
+.benchmarks-overall tr > :nth-child(2),
+.benchmarks-evals tr > :first-child,
+.benchmarks-table-box .benchmarks-pareto {
+  position: sticky;
+  z-index: 1;
+}
+
+.benchmarks-overall tr > :nth-child(2),
+.benchmarks-evals tr > :first-child {
+  left: 0;
+  background: var(--surface);
+}
+
+.benchmarks-table-box .benchmarks-pareto {
+  right: 0;
+}
+
+/* A model's name keeps to one line, with its provider's logo. */
+.benchmarks-table-box tbody th {
+  white-space: nowrap;
+}
+
+.benchmarks-rank {
+  width: 2.5rem;
+  font-weight: 700;
+}
+
+.benchmarks-overall tbody tr:first-child .benchmarks-rank {
+  color: var(--yellow);
+}
+
+/* The overall column, which sums up the others, stands out: a rounded
+   rectangle of the yellow around it, its figures larger. */
+/* The row lines run inside the rectangle, under its sides, as shadows
+   within its cells. */
+.benchmarks-table-box .benchmarks-pareto {
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+  border-right: 2px solid var(--yellow);
+  border-bottom: 0;
+  border-left: 2px solid var(--yellow);
+  background: var(--surface);
+  box-shadow: inset 0 -1px 0 var(--border);
+}
+
+.benchmarks-table-box tbody tr:last-child .benchmarks-pareto {
+  box-shadow: none;
+}
+
+.benchmarks-table-box tbody .benchmarks-pareto {
+  font-size: 1.15em;
+}
+
+/* The column before it keeps as clear of the rectangle as the box's edge
+   after it. */
+.benchmarks-table-box .benchmarks-cost {
+  padding-right: 0.7rem;
+}
+
+.benchmarks-table-box thead .benchmarks-pareto {
+  border-top: 2px solid var(--yellow);
+  border-radius: 0.6rem 0.6rem 0 0;
+}
+
+.benchmarks-table-box tbody tr:last-child .benchmarks-pareto {
+  border-bottom: 2px solid var(--yellow);
+  border-radius: 0 0 0.6rem 0.6rem;
+}
+
+.benchmarks-model {
+  font-weight: 700;
+}
+
+/* The model's provider: its logo before the model's name, a mask in the
+   colour of the text. */
+.benchmarks-provider {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-right: 0.5em;
+  background: var(--secondary-text);
+  mask: var(--provider-logo) center / contain no-repeat;
+  vertical-align: -0.15em;
+}
+
+.benchmarks-table-box [data-best] {
+  color: var(--yellow);
+  font-weight: 700;
+}
+
+/* The heatmap: five steps of the yellow, with ink on the two fullest, where
+   white would not stand out enough. */
+/* Every eval's column as wide as the others, beside the model's. Its cells
+   keep the summary's row height: the heat fills a cell's height, inside the
+   same padding. */
+.benchmarks-evals {
+  table-layout: fixed;
+}
+
+.benchmarks-evals th:first-child {
+  width: 22%;
+}
+
+/* An eval's name wraps in its narrow column, rather than run into the next. */
+.benchmarks-evals thead th {
+  white-space: normal;
+}
+
+.benchmarks-evals th:not(:first-child),
+.benchmarks-evals td {
+  text-align: center;
+}
+
+.benchmarks-evals td {
+  padding-top: 0.35rem;
+  padding-bottom: 0.35rem;
+}
+
+.benchmarks-heat {
+  min-height: 2.05rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+}
+
+.benchmarks-heat[data-step="0"] {
+  background: #4a2a22;
+}
+
+.benchmarks-heat[data-step="1"] {
+  background: #5c4320;
+}
+
+.benchmarks-heat[data-step="2"] {
+  background: #7d6a1c;
+}
+
+.benchmarks-heat[data-step="3"] {
+  background: #c4a514;
+  color: var(--ink);
+}
+
+.benchmarks-heat[data-step="4"] {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+/* The eval cases: three columns of fixed widths. The side columns take the
+   middle one's height, whatever their lists hold, and scroll inside it; the
+   middle one is as tall for every case and every answer, so that nothing
+   moves as the user picks around. */
+.benchmarks-cases {
+  display: grid;
+  grid-template-columns: 16rem minmax(0, 1fr);
+  gap: 1.2rem;
+}
+
+/* A case: the middle column and the right one. */
+.benchmarks-case {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 16rem;
+  gap: 1.2rem;
+}
+
+.benchmarks-case[hidden],
+.benchmarks-screen[hidden],
+.benchmarks-overlay[hidden],
+.benchmarks-answer-rows[hidden],
+.benchmarks-turn-after[hidden] {
+  display: none;
+}
+
+/* A side column. Its list scrolls in a box as tall as the column, so that
+   the list never sets the row's height. */
+.benchmarks-tree,
+.benchmarks-answers {
+  position: relative;
+  min-height: 0;
+  border-radius: 0.9rem;
+  background: var(--surface);
+}
+
+.benchmarks-column-scroller {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  padding: 0 0.5rem 0.5rem;
+  scrollbar-color: var(--border) transparent;
+  scrollbar-width: thin;
+}
+
+/* An eval's header stays at the top of the tree while its cases scroll
+   under it, until the next eval's pushes it away. */
+.benchmarks-tree-eval h3 {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.8rem 0.5rem 0.4rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.benchmarks-tree-count {
+  color: var(--secondary-text);
+  font-size: 0.7rem;
+}
+
+.benchmarks-tree ul {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 0.3rem 0 0.4rem;
+  padding: 0;
+  list-style: none;
+}
+
+/* A case on one line: its request, cut short where it does not fit, and how
+   many models got it right, in the missed colour when not all did. */
+.benchmarks-tree li button {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.2rem 0.5rem;
+  border: none;
+  border-radius: 0.4rem;
+  background: transparent;
+  color: var(--secondary-text);
+  font: inherit;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+}
+
+.benchmarks-tree li button:hover {
+  color: var(--text);
+}
+
+.benchmarks-tree li button[aria-pressed="true"] {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.benchmarks-tree-request {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.benchmarks-tree-passed {
+  flex: none;
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.benchmarks-tree-passed[data-all-passed="false"] {
+  color: var(--missed);
+}
+
+.benchmarks-tree li button[aria-pressed="true"] .benchmarks-tree-passed {
+  color: inherit;
+}
+
+.benchmarks-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The middle column: its heading over the screen. */
+.benchmarks-case-centre {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+/* The request, cut to one line, and under it the case's eval, language and
+   screens, and what brought the picked screen; beside them, the buttons that
+   pick a screen. As tall for every case, so that the screen stays put. */
+.benchmarks-case-heading {
+  height: calc(1.3 * 1.1rem + 1.5 * 0.8rem);
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.benchmarks-case-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.benchmarks-case-request {
+  overflow: hidden;
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.benchmarks-case-subtitle {
+  overflow: hidden;
+  margin: 0;
+  color: var(--secondary-text);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.benchmarks-turn-after {
+  font-style: italic;
+}
+
+.benchmarks-screens {
+  flex: none;
+  display: flex;
+  gap: 0.4rem;
+}
+
+.benchmarks-screens button {
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.benchmarks-screens button[aria-pressed="true"] {
+  border-color: var(--yellow);
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+/* The screen: the whole screenshot, under the picked answer's overlay,
+   whose sizes follow the screen's width. */
+.benchmarks-screen {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid var(--border);
+  border-radius: 0.7rem;
+  background: var(--surface);
+  container-type: inline-size;
+}
+
+.benchmarks-screen > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.benchmarks-overlay {
+  position: absolute;
+  inset: 0;
+}
+
+/* The expected answer's rings round its targets: dashed for another
+   route's, red for where the guidance must not point. */
+.benchmarks-ring {
+  position: absolute;
+  box-sizing: border-box;
+  border: 0.35cqw solid var(--yellow);
+  border-radius: 0.8cqw;
+  box-shadow: 0 0 0 0.2cqw var(--ink);
+}
+
+.benchmarks-ring[data-look="forbidden"] {
+  border-color: var(--danger);
+}
+
+.benchmarks-ring[data-look="other-route"],
+.benchmarks-ring[data-look="forbidden"] {
+  border-style: dashed;
+}
+
+/* A model's answer: the image of what the desktop app shows for it, as large
+   as the screenshot it lies on. */
+img.benchmarks-overlay {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* For a model that gave no answer on this screen. */
+.benchmarks-overlay-notice {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  margin: 0;
+  padding: 1cqw 2.4cqw;
+  border-radius: 999px;
+  background: rgba(20, 22, 26, 0.85);
+  color: var(--text);
+  font-size: 2.2cqw;
+  font-weight: 700;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+}
+
+/* The right column: the expected answer, then each model's, each a line of
+   name over a line of outcome. */
+.benchmarks-answer-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0.5rem 0 0;
+  list-style: none;
+}
+
+.benchmarks-answer-expected {
+  margin-bottom: 0.2rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.benchmarks-answer-rows button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.6rem;
+  border: 2px solid transparent;
+  border-radius: 0.6rem;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.benchmarks-answer-rows button:hover {
+  border-color: var(--border);
+}
+
+.benchmarks-answer-rows button[aria-pressed="true"] {
+  border-color: var(--yellow);
+  background: var(--background);
+}
+
+.benchmarks-answer-mark {
+  flex: none;
+  width: 1.3rem;
+  height: 1.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--border);
+  color: var(--text);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.benchmarks-answer-mark[data-outcome="expected"] {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.benchmarks-answer-mark[data-outcome="right"] {
+  background: var(--success);
+  color: var(--ink);
+}
+
+.benchmarks-answer-mark[data-outcome="missed"] {
+  background: var(--missed);
+  color: var(--ink);
+}
+
+.benchmarks-answer-mark svg {
+  width: 0.85rem;
+  height: 0.85rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+}
+
+.benchmarks-answer-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.benchmarks-answer-text > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.benchmarks-answer-text strong {
+  font-size: 0.8rem;
+}
+
+.benchmarks-answer-text span {
+  color: var(--secondary-text);
+  font-size: 0.7rem;
+}
+
+.benchmarks-answer-rows
+  button[data-outcome="missed"]
+  .benchmarks-answer-text
+  span {
+  color: var(--missed);
+}
+
+/* Where the window is too narrow for three columns, they stack: the tree,
+   a fixed height, over the screen, and the answers under it. */
+@media (width < 64rem) {
+  .benchmarks-cases,
+  .benchmarks-case {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .benchmarks-tree {
+    height: 16rem;
+  }
+
+  .benchmarks-answers .benchmarks-column-scroller {
+    position: static;
+  }
+}
+
+/* On a phone, a model's short name takes the place of its full name, which
+   assistive technology still reads; the rank and the precision go, and so
+   do the eval cases, whose close-ups are too small to read there. */
+.benchmarks-model-short {
+  display: none;
+  font-weight: 700;
+}
+
+.benchmarks-title-short {
+  display: none;
+}
+
+@media (width < 40rem) {
+  .benchmarks-model {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .benchmarks-model-short,
+  .benchmarks-title-short {
+    display: inline;
+  }
+
+  .benchmarks-title-full {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .benchmarks-table-box .benchmarks-rank,
+  .benchmarks-table-box .benchmarks-precision,
+  .benchmarks-eval-cases {
+    display: none;
+  }
+
+  /* The tables' type and padding shrink, so that the summary fits the width
+     whole. The boxes have no side padding: their cells keep the room, so
+     that nothing that scrolls shows beside the pinned columns. */
+  /* The tables lie on the page itself, edge to edge, without their box's
+     ground; the pinned cells take the page's. */
+  .benchmarks-table-box {
+    margin-inline: calc(-1 * var(--page-padding));
+    padding: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  .benchmarks-overall tr > :nth-child(2),
+  .benchmarks-evals tr > :first-child {
+    background: var(--background);
+  }
+
+  .benchmarks-table-box .benchmarks-pareto {
+    background: var(--background);
+  }
+
+  /* Room beside the summary's overall column, so that its rectangle stays
+     off the screen's edge. */
+  .benchmarks-table-box:has(.benchmarks-overall) {
+    padding-right: 0.4rem;
+  }
+
+  /* The model's column as narrow as its short names; the figures share the
+     rest. */
+  .benchmarks-overall tr > :nth-child(2) {
+    width: 1%;
+  }
+
+  .benchmarks-overall .benchmarks-number {
+    width: auto;
+  }
+
+  /* The overall column takes none of the rest: its rectangle stays as narrow
+     as its title. */
+  .benchmarks-overall .benchmarks-pareto {
+    width: 1%;
+  }
+
+  .benchmarks-table-box table {
+    min-width: 0;
+    font-size: 0.72rem;
+  }
+
+  .benchmarks-table-box th,
+  .benchmarks-table-box td {
+    padding: 0.55rem 0.18rem;
+  }
+
+  .benchmarks-table-box thead th,
+  .benchmarks-table-box thead th.benchmarks-number {
+    font-size: 0.6rem;
+    letter-spacing: 0;
+    text-transform: none;
+    white-space: nowrap;
+  }
+
+  .benchmarks-overall tr > :nth-child(2),
+  .benchmarks-evals tr > :first-child {
+    padding-left: 0.6rem;
+  }
+
+  .benchmarks-table-box tr > :last-child {
+    padding-right: 0.6rem;
+  }
+
+  .benchmarks-table-box tr > .benchmarks-pareto {
+    padding-inline: 0.45rem;
+  }
+
+  .benchmarks-table-box .benchmarks-cost {
+    padding-right: 0.4rem;
+  }
+
+  .benchmarks-provider {
+    margin-right: 0.3em;
+  }
+
+  /* The table by eval still scrolls, its model's column narrow. */
+  .benchmarks-table-box .benchmarks-evals {
+    min-width: 0;
+    table-layout: auto;
+  }
+
+  .benchmarks-table-box .benchmarks-evals th:first-child {
+    width: auto;
+  }
+
+  /* Every eval's column as wide as the widest name needs. */
+  .benchmarks-table-box .benchmarks-evals th:not(:first-child) {
+    width: 5.2rem;
+    min-width: 5.2rem;
+  }
+}

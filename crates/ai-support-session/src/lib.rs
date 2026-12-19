@@ -25,8 +25,8 @@ pub use ai_support_session::AiSupportSession;
 pub use command::Command;
 pub use geometry::{PixelPoint, PixelRect};
 pub use guidance_types::{
-    CautionLevel, ClickStep, Guidance, GuidanceInLanguage, GuidanceQuery, Indication, ManualStep, QueryReason, Step,
-    StepOutcome, SuggestedAction,
+    CautionLevel, ClickStep, Guidance, GuidanceInLanguage, GuidanceQuery, Indication, ManualStep, QueryReason,
+    QueryTokens, Step, StepOutcome, SuggestedAction,
 };
 pub use helper_voice::HelperVoice;
 pub use language::Language;

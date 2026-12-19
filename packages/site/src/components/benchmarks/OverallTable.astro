@@ -1,0 +1,196 @@
+---
+// The summary: each model's correctness on every case, its precision,
+// response time and cost, and its Pareto score, best Pareto score first. Each column's
+// title sorts by it, best first, and again the other way; the best of each
+// column is highlighted.
+import type { CollectionEntry } from "astro:content";
+import type Benchmark from "../../benchmarks/Benchmark.ts";
+import modelName from "../../benchmarks/modelName.ts";
+import modelShortName from "../../benchmarks/modelShortName.ts";
+import paretoScore from "../../benchmarks/paretoScore.ts";
+import passedShare from "../../benchmarks/passedShare.ts";
+import rankedModels from "../../benchmarks/rankedModels.ts";
+import type Language from "../../languages/Language.ts";
+
+interface Props {
+  benchmark: Benchmark;
+  content: CollectionEntry<"benchmarks">["data"];
+  language: Language;
+}
+
+const { benchmark, content, language } = Astro.props;
+const percent = new Intl.NumberFormat(language, { style: "percent" });
+const decimal = new Intl.NumberFormat(language, { maximumFractionDigits: 1 });
+const wholeNumber = new Intl.NumberFormat(language, {
+  maximumFractionDigits: 0,
+});
+const cents = new Intl.NumberFormat(language, {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+});
+const models = rankedModels(benchmark).map((model) => ({
+  ...model,
+  pareto: paretoScore(model),
+  score: passedShare(model),
+}));
+/** The best value of a column, where lower is better: none without values. */
+const lowest = (values: (number | null)[]) => {
+  const present = values.filter((value) => value !== null);
+  return present.length > 0 ? Math.min(...present) : null;
+};
+const best = {
+  pareto: Math.max(...models.map((model) => model.pareto ?? 0)),
+  score: Math.max(...models.map((model) => model.score)),
+  time: lowest(models.map((model) => model.p95_response_seconds)),
+  precision: lowest(models.map((model) => model.median_offset_pixels)),
+  cost: lowest(models.map((model) => model.cost_per_thousand_queries_dollars)),
+};
+/**
+ * The columns that sort, after the model's name, and whether their best value
+ * is the highest: the Pareto score last, as it sums up the others.
+ */
+const paretoColumn = {
+  key: "pareto",
+  title: content.columns.overall,
+  shortTitle: content.shortColumns.overall,
+  highestBest: true,
+} as const;
+const sortColumns = [
+  {
+    key: "score",
+    title: content.columns.correctness,
+    shortTitle: content.shortColumns.correctness,
+    highestBest: true,
+  },
+  // A phone has no room for the precision, which it leaves out.
+  {
+    key: "precision",
+    title: content.columns.precision,
+    shortTitle: content.columns.precision,
+    highestBest: false,
+  },
+  {
+    key: "time",
+    title: content.columns.time,
+    shortTitle: content.shortColumns.time,
+    highestBest: false,
+  },
+  {
+    key: "cost",
+    title: content.columns.cost,
+    shortTitle: content.shortColumns.cost,
+    highestBest: false,
+  },
+] as const;
+/**
+ * The AI providers' names, which no language translates, for their logos:
+ * Gemini's from Simple Icons, OpenAI's from Lobe Icons.
+ */
+const providerNames = { openai: "OpenAI", gemini: "Google" } as const;
+const sortValue = (value: number | null) => (value === null ? "" : String(value));
+---
+
+<div class="benchmarks-table-box">
+  <table class="benchmarks-overall" data-sortable-table>
+    <thead>
+      <tr>
+        <th scope="col" class="benchmarks-rank">{content.columns.rank}</th>
+        {
+          ["model" as const, ...sortColumns, paretoColumn].map((sortColumn) =>
+            sortColumn === "model" ? (
+              <th scope="col">{content.columns.model}</th>
+            ) : (
+            <th
+              scope="col"
+              class={`benchmarks-number benchmarks-${sortColumn.key}`}
+              aria-sort={sortColumn.key === "pareto" ? "descending" : "none"}
+            >
+              <button
+                type="button"
+                data-sort-key={sortColumn.key}
+                data-highest-best={sortColumn.highestBest ? "" : undefined}
+              >
+                <span class="benchmarks-title-full">{sortColumn.title}</span>
+                <span class="benchmarks-title-short" aria-hidden="true">
+                  {sortColumn.shortTitle}
+                </span>
+              </button>
+            </th>
+            ),
+          )
+        }
+      </tr>
+    </thead>
+    <tbody>
+      {
+        models.map((model, index) => (
+          <tr
+            data-sort-pareto={sortValue(model.pareto)}
+            data-sort-score={sortValue(model.score)}
+            data-sort-time={sortValue(model.p95_response_seconds)}
+            data-sort-precision={sortValue(model.median_offset_pixels)}
+            data-sort-cost={sortValue(model.cost_per_thousand_queries_dollars)}
+          >
+            <td class="benchmarks-rank" data-rank>
+              {index + 1}
+            </td>
+            <th scope="row">
+              <span
+                class="benchmarks-provider"
+                role="img"
+                aria-label={providerNames[model.provider]}
+                style={`--provider-logo: url("/assets/providers/${model.provider}.svg")`}
+              />
+              <span class="benchmarks-model">{modelName(model.model)}</span>
+              <span class="benchmarks-model-short" aria-hidden="true">
+                {modelShortName(model.model)}
+              </span>
+            </th>
+            <td
+              class="benchmarks-number"
+              data-best={model.score === best.score ? "" : undefined}
+            >
+              {percent.format(model.score)}
+            </td>
+            <td
+              class="benchmarks-number benchmarks-precision"
+              data-best={
+                model.median_offset_pixels === best.precision ? "" : undefined
+              }
+            >
+              {model.median_offset_pixels === null
+                ? "–"
+                : `${decimal.format(model.median_offset_pixels)} px`}
+            </td>
+            <td
+              class="benchmarks-number"
+              data-best={model.p95_response_seconds === best.time ? "" : undefined}
+            >
+              {model.p95_response_seconds === null
+                ? "–"
+                : `${decimal.format(model.p95_response_seconds)} s`}
+            </td>
+            <td
+              class="benchmarks-number benchmarks-cost"
+              data-best={
+                model.cost_per_thousand_queries_dollars === best.cost
+                  ? ""
+                  : undefined
+              }
+            >
+              {model.cost_per_thousand_queries_dollars === null
+                ? "–"
+                : `${cents.format(model.cost_per_thousand_queries_dollars)} $`}
+            </td>
+            <td
+              class="benchmarks-number benchmarks-pareto"
+              data-best={model.pareto === best.pareto ? "" : undefined}
+            >
+              {model.pareto === null ? "–" : wholeNumber.format(model.pareto)}
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

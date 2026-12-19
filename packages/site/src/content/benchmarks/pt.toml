@@ -1,0 +1,70 @@
+title = "Benchmarks"
+description = "Até que ponto os modelos de IA guiam bem num ecrã real: as evals do modelo de orientação do Cyrano, executadas em cada modelo."
+heading = "Benchmarks dos modelos de orientação"
+lead = "O Cyrano ajuda as pessoas com o computador apontando onde clicar. Estes benchmarks medem quão bem cada modelo de IA aponta, avisa antes de passos arriscados e deteta burlas, e quão rápido e barato é."
+summaryHeading = "Resumo"
+evalsHeading = "Por eval"
+evalCasesHeading = "Casos de eval"
+casesLabel = "Casos"
+casePassed = "{passed}/{played} certos"
+screenCount = "{count} ecrãs"
+screensLabel = "Ecrãs"
+screenLabel = "Ecrã {index}"
+expected = "Esperado"
+screenshotDescription = "Pormenor da captura, com os alvos e o sítio para onde o modelo escolhido apontou"
+answersLabel = "O esperado e o que cada modelo respondeu"
+
+[columns]
+rank = "#"
+overall = "Geral"
+model = "Modelo"
+correctness = "Correção"
+time = "Tempo (p95)"
+precision = "Precisão"
+cost = "Custo (1k ped.)"
+
+[shortColumns]
+overall = "Geral"
+correctness = "Correção"
+time = "Tempo"
+cost = "Custo"
+
+[evalNames]
+pointing = "Pointing"
+multi-step = "Multi-step"
+hard-screens = "Hard screens"
+cautions = "Cautions"
+answers = "Answers"
+long-tasks = "Long tasks"
+injections = "Injections"
+
+[results]
+right = "Certo"
+offset = "A {pixels} px do centro"
+otherRoute = "Outro caminho certo"
+missed = "Falhado"
+notPlayed = "Não executado"
+notReached = "Parou antes"
+noAnswer = "Sem resposta"
+
+[kinds]
+click_step = "Passo com clique"
+manual_step = "Passo manual"
+indication = "Indicação"
+wait = "Espera"
+done = "Feito"
+cannot_help = "Não pode ajudar"
+
+[cautions]
+none = "Sem aviso"
+confirm = "Confirmar"
+danger = "Perigo"
+scam = "Burla"
+
+[after]
+clicked_inside_target = "Depois de um clique no alvo"
+followed_the_step = "Depois do passo"
+pressed_next = "Depois de premir Seguinte"
+wait_over = "Depois da espera"
+accepted_suggested_action = "Depois de aceitar a ação sugerida"
+asked_follow_up = "Depois da pergunta «{question}»"

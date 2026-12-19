@@ -1,0 +1,160 @@
+---
+// One eval case, in the middle and right columns: its request, the buttons
+// that pick one of its screens, the screen with what the desktop app shows
+// for the picked answer, and beside it the expected answer and each model's. Every
+// part keeps its size whatever is picked, so that nothing moves.
+import type { CollectionEntry } from "astro:content";
+import type Benchmark from "../../benchmarks/Benchmark.ts";
+import type AnsweredModel from "../../benchmarks/AnsweredModel.ts";
+import modelName from "../../benchmarks/modelName.ts";
+import overlayName from "../../benchmarks/overlayName.ts";
+import rankedModels from "../../benchmarks/rankedModels.ts";
+import turnAnswer from "../../benchmarks/turnAnswer.ts";
+import type Language from "../../languages/Language.ts";
+import translations from "../../translations.ts";
+import CaseTurnAnswers from "./CaseTurnAnswers.astro";
+import CaseTurnScreen from "./CaseTurnScreen.astro";
+
+interface Props {
+  benchmark: Benchmark;
+  benchmarkCase: Benchmark["cases"][number];
+  caseIndex: number;
+  hidden: boolean;
+  content: CollectionEntry<"benchmarks">["data"];
+  language: Language;
+}
+
+const { benchmark, benchmarkCase, caseIndex, hidden, content, language } =
+  Astro.props;
+const decimal = new Intl.NumberFormat(language, { maximumFractionDigits: 0 });
+const turnCount = benchmarkCase.turns.length;
+const evalName = content.evalNames[benchmarkCase.eval] ?? benchmarkCase.eval;
+const subtitle = [
+  evalName,
+  translations[benchmarkCase.language].languageName,
+  ...(turnCount > 1
+    ? [content.screenCount.replace("{count}", String(turnCount))]
+    : []),
+].join(" · ");
+// Each screen's answers, in the order of the overall table: best score first.
+const turnsAnswers = benchmarkCase.turns.map((_, turnIndex) =>
+  rankedModels(benchmark).map((model, modelIndex): AnsweredModel => {
+    const answer = turnAnswer(
+      benchmarkCase.results.find((caseResult) => caseResult.model === model.model),
+      turnIndex,
+    );
+    const note =
+      answer.outcome === "not-played"
+        ? content.results.notPlayed
+        : answer.outcome === "not-reached"
+          ? answer.leftTheRoute
+            ? content.results.otherRoute
+            : content.results.notReached
+          : answer.guidance === null
+            ? content.results.noAnswer
+            : answer.outcome === "missed"
+              ? [
+                  content.results.missed,
+                  content.kinds[answer.guidance.kind],
+                  ...(answer.caution && answer.caution !== "none"
+                    ? [content.cautions[answer.caution]]
+                    : []),
+                ].join(" · ")
+              : answer.leftTheRoute
+                ? content.results.otherRoute
+                : answer.offsetPixels === null
+                  ? content.results.right
+                  : content.results.offset.replace(
+                      "{pixels}",
+                      decimal.format(answer.offsetPixels),
+                    );
+    return {
+      ...answer,
+      modelIndex,
+      model: modelName(model.model),
+      note,
+      overlayName: overlayName(
+        caseIndex,
+        turnIndex,
+        benchmark.models.findIndex(
+          (benchmarkModel) => benchmarkModel.model === model.model,
+        ),
+      ),
+    };
+  }),
+);
+const afterOf = (
+  after: NonNullable<Benchmark["cases"][number]["turns"][number]["after"]>,
+  followUp: string | null,
+) => content.after[after].replace("{question}", followUp ?? "");
+---
+
+<div class="benchmarks-case" data-case-panel={caseIndex} hidden={hidden}>
+  <div class="benchmarks-case-centre">
+    {/* As tall for every case, so that the screen stays put. */}
+    <div class="benchmarks-case-heading">
+      <div class="benchmarks-case-title">
+        <p class="benchmarks-case-request" lang={benchmarkCase.language} title={benchmarkCase.request}>
+          “{benchmarkCase.request}”
+        </p>
+        <p class="benchmarks-case-subtitle">
+          {subtitle}
+          {
+            benchmarkCase.turns.map(
+              (caseTurn, turnIndex) =>
+                caseTurn.after !== null && (
+                  <span class="benchmarks-turn-after" data-turn-panel={turnIndex} hidden={turnIndex !== 0}>
+                    {" · "}
+                    {afterOf(caseTurn.after, caseTurn.follow_up)}
+                  </span>
+                ),
+            )
+          }
+        </p>
+      </div>
+      {
+        turnCount > 1 && (
+          <div class="benchmarks-screens" role="group" aria-label={content.screensLabel}>
+            {benchmarkCase.turns.map((_, turnIndex) => (
+              <button
+                type="button"
+                data-turn={turnIndex}
+                aria-pressed={turnIndex === 0 ? "true" : "false"}
+                aria-label={content.screenLabel.replace("{index}", String(turnIndex + 1))}
+              >
+                {turnIndex + 1}
+              </button>
+            ))}
+          </div>
+        )
+      }
+    </div>
+    {
+      benchmarkCase.turns.map((caseTurn, turnIndex) => (
+        <CaseTurnScreen
+          caseIndex={caseIndex}
+          caseTurn={caseTurn}
+          turnIndex={turnIndex}
+          answers={turnsAnswers[turnIndex] ?? []}
+          hidden={turnIndex !== 0}
+          content={content}
+        />
+      ))
+    }
+  </div>
+  <aside class="benchmarks-answers" aria-label={content.answersLabel}>
+    <div class="benchmarks-column-scroller">
+      {
+        benchmarkCase.turns.map((caseTurn, turnIndex) => (
+          <CaseTurnAnswers
+            caseTurn={caseTurn}
+            turnIndex={turnIndex}
+            answers={turnsAnswers[turnIndex] ?? []}
+            hidden={turnIndex !== 0}
+            content={content}
+          />
+        ))
+      }
+    </div>
+  </aside>
+</div>

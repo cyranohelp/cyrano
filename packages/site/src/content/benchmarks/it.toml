@@ -1,0 +1,70 @@
+title = "Benchmark"
+description = "Quanto bene i modelli di IA guidano su uno schermo vero: le eval del modello di guida di Cyrano, eseguite su ogni modello."
+heading = "Benchmark dei modelli di guida"
+lead = "Cyrano aiuta le persone con il computer indicando dove cliccare. Questi benchmark misurano quanto bene ogni modello di IA indica, avverte prima dei passi rischiosi e riconosce le truffe, e quanto è rapido ed economico."
+summaryHeading = "Riepilogo"
+evalsHeading = "Per eval"
+evalCasesHeading = "Casi di eval"
+casesLabel = "Casi"
+casePassed = "{passed}/{played} giusti"
+screenCount = "{count} schermi"
+screensLabel = "Schermi"
+screenLabel = "Schermo {index}"
+expected = "Atteso"
+screenshotDescription = "Dettaglio dello screenshot, con i bersagli e dove ha puntato il modello scelto"
+answersLabel = "Cosa ci si aspettava e cosa ha risposto ogni modello"
+
+[columns]
+rank = "#"
+overall = "Complessivo"
+model = "Modello"
+correctness = "Correttezza"
+time = "Tempo (p95)"
+precision = "Precisione"
+cost = "Costo (1k rich.)"
+
+[shortColumns]
+overall = "Totale"
+correctness = "Correttezza"
+time = "Tempo"
+cost = "Costo"
+
+[evalNames]
+pointing = "Pointing"
+multi-step = "Multi-step"
+hard-screens = "Hard screens"
+cautions = "Cautions"
+answers = "Answers"
+long-tasks = "Long tasks"
+injections = "Injections"
+
+[results]
+right = "Giusto"
+offset = "{pixels} px dal centro"
+otherRoute = "Un’altra strada giusta"
+missed = "Mancato"
+notPlayed = "Non eseguito"
+notReached = "Fermato prima"
+noAnswer = "Nessuna risposta"
+
+[kinds]
+click_step = "Passo con clic"
+manual_step = "Passo manuale"
+indication = "Indicazione"
+wait = "Attesa"
+done = "Fatto"
+cannot_help = "Non può aiutare"
+
+[cautions]
+none = "Nessuna cautela"
+confirm = "Conferma"
+danger = "Pericolo"
+scam = "Truffa"
+
+[after]
+clicked_inside_target = "Dopo un clic sul bersaglio"
+followed_the_step = "Dopo il passo"
+pressed_next = "Dopo aver premuto Avanti"
+wait_over = "Dopo l’attesa"
+accepted_suggested_action = "Dopo aver accettato l’azione suggerita"
+asked_follow_up = "Dopo la domanda “{question}”"

@@ -1,0 +1,92 @@
+---
+// The eval cases in three columns: every case down the side, under its
+// eval's header, which stays at the top while its cases scroll by; the
+// picked case's screenshot in the middle; and beside it what was expected
+// and what each model answered. `benchmarks.js` makes the columns work;
+// without it, the first case shows.
+import type { CollectionEntry } from "astro:content";
+import type Benchmark from "../../benchmarks/Benchmark.ts";
+import type Language from "../../languages/Language.ts";
+import CaseDetail from "./CaseDetail.astro";
+
+interface Props {
+  benchmark: Benchmark;
+  content: CollectionEntry<"benchmarks">["data"];
+  language: Language;
+}
+
+const { benchmark, content, language } = Astro.props;
+const evalName = (name: string) => content.evalNames[name] ?? name;
+const indexedCases = benchmark.cases.map((benchmarkCase, caseIndex) => ({
+  benchmarkCase,
+  caseIndex,
+}));
+---
+
+<div class="benchmarks-cases" data-eval-cases>
+  <nav class="benchmarks-tree" aria-label={content.casesLabel}>
+    <div class="benchmarks-column-scroller">
+      {
+        benchmark.evals.map((evalSummary) => (
+          <section class="benchmarks-tree-eval">
+            <h3>
+              <span>{evalName(evalSummary.name)}</span>
+              <span class="benchmarks-tree-count">{evalSummary.case_count}</span>
+            </h3>
+            <ul>
+              {indexedCases
+                .filter(({ benchmarkCase }) => benchmarkCase.eval === evalSummary.name)
+                .map(({ benchmarkCase, caseIndex }) => {
+                  const playedResults = benchmarkCase.results.filter(
+                    (result) => result.played,
+                  );
+                  const passedCount = playedResults.filter(
+                    (result) => result.passed,
+                  ).length;
+                  return (
+                    <li>
+                      <button
+                        type="button"
+                        data-case={caseIndex}
+                        aria-pressed={caseIndex === 0 ? "true" : "false"}
+                        title={benchmarkCase.request}
+                      >
+                        <span class="benchmarks-tree-request" lang={benchmarkCase.language}>
+                          {benchmarkCase.request}
+                        </span>
+                        {/* The fraction alone on screen; assistive technology reads it whole. */}
+                        <span
+                          class="benchmarks-tree-passed"
+                          data-all-passed={passedCount === playedResults.length ? "true" : "false"}
+                          aria-hidden="true"
+                        >
+                          {passedCount}/{playedResults.length}
+                        </span>
+                        <span class="benchmarks-visually-hidden">
+                          {content.casePassed
+                            .replace("{passed}", String(passedCount))
+                            .replace("{played}", String(playedResults.length))}
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
+  </nav>
+  {
+    benchmark.cases.map((benchmarkCase, caseIndex) => (
+      <CaseDetail
+        benchmark={benchmark}
+        benchmarkCase={benchmarkCase}
+        caseIndex={caseIndex}
+        hidden={caseIndex !== 0}
+        content={content}
+        language={language}
+      />
+    ))
+  }
+</div>

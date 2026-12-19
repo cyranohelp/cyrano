@@ -24,7 +24,8 @@
     "**/.claude/**",
     "target/**",
     "crates/cloud-protocol/released-protocol.json",
-    "crates/configuration/src/default_guidance_instructions.md"
+    "crates/configuration/src/default_guidance_instructions.md",
+    "packages/site/src/benchmarks/benchmark.json"
   ],
   "overrides": [
     {

@@ -10,6 +10,7 @@ import type Page from "../languages/Page.ts";
 import pagePath from "../languages/pagePath.ts";
 import BrandCredit from "../components/BrandCredit.astro";
 import commit from "../commit.ts";
+import importedBenchmark from "../benchmarks/importedBenchmark.ts";
 import translations from "../translations.ts";
 
 interface Props {
@@ -25,6 +26,10 @@ const translation = translations[language];
 /** The footer's links to the site's pages, but for the page it is on. */
 const allFooterLinks: { page: Page; label: string }[] = [
   { page: "", label: translation.home },
+  // The benchmarks page exists only once a run is imported.
+  ...(importedBenchmark
+    ? [{ page: "benchmarks/" as const, label: translation.benchmarks }]
+    : []),
   { page: "privacy/", label: translation.privacyPolicy },
 ];
 const footerLinks = allFooterLinks.filter(

@@ -134,31 +134,6 @@
   white-space: nowrap;
 }
 
-/* The header's and the hero's download buttons bear the logos of the three
-   computers before their label. */
-.download-button {
-  gap: 0.55em;
-}
-
-.platform-logos {
-  flex: none;
-  display: inline-flex;
-  gap: 0.3em;
-}
-
-.platform-logos span {
-  width: 1em;
-  height: 1em;
-  background: currentColor;
-  mask: var(--platform-logo) center / contain no-repeat;
-}
-
-/* The apple's leaf makes the logo's box taller than its body, which then
-   looks lower than the other logos: it is raised to stand level with them. */
-.platform-logos [data-platform="macos"] {
-  translate: 0 -0.08em;
-}
-
 /* The header keeps readable type and a button large enough to tap while the
    page scales, which makes it taller where the rem is small. */
 @media (width > 40rem) {
@@ -178,14 +153,6 @@
     min-height: max(1.9rem, 40px);
     font-size: max(0.9rem, 15px);
   }
-}
-
-/* The header's buttons, side by side at its end: the link to the repository,
-   outlined, before the download or the share button. */
-.header-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
 }
 
 .button-secondary {

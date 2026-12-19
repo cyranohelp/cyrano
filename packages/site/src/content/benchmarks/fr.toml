@@ -1,0 +1,70 @@
+title = "Benchmarks"
+description = "À quel point les modèles d’IA guident bien sur un vrai écran : les évals du modèle de guidage de Cyrano, lancées sur chaque modèle."
+heading = "Benchmarks des modèles de guidage"
+lead = "Cyrano aide les gens sur leur ordinateur en montrant où cliquer. Ces benchmarks mesurent si chaque modèle d’IA désigne juste, prévient avant les étapes risquées et repère les arnaques, et à quelle vitesse et quel coût."
+summaryHeading = "Synthèse"
+evalsHeading = "Par éval"
+evalCasesHeading = "Cas d’éval"
+casesLabel = "Cas"
+casePassed = "{passed}/{played} justes"
+screenCount = "{count} écrans"
+screensLabel = "Écrans"
+screenLabel = "Écran {index}"
+expected = "Attendu"
+screenshotDescription = "Détail de la capture, avec les cibles et l’endroit que le modèle choisi a montré"
+answersLabel = "Ce qui était attendu et ce que chaque modèle a répondu"
+
+[columns]
+rank = "#"
+overall = "Global"
+model = "Modèle"
+correctness = "Exactitude"
+time = "Temps (p95)"
+precision = "Précision"
+cost = "Coût (1k req.)"
+
+[shortColumns]
+overall = "Global"
+correctness = "Exactitude"
+time = "Temps"
+cost = "Coût"
+
+[evalNames]
+pointing = "Pointing"
+multi-step = "Multi-step"
+hard-screens = "Hard screens"
+cautions = "Cautions"
+answers = "Answers"
+long-tasks = "Long tasks"
+injections = "Injections"
+
+[results]
+right = "Juste"
+offset = "À {pixels} px du centre"
+otherRoute = "Un autre bon chemin"
+missed = "Raté"
+notPlayed = "Non lancé"
+notReached = "Arrêté avant"
+noAnswer = "Pas de réponse"
+
+[kinds]
+click_step = "Étape à cliquer"
+manual_step = "Étape manuelle"
+indication = "Indication"
+wait = "Attente"
+done = "Fait"
+cannot_help = "Ne peut pas aider"
+
+[cautions]
+none = "Sans avertissement"
+confirm = "Confirmer"
+danger = "Danger"
+scam = "Arnaque"
+
+[after]
+clicked_inside_target = "Après un clic sur la cible"
+followed_the_step = "Après l’étape"
+pressed_next = "Après un appui sur Suivant"
+wait_over = "Après l’attente"
+accepted_suggested_action = "Après avoir accepté l’action suggérée"
+asked_follow_up = "Après la question « {question} »"

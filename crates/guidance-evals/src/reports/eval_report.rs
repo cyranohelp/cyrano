@@ -3,6 +3,7 @@ use std::time::Duration;
 
 use crate::case_result::CaseResult;
 use crate::eval_options::EvalOptions;
+use crate::reports::percentile;
 
 /// The report of a run, in Markdown: per eval, a table of the models and
 /// the failures of each.
@@ -63,40 +64,10 @@ pub(crate) fn eval_report(eval_options: &EvalOptions, eval_names: &[&str], case_
     report
 }
 
-/// The value below which `percent` of the sorted `values` lie, by the
-/// nearest rank.
-fn percentile<T>(sorted_values: &[T], percent: usize) -> Option<&T> {
-    let rank = (sorted_values.len() * percent).div_ceil(100);
-    sorted_values.get(rank.saturating_sub(1))
-}
-
 fn percentage(count: usize, total: usize) -> f64 {
     if total == 0 { 0.0 } else { count as f64 * 100.0 / total as f64 }
 }
 
 fn seconds(latency: Option<&Duration>) -> String {
     latency.map_or("–".to_string(), |latency| format!("{:.1} s", latency.as_secs_f64()))
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn the_median_of_four_values_is_the_second() {
-        // Exercise and verify
-        assert_eq!(percentile(&[1, 2, 3, 4], 50), Some(&2));
-    }
-
-    #[test]
-    fn the_ninetieth_percentile_of_ten_values_is_the_ninth() {
-        // Exercise and verify
-        assert_eq!(percentile(&[1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 90), Some(&9));
-    }
-
-    #[test]
-    fn no_values_have_no_percentile() {
-        // Exercise and verify
-        assert_eq!(percentile::<u32>(&[], 50), None);
-    }
 }

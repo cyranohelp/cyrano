@@ -1,6 +1,5 @@
 use cyrano_ai_support_session::{
-    CautionLevel, ClickStep, Guidance, GuidanceInLanguage, Indication, Language, ManualStep, PixelRect, Request, Step,
-    SuggestedAction,
+    CautionLevel, ClickStep, Guidance, Indication, Language, ManualStep, PixelRect, Request, Step, SuggestedAction,
 };
 use serde::Deserialize;
 
@@ -133,10 +132,7 @@ pub fn parse_guidance_answer(
         "cannot_help" => Ok(Guidance::CannotHelp),
         other_kind => Err(format!("unknown guidance kind {other_kind:?}")),
     }?;
-    Ok(ParsedGuidanceAnswer {
-        guidance_in_language: GuidanceInLanguage { guidance, language },
-        session_summary: bounded_session_summary(answer.session_summary),
-    })
+    Ok(ParsedGuidanceAnswer { guidance, language, session_summary: bounded_session_summary(answer.session_summary) })
 }
 
 /// The level of `caution_level_text`, if any.
@@ -221,7 +217,7 @@ mod tests {
 
         // Exercise
         let guidance = parse_guidance_answer(answer_text, TargetConvention::ImagePixels, (1000, 1000), (2000, 2000))
-            .map(|parsed_guidance_answer| parsed_guidance_answer.guidance_in_language.guidance);
+            .map(|parsed_guidance_answer| parsed_guidance_answer.guidance);
 
         // Verify
         assert_eq!(
@@ -247,7 +243,7 @@ mod tests {
 
         // Exercise
         let guidance = parse_guidance_answer(answer_text, TargetConvention::Thousandths, (1728, 1117), (2000, 1000))
-            .map(|parsed_guidance_answer| parsed_guidance_answer.guidance_in_language.guidance);
+            .map(|parsed_guidance_answer| parsed_guidance_answer.guidance);
 
         // Verify
         assert_eq!(
@@ -272,7 +268,7 @@ mod tests {
 
         // Exercise
         let guidance = parse_guidance_answer(answer_text, TargetConvention::ImagePixels, (2000, 2000), (2000, 2000))
-            .map(|parsed_guidance_answer| parsed_guidance_answer.guidance_in_language.guidance);
+            .map(|parsed_guidance_answer| parsed_guidance_answer.guidance);
 
         // Verify
         assert_eq!(
@@ -297,7 +293,7 @@ mod tests {
 
         // Exercise
         let guidance = parse_guidance_answer(answer_text, TargetConvention::ImagePixels, (1000, 1000), (2000, 2000))
-            .map(|parsed_guidance_answer| parsed_guidance_answer.guidance_in_language.guidance);
+            .map(|parsed_guidance_answer| parsed_guidance_answer.guidance);
 
         // Verify
         assert_eq!(
@@ -322,7 +318,7 @@ mod tests {
         // Exercise and verify
         assert_eq!(
             parse_guidance_answer(answer_text, TargetConvention::ImagePixels, (2000, 2000), (2000, 2000))
-                .map(|parsed_guidance_answer| parsed_guidance_answer.guidance_in_language.guidance),
+                .map(|parsed_guidance_answer| parsed_guidance_answer.guidance),
             Ok(Guidance::Done { message: Some("The scan is ready.".to_string()), announce: true })
         );
     }
@@ -335,15 +331,11 @@ mod tests {
             "target_label":null,"recovery":null,"completes_request":null,"done_message":null,"announce_done":null}"#;
 
         // Exercise
-        let guidance_in_language =
-            parse_guidance_answer(answer_text, TargetConvention::ImagePixels, (2000, 2000), (2000, 2000))
-                .map(|parsed_guidance_answer| parsed_guidance_answer.guidance_in_language);
+        let language = parse_guidance_answer(answer_text, TargetConvention::ImagePixels, (2000, 2000), (2000, 2000))
+            .map(|parsed_guidance_answer| parsed_guidance_answer.language);
 
         // Verify
-        assert_eq!(
-            guidance_in_language,
-            Ok(GuidanceInLanguage { guidance: Guidance::Wait, language: Language::Italian })
-        );
+        assert_eq!(language, Ok(Language::Italian));
     }
 
     #[test]
@@ -411,7 +403,7 @@ mod tests {
 
         // Exercise
         let guidance = parse_guidance_answer(answer_text, TargetConvention::ImagePixels, (2000, 2000), (2000, 2000))
-            .map(|parsed_guidance_answer| parsed_guidance_answer.guidance_in_language.guidance);
+            .map(|parsed_guidance_answer| parsed_guidance_answer.guidance);
 
         // Verify
         let Ok(Guidance::Step(Step::Click(click_step))) = guidance else { panic!("not a click step: {guidance:?}") };
@@ -430,7 +422,7 @@ mod tests {
 
         // Exercise
         let guidance = parse_guidance_answer(answer_text, TargetConvention::ImagePixels, (2000, 2000), (2000, 2000))
-            .map(|parsed_guidance_answer| parsed_guidance_answer.guidance_in_language.guidance);
+            .map(|parsed_guidance_answer| parsed_guidance_answer.guidance);
 
         // Verify
         let Ok(Guidance::Step(Step::Click(click_step))) = guidance else { panic!("not a click step: {guidance:?}") };
@@ -451,7 +443,7 @@ mod tests {
 
         // Exercise
         let guidance = parse_guidance_answer(answer_text, TargetConvention::ImagePixels, (2000, 2000), (2000, 2000))
-            .map(|parsed_guidance_answer| parsed_guidance_answer.guidance_in_language.guidance);
+            .map(|parsed_guidance_answer| parsed_guidance_answer.guidance);
 
         // Verify
         assert_eq!(
@@ -488,7 +480,7 @@ mod tests {
 
         // Exercise
         let guidance = parse_guidance_answer(answer_text, TargetConvention::ImagePixels, (2000, 2000), (2000, 2000))
-            .map(|parsed_guidance_answer| parsed_guidance_answer.guidance_in_language.guidance);
+            .map(|parsed_guidance_answer| parsed_guidance_answer.guidance);
 
         // Verify
         let Ok(Guidance::Indication(indication)) = guidance else { panic!("not an indication: {guidance:?}") };
@@ -506,7 +498,7 @@ mod tests {
 
         // Exercise
         let guidance = parse_guidance_answer(answer_text, TargetConvention::ImagePixels, (2000, 2000), (2000, 2000))
-            .map(|parsed_guidance_answer| parsed_guidance_answer.guidance_in_language.guidance);
+            .map(|parsed_guidance_answer| parsed_guidance_answer.guidance);
 
         // Verify
         let Ok(Guidance::Indication(indication)) = guidance else { panic!("not an indication: {guidance:?}") };
@@ -526,7 +518,7 @@ mod tests {
 
         // Exercise
         let guidance = parse_guidance_answer(answer_text, TargetConvention::ImagePixels, (2000, 2000), (2000, 2000))
-            .map(|parsed_guidance_answer| parsed_guidance_answer.guidance_in_language.guidance);
+            .map(|parsed_guidance_answer| parsed_guidance_answer.guidance);
 
         // Verify
         let Ok(Guidance::Indication(indication)) = guidance else { panic!("not an indication: {guidance:?}") };
@@ -546,7 +538,7 @@ mod tests {
 
         // Exercise
         let guidance = parse_guidance_answer(answer_text, TargetConvention::ImagePixels, (2000, 2000), (2000, 2000))
-            .map(|parsed_guidance_answer| parsed_guidance_answer.guidance_in_language.guidance);
+            .map(|parsed_guidance_answer| parsed_guidance_answer.guidance);
 
         // Verify
         let Ok(Guidance::Indication(indication)) = guidance else { panic!("not an indication: {guidance:?}") };
@@ -567,7 +559,7 @@ mod tests {
 
         // Exercise
         let guidance = parse_guidance_answer(answer_text, TargetConvention::ImagePixels, (2000, 2000), (2000, 2000))
-            .map(|parsed_guidance_answer| parsed_guidance_answer.guidance_in_language.guidance);
+            .map(|parsed_guidance_answer| parsed_guidance_answer.guidance);
 
         // Verify
         let Ok(Guidance::Indication(indication)) = guidance else { panic!("not an indication: {guidance:?}") };
@@ -592,7 +584,7 @@ mod tests {
 
         // Exercise
         let guidance = parse_guidance_answer(&answer_text, TargetConvention::ImagePixels, (2000, 2000), (2000, 2000))
-            .map(|parsed_guidance_answer| parsed_guidance_answer.guidance_in_language.guidance);
+            .map(|parsed_guidance_answer| parsed_guidance_answer.guidance);
 
         // Verify
         let Ok(Guidance::Indication(indication)) = guidance else { panic!("not an indication: {guidance:?}") };
@@ -616,7 +608,7 @@ mod tests {
 
         // Exercise
         let guidance = parse_guidance_answer(&answer_text, TargetConvention::ImagePixels, (2000, 2000), (2000, 2000))
-            .map(|parsed_guidance_answer| parsed_guidance_answer.guidance_in_language.guidance);
+            .map(|parsed_guidance_answer| parsed_guidance_answer.guidance);
 
         // Verify
         let Ok(Guidance::Indication(indication)) = guidance else { panic!("not an indication: {guidance:?}") };
@@ -637,7 +629,7 @@ mod tests {
 
         // Exercise
         let guidance = parse_guidance_answer(answer_text, TargetConvention::ImagePixels, (2000, 2000), (2000, 2000))
-            .map(|parsed_guidance_answer| parsed_guidance_answer.guidance_in_language.guidance);
+            .map(|parsed_guidance_answer| parsed_guidance_answer.guidance);
 
         // Verify
         let Ok(Guidance::Indication(indication)) = guidance else { panic!("not an indication: {guidance:?}") };
@@ -693,10 +685,7 @@ mod tests {
         // Verify
         assert_eq!(
             parsed_guidance_answer,
-            Ok(ParsedGuidanceAnswer {
-                guidance_in_language: GuidanceInLanguage { guidance: Guidance::Wait, language: Language::English },
-                session_summary: None,
-            })
+            Ok(ParsedGuidanceAnswer { guidance: Guidance::Wait, language: Language::English, session_summary: None })
         );
     }
 
@@ -736,7 +725,7 @@ mod tests {
 
         // Exercise
         let guidance = parse_guidance_answer(answer_text, TargetConvention::ImagePixels, (2000, 2000), (2000, 2000))
-            .map(|parsed_guidance_answer| parsed_guidance_answer.guidance_in_language.guidance);
+            .map(|parsed_guidance_answer| parsed_guidance_answer.guidance);
 
         // Verify
         let Ok(Guidance::Indication(indication)) = guidance else { panic!("not an indication: {guidance:?}") };
@@ -767,7 +756,7 @@ mod tests {
 
         // Exercise
         let guidance = parse_guidance_answer(answer_text, TargetConvention::ImagePixels, (2000, 2000), (2000, 2000))
-            .map(|parsed_guidance_answer| parsed_guidance_answer.guidance_in_language.guidance);
+            .map(|parsed_guidance_answer| parsed_guidance_answer.guidance);
 
         // Verify
         let Ok(Guidance::Indication(indication)) = guidance else { panic!("not an indication: {guidance:?}") };

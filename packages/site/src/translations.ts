@@ -15,6 +15,7 @@ const translations: Record<
     /** The footer's links, in as few words as they can be. */
     home: string;
     privacyPolicy: string;
+    benchmarks: string;
     /** Before the name of who makes Cyrano. */
     creditCaption: string;
     notFoundTitle: string;
@@ -31,6 +32,7 @@ const translations: Record<
     languageSwitcher: "Language",
     home: "Home",
     privacyPolicy: "Privacy",
+    benchmarks: "Benchmarks",
     creditCaption: "by",
     notFoundTitle: "This page doesn't exist.",
     notFoundText: "Cyrano looked everywhere, but he couldn't find it.",
@@ -45,6 +47,7 @@ const translations: Record<
     languageSwitcher: "Lingua",
     home: "Home",
     privacyPolicy: "Privacy",
+    benchmarks: "Benchmark",
     creditCaption: "di",
     notFoundTitle: "Questa pagina non esiste.",
     notFoundText: "Cyrano ha cercato dappertutto, ma non l'ha trovata.",
@@ -59,6 +62,7 @@ const translations: Record<
     languageSwitcher: "Kalba",
     home: "Pradžia",
     privacyPolicy: "Privatumas",
+    benchmarks: "Palyginimai",
     creditCaption: "sukūrė",
     notFoundTitle: "Tokio puslapio nėra.",
     notFoundText: "Cyrano ieškojo visur, bet jo nerado.",
@@ -73,6 +77,7 @@ const translations: Record<
     languageSwitcher: "Idioma",
     home: "Inicio",
     privacyPolicy: "Privacidad",
+    benchmarks: "Benchmarks",
     creditCaption: "por",
     notFoundTitle: "Esta página no existe.",
     notFoundText:
@@ -88,6 +93,7 @@ const translations: Record<
     languageSwitcher: "Langue",
     home: "Accueil",
     privacyPolicy: "Confidentialité",
+    benchmarks: "Benchmarks",
     creditCaption: "par",
     notFoundTitle: "Cette page n’existe pas.",
     notFoundText: "Cyrano a cherché partout, mais il ne l’a pas trouvée.",
@@ -102,6 +108,7 @@ const translations: Record<
     languageSwitcher: "Sprache",
     home: "Startseite",
     privacyPolicy: "Datenschutz",
+    benchmarks: "Benchmarks",
     creditCaption: "von",
     notFoundTitle: "Diese Seite gibt es nicht.",
     notFoundText: "Cyrano hat überall gesucht, sie aber nicht gefunden.",
@@ -116,6 +123,7 @@ const translations: Record<
     languageSwitcher: "Idioma",
     home: "Início",
     privacyPolicy: "Privacidade",
+    benchmarks: "Benchmarks",
     creditCaption: "por",
     notFoundTitle: "Esta página não existe.",
     notFoundText: "O Cyrano procurou por todo o lado, mas não a encontrou.",
@@ -130,6 +138,7 @@ const translations: Record<
     languageSwitcher: "Język",
     home: "Start",
     privacyPolicy: "Prywatność",
+    benchmarks: "Benchmarki",
     creditCaption: "autor:",
     notFoundTitle: "Ta strona nie istnieje.",
     notFoundText: "Cyrano szukał wszędzie, ale jej nie znalazł.",

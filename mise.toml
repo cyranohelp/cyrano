@@ -20,8 +20,12 @@ usage = 'arg "<version>" help="The new version of the desktop app, <major>.<mino
 run = 'scripts/release.sh "${usage_version}"'
 
 [tasks.guidance-evals]
-description = "Run the guidance model's evals against OpenAI and Gemini, with the keys in OPENAI_API_KEY and GEMINI_API_KEY, which costs money, and write the report to crates/guidance-evals/results. Options: --models, --evals, --cases, --votes, --repetitions, --parallel, and --review-targets, which sends nothing and only writes the page that reviews the cases' targets"
+description = "Run the guidance model's evals against OpenAI and Gemini, with the keys in OPENAI_API_KEY and GEMINI_API_KEY, which costs money, and write the report, and the benchmark that the site's benchmarks page shows, to crates/guidance-evals/results. Options: --models, --evals, --cases, --votes, --repetitions, --parallel, --overlays, which also writes what the desktop app shows for each answer, --overlays-of <run directory>, which sends nothing and writes only that for a run already done, and --review-targets, which sends nothing and only writes the page that reviews the cases' targets"
 run = "cargo run --release --package cyrano-guidance-evals --"
+
+[tasks."guidance-evals:benchmark"]
+description = "Run the guidance model's evals for the site's benchmarks page, once on each benchmarked model, with one vote, so that each query's time is its own, and what the desktop app shows for each answer: costs money, as mise run guidance-evals does. Import the run with mise run site:import-benchmark"
+run = "cargo run --release --package cyrano-guidance-evals -- --overlays --models gpt-6.2-sol,gpt-6.1-terra,gpt-6.3-astra,gemini-4-neon,gemini-4-helium,gemini-3.8-flash"
 
 [tasks."guidance-evals:capture"]
 description = "Capture the guidance model evals' Linux screenshots, all or those named, in a Podman container of the desktop; watch it on vnc://localhost:5900"
@@ -62,6 +66,14 @@ run = "cargo run --package cyrano-relay-server -- --port 8787"
 [tasks."site:dev"]
 description = "Serve the site at http://localhost:4321, reloading on every change"
 run = ["pnpm install --frozen-lockfile", "pnpm --filter @cyrano/site dev"]
+
+[tasks."site:import-benchmark"]
+description = "Import a run of the guidance model's evals into the site's benchmarks page, by its directory under crates/guidance-evals/results: its benchmark, its cases' screenshots and what the desktop app shows for each answer, in place of the run imported before"
+usage = 'arg "<run_directory>"'
+run = [
+  "pnpm install --frozen-lockfile",
+  'pnpm --filter @cyrano/site import-benchmark "$(realpath "${usage_run_directory}")"',
+]
 
 [tasks."site:build"]
 description = "Build the site into packages/site/dist, which the deployment uploads"

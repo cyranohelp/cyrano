@@ -103,16 +103,18 @@ impl GuidanceConversation for GeminiGuidanceConversation {
             let gemini_answer = GeminiAnswer::of_response(&response).map_err(RequirementError::new)?;
             let answer_text = match &gemini_answer {
                 GeminiAnswer::Answered { answer_text, .. } => Some(answer_text.as_str()),
-                GeminiAnswer::Refused => None,
+                GeminiAnswer::Refused { .. } => None,
             };
             memory_record.append_exchange(&instructions, &remembered_query_text, &screenshot_jpeg_base64, answer_text);
-            let (model_content, answer_text) = match gemini_answer {
-                GeminiAnswer::Answered { model_content, answer_text } => (model_content, answer_text),
-                GeminiAnswer::Refused => {
+            let (model_content, answer_text, query_tokens) = match gemini_answer {
+                GeminiAnswer::Answered { model_content, answer_text, query_tokens } => {
+                    (model_content, answer_text, query_tokens)
+                }
+                GeminiAnswer::Refused { query_tokens } => {
                     remember_answer(&memory_record, &guidance_query.reason, &Guidance::CannotHelp, None);
                     // A refusal writes nothing: the AI support session keeps the language it asked for.
                     let language = guidance_query.language;
-                    return Ok(GuidanceInLanguage { guidance: Guidance::CannotHelp, language });
+                    return Ok(GuidanceInLanguage { guidance: Guidance::CannotHelp, language, query_tokens });
                 }
             };
             let parsed_guidance_answer = parse_guidance_answer(
@@ -126,10 +128,14 @@ impl GuidanceConversation for GeminiGuidanceConversation {
             remember_answer(
                 &memory_record,
                 &guidance_query.reason,
-                &parsed_guidance_answer.guidance_in_language.guidance,
+                &parsed_guidance_answer.guidance,
                 parsed_guidance_answer.session_summary.as_deref(),
             );
-            Ok(parsed_guidance_answer.guidance_in_language)
+            Ok(GuidanceInLanguage {
+                guidance: parsed_guidance_answer.guidance,
+                language: parsed_guidance_answer.language,
+                query_tokens,
+            })
         })
     }
 

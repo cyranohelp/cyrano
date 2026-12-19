@@ -1,3 +1,5 @@
+use std::path::PathBuf;
+
 use cyrano_configuration::OpenAiOptions;
 
 /// Cases played at once by default: enough to finish in minutes, few enough
@@ -18,6 +20,10 @@ const DEFAULT_PARALLEL_CASES: usize = 8;
 /// - `--parallel <n>`: cases run at once; 8 by default.
 /// - `--review-targets`: send nothing, and write only the review page of
 ///   the cases' targets, to check them.
+/// - `--overlays`: also write what the desktop app shows for each answer,
+///   for the site's benchmarks page.
+/// - `--overlays-of <run directory>`: send nothing, and write only that for
+///   the run already in the directory.
 pub(crate) struct EvalOptions {
     pub(crate) models: Vec<String>,
     pub(crate) eval_names: Option<Vec<String>>,
@@ -26,6 +32,8 @@ pub(crate) struct EvalOptions {
     pub(crate) repetitions: usize,
     pub(crate) parallel_cases: usize,
     pub(crate) review_targets: bool,
+    pub(crate) overlays: bool,
+    pub(crate) overlays_of: Option<PathBuf>,
 }
 
 impl EvalOptions {
@@ -38,10 +46,16 @@ impl EvalOptions {
             repetitions: 1,
             parallel_cases: DEFAULT_PARALLEL_CASES,
             review_targets: false,
+            overlays: false,
+            overlays_of: None,
         };
         while let Some(option) = arguments.next() {
             if option == "--review-targets" {
                 eval_options.review_targets = true;
+                continue;
+            }
+            if option == "--overlays" {
+                eval_options.overlays = true;
                 continue;
             }
             let value = arguments.next().ok_or_else(|| format!("{option} needs a value"))?;
@@ -52,6 +66,7 @@ impl EvalOptions {
                 "--votes" => eval_options.votes = positive_number(&option, &value)?,
                 "--repetitions" => eval_options.repetitions = positive_number(&option, &value)?,
                 "--parallel" => eval_options.parallel_cases = positive_number(&option, &value)?,
+                "--overlays-of" => eval_options.overlays_of = Some(PathBuf::from(value)),
                 _ => return Err(format!("unknown option {option}")),
             }
         }
