@@ -578,6 +578,13 @@ XFCE, with the compositor on).
   depends on the system on macOS 27 and on Windows Server 2025, of the family of
   Windows 11 24H2, too, unless a pull request changes nothing that the Rust
   crates read. On Windows they run in Git Bash.
+- On Windows the user interface's own windows are tested on the display of
+  GitHub's runner too, in `crates/ui/tests/on_the_windows_display.rs`: each test
+  runs the user interface, publishes a phase, and checks where clicks go, which
+  window is active, where the windows are, and what the screen capturer
+  captures, beside a window of the test that stands for the user's application.
+  Each runs in a process of its own, since winit makes one event loop per
+  process.
 - What runs only under GNOME Shell on Wayland, the pointer observer that calls
   the GNOME Shell extension, the screen capturer that casts the screen, the user
   interface's windows through XWayland and its shortcut through the global
