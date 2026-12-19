@@ -7,7 +7,8 @@
 #
 # - install_tests, true or false: the install tests of the .deb and of the macOS
 #   app;
-# - macos_checks, true or false: the system-dependent checks on macOS;
+# - macos_and_windows_checks, true or false: the system-dependent checks on
+#   macOS and on Windows, which Ubuntu always runs;
 # - gnome_shell_ubuntu_releases, a JSON array: the Ubuntu releases on whose
 #   GNOME Shell the tests that need it run, or none of them.
 #
@@ -22,7 +23,7 @@ all_ubuntu_releases=$(printf '%s\n' "${ubuntu_releases[@]}" | jq --raw-input . |
 
 if [[ $# -eq 0 ]]; then
     echo "install_tests=true"
-    echo "macos_checks=true"
+    echo "macos_and_windows_checks=true"
     echo "gnome_shell_ubuntu_releases=$all_ubuntu_releases"
     exit 0
 fi
@@ -64,7 +65,7 @@ select_job install_tests true false "${install_tests_paths[@]}"
 
 # Everything but what no Rust crate reads: the TypeScript packages, with the
 # lockfile of their dependencies, and the documents.
-select_job macos_checks true false . ':(exclude)packages' ':(exclude)pnpm-lock.yaml' ':(exclude)docs' ':(exclude,glob)*.md'
+select_job macos_and_windows_checks true false . ':(exclude)packages' ':(exclude)pnpm-lock.yaml' ':(exclude)docs' ':(exclude,glob)*.md'
 
 # The packages with tests that need GNOME Shell, and every workspace crate that
 # they depend on, dev-dependencies included, as their manifests say; the assets,

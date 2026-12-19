@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # The tests that need a display, which `#[ignore]` marks: those of the
-# requirement implementations that capture the screen and read the pointer.
+# requirement implementations that capture the screen and read the pointer,
+# and on Windows those of the user interface's windows.
 # They run one at a time, since they paint or cover the screen and move the
 # pointer. scripts/qa/system-dependent-checks.sh runs them on Linux, and on
 # macOS in CI; `mise run test:display` runs them alone. Those that need GNOME Shell on Wayland run in
@@ -11,6 +12,8 @@
 #   the process that runs them needs the permissions to record the screen and to
 #   post events, which GitHub's macOS runners grant to their jobs. Elsewhere
 #   macOS asks for them, for the terminal, at the first run.
+# - On Windows, in Git Bash, on the display of the interactive session, whose
+#   pointer they move, as GitHub's Windows runners have one.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -39,6 +42,9 @@ case "$(uname -s)" in
             cargo test --workspace "${excluded_packages[@]}" --tests -- --ignored --test-threads=1
         ;;
     Darwin)
+        cargo test --workspace --tests -- --ignored --test-threads=1
+        ;;
+    MINGW* | MSYS*)
         cargo test --workspace --tests -- --ignored --test-threads=1
         ;;
     *)

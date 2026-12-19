@@ -17,15 +17,23 @@ use crate::UserInterfaceConfiguration;
 /// `desktop_portal_connection`, the desktop app's connection registered with
 /// the desktop portal under its app ID, which names it to the portal: without
 /// one, there are no shortcuts. On X11 and macOS the user interface registers
-/// them with the system itself.
+/// them with the system itself, as on Windows.
 pub fn run_user_interface(
     published_state: PublishedState,
     commands: Sender<Command>,
     user_interface_configuration: UserInterfaceConfiguration,
     configurations: Receiver<UserInterfaceConfiguration>,
     open_settings: Arc<dyn Fn() + Send + Sync>,
-    #[cfg(not(target_os = "macos"))] desktop_portal_connection: Option<zbus::Connection>,
+    #[cfg(target_os = "linux")] desktop_portal_connection: Option<zbus::Connection>,
 ) -> Result<(), String> {
+    #[cfg(target_os = "windows")]
+    return crate::win32_host::run_win32_user_interface::run_win32_user_interface(
+        published_state,
+        commands,
+        user_interface_configuration,
+        configurations,
+        open_settings,
+    );
     #[cfg(target_os = "macos")]
     return crate::appkit::run_appkit_user_interface(
         published_state,
@@ -34,7 +42,7 @@ pub fn run_user_interface(
         configurations,
         open_settings,
     );
-    #[cfg(not(target_os = "macos"))]
+    #[cfg(target_os = "linux")]
     return crate::eframe_host::run_eframe_user_interface::run_eframe_user_interface(
         published_state,
         commands,

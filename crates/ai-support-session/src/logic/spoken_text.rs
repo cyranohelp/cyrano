@@ -226,8 +226,7 @@ pub(crate) fn click_step_ending_with_next_button(
 }
 
 /// The hint alone that a click step now ends with the button labelled
-/// `next_button_label`, once its instruction has been said: when the AI
-/// support session stops seeing the user's clicks during the step.
+/// `next_button_label`, when its clicks stop being seen during the step.
 pub(crate) fn click_step_next_hint(language: Language, next_button_label: &str) -> String {
     SpokenText::of(language).click_step_next_hint_template.replace("{next_button_label}", next_button_label)
 }

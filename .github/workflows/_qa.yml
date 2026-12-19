@@ -1,13 +1,15 @@
 name: _qa
 
-# The checks of a commit, on Ubuntu 24.04 and on macOS 27, the desktop app's
-# targets. push-main.yml, push-tag.yml and pull-request.yml call it.
+# The checks of a commit, on Ubuntu 24.04, on macOS 27 and on Windows Server
+# 2025, of the family of Windows 11 24H2, the desktop app's targets.
+# push-main.yml, push-tag.yml and pull-request.yml call it.
 #
-# - qa, on Ubuntu, and macos-checks, on macOS: the checks of `mise run qa`
-#   (scripts/qa.sh), with the tests that need a display: on Ubuntu under Xvfb,
-#   on macOS on the runner's display, whose job has the permissions to record
-#   the screen and post events. The checks whose result is the same on every
-#   system run on Ubuntu alone.
+# - qa, on Ubuntu, macos-checks, on macOS, and windows-checks, on Windows: the
+#   checks of `mise run qa` (scripts/qa.sh), with the tests that need a display:
+#   on Ubuntu under Xvfb, on macOS on the runner's display, whose job has the
+#   permissions to record the screen and post events, and on Windows on the
+#   display of the session that the runner's jobs run in. The checks whose
+#   result is the same on every system run on Ubuntu alone.
 # - gnome-shell-tests, on Ubuntu: the tests of `mise run qa` that need GNOME
 #   Shell, in a Docker container of each Ubuntu release that they run on
 #   (scripts/gnome-shell-tests.sh).
@@ -21,8 +23,8 @@ name: _qa
 #   with a throwaway key and a stand-in for the desktop app's binary
 #   (packaging/linux/test-apt-repository.sh).
 #
-# select-jobs skips macos-checks, gnome-shell-tests, deb-tests and
-# macos-app-tests when nothing that they check changed.
+# select-jobs skips macos-checks, windows-checks, gnome-shell-tests, deb-tests
+# and macos-app-tests when nothing that they check changed.
 on:
   workflow_call:
 
@@ -83,7 +85,7 @@ jobs:
       contents: read
     outputs:
       install_tests: ${{ steps.select-jobs.outputs.install_tests }}
-      macos_checks: ${{ steps.select-jobs.outputs.macos_checks }}
+      macos_and_windows_checks: ${{ steps.select-jobs.outputs.macos_and_windows_checks }}
       gnome_shell_ubuntu_releases: ${{ steps.select-jobs.outputs.gnome_shell_ubuntu_releases }}
     env:
       # It only reads manifests, with the cargo that the runner has: the pinned
@@ -110,7 +112,7 @@ jobs:
 
   macos-checks:
     needs: select-jobs
-    if: needs.select-jobs.outputs.macos_checks == 'true'
+    if: needs.select-jobs.outputs.macos_and_windows_checks == 'true'
     # macOS 27, on GitHub's image named after its Xcode.
     runs-on: xcode-27
     permissions:
@@ -133,6 +135,35 @@ jobs:
           shared-key: qa
           save-if: ${{ github.ref == 'refs/heads/main' }}
       - name: System-dependent checks
+        run: scripts/qa/system-dependent-checks.sh
+
+  windows-checks:
+    needs: select-jobs
+    if: needs.select-jobs.outputs.macos_and_windows_checks == 'true'
+    runs-on: windows-2025
+    permissions:
+      contents: read
+    env:
+      CARGO_PROFILE_DEV_DEBUG: line-tables-only
+      CARGO_PROFILE_TEST_DEBUG: line-tables-only
+    steps:
+      # Git for Windows checks text files out with CRLF line endings, which
+      # Git Bash cannot run and which the desktop app's build would embed.
+      - name: Check files out as they are committed
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Rust
+        # At the version and with the components of rust-toolchain.toml.
+        run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          # As in the qa job: only main saves, and every branch reads it.
+          shared-key: qa
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - name: System-dependent checks
+        shell: bash
         run: scripts/qa/system-dependent-checks.sh
 
   gnome-shell-tests:

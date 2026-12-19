@@ -3,7 +3,7 @@ use std::sync::Arc;
 use cyrano_configuration::ConfigurationDirectory;
 use cyrano_settings::{SetupPage, SetupWizardCapabilities, SetupWizardOutcome, run_setup_wizard};
 
-use crate::home::home;
+use crate::home;
 use crate::setup_wizard::setup_process::CONFIGURATION_READY_LINE;
 use crate::window_capabilities::native_permissions::{native_permissions, native_portal_permissions};
 use crate::window_capabilities::ureq_provider_key_check::UreqProviderKeyCheck;

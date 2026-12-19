@@ -33,8 +33,12 @@ pub(crate) struct UserInterfaceText {
     /// The tray icon's name, which a notification area may show in its
     /// settings, on Linux.
     #[cfg_attr(
-        target_os = "macos",
-        expect(dead_code, reason = "the menu bar would show a title beside the icon, which it shows alone")
+        not(target_os = "linux"),
+        expect(
+            dead_code,
+            reason = "macOS's menu bar would show a title beside the icon, which it shows alone, and Windows's \
+                      notification area names an icon by its tooltip"
+        )
     )]
     pub(crate) tray_icon_title: &'static str,
     /// Shown when the pointer rests on the tray icon.

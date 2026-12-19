@@ -93,7 +93,7 @@ impl DesktopAppScene {
     }
 
     /// Whether the overlay or the panel shows anything: not while idle.
-    #[cfg(not(target_os = "macos"))]
+    #[cfg(target_os = "linux")]
     pub(crate) fn shows_anything(&self) -> bool {
         self.published_state.current().phase != Phase::Idle
     }

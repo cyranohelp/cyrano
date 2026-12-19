@@ -30,11 +30,11 @@ impl RequestedShortcut {
 #[derive(Clone)]
 pub(crate) enum ShortcutSystem {
     GlobalHotKey,
-    #[cfg(not(target_os = "macos"))]
+    #[cfg(target_os = "linux")]
     GlobalShortcutsPortal(zbus::Connection),
     /// Under Wayland without a connection to the desktop portal, which
     /// nothing replaces: the reason.
-    #[cfg(not(target_os = "macos"))]
+    #[cfg(target_os = "linux")]
     Unavailable(String),
 }
 
@@ -42,7 +42,7 @@ pub(crate) enum ShortcutSystem {
 /// support session and ends the speech as its mode says.
 pub(crate) enum ShortcutListener {
     HotKey(HotKeyShortcutListener),
-    #[cfg(not(target_os = "macos"))]
+    #[cfg(target_os = "linux")]
     Portal(crate::global_shortcuts_portal::portal_shortcut_listener::PortalShortcutListener),
 }
 
@@ -67,7 +67,7 @@ impl ShortcutListener {
         published_state: PublishedState,
         commands: Sender<Command>,
         #[cfg_attr(
-            target_os = "macos",
+            not(target_os = "linux"),
             expect(unused_variables, reason = "only the portal's registrations change alone")
         )]
         wake: Arc<dyn Fn() + Send + Sync>,
@@ -76,7 +76,7 @@ impl ShortcutListener {
             ShortcutSystem::GlobalHotKey => {
                 HotKeyShortcutListener::start(published_state, commands).map(ShortcutListener::HotKey)
             }
-            #[cfg(not(target_os = "macos"))]
+            #[cfg(target_os = "linux")]
             ShortcutSystem::GlobalShortcutsPortal(connection) => {
                 crate::global_shortcuts_portal::portal_shortcut_listener::PortalShortcutListener::start(
                     connection.clone(),
@@ -86,7 +86,7 @@ impl ShortcutListener {
                 )
                 .map(ShortcutListener::Portal)
             }
-            #[cfg(not(target_os = "macos"))]
+            #[cfg(target_os = "linux")]
             ShortcutSystem::Unavailable(reason) => Err(format!("the shortcuts: {reason}")),
         }
     }
@@ -97,12 +97,15 @@ impl ShortcutListener {
     pub(crate) fn change(
         &mut self,
         requested_shortcut: RequestedShortcut,
-        #[cfg_attr(target_os = "macos", expect(unused_variables, reason = "only the portal describes the shortcuts"))]
+        #[cfg_attr(
+            not(target_os = "linux"),
+            expect(unused_variables, reason = "only the portal describes the shortcuts")
+        )]
         user_interface_text: &'static UserInterfaceText,
     ) -> Result<(), String> {
         match self {
             ShortcutListener::HotKey(hot_key_shortcut_listener) => hot_key_shortcut_listener.change(requested_shortcut),
-            #[cfg(not(target_os = "macos"))]
+            #[cfg(target_os = "linux")]
             ShortcutListener::Portal(portal_shortcut_listener) => {
                 portal_shortcut_listener.change(requested_shortcut, user_interface_text);
                 Ok(())
@@ -121,7 +124,7 @@ impl ShortcutListener {
                     bound_triggers: BoundTriggers { shortcut: None },
                 }
             }
-            #[cfg(not(target_os = "macos"))]
+            #[cfg(target_os = "linux")]
             ShortcutListener::Portal(portal_shortcut_listener) => {
                 portal_registrations(requested_shortcut, portal_shortcut_listener.bound_triggers())
             }
@@ -132,7 +135,7 @@ impl ShortcutListener {
 /// What became of `requested_shortcut` under the global shortcuts portal,
 /// which bound it to `bound_triggers`: the tray menu shows that, and no
 /// keys, and a shortcut that is not bound does not work.
-#[cfg(not(target_os = "macos"))]
+#[cfg(target_os = "linux")]
 fn portal_registrations(requested_shortcut: RequestedShortcut, bound_triggers: BoundTriggers) -> ShortcutRegistrations {
     ShortcutRegistrations {
         shown_shortcut: None,
@@ -173,7 +176,7 @@ mod tests {
         assert_eq!(unregistered_shortcut, None);
     }
 
-    #[cfg(not(target_os = "macos"))]
+    #[cfg(target_os = "linux")]
     #[test]
     fn under_the_portal_a_shortcut_asked_for_and_not_bound_is_unregistered() {
         // Setup SUT
