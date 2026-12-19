@@ -80,8 +80,9 @@ impl LiveRemoteSupportSession {
 
     /// Sees the user's clicks anywhere but on the panel, which
     /// hide the helper's pointer, and shows it again once they point
-    /// nowhere or elsewhere. Where his clicks cannot be seen, the pointer
-    /// stays until the helper points nowhere or elsewhere.
+    /// nowhere or elsewhere. Where his clicks cannot be seen, or while the
+    /// pointer observer's polls fail, the pointer stays until the helper
+    /// points nowhere or elsewhere: nothing waits for the user's click.
     fn watch_clicks(&mut self, context: &Context) {
         let pointer = match self.remote_support_session_state {
             RemoteSupportSessionState::Connected { pointer, .. } => pointer,

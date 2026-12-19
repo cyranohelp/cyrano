@@ -7,7 +7,9 @@ use crate::{Indication, QueryReason, Step};
 
 /// An indication is shown. Close, or the user's next click anywhere but on
 /// the panel, which means he has seen it and goes on with the screen, ends
-/// the AI support session; where his clicks cannot be seen, only Close does.
+/// the AI support session; where his clicks cannot be seen, only Close does,
+/// and so while the pointer observer's polls fail: Close is always on the
+/// panel, so nothing changes when they keep failing.
 /// Accepting one of its suggested actions, or asking a follow-up with the
 /// shortcut, goes on in the same conversation.
 pub(crate) struct IndicationActivity {

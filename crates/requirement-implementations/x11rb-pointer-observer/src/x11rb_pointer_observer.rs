@@ -7,7 +7,11 @@ use x11rb::rust_connection::RustConnection;
 /// Reads the global pointer position and its buttons' states from the X
 /// server. X11 coordinates are pixels of the root window, which spans
 /// every monitor: the pointer's are measured from the primary display's
-/// top-left corner, like the screenshot's.
+/// top-left corner, like the screenshot's. On an X server the core
+/// protocol's state of the buttons is the same for every client, whichever
+/// window is under the pointer or holds a grab. Through XWayland it is not:
+/// over a Wayland window the buttons read up, without an error, which is why
+/// the entrypoint chooses this observer only on X11.
 pub struct X11rbPointerObserver {
     connection: RustConnection,
     root: Window,

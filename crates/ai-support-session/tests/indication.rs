@@ -1225,3 +1225,36 @@ fn accepting_a_suggested_action_after_a_key_pressed_on_its_screen_looks_again() 
         Phase::Looking { request: Request::parse("Voglio eliminare questa email").unwrap(), told_to_wait: false }
     );
 }
+
+#[test]
+fn pointer_polls_that_keep_failing_keep_the_indication_until_close() {
+    // Setup mocks
+    let mocks = Mocks::new();
+    mocks.speech_recognizer.push_text("Dov'è il pulsante per salvare?");
+    mocks.screen_capturer.push_screenshot(Screenshot {
+        width: 4,
+        height: 4,
+        rgba: vec![0; 64].into(),
+        scale_factor: 1.0,
+    });
+    mocks.guidance_model.push_guidance(Guidance::Indication(Indication {
+        text: "È questo qui".to_string(),
+        detail: Some("Il pulsante per salvare il file.".to_string()),
+        target: PixelRect { x: 900.0, y: 100.0, width: 40.0, height: 40.0 },
+        caution_level: None,
+        suggested_actions: Vec::new(),
+    }));
+
+    // Setup SUT
+    let mut ai_support_session = mocks.ai_support_session(Language::Italian, "");
+    ai_support_session.handle(Command::StartAiSupportSession);
+    ai_support_session.handle(Command::FinishSpeaking);
+    advance_until(&mut ai_support_session, &mocks.clock, |phase| matches!(phase, Phase::Indication { .. }));
+
+    // Exercise
+    mocks.pointer_observer.fail();
+    advance_for(&mut ai_support_session, &mocks.clock, Duration::from_secs(5));
+
+    // Verify
+    assert!(matches!(ai_support_session.state().phase, Phase::Indication { .. }));
+}

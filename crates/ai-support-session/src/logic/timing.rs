@@ -20,6 +20,11 @@ pub(crate) const REPEAT_INSTRUCTION: Duration = Duration::from_secs(25);
 /// and the time that a helper call rings in place of the step does not count.
 pub(crate) const CLICK_STEP_TIME_LIMIT: Duration = Duration::from_secs(5 * 60);
 
+/// Polls of the pointer observer that fail for this long mean that the
+/// user's clicks cannot be seen: a click step then ends with the next button,
+/// as without a pointer observer.
+pub(crate) const CLICKS_UNSEEN_AFTER_FAILED_POLLS: Duration = Duration::from_secs(1);
+
 /// The user interface fades the desktop app out within this, before the screen is
 /// captured.
 pub(crate) const HIDING_TIME: Duration = Duration::from_millis(300);
