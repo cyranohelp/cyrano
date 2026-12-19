@@ -39,6 +39,19 @@ const INACTIVE_XFCE_CROSS: Color32 = Color32::from_rgb(0x6E, 0x73, 0x7A);
 const HOVERED_XFCE_BUTTON_FILL: Color32 = Color32::from_rgb(0xD9, 0x47, 0x3F);
 const PRESSED_XFCE_BUTTON_FILL: Color32 = Color32::from_rgb(0xA8, 0x32, 0x2C);
 
+/// Windows 11's close button, flush with the window's top right corner,
+/// whose rounding Windows clips it with.
+const WINDOWS_BUTTON_SIZE: Vec2 = vec2(46.0, 32.0);
+/// The button's thin cross, ten points wide: its arms reach this far from
+/// the centre along each axis.
+const WINDOWS_CROSS_REACH: f32 = 4.5;
+const WINDOWS_CROSS_WIDTH: f32 = 1.0;
+const WINDOWS_CROSS: Color32 = Color32::WHITE;
+const INACTIVE_WINDOWS_CROSS: Color32 = Color32::from_rgb(0x7A, 0x7D, 0x82);
+const PRESSED_WINDOWS_CROSS: Color32 = Color32::from_rgb(0xD8, 0xD9, 0xDA);
+const HOVERED_WINDOWS_BUTTON_FILL: Color32 = Color32::from_rgb(0xC4, 0x2B, 0x1C);
+const PRESSED_WINDOWS_BUTTON_FILL: Color32 = Color32::from_rgb(0xB0, 0x29, 0x1C);
+
 /// The system whose window controls the close control looks like. A window
 /// without a title bar draws its own, in their place: undecorated, it cannot
 /// minimise or zoom, so closing is all they offer.
@@ -49,13 +62,20 @@ pub(crate) enum CloseControlLook {
     Macos,
     /// A close button in the top right corner.
     Xfce,
+    /// A close button flush with the top right corner.
+    Windows,
 }
 
 impl CloseControlLook {
     /// The look of the system the window runs on, the only Linux desktop
     /// being XFCE.
-    pub(crate) const OF_SYSTEM: Self =
-        if cfg!(target_os = "macos") { CloseControlLook::Macos } else { CloseControlLook::Xfce };
+    pub(crate) const OF_SYSTEM: Self = if cfg!(target_os = "macos") {
+        CloseControlLook::Macos
+    } else if cfg!(target_os = "windows") {
+        CloseControlLook::Windows
+    } else {
+        CloseControlLook::Xfce
+    };
 
     /// From the window's edge on the control's side, left or right, to the
     /// far edge of the controls: what lies beside them starts beyond.
@@ -63,6 +83,7 @@ impl CloseControlLook {
         match self {
             CloseControlLook::Macos => LIGHTS_INSET + 3.0 * LIGHT_SIZE + 2.0 * LIGHT_GAP,
             CloseControlLook::Xfce => XFCE_BUTTON_INSET + XFCE_BUTTON_SIZE,
+            CloseControlLook::Windows => WINDOWS_BUTTON_SIZE.x,
         }
     }
 
@@ -76,6 +97,9 @@ impl CloseControlLook {
                 window_rect.right_top() + vec2(-XFCE_BUTTON_INSET - XFCE_BUTTON_SIZE, XFCE_BUTTON_INSET),
                 Vec2::splat(XFCE_BUTTON_SIZE),
             ),
+            CloseControlLook::Windows => {
+                Rect::from_min_size(window_rect.right_top() - vec2(WINDOWS_BUTTON_SIZE.x, 0.0), WINDOWS_BUTTON_SIZE)
+            }
         }
     }
 
@@ -87,7 +111,7 @@ impl CloseControlLook {
                 window_rect.left_top() + Vec2::splat(LIGHTS_INSET),
                 vec2(self.extent_from_edge() - LIGHTS_INSET, LIGHT_SIZE),
             ),
-            CloseControlLook::Xfce => self.close_rect(window_rect),
+            CloseControlLook::Xfce | CloseControlLook::Windows => self.close_rect(window_rect),
         }
     }
 
@@ -96,6 +120,7 @@ impl CloseControlLook {
         match self {
             CloseControlLook::Macos => (LIGHT_SIZE / 2.0) as u8,
             CloseControlLook::Xfce => XFCE_BUTTON_RADIUS,
+            CloseControlLook::Windows => 0,
         }
     }
 
@@ -106,6 +131,7 @@ impl CloseControlLook {
         match self {
             CloseControlLook::Macos => paint_traffic_lights(painter, close_rect, close_control_state),
             CloseControlLook::Xfce => paint_xfce_close_button(painter, close_rect, close_control_state),
+            CloseControlLook::Windows => paint_windows_close_button(painter, close_rect, close_control_state),
         }
     }
 }
@@ -150,6 +176,21 @@ fn paint_xfce_close_button(painter: &Painter, close_rect: Rect, close_control_st
     paint_cross(painter, close_rect.center(), XFCE_CROSS_REACH, Stroke::new(XFCE_CROSS_WIDTH, cross));
 }
 
+/// The thin cross in `close_rect`, on a rectangle that the pointer turns
+/// red.
+fn paint_windows_close_button(painter: &Painter, close_rect: Rect, close_control_state: CloseControlState) {
+    let (fill, cross) = match close_control_state {
+        CloseControlState::Rest => (None, WINDOWS_CROSS),
+        CloseControlState::Hovered => (Some(HOVERED_WINDOWS_BUTTON_FILL), WINDOWS_CROSS),
+        CloseControlState::Pressed => (Some(PRESSED_WINDOWS_BUTTON_FILL), PRESSED_WINDOWS_CROSS),
+        CloseControlState::Inactive => (None, INACTIVE_WINDOWS_CROSS),
+    };
+    if let Some(fill) = fill {
+        painter.rect_filled(close_rect, CornerRadius::ZERO, fill);
+    }
+    paint_cross(painter, close_rect.center(), WINDOWS_CROSS_REACH, Stroke::new(WINDOWS_CROSS_WIDTH, cross));
+}
+
 /// A diagonal cross around `centre`, its arms reaching `reach` along each
 /// axis.
 fn paint_cross(painter: &Painter, centre: Pos2, reach: f32, stroke: Stroke) {
@@ -181,6 +222,16 @@ mod tests {
 
         // Verify
         assert_eq!(close_rect, Rect::from_min_max(pos2(888.0, 8.0), pos2(912.0, 32.0)));
+    }
+
+    #[test]
+    fn the_windows_close_button_is_flush_with_the_top_right_corner() {
+        // Exercise
+        let window_rect = Rect::from_min_size(pos2(0.0, 0.0), vec2(920.0, 700.0));
+        let close_rect = CloseControlLook::Windows.close_rect(window_rect);
+
+        // Verify
+        assert_eq!(close_rect, Rect::from_min_max(pos2(874.0, 0.0), pos2(920.0, 32.0)));
     }
 
     #[test]

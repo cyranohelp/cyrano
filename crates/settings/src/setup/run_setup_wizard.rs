@@ -22,17 +22,15 @@ pub fn run_setup_wizard(
 ) -> Result<SetupWizardOutcome, String> {
     let outcome = Arc::new(Mutex::new(SetupWizardOutcome::Closed));
     let app_outcome = Arc::clone(&outcome);
-    // Without a title bar, as the canvas draws the wizard: the header moves
-    // the window, and the wizard draws its own rounded frame.
-    let viewport = ViewportBuilder::default()
-        .with_inner_size(SETUP_WINDOW_SIZE)
-        .with_resizable(false)
-        .with_decorations(false)
-        .with_transparent(true);
+    // As the canvas draws the wizard: the header moves the window, which has
+    // no title bar.
+    let viewport = ViewportBuilder::default().with_inner_size(SETUP_WINDOW_SIZE).with_resizable(false);
     eframe::run_native(
         "cyrano-setup",
         window_options(viewport),
         Box::new(move |creation_context| {
+            #[cfg(target_os = "windows")]
+            crate::native_window::windows_11_frame::windows_11_frame(creation_context);
             Ok(Box::new(SetupApp::new(
                 &creation_context.egui_ctx,
                 home,
