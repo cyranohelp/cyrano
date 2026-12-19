@@ -75,6 +75,12 @@ pub(crate) fn problem(retry: Retry, error: &RequirementError, context: &mut Cont
         RequirementError::OtherScreenShared => Problem::OtherScreenShared,
         RequirementError::Other(_) => Problem::Other,
     };
+    // Only the update ends this problem: it installs without asking.
+    if problem == Problem::DesktopAppOutdated
+        && let Some(update_installer) = &context.requirements.update_installer
+    {
+        update_installer.install();
+    }
     context.speak(spoken_text::problem(context.spoken_language(), problem));
     Activity::Problem { problem, retry }
 }

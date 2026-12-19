@@ -20,6 +20,9 @@ pub(crate) const GERMAN: PreferencesPageText = PreferencesPageText {
     sound_effects_switch: "Spielt Klangeffekte ab",
     start_at_login_label: "Autostart",
     start_at_login_switch: "Öffnet sich beim Einschalten des Computers",
+    update_installation_label: "Updates",
+    automatic_updates: "Automatisch",
+    updates_asked_first: "Fragt vorher",
     special_key_names: SpecialKeyNames {
         calculator: "Rechner",
         mail: "E-Mail",

@@ -47,6 +47,10 @@ pub(crate) enum Pill {
     /// Declines a helper call: outlined in red, like a call's end.
     Decline,
     Answer,
+    /// Leaves the update that the panel offers for later.
+    PostponeUpdate,
+    /// Installs the update that the panel offers.
+    InstallUpdate,
 }
 
 impl Pill {
@@ -126,6 +130,8 @@ impl Pill {
             Pill::MicrophoneOff => Some(remote_support_session_text.microphone_off.into()),
             Pill::Decline => Some(remote_support_session_text.decline.into()),
             Pill::Answer => Some(remote_support_session_text.answer.into()),
+            Pill::PostponeUpdate => Some(user_interface_text.postpone_update.into()),
+            Pill::InstallUpdate => Some(user_interface_text.install_update.into()),
         }
     }
 
@@ -142,6 +148,8 @@ impl Pill {
             Pill::MicrophoneOff => Some(Command::SetMicrophoneOn(true)),
             Pill::Decline => Some(Command::DeclineHelperCall),
             Pill::Answer => Some(Command::AnswerHelperCall),
+            Pill::PostponeUpdate => Some(Command::PostponeUpdate),
+            Pill::InstallUpdate => Some(Command::InstallUpdate),
         }
     }
 
@@ -174,9 +182,14 @@ impl Pill {
         let (outline, label_colour) = match self {
             Pill::Reading | Pill::MicrophoneOff => (Stroke::new(OUTLINE_WIDTH, OUTLINE), SECONDARY_TEXT),
             Pill::End | Pill::Decline => (Stroke::new(OUTLINE_WIDTH, RED), TEXT),
-            Pill::Repeat | Pill::Cancel | Pill::Close | Pill::Retry | Pill::MicrophoneOn | Pill::Answer => {
-                (Stroke::new(OUTLINE_WIDTH, YELLOW), TEXT)
-            }
+            Pill::Repeat
+            | Pill::Cancel
+            | Pill::Close
+            | Pill::Retry
+            | Pill::MicrophoneOn
+            | Pill::Answer
+            | Pill::PostponeUpdate
+            | Pill::InstallUpdate => (Stroke::new(OUTLINE_WIDTH, YELLOW), TEXT),
         };
         painter.rect(rect, CornerRadius::same((PILL_HEIGHT / 2.0) as u8), fill, outline, StrokeKind::Inside);
         match self.label(user_interface_text) {
@@ -215,6 +228,8 @@ impl Pill {
             Pill::MicrophoneOff => Icon::MicrophoneOff.paint(painter, centre, ICON_SIZE, SECONDARY_TEXT),
             Pill::Decline => Icon::DeclineHandset.paint(painter, centre, ICON_SIZE, RED),
             Pill::Answer => Icon::AnswerHandset.paint(painter, centre, ICON_SIZE, YELLOW),
+            Pill::PostponeUpdate => Icon::Clock.paint(painter, centre, ICON_SIZE, YELLOW),
+            Pill::InstallUpdate => Icon::Download.paint(painter, centre, ICON_SIZE, YELLOW),
         }
     }
 }

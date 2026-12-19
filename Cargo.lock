@@ -1772,13 +1772,13 @@ dependencies = [
  "cyrano-scripted-speech-recognizer",
  "cyrano-scripted-speech-synthesizer",
  "cyrano-settings",
+ "cyrano-sparkle-update-installer",
  "cyrano-support-protocol",
  "cyrano-system-clock",
  "cyrano-ui",
  "cyrano-x11rb-key-observer",
  "cyrano-x11rb-pointer-observer",
  "cyrano-xcap-screen-capturer",
- "dispatch2",
  "global-hotkey",
  "libc",
  "objc2 0.6.5",
@@ -1808,6 +1808,7 @@ dependencies = [
  "cyrano-scripted-sound-effect-player",
  "cyrano-scripted-speech-recognizer",
  "cyrano-scripted-speech-synthesizer",
+ "cyrano-scripted-update-installer",
 ]
 
 [[package]]
@@ -2209,6 +2210,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "cyrano-scripted-update-installer"
+version = "0.11.0"
+dependencies = [
+ "cyrano-ai-support-session",
+]
+
+[[package]]
 name = "cyrano-settings"
 version = "0.11.0"
 dependencies = [
@@ -2224,6 +2232,19 @@ dependencies = [
  "winit",
  "x11rb 0.14.0",
  "xkeysym",
+]
+
+[[package]]
+name = "cyrano-sparkle-update-installer"
+version = "0.11.0"
+dependencies = [
+ "block2 0.6.2",
+ "cyrano-ai-support-session",
+ "dispatch2",
+ "libc",
+ "objc2 0.6.5",
+ "objc2-foundation 0.3.2",
+ "tempfile",
 ]
 
 [[package]]
@@ -2264,6 +2285,7 @@ name = "cyrano-system-clock"
 version = "0.11.0"
 dependencies = [
  "cyrano-ai-support-session",
+ "libc",
 ]
 
 [[package]]

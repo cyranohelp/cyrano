@@ -59,6 +59,8 @@ pub(crate) fn demo_requirements() -> Result<Requirements, RequirementError> {
         key_observer: None,
         clock: Box::new(SystemClock::new()),
         helper_call_receiver: Box::new(demo_helper_call_receiver(&primary_display)),
+        // The demo never updates.
+        update_installer: None,
     })
 }
 

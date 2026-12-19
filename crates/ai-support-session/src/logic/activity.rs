@@ -8,12 +8,13 @@ use crate::logic::listening::{self, Listening};
 use crate::logic::looking::{self, Look};
 use crate::logic::remote_support_session::RemoteSupportSessionActivity;
 use crate::logic::timing::DONE_SHOWN_FOR;
-use crate::logic::{Context, transitions};
+use crate::logic::{Context, transitions, update_offer};
 use crate::{GuidanceInLanguage, Helper, ManualStep, Pending, Problem, Request, RequirementError};
 
 /// What the AI support session is doing now. Every activity knows what follows it. The
 /// commands it handles are in `activity_commands`, `start_ai_support_session_command`,
-/// `remote_support_session_commands` and `helper_call_commands`.
+/// `remote_support_session_commands`, `helper_call_commands` and
+/// `update_offer_commands`.
 #[derive(Default)]
 pub(crate) enum Activity {
     #[default]
@@ -53,6 +54,8 @@ pub(crate) enum Activity {
     MissedCall {
         helper: Helper,
     },
+    /// The panel offers the update that waits for the user's yes.
+    UpdateOffer,
     Problem {
         problem: Problem,
         /// What Retry does, which `Problem::Other` and the problems of the
@@ -72,9 +75,10 @@ impl Activity {
     pub(crate) fn advance(self, context: &mut Context) -> Activity {
         match self {
             // The missed call of a helper who called while the panel was busy
-            // shows once it is free.
+            // shows once it is free, and then the waiting update.
             Activity::Idle => match context.missed_call_helper.take() {
                 Some(helper) => Activity::MissedCall { helper },
+                None if update_offer::offers_update(context) => Activity::UpdateOffer,
                 None => Activity::Idle,
             },
             Activity::Listening(listening) => listening::advance(listening, context),
@@ -102,6 +106,7 @@ impl Activity {
             }
             Activity::HelperCall(helper_call_activity) => helper_call_activity.advance(context),
             Activity::MissedCall { helper } => Activity::MissedCall { helper },
+            Activity::UpdateOffer => update_offer::advance(context),
             Activity::Problem { problem, retry } => Activity::Problem { problem, retry },
         }
     }

@@ -19,6 +19,7 @@ mod start_ai_support_session_command;
 mod state_of;
 mod timing;
 mod transitions;
+mod update_offer;
 
 pub(crate) use activity::Activity;
 pub(crate) use ai_support_session_record::AiSupportSessionRecord;

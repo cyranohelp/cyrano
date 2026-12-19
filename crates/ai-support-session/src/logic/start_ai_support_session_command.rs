@@ -11,7 +11,8 @@ impl Activity {
     pub(crate) fn start_ai_support_session(self, context: &mut Context) -> Activity {
         match self {
             Activity::Idle => transitions::start_ai_support_session(false, context),
-            Activity::MissedCall { .. } => transitions::start_ai_support_session(true, context),
+            // The update offer comes back once the AI support session ends.
+            Activity::MissedCall { .. } | Activity::UpdateOffer => transitions::start_ai_support_session(true, context),
             Activity::HelperCall(helper_call_activity) => {
                 helper_call_activity.set_aside(context);
                 transitions::start_ai_support_session(true, context)

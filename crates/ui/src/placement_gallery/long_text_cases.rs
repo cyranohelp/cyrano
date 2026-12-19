@@ -75,6 +75,7 @@ pub(crate) fn long_text_cases() -> Vec<GalleryCase> {
                     },
                 },
                 voice: Voice::Silent,
+                update_waiting: false,
             },
             language: Language::Italian,
         },
@@ -109,7 +110,7 @@ fn indication(
         caution_level,
         suggested_actions,
     };
-    State { phase: Phase::Indication { indication }, voice: Voice::Silent }
+    State { phase: Phase::Indication { indication }, voice: Voice::Silent, update_waiting: false }
 }
 
 fn suggested_action(label: &str, request: &str) -> SuggestedAction {

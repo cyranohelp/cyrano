@@ -27,6 +27,7 @@ use crate::languages::cloud_language;
 use crate::native_requirements::native_key_observer::native_key_observer;
 use crate::native_requirements::native_pointer_observer::native_pointer_observer;
 use crate::native_requirements::native_screen_capture::NativeScreenCapture;
+use crate::native_requirements::native_update_installer::native_update_installer;
 use crate::remote_support::configured_paired_helpers::ConfiguredPairedHelpers;
 use crate::remote_support::relay_url::relay_url;
 
@@ -69,6 +70,7 @@ pub(crate) fn real_requirements(
             relay_url(Some(configuration.relay_url.clone())).map_err(RequirementError::new)?.into(),
             native_screen_capture.screen_video_source,
         )),
+        update_installer: native_update_installer(configuration.update_installation),
     })
 }
 

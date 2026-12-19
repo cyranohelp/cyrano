@@ -16,8 +16,9 @@ que não consegue ler, sem registar endereços IP. Enquanto a app está aberta,
 mantém-se ligada ao servidor de retransmissão para que os seus ajudantes lhe
 possam ligar: o servidor consegue saber quando o Cyrano está a funcionar, mas
 não quem é. Num Mac, a app também consulta este site uma vez por hora à procura
-de uma versão mais recente, que instala enquanto não a está a utilizar; contamos
-cada consulta como uma visita, com a versão da app.
+de uma versão mais recente, que instala enquanto não a está a utilizar ou, se
+escolheu que pergunte antes, quando aceita; contamos cada consulta como uma
+visita, com a versão da app.
 
 Este site não usa cookies nem rastreamento. Guardamos durante um ano contagens
 anónimas de visitas e transferências (data, página, navegador, sistema operativo

@@ -11,8 +11,7 @@ use objc2::runtime::{AnyClass, AnyObject};
 use objc2::{MainThreadMarker, msg_send};
 use objc2_foundation::{NSBundle, NSError, NSString};
 
-use crate::automatic_updates::silent_user_driver::silent_user_driver;
-use crate::runs_from_applications::runs_from_applications;
+use crate::silent_user_driver::silent_user_driver;
 
 thread_local! {
     /// Sparkle's updater, for as long as the desktop app runs: Sparkle stops
@@ -20,31 +19,26 @@ thread_local! {
     static UPDATER: RefCell<Option<Retained<AnyObject>>> = const { RefCell::new(None) };
 }
 
-/// Starts Sparkle's updater once AppKit's run loop runs, which then checks for
-/// a newer release every hour, and installs it while `published_state`'s
-/// phase is idle. Only an app in /Applications that the user may replace
-/// starts it.
-pub(crate) fn start_automatic_updates(published_state: &PublishedState) {
+/// Starts Sparkle's updater of `app_bundle` once AppKit's run loop runs,
+/// which then checks for a newer release every hour, and installs it while
+/// `published_state`'s phase is idle, by itself or once the user says yes,
+/// as the [`SparkleUpdateInstaller`](crate::SparkleUpdateInstaller) last
+/// made says. Only an app that the user may replace starts it, and the
+/// caller starts it only for one in /Applications: Sparkle would replace a
+/// translocated copy, or one on the disk image, which the next start does not
+/// run.
+pub fn start_automatic_updates(published_state: &PublishedState, app_bundle: &Path) {
     let published_state = published_state.clone();
+    let app_bundle = app_bundle.to_path_buf();
     DispatchQueue::main().exec_async(move || {
-        if let Err(message) = start_updater(published_state) {
+        if let Err(message) = start_updater(published_state, &app_bundle) {
             eprintln!("cyrano: automatic updates: {message}");
         }
     });
 }
 
-fn start_updater(published_state: PublishedState) -> Result<(), String> {
+fn start_updater(published_state: PublishedState, app_bundle: &Path) -> Result<(), String> {
     let main_thread_marker = MainThreadMarker::new().ok_or("Sparkle's updater must start on the main thread")?;
-    let executable = std::env::current_exe().map_err(|error| format!("the desktop app's executable: {error}"))?;
-    // Sparkle would replace a translocated copy, or one on the disk image,
-    // which the next start does not run.
-    if !runs_from_applications(&executable) {
-        return Err("off, as Cyrano does not run from /Applications".to_string());
-    }
-    // MacOS, Contents, then the bundle, which runs_from_applications found.
-    let Some(app_bundle) = executable.ancestors().nth(3) else {
-        return Err("off, as Cyrano runs from no app bundle".to_string());
-    };
     if !replaceable_by_user(app_bundle) {
         return Err("off, as replacing Cyrano needs an administrator's password".to_string());
     }

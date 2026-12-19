@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::{
     AiProvider, ConfigurationDirectory, DevelopmentServerUrls, GeminiVoice, Language, LanguagePreference, MemoryPeriod,
-    OpenAiVoice, ReasoningLevel, RelayUrl, Shortcut, ShortcutMode,
+    OpenAiVoice, ReasoningLevel, RelayUrl, Shortcut, ShortcutMode, UpdateInstallation,
 };
 
 /// `config.toml` as written. Every value is optional, and a missing one takes
@@ -76,6 +76,10 @@ pub struct ConfigurationFile {
     /// helpers and holds remote support sessions: Cyrano's, unless set.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub relay_url: Option<RelayUrl>,
+    /// On macOS, whether a newer release installs by itself or once the user
+    /// says yes: by itself, unless set.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub update_installation: Option<UpdateInstallation>,
 }
 
 impl ConfigurationFile {
@@ -186,6 +190,7 @@ mod tests {
             memory_days: Some(MemoryPeriod::Never),
             memory_keeps_conversations: Some(true),
             relay_url: Some(RelayUrl::try_from("ws://localhost:8787".to_string()).unwrap()),
+            update_installation: Some(UpdateInstallation::Ask),
         };
         configuration_file.save(&path).unwrap();
         let loaded_configuration_file = ConfigurationFile::load(&path);

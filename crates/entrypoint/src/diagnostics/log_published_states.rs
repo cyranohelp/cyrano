@@ -52,6 +52,7 @@ fn phase_name(phase: &Phase) -> &'static str {
         Phase::RemoteSupportSession { .. } => "RemoteSupportSession",
         Phase::HelperCall { .. } => "HelperCall",
         Phase::MissedCall { .. } => "MissedCall",
+        Phase::UpdateOffer => "UpdateOffer",
         Phase::Problem { .. } => "Problem",
     }
 }

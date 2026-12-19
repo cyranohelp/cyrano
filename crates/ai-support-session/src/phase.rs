@@ -79,6 +79,9 @@ pub enum Phase {
     MissedCall {
         helper: Helper,
     },
+    /// A newer release waits for the user's yes, while the desktop app is
+    /// idle, until the user installs it or leaves it for later.
+    UpdateOffer,
     /// A requirement failed: the guidance model, the speech recognizer, the
     /// microphone or the screen.
     Problem {

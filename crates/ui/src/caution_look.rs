@@ -46,6 +46,7 @@ impl CautionLook {
             | Phase::RemoteSupportSession { .. }
             | Phase::HelperCall { .. }
             | Phase::MissedCall { .. }
+            | Phase::UpdateOffer
             | Phase::Problem { .. } => None,
         };
         CautionLook::of(level)

@@ -1,6 +1,6 @@
 use crate::{
     Clock, GuidanceModel, HelperCallReceiver, KeyObserver, Microphone, PointerObserver, ScreenCapturer,
-    SoundEffectPlayer, SpeechRecognizer, SpeechSynthesizer,
+    SoundEffectPlayer, SpeechRecognizer, SpeechSynthesizer, UpdateInstaller,
 };
 
 /// The AI support session's requirements. Every one is required, except where `None` has
@@ -23,4 +23,7 @@ pub struct Requirements {
     pub key_observer: Option<Box<dyn KeyObserver>>,
     pub clock: Box<dyn Clock>,
     pub helper_call_receiver: Box<dyn HelperCallReceiver>,
+    /// `None` where no update ever waits for the user's yes: on Linux, where
+    /// apt installs them, and in the demo.
+    pub update_installer: Option<Box<dyn UpdateInstaller>>,
 }

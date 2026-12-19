@@ -5,6 +5,7 @@ use crate::BoundTriggers;
 use crate::preferences::read_aloud_row::read_aloud_row;
 use crate::preferences::shortcut_mode_row::shortcut_mode_row;
 use crate::preferences::sound_effects_row::sound_effects_row;
+use crate::preferences::update_installation_row::update_installation_row;
 use crate::settings_form::SettingsForm;
 use crate::text::{PreferencesPageText, language_name};
 use crate::widgets::{
@@ -13,14 +14,16 @@ use crate::widgets::{
 };
 
 /// The settings window's preferences: the language, the shortcut that asks
-/// for help and its mode, reading aloud, the sound effects, and start at
-/// login when the form holds it, in the sizes of `form_look`. Under a
+/// for help and its mode, reading aloud, the sound effects, start at login
+/// when the form holds it, and on macOS how updates install, in the sizes of
+/// `form_look`. Under a
 /// shortcut that needs fn held on a MacBook, a note says so. Under the
 /// `unregistered_shortcut`, which does not work, as the desktop app could not
 /// register it or the desktop did not bind it, it says so. A shortcut that the desktop bound, in `bound_triggers`, shows its
 /// trigger instead, which the form cannot change, and where GNOME's Settings
 /// change it. The setup wizard draws its own, from the
-/// rows that `shortcut_mode_row` and `read_aloud_row` share.
+/// rows that `shortcut_mode_row`, `read_aloud_row` and
+/// `update_installation_row` share.
 pub(crate) fn preference_fields(
     ui: &mut Ui,
     form: &mut SettingsForm,
@@ -68,6 +71,7 @@ pub(crate) fn preference_fields(
             switch(ui, &mut start_at_login_field.enabled, preferences_text.start_at_login_switch);
         });
     }
+    update_installation_row(ui, form, saved_form, preferences_text, form_look);
 }
 
 fn language_preference_name(language_preference: LanguagePreference, preferences_text: &PreferencesPageText) -> String {

@@ -20,7 +20,7 @@ pub(crate) fn scene_state(guidance: Guidance, turn_number: u32) -> State {
         Guidance::Done { announce: false, .. } => Phase::Idle,
         Guidance::CannotHelp => Phase::CannotHelp,
     };
-    State { phase, voice: Voice::Silent }
+    State { phase, voice: Voice::Silent, update_waiting: false }
 }
 
 #[cfg(test)]

@@ -15,6 +15,7 @@ use cyrano_scripted_screen_capturer::ScriptedScreenCapturer;
 use cyrano_scripted_sound_effect_player::ScriptedSoundEffectPlayer;
 use cyrano_scripted_speech_recognizer::ScriptedSpeechRecognizer;
 use cyrano_scripted_speech_synthesizer::ScriptedSpeechSynthesizer;
+use cyrano_scripted_update_installer::ScriptedUpdateInstaller;
 
 /// How far the clock moves between two advances of the AI support session.
 const TICK: Duration = Duration::from_millis(10);
@@ -33,6 +34,7 @@ pub struct Mocks {
     pub key_observer: ScriptedKeyObserver,
     pub clock: ScriptedClock,
     pub helper_call_receiver: ScriptedHelperCallReceiver,
+    pub update_installer: ScriptedUpdateInstaller,
 }
 
 impl Mocks {
@@ -48,6 +50,7 @@ impl Mocks {
             key_observer: ScriptedKeyObserver::new(),
             clock: ScriptedClock::new(),
             helper_call_receiver: ScriptedHelperCallReceiver::new(),
+            update_installer: ScriptedUpdateInstaller::new(),
         }
     }
 
@@ -108,6 +111,7 @@ impl Mocks {
                 key_observer: Some(Box::new(self.key_observer.clone())),
                 clock: Box::new(self.clock.clone()),
                 helper_call_receiver: Box::new(self.helper_call_receiver.clone()),
+                update_installer: Some(Box::new(self.update_installer.clone())),
             },
             language,
             additional_instructions.to_string(),

@@ -26,15 +26,17 @@ impl Activity {
                 | Activity::RemoteSupportSession(_)
                 | Activity::HelperCall(_)
                 | Activity::MissedCall { .. }
+                | Activity::UpdateOffer
                 | Activity::Problem { .. }) => other_activity,
             },
             Command::Cancel => match self {
                 Activity::Idle => Activity::Idle,
-                // Only answering or declining ends the ringing, and only
-                // ending ends a remote support session.
-                unchanged_activity @ (Activity::HelperCall(_) | Activity::RemoteSupportSession(_)) => {
-                    unchanged_activity
-                }
+                // Only answering or declining ends the ringing, only ending
+                // ends a remote support session, and only installing or
+                // leaving for later ends an update offer.
+                unchanged_activity @ (Activity::HelperCall(_)
+                | Activity::RemoteSupportSession(_)
+                | Activity::UpdateOffer) => unchanged_activity,
                 Activity::Listening(_)
                 | Activity::Transcribing(_)
                 | Activity::NotHeard
@@ -71,6 +73,7 @@ impl Activity {
                 | Activity::RemoteSupportSession(_)
                 | Activity::HelperCall(_)
                 | Activity::MissedCall { .. }
+                | Activity::UpdateOffer
                 | Activity::Problem { .. }) => other_activity,
             },
             Command::Next => match self {
@@ -97,6 +100,7 @@ impl Activity {
                 | Activity::RemoteSupportSession(_)
                 | Activity::HelperCall(_)
                 | Activity::MissedCall { .. }
+                | Activity::UpdateOffer
                 | Activity::Problem { .. }) => other_activity,
             },
             Command::ClickDuringLook => handle_click_during_look(self, context),
@@ -119,7 +123,8 @@ impl Activity {
                 | Activity::Hiding { .. }
                 | Activity::Settling(_)
                 | Activity::WaitingToLook { .. }
-                | Activity::HelperCall(_)) => other_activity,
+                | Activity::HelperCall(_)
+                | Activity::UpdateOffer) => other_activity,
             },
             Command::AcceptSuggestedAction { index } => match self {
                 Activity::Indication(indication_activity) => {
@@ -140,6 +145,7 @@ impl Activity {
                 | Activity::RemoteSupportSession(_)
                 | Activity::HelperCall(_)
                 | Activity::MissedCall { .. }
+                | Activity::UpdateOffer
                 | Activity::Problem { .. }) => other_activity,
             },
             Command::ShowIndicationPage { detail_page, page_index, page_count } => match self {
@@ -161,6 +167,7 @@ impl Activity {
                 | Activity::RemoteSupportSession(_)
                 | Activity::HelperCall(_)
                 | Activity::MissedCall { .. }
+                | Activity::UpdateOffer
                 | Activity::Problem { .. }) => other_activity,
             },
             Command::SetPanelArea(panel_area) => {
@@ -171,6 +178,8 @@ impl Activity {
             Command::SetMicrophoneOn(microphone_on) => self.set_microphone_on(microphone_on),
             Command::AnswerHelperCall => self.answer_helper_call(context),
             Command::DeclineHelperCall => self.decline_helper_call(context),
+            Command::InstallUpdate => self.install_update(context),
+            Command::PostponeUpdate => self.postpone_update(context),
         }
     }
 }

@@ -68,6 +68,7 @@ impl OverlayEffects {
             | Phase::CannotHelp
             | Phase::HelperCall { .. }
             | Phase::MissedCall { .. }
+            | Phase::UpdateOffer
             | Phase::Problem { .. } => OverlayEffects { dimming: 0.0, glow: 0.0, backdrop: 1.0 },
         }
     }

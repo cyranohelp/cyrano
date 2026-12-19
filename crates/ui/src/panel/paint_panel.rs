@@ -4,7 +4,8 @@ use eframe::egui::{Painter, Ui};
 use crate::caution_look::CautionLook;
 use crate::panel::indication::{IndicationPaging, paint_indication_panel};
 use crate::panel::message_panels::{
-    paint_cannot_help_panel, paint_done_panel, paint_not_heard_panel, paint_problem_panel,
+    paint_cannot_help_panel, paint_done_panel, paint_not_heard_panel, paint_problem_panel, paint_update_offer_panel,
+    update_offer_height,
 };
 use crate::panel::paint_checking_panel::paint_checking_panel;
 use crate::panel::paint_listening_panel::paint_listening_panel;
@@ -65,6 +66,7 @@ pub(crate) fn paint_panel(
         }
         Phase::HelperCall { helper } => paint_helper_call_panel(&mut panel_painter, helper, time),
         Phase::MissedCall { helper } => paint_missed_call_panel(&mut panel_painter, helper),
+        Phase::UpdateOffer => paint_update_offer_panel(&mut panel_painter),
         Phase::Problem { problem } => paint_problem_panel(&mut panel_painter, *problem),
     }
     let mut panel_output = panel_painter.finish();
@@ -90,6 +92,7 @@ fn panel_padding(phase: &Phase) -> f32 {
         | Phase::CannotHelp
         | Phase::HelperCall { .. }
         | Phase::MissedCall { .. }
+        | Phase::UpdateOffer
         | Phase::Problem { .. } => 28.0,
     }
 }
@@ -112,6 +115,7 @@ pub(crate) fn panel_width(phase: &Phase) -> f32 {
         | Phase::CannotHelp
         | Phase::HelperCall { .. }
         | Phase::MissedCall { .. }
+        | Phase::UpdateOffer
         | Phase::Problem { .. }
         | Phase::ClickStep { .. }
         | Phase::ManualStep { .. }
@@ -121,7 +125,8 @@ pub(crate) fn panel_width(phase: &Phase) -> f32 {
 
 /// The panel's height in `phase`, border included, where it is known before
 /// the panel is painted, so that its window opens at its height: the helper
-/// call's and the missed call's, which may open from idle; `None` where the
+/// call's, the missed call's and the update offer's, which may open from
+/// idle; `None` where the
 /// window learns it from the panel's first frame.
 pub(crate) fn known_panel_height(
     phase: &Phase,
@@ -143,6 +148,9 @@ pub(crate) fn known_panel_height(
             helper,
             user_interface_text.remote_support_session,
         )),
+        Phase::UpdateOffer => {
+            Some(update_offer_height(painter, PANEL_WIDTH, panel_padding(phase), user_interface_text))
+        }
         Phase::Idle
         | Phase::Hidden
         | Phase::Listening { .. }
@@ -180,6 +188,7 @@ pub(crate) fn panel_animates(phase: &Phase, voice: Voice) -> bool {
         | Phase::Done { .. }
         | Phase::CannotHelp
         | Phase::MissedCall { .. }
+        | Phase::UpdateOffer
         | Phase::Problem { .. } => false,
     }
 }
@@ -244,6 +253,46 @@ mod tests {
         // Exercise
         let helper = Helper { id: "andrea".to_string(), name: "Andrea Maria Giovanna Rossi".to_string(), photo: None };
         let phase = Phase::MissedCall { helper };
+        let mut heights = None;
+        context
+            .run_ui(RawInput::default(), |ui| {
+                let known_height = known_panel_height(&phase, ui.painter(), user_interface_text).unwrap();
+                let panel_geometry = PanelGeometry {
+                    panel_box: Rect::from_min_max(pos2(0.0, 0.0), pos2(panel_width(&phase), known_height)),
+                    tail_rect: Rect::from_min_max(pos2(0.0, -28.0), pos2(40.0, 0.0)),
+                    tail_side: TailSide::Top,
+                    pills_band: None,
+                    tallest_box_height: 720.0,
+                };
+                let painted_height = paint_panel(
+                    ui,
+                    panel_geometry,
+                    &phase,
+                    Voice::Off,
+                    0.0,
+                    user_interface_text,
+                    &mut IndicationPaging::default(),
+                )
+                .unwrap()
+                .height;
+                heights = Some((known_height, painted_height));
+            })
+            .drop_without_applying_deltas();
+
+        // Verify
+        let (known_height, painted_height) = heights.unwrap();
+        assert_eq!(known_height, painted_height);
+    }
+
+    #[test]
+    fn the_update_offers_known_height_is_the_height_its_painting_needs() {
+        // Setup SUT
+        let context = Context::default();
+        Typeface::install(&context);
+        let user_interface_text = UserInterfaceText::of(Language::French);
+
+        // Exercise
+        let phase = Phase::UpdateOffer;
         let mut heights = None;
         context
             .run_ui(RawInput::default(), |ui| {

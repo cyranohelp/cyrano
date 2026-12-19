@@ -35,6 +35,7 @@ impl AiSupportSession {
                 record: AiSupportSessionRecord::default(),
                 panel_area: None,
                 missed_call_helper: None,
+                update_offer_hidden_until: None,
             },
             activity: Activity::Idle,
         }
@@ -51,6 +52,16 @@ impl AiSupportSession {
             self.activity = mem::take(&mut self.activity).receive_helper_call(helper_call, &mut self.context);
         }
         self.activity = mem::take(&mut self.activity).advance(&mut self.context);
+    }
+
+    /// Takes over what `previous`, which this one replaces, keeps beyond its
+    /// AI support sessions: how much longer the update offer stays hidden
+    /// after "Later", which this one counts on its own clock.
+    pub fn take_over_from(&mut self, previous: &AiSupportSession) {
+        if let Some(update_offer_hidden_until) = previous.context.update_offer_hidden_until {
+            let hidden_for = update_offer_hidden_until.saturating_sub(previous.context.now());
+            self.context.update_offer_hidden_until = Some(self.context.now() + hidden_for);
+        }
     }
 
     pub fn state(&self) -> State {

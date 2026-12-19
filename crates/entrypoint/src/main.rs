@@ -28,8 +28,6 @@
 //! opens the settings window where the user left it.
 
 mod ai_provider_readiness;
-#[cfg(target_os = "macos")]
-mod automatic_updates;
 mod cloud_client;
 mod cloud_urls;
 mod delete_leftover_responses;
@@ -67,8 +65,6 @@ use cyrano_configuration::{AiProvider, ConfigurationDirectory, ConfigurationFile
 use cyrano_settings::{SettingsPage, SettingsWindowOutcome, SetupWizardOutcome};
 
 use crate::ai_provider_readiness::{AiProviderReadiness, ai_provider_readiness};
-#[cfg(target_os = "macos")]
-use crate::automatic_updates::start_automatic_updates::start_automatic_updates;
 use crate::cloud_client::cloud_client;
 use crate::delete_leftover_responses::delete_leftover_responses;
 use crate::demo::start_demo::start_demo;
@@ -212,8 +208,19 @@ fn start(desktop_app_arguments: &DesktopAppArguments) -> Result<(), String> {
         settings_window_opener.open(settings_page);
     }
     let published_state = PublishedState::new(desktop_app_configuration.ai_support_session.state());
+    // Sparkle would replace a translocated copy, or one on the disk image,
+    // which the next start does not run.
     #[cfg(target_os = "macos")]
-    start_automatic_updates(&published_state);
+    match std::env::current_exe() {
+        // MacOS, Contents, then the bundle, which runs_from_applications found.
+        Ok(executable) if runs_from_applications::runs_from_applications(&executable) => {
+            if let Some(app_bundle) = executable.ancestors().nth(3) {
+                cyrano_sparkle_update_installer::start_automatic_updates(&published_state, app_bundle);
+            }
+        }
+        Ok(_) => eprintln!("cyrano: automatic updates: off, as Cyrano does not run from /Applications"),
+        Err(error) => eprintln!("cyrano: automatic updates: the desktop app's executable: {error}"),
+    }
     run(
         desktop_app_configuration,
         published_state,

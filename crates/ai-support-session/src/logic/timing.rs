@@ -51,6 +51,10 @@ pub(crate) const MAXIMUM_WAITS: u32 = 5;
 /// An AI support session that has given this many steps cannot give another.
 pub(crate) const MAXIMUM_STEPS: usize = 25;
 
+/// An update that the user leaves for later is offered again after this
+/// long.
+pub(crate) const UPDATE_POSTPONED_FOR: Duration = Duration::from_secs(24 * 60 * 60);
+
 /// The done phase closes by itself after this long, and lets the voice finish.
 pub(crate) const DONE_SHOWN_FOR: Duration = Duration::from_secs(2);
 /// The end of a remote support session closes by itself after this long, like done.

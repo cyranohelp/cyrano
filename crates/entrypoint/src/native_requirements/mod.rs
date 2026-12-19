@@ -8,3 +8,4 @@ pub(crate) mod gnome_screen_cast_portal;
 pub(crate) mod native_key_observer;
 pub(crate) mod native_pointer_observer;
 pub(crate) mod native_screen_capture;
+pub(crate) mod native_update_installer;

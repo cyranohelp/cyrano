@@ -16,8 +16,8 @@ registrare indirizzi IP. Mentre l'app è aperta resta collegata al server di
 inoltro, perché i tuoi aiutanti possano chiamarti: il server può sapere quando
 Cyrano è in funzione, ma non chi sei. Su un Mac, l'app controlla anche questo
 sito una volta all'ora per cercare una versione più recente, che installa mentre
-non la stai usando; contiamo ogni controllo come una visita, con la versione
-dell'app.
+non la stai usando o, se hai scelto che ti chieda prima, quando dici di sì;
+contiamo ogni controllo come una visita, con la versione dell'app.
 
 Questo sito non usa cookie né tracciamento. Conserviamo per un anno conteggi
 anonimi di visite e download (data, pagina, browser, sistema operativo e Paese,

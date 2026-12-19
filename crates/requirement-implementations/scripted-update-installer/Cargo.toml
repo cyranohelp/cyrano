@@ -1,0 +1,11 @@
+[package]
+name = "cyrano-scripted-update-installer"
+description = "Reports the update waiting for the user's yes that tests set, and records the user's answers."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+cyrano-ai-support-session.workspace = true

@@ -30,6 +30,7 @@ pub(crate) fn handle_click_during_look(activity: Activity, context: &mut Context
         | Activity::RemoteSupportSession(_)
         | Activity::HelperCall(_)
         | Activity::MissedCall { .. }
+        | Activity::UpdateOffer
         | Activity::Problem { .. } => activity,
     }
 }

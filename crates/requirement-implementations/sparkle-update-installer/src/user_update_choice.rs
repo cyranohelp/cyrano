@@ -41,12 +41,15 @@ impl UserUpdateChoice {
     }
 
     /// The choice for an update that is ready to install: installed only
-    /// while the desktop app is idle, or shows that the server no longer
-    /// serves it, which only the update can end, and neither the settings
-    /// window nor the setup wizard is open, since installing quits every
-    /// process of the app.
+    /// while the desktop app is idle, offers the update, which the user's
+    /// yes may answer before the AI support session publishes idle, or shows
+    /// that the server no longer serves it, which only the update can end,
+    /// and neither the settings window nor the setup wizard is open, since
+    /// installing quits every process of the app.
     pub(crate) fn for_ready_update(phase: &Phase, settings_window_or_setup_wizard_open: bool) -> UserUpdateChoice {
-        let interruptible = *phase == Phase::Idle || *phase == Phase::Problem { problem: Problem::DesktopAppOutdated };
+        let interruptible = *phase == Phase::Idle
+            || *phase == Phase::UpdateOffer
+            || *phase == Phase::Problem { problem: Problem::DesktopAppOutdated };
         if interruptible && !settings_window_or_setup_wizard_open {
             UserUpdateChoice::Install
         } else {
@@ -82,6 +85,15 @@ mod tests {
         // Exercise
         let user_update_choice =
             UserUpdateChoice::for_ready_update(&Phase::Problem { problem: Problem::DesktopAppOutdated }, false);
+
+        // Verify
+        assert_eq!(user_update_choice, UserUpdateChoice::Install);
+    }
+
+    #[test]
+    fn an_update_ready_to_install_installs_while_the_panel_offers_it() {
+        // Exercise
+        let user_update_choice = UserUpdateChoice::for_ready_update(&Phase::UpdateOffer, false);
 
         // Verify
         assert_eq!(user_update_choice, UserUpdateChoice::Install);

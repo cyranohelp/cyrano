@@ -20,6 +20,9 @@ pub(crate) const POLISH: PreferencesPageText = PreferencesPageText {
     sound_effects_switch: "Odtwarza efekty dźwiękowe",
     start_at_login_label: "Uruchamianie",
     start_at_login_switch: "Otwiera się po włączeniu komputera",
+    update_installation_label: "Aktualizacje",
+    automatic_updates: "Automatyczne",
+    updates_asked_first: "Najpierw pyta",
     special_key_names: SpecialKeyNames {
         calculator: "Kalkulator",
         mail: "Poczta",

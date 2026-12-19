@@ -14,6 +14,7 @@ mod sound_effect_player;
 mod speech_recognizer;
 mod speech_synthesizer;
 mod transcription;
+mod update_installer;
 mod user_input;
 
 pub use clock::Clock;
@@ -33,4 +34,5 @@ pub use sound_effect_player::SoundEffectPlayer;
 pub use speech_recognizer::SpeechRecognizer;
 pub use speech_synthesizer::SpeechSynthesizer;
 pub use transcription::Transcription;
+pub use update_installer::UpdateInstaller;
 pub use user_input::{KeyObserver, PointerObserver, PointerSnapshot, PressCounts};

@@ -4,7 +4,12 @@ use crate::{Phase, State};
 
 /// The state that the AI support session publishes for `activity`.
 pub(crate) fn state_of(activity: &Activity, context: &Context) -> State {
-    State { phase: phase(activity, context), voice: context.voice() }
+    let update_waiting = context
+        .requirements
+        .update_installer
+        .as_ref()
+        .is_some_and(|update_installer| update_installer.has_waiting_update());
+    State { phase: phase(activity, context), voice: context.voice(), update_waiting }
 }
 
 fn phase(activity: &Activity, context: &Context) -> Phase {
@@ -42,6 +47,7 @@ fn phase(activity: &Activity, context: &Context) -> Phase {
         Activity::RemoteSupportSession(remote_support_session_activity) => remote_support_session_activity.phase(),
         Activity::HelperCall(helper_call_activity) => Phase::HelperCall { helper: helper_call_activity.helper.clone() },
         Activity::MissedCall { helper } => Phase::MissedCall { helper: helper.clone() },
+        Activity::UpdateOffer => Phase::UpdateOffer,
         Activity::Problem { problem, .. } => Phase::Problem { problem: *problem },
     }
 }
