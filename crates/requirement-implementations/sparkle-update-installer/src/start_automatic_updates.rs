@@ -7,16 +7,19 @@ use std::path::Path;
 use cyrano_ai_support_session::PublishedState;
 use dispatch2::DispatchQueue;
 use objc2::rc::{Allocated, Retained};
-use objc2::runtime::{AnyClass, AnyObject};
+use objc2::runtime::{AnyClass, AnyObject, NSObject};
 use objc2::{MainThreadMarker, msg_send};
 use objc2_foundation::{NSBundle, NSError, NSString};
 
 use crate::silent_user_driver::silent_user_driver;
+use crate::updater_delegate::updater_delegate;
 
 thread_local! {
     /// Sparkle's updater, for as long as the desktop app runs: Sparkle stops
     /// checking once it is released.
     static UPDATER: RefCell<Option<Retained<AnyObject>>> = const { RefCell::new(None) };
+    /// The updater's delegate, which the updater holds weakly.
+    static UPDATER_DELEGATE: RefCell<Option<Retained<NSObject>>> = const { RefCell::new(None) };
 }
 
 /// Starts Sparkle's updater of `app_bundle` once AppKit's run loop runs,
@@ -50,10 +53,10 @@ fn start_updater(published_state: PublishedState, app_bundle: &Path) -> Result<(
     unsafe { sparkle_bundle.loadAndReturnError() }.map_err(|error| format!("loading Sparkle: {}", describe(&error)))?;
     let updater_class = AnyClass::get(c"SPUUpdater").ok_or("Sparkle has no SPUUpdater")?;
     let user_driver = silent_user_driver(main_thread_marker, published_state);
+    let updater_delegate = updater_delegate(main_thread_marker);
     let main_bundle = NSBundle::mainBundle();
     // SAFETY: SPUUpdater's designated initializer, with the app as both the
-    // bundle that it updates and the one that it relaunches, and no
-    // delegate.
+    // bundle that it updates and the one that it relaunches.
     let updater: Option<Retained<AnyObject>> = unsafe {
         let allocated: Allocated<AnyObject> = msg_send![updater_class, alloc];
         msg_send![
@@ -61,7 +64,7 @@ fn start_updater(published_state: PublishedState, app_bundle: &Path) -> Result<(
             initWithHostBundle: &*main_bundle,
             applicationBundle: &*main_bundle,
             userDriver: &*user_driver,
-            delegate: None::<&AnyObject>,
+            delegate: &*updater_delegate,
         ]
     };
     let updater = updater.ok_or("Sparkle made no updater")?;
@@ -69,6 +72,7 @@ fn start_updater(published_state: PublishedState, app_bundle: &Path) -> Result<(
     let started: Result<(), Retained<NSError>> = unsafe { msg_send![&*updater, startUpdater: _] };
     started.map_err(|error| format!("Sparkle did not start: {}", describe(&error)))?;
     UPDATER.set(Some(updater));
+    UPDATER_DELEGATE.set(Some(updater_delegate));
     Ok(())
 }
 

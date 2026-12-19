@@ -137,7 +137,7 @@ define_class!(
 
         #[unsafe(method(dismissUpdateInstallation))]
         fn dismiss_update_installation(&self) {
-            HeldUpdate::dismissed();
+            HeldUpdate::forget();
         }
     }
 );

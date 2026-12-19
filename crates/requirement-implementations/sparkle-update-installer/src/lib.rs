@@ -15,6 +15,8 @@ mod start_automatic_updates;
 #[cfg(target_os = "macos")]
 mod update_approval;
 #[cfg(target_os = "macos")]
+mod updater_delegate;
+#[cfg(target_os = "macos")]
 mod user_update_choice;
 
 #[cfg(target_os = "macos")]
