@@ -83,18 +83,18 @@
       });
     }
 
-    // Each screen's answers: the overlay of the pressed row shows.
+    // Each screen's answers: the scene image of the pressed row shows.
     for (const answerRows of panel.querySelectorAll(
       ".benchmarks-answer-rows",
     )) {
       const screen = panel.querySelector(
         `.benchmarks-screen[data-turn-panel="${answerRows.dataset.turnPanel}"]`,
       );
-      const overlays = [...screen.querySelectorAll("[data-overlay]")];
-      const rows = [...answerRows.querySelectorAll("[data-overlay-row]")];
-      const showOverlay = (overlayName) => {
-        for (const overlay of overlays) {
-          overlay.hidden = overlay.dataset.overlay !== overlayName;
+      const sceneImages = [...screen.querySelectorAll("[data-scene-image]")];
+      const rows = [...answerRows.querySelectorAll("[data-scene-image-row]")];
+      const showSceneImage = (sceneImageName) => {
+        for (const sceneImage of sceneImages) {
+          sceneImage.hidden = sceneImage.dataset.sceneImage !== sceneImageName;
         }
       };
       for (const row of rows) {
@@ -102,7 +102,7 @@
           for (const otherRow of rows) {
             otherRow.setAttribute("aria-pressed", String(otherRow === row));
           }
-          showOverlay(row.dataset.overlayRow);
+          showSceneImage(row.dataset.sceneImageRow);
         });
       }
     }

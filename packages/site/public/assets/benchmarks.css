@@ -333,7 +333,7 @@
 
 .benchmarks-case[hidden],
 .benchmarks-screen[hidden],
-.benchmarks-overlay[hidden],
+.benchmarks-scene-image[hidden],
 .benchmarks-answer-rows[hidden],
 .benchmarks-turn-after[hidden] {
   display: none;
@@ -522,7 +522,7 @@
   color: var(--ink);
 }
 
-/* The screen: the whole screenshot, under the picked answer's overlay,
+/* The screen: the whole screenshot, under the picked answer's scene image,
    whose sizes follow the screen's width. */
 .benchmarks-screen {
   position: relative;
@@ -541,7 +541,7 @@
   display: block;
 }
 
-.benchmarks-overlay {
+.benchmarks-scene-image {
   position: absolute;
   inset: 0;
 }
@@ -567,14 +567,14 @@
 
 /* A model's answer: the image of what the desktop app shows for it, as large
    as the screenshot it lies on. */
-img.benchmarks-overlay {
+img.benchmarks-scene-image {
   width: 100%;
   height: 100%;
   display: block;
 }
 
 /* For a model that gave no answer on this screen. */
-.benchmarks-overlay-notice {
+.benchmarks-scene-image-notice {
   position: absolute;
   left: 50%;
   top: 50%;

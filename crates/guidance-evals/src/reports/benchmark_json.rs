@@ -139,6 +139,7 @@ fn case_turn_json(case_turn: &CaseTurn, case_screenshot: &CaseScreenshot) -> Val
     };
     json!({
         "screenshot": case_turn.screenshot,
+        "screenshot_sha256": case_screenshot.sha256,
         "screenshot_width": case_screenshot.screenshot.width,
         "screenshot_height": case_screenshot.screenshot.height,
         "after": case_turn.after.map(|turn_outcome| turn_outcome.name()),

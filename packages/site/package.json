@@ -10,6 +10,7 @@
     "demo-sounds": "node scripts/makeDemoSounds.ts",
     "demo-voices": "node scripts/demoVoices/makeDemoVoices.ts",
     "import-benchmark": "node scripts/importBenchmark.ts",
+    "benchmark-assets": "node scripts/makeBenchmarkAssets.ts",
     "check-types": "astro check",
     "sync": "astro sync",
     "test": "vitest run"

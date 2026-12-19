@@ -1,8 +1,8 @@
 //! The guidance model's evals: requests on captured screenshots, sent
 //! through the desktop app's own guidance model, graded, and reported per model
 //! in `results/<run>/`, with a page to review every turn and the benchmark
-//! that the site's benchmarks page shows, with what the desktop app shows
-//! for each answer. `mise run guidance-evals`
+//! that the site's benchmarks page shows, and paints that benchmark's scene
+//! images. `mise run guidance-evals`
 //! runs them; they cost money, so the QA never does. The provider keys come
 //! from `OPENAI_API_KEY` and `GEMINI_API_KEY`.
 
@@ -12,11 +12,11 @@ mod eval_cases;
 mod eval_options;
 mod grading;
 mod model_price;
-mod overlays;
 mod play_case;
 mod provider_keys;
 mod reports;
 mod run_evals;
+mod scene_images;
 mod turn_result;
 mod vote;
 
@@ -26,13 +26,13 @@ use std::time::{SystemTime, UNIX_EPOCH};
 
 use crate::eval_cases::load_eval_cases;
 use crate::eval_options::EvalOptions;
-use crate::overlays::write_overlays;
 use crate::provider_keys::ProviderKeys;
 use crate::reports::benchmark_json;
 use crate::reports::eval_report;
 use crate::reports::review_page;
 use crate::reports::turns_jsonl;
 use crate::run_evals::run_evals;
+use crate::scene_images::write_scene_images;
 
 fn main() -> ExitCode {
     match run() {
@@ -47,10 +47,11 @@ fn main() -> ExitCode {
 fn run() -> Result<(), String> {
     let eval_options = EvalOptions::parse(std::env::args().skip(1))?;
     let crate_directory = Path::new(env!("CARGO_MANIFEST_DIR"));
-    if let Some(run_directory) = &eval_options.overlays_of {
+    if let Some(benchmark_path) = &eval_options.scene_images_of {
+        let directory = eval_options.scene_images_into.as_ref().ok_or("--scene-images-of needs --scene-images-into")?;
         let (evals, screenshots) = load_eval_cases(crate_directory, None, None)?;
-        let overlay_count = write_overlays(run_directory, &evals, &screenshots)?;
-        println!("{overlay_count} overlays in {}", run_directory.join("overlays").display());
+        let scene_image_count = write_scene_images(benchmark_path, directory, &evals, &screenshots)?;
+        println!("{scene_image_count} scene images in {}", directory.display());
         return Ok(());
     }
     let (evals, screenshots) =
@@ -79,9 +80,6 @@ fn run() -> Result<(), String> {
     std::fs::write(results_directory.join("benchmark.json"), format!("{benchmark:#}\n")).map_err(describe)?;
     let review_page = review_page(&evals, &screenshots, Some(&case_results));
     std::fs::write(results_directory.join("review.html"), review_page).map_err(describe)?;
-    if eval_options.overlays {
-        write_overlays(&results_directory, &evals, &screenshots)?;
-    }
     println!("{report}\nResults in {}, to review in review.html", results_directory.display());
     Ok(())
 }

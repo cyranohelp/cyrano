@@ -8,8 +8,8 @@ type AnsweredModel = ReturnType<typeof turnAnswer> & {
   model: string;
   /** How the answer did, in a few words. */
   note: string;
-  /** The image of what the desktop app shows for the answer, by `overlayName`. */
-  overlayName: string;
+  /** The scene image of the answer, by `sceneImageName`. */
+  sceneImageName: string;
 };
 
 export default AnsweredModel;

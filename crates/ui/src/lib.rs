@@ -23,7 +23,7 @@ mod overlay_geometry;
 mod panel;
 mod placement;
 mod placement_gallery;
-mod render_overlay;
+mod render_scene_image;
 mod run_user_interface;
 mod shortcut_listener;
 mod shortcut_mode;
@@ -42,7 +42,7 @@ pub use eframe_host::gnome_display::GnomeDisplay;
 #[cfg(not(target_os = "macos"))]
 pub use global_shortcuts_portal::bind_shortcut_once::bind_shortcut_once;
 pub use placement_gallery::write_placement_gallery;
-pub use render_overlay::render_overlay;
+pub use render_scene_image::render_scene_image;
 pub use run_user_interface::run_user_interface;
 pub use shortcut_mode::ShortcutMode;
 pub use unregistered_shortcut::unregistered_shortcut;

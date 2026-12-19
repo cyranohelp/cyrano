@@ -6,10 +6,11 @@
   from the page.
 - `public/assets/og/` comes from `assets/marketing/render.sh`; change the
   script, not the images.
-- `src/benchmarks/benchmark.json` and `public/assets/benchmarks/` come from a
-  run of the guidance model evals, through `mise run site:import-benchmark`;
-  never edit them by hand. The benchmarks page exists only once a run is
-  imported.
+- `src/benchmarks/benchmark.json` is a run of the guidance model evals, as the
+  run wrote it, which `mise run site:import-benchmark` copies in; never edit it
+  by hand. The benchmarks page exists only once a run is imported. Its images,
+  in `public/assets/benchmarks/`, are not kept: `mise run site:benchmark-assets`
+  makes them, and `mise run site:build` runs it first.
 - The demos' clips come from scripts: their voices, in
   `public/assets/demo/voices/`, from `scripts/demoVoices/`, and their other
   sounds from `scripts/makeDemoSounds.ts`. When a text that a demo says changes,

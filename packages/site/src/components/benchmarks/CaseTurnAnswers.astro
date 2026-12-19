@@ -26,7 +26,7 @@ const markOf = (outcome: AnsweredModel["outcome"]) =>
 
 <ul class="benchmarks-answer-rows" data-turn-panel={turnIndex} hidden={hidden}>
   <li class="benchmarks-answer-expected">
-    <button type="button" data-overlay-row="expected" aria-pressed="true">
+    <button type="button" data-scene-image-row="expected" aria-pressed="true">
       <span class="benchmarks-answer-mark" data-outcome="expected" aria-hidden="true">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3"></circle></svg>
       </span>
@@ -41,7 +41,7 @@ const markOf = (outcome: AnsweredModel["outcome"]) =>
       <li>
         <button
           type="button"
-          data-overlay-row={answer.modelIndex}
+          data-scene-image-row={answer.modelIndex}
           data-outcome={answer.outcome}
           aria-pressed="false"
         >

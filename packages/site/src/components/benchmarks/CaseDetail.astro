@@ -7,7 +7,8 @@ import type { CollectionEntry } from "astro:content";
 import type Benchmark from "../../benchmarks/Benchmark.ts";
 import type AnsweredModel from "../../benchmarks/AnsweredModel.ts";
 import modelName from "../../benchmarks/modelName.ts";
-import overlayName from "../../benchmarks/overlayName.ts";
+import sceneImageName from "../../benchmarks/sceneImageName.ts";
+import screenshotName from "../../benchmarks/screenshotName.ts";
 import rankedModels from "../../benchmarks/rankedModels.ts";
 import turnAnswer from "../../benchmarks/turnAnswer.ts";
 import type Language from "../../languages/Language.ts";
@@ -73,7 +74,7 @@ const turnsAnswers = benchmarkCase.turns.map((_, turnIndex) =>
       modelIndex,
       model: modelName(model.model),
       note,
-      overlayName: overlayName(
+      sceneImageName: sceneImageName(
         caseIndex,
         turnIndex,
         benchmark.models.findIndex(
@@ -133,6 +134,7 @@ const afterOf = (
       benchmarkCase.turns.map((caseTurn, turnIndex) => (
         <CaseTurnScreen
           caseIndex={caseIndex}
+          screenshotName={screenshotName(benchmark, caseTurn.screenshot)}
           caseTurn={caseTurn}
           turnIndex={turnIndex}
           answers={turnsAnswers[turnIndex] ?? []}

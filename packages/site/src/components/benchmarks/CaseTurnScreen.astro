@@ -6,10 +6,12 @@
 import type { CollectionEntry } from "astro:content";
 import type AnsweredModel from "../../benchmarks/AnsweredModel.ts";
 import type Benchmark from "../../benchmarks/Benchmark.ts";
-import overlayName from "../../benchmarks/overlayName.ts";
+import sceneImageName from "../../benchmarks/sceneImageName.ts";
 
 interface Props {
   caseIndex: number;
+  /** The screenshot's name on the site, by `screenshotName`. */
+  screenshotName: string;
   caseTurn: Benchmark["cases"][number]["turns"][number];
   turnIndex: number;
   answers: AnsweredModel[];
@@ -17,7 +19,7 @@ interface Props {
   content: CollectionEntry<"benchmarks">["data"];
 }
 
-const { caseIndex, caseTurn, turnIndex, answers, hidden, content } = Astro.props;
+const { caseIndex, screenshotName, caseTurn, turnIndex, answers, hidden, content } = Astro.props;
 const width = caseTurn.screenshot_width;
 const height = caseTurn.screenshot_height;
 // The ring stands this far out of what it rings, in screenshot pixels.
@@ -47,14 +49,14 @@ const rings = [
   style={`aspect-ratio: ${width} / ${height}`}
 >
   <img
-    src={`/assets/benchmarks/screenshots/${caseTurn.screenshot}.jpg`}
+    src={`/assets/benchmarks/screenshots/${screenshotName}.jpg`}
     alt=""
     loading="lazy"
   />
-  <div class="benchmarks-overlay" data-overlay="expected">
+  <div class="benchmarks-scene-image" data-scene-image="expected">
     <img
-      class="benchmarks-overlay"
-      src={`/assets/benchmarks/overlays/${overlayName(caseIndex, turnIndex, "expected")}.webp`}
+      class="benchmarks-scene-image"
+      src={`/assets/benchmarks/scene-images/${sceneImageName(caseIndex, turnIndex, "expected")}.webp`}
       alt=""
       loading="lazy"
     />
@@ -64,16 +66,16 @@ const rings = [
     answers.map((answer) =>
       answer.guidance ? (
         <img
-          class="benchmarks-overlay"
-          data-overlay={answer.modelIndex}
-          src={`/assets/benchmarks/overlays/${answer.overlayName}.webp`}
+          class="benchmarks-scene-image"
+          data-scene-image={answer.modelIndex}
+          src={`/assets/benchmarks/scene-images/${answer.sceneImageName}.webp`}
           alt=""
           loading="lazy"
           hidden
         />
       ) : (
-        <div class="benchmarks-overlay" data-overlay={answer.modelIndex} hidden>
-          <p class="benchmarks-overlay-notice">{answer.note}</p>
+        <div class="benchmarks-scene-image" data-scene-image={answer.modelIndex} hidden>
+          <p class="benchmarks-scene-image-notice">{answer.note}</p>
         </div>
       ),
     )
