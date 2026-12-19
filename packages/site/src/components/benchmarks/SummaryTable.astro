@@ -1,13 +1,13 @@
 ---
 // The summary: each model's correctness on every case, its precision,
-// response time and cost, and its Pareto score, best Pareto score first. Each column's
-// title sorts by it, best first, and again the other way; the best of each
-// column is highlighted.
+// response time and cost, and its overall score, best overall score first.
+// Each column's title sorts by it, best first, and again the other way; the
+// best of each column is highlighted.
 import type { CollectionEntry } from "astro:content";
 import type Benchmark from "../../benchmarks/Benchmark.ts";
 import modelName from "../../benchmarks/modelName.ts";
 import modelShortName from "../../benchmarks/modelShortName.ts";
-import paretoScore from "../../benchmarks/paretoScore.ts";
+import overallScore from "../../benchmarks/overallScore.ts";
 import passedShare from "../../benchmarks/passedShare.ts";
 import rankedModels from "../../benchmarks/rankedModels.ts";
 import type Language from "../../languages/Language.ts";
@@ -30,8 +30,8 @@ const cents = new Intl.NumberFormat(language, {
 });
 const models = rankedModels(benchmark).map((model) => ({
   ...model,
-  pareto: paretoScore(model),
-  score: passedShare(model),
+  overall: overallScore(model),
+  correctness: passedShare(model),
 }));
 /** The best value of a column, where lower is better: none without values. */
 const lowest = (values: (number | null)[]) => {
@@ -39,25 +39,25 @@ const lowest = (values: (number | null)[]) => {
   return present.length > 0 ? Math.min(...present) : null;
 };
 const best = {
-  pareto: Math.max(...models.map((model) => model.pareto ?? 0)),
-  score: Math.max(...models.map((model) => model.score)),
+  overall: Math.max(...models.map((model) => model.overall ?? 0)),
+  correctness: Math.max(...models.map((model) => model.correctness)),
   time: lowest(models.map((model) => model.p95_response_seconds)),
   precision: lowest(models.map((model) => model.median_offset_pixels)),
   cost: lowest(models.map((model) => model.cost_per_thousand_queries_dollars)),
 };
 /**
  * The columns that sort, after the model's name, and whether their best value
- * is the highest: the Pareto score last, as it sums up the others.
+ * is the highest: the overall score last, as it sums up the others.
  */
-const paretoColumn = {
-  key: "pareto",
+const overallColumn = {
+  key: "overall",
   title: content.columns.overall,
   shortTitle: content.shortColumns.overall,
   highestBest: true,
 } as const;
 const sortColumns = [
   {
-    key: "score",
+    key: "correctness",
     title: content.columns.correctness,
     shortTitle: content.shortColumns.correctness,
     highestBest: true,
@@ -91,19 +91,19 @@ const sortValue = (value: number | null) => (value === null ? "" : String(value)
 ---
 
 <div class="benchmarks-table-box">
-  <table class="benchmarks-overall" data-sortable-table>
+  <table class="benchmarks-summary" data-sortable-table>
     <thead>
       <tr>
         <th scope="col" class="benchmarks-rank">{content.columns.rank}</th>
         {
-          ["model" as const, ...sortColumns, paretoColumn].map((sortColumn) =>
+          ["model" as const, ...sortColumns, overallColumn].map((sortColumn) =>
             sortColumn === "model" ? (
               <th scope="col">{content.columns.model}</th>
             ) : (
             <th
               scope="col"
               class={`benchmarks-number benchmarks-${sortColumn.key}`}
-              aria-sort={sortColumn.key === "pareto" ? "descending" : "none"}
+              aria-sort={sortColumn.key === "overall" ? "descending" : "none"}
             >
               <button
                 type="button"
@@ -125,8 +125,8 @@ const sortValue = (value: number | null) => (value === null ? "" : String(value)
       {
         models.map((model, index) => (
           <tr
-            data-sort-pareto={sortValue(model.pareto)}
-            data-sort-score={sortValue(model.score)}
+            data-sort-overall={sortValue(model.overall)}
+            data-sort-correctness={sortValue(model.correctness)}
             data-sort-time={sortValue(model.p95_response_seconds)}
             data-sort-precision={sortValue(model.median_offset_pixels)}
             data-sort-cost={sortValue(model.cost_per_thousand_queries_dollars)}
@@ -148,9 +148,9 @@ const sortValue = (value: number | null) => (value === null ? "" : String(value)
             </th>
             <td
               class="benchmarks-number"
-              data-best={model.score === best.score ? "" : undefined}
+              data-best={model.correctness === best.correctness ? "" : undefined}
             >
-              {percent.format(model.score)}
+              {percent.format(model.correctness)}
             </td>
             <td
               class="benchmarks-number benchmarks-precision"
@@ -183,10 +183,10 @@ const sortValue = (value: number | null) => (value === null ? "" : String(value)
                 : `${cents.format(model.cost_per_thousand_queries_dollars)} $`}
             </td>
             <td
-              class="benchmarks-number benchmarks-pareto"
-              data-best={model.pareto === best.pareto ? "" : undefined}
+              class="benchmarks-number benchmarks-overall"
+              data-best={model.overall === best.overall ? "" : undefined}
             >
-              {model.pareto === null ? "–" : wholeNumber.format(model.pareto)}
+              {model.overall === null ? "–" : wholeNumber.format(model.overall)}
             </td>
           </tr>
         ))

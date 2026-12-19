@@ -166,20 +166,20 @@
 /* Where a table scrolls sideways, on a phone, the model's name stays at its
    start and the overall score at its end, over the columns that scroll
    under them, each on a ground of its own; the rank scrolls away. */
-.benchmarks-overall tr > :nth-child(2),
+.benchmarks-summary tr > :nth-child(2),
 .benchmarks-evals tr > :first-child,
-.benchmarks-table-box .benchmarks-pareto {
+.benchmarks-table-box .benchmarks-overall {
   position: sticky;
   z-index: 1;
 }
 
-.benchmarks-overall tr > :nth-child(2),
+.benchmarks-summary tr > :nth-child(2),
 .benchmarks-evals tr > :first-child {
   left: 0;
   background: var(--surface);
 }
 
-.benchmarks-table-box .benchmarks-pareto {
+.benchmarks-table-box .benchmarks-overall {
   right: 0;
 }
 
@@ -193,7 +193,7 @@
   font-weight: 700;
 }
 
-.benchmarks-overall tbody tr:first-child .benchmarks-rank {
+.benchmarks-summary tbody tr:first-child .benchmarks-rank {
   color: var(--yellow);
 }
 
@@ -201,7 +201,7 @@
    rectangle of the yellow around it, its figures larger. */
 /* The row lines run inside the rectangle, under its sides, as shadows
    within its cells. */
-.benchmarks-table-box .benchmarks-pareto {
+.benchmarks-table-box .benchmarks-overall {
   padding-left: 0.5rem;
   padding-right: 0.5rem;
   border-right: 2px solid var(--yellow);
@@ -211,11 +211,11 @@
   box-shadow: inset 0 -1px 0 var(--border);
 }
 
-.benchmarks-table-box tbody tr:last-child .benchmarks-pareto {
+.benchmarks-table-box tbody tr:last-child .benchmarks-overall {
   box-shadow: none;
 }
 
-.benchmarks-table-box tbody .benchmarks-pareto {
+.benchmarks-table-box tbody .benchmarks-overall {
   font-size: 1.15em;
 }
 
@@ -225,12 +225,12 @@
   padding-right: 0.7rem;
 }
 
-.benchmarks-table-box thead .benchmarks-pareto {
+.benchmarks-table-box thead .benchmarks-overall {
   border-top: 2px solid var(--yellow);
   border-radius: 0.6rem 0.6rem 0 0;
 }
 
-.benchmarks-table-box tbody tr:last-child .benchmarks-pareto {
+.benchmarks-table-box tbody tr:last-child .benchmarks-overall {
   border-bottom: 2px solid var(--yellow);
   border-radius: 0 0 0.6rem 0.6rem;
 }
@@ -767,34 +767,34 @@ img.benchmarks-scene-image {
     background: none;
   }
 
-  .benchmarks-overall tr > :nth-child(2),
+  .benchmarks-summary tr > :nth-child(2),
   .benchmarks-evals tr > :first-child {
     background: var(--background);
   }
 
-  .benchmarks-table-box .benchmarks-pareto {
+  .benchmarks-table-box .benchmarks-overall {
     background: var(--background);
   }
 
   /* Room beside the summary's overall column, so that its rectangle stays
      off the screen's edge. */
-  .benchmarks-table-box:has(.benchmarks-overall) {
+  .benchmarks-table-box:has(.benchmarks-summary) {
     padding-right: 0.4rem;
   }
 
   /* The model's column as narrow as its short names; the figures share the
      rest. */
-  .benchmarks-overall tr > :nth-child(2) {
+  .benchmarks-summary tr > :nth-child(2) {
     width: 1%;
   }
 
-  .benchmarks-overall .benchmarks-number {
+  .benchmarks-summary .benchmarks-number {
     width: auto;
   }
 
   /* The overall column takes none of the rest: its rectangle stays as narrow
      as its title. */
-  .benchmarks-overall .benchmarks-pareto {
+  .benchmarks-summary .benchmarks-overall {
     width: 1%;
   }
 
@@ -816,7 +816,7 @@ img.benchmarks-scene-image {
     white-space: nowrap;
   }
 
-  .benchmarks-overall tr > :nth-child(2),
+  .benchmarks-summary tr > :nth-child(2),
   .benchmarks-evals tr > :first-child {
     padding-left: 0.6rem;
   }
@@ -825,7 +825,7 @@ img.benchmarks-scene-image {
     padding-right: 0.6rem;
   }
 
-  .benchmarks-table-box tr > .benchmarks-pareto {
+  .benchmarks-table-box tr > .benchmarks-overall {
     padding-inline: 0.45rem;
   }
 

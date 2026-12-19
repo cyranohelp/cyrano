@@ -11,13 +11,14 @@ function kept(measure: number, half: number, steepness: number): number {
 }
 
 /**
- * How much sense a model makes for Cyrano, from 0 to 100: the product of what
- * its errors, its response time and its cost leave of its value, so that one
- * poor measure sinks the others. Half the value goes at 7% of cases wrong, at 8
- * seconds and at $25 for 1,000 queries; under 90% right, past 15 seconds or
- * past $50, a model keeps little. None without a time or a cost.
+ * A model's overall score: how much sense it makes for Cyrano, from 0 to 100,
+ * the product of what its errors, its response time and its cost leave of its
+ * value, so that one poor measure sinks the others. Half the value goes at 7%
+ * of cases wrong, at 8 seconds and at $25 for 1,000 queries; under 90% right,
+ * past 15 seconds or past $50, a model keeps little. None without a time or a
+ * cost.
  */
-export default function paretoScore(
+export default function overallScore(
   model: Benchmark["models"][number],
 ): number | null {
   const seconds = model.p95_response_seconds;

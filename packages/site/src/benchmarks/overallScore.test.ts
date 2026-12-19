@@ -1,9 +1,9 @@
 import { expect, it } from "vitest";
-import paretoScore from "./paretoScore.ts";
+import overallScore from "./overallScore.ts";
 
 it("ranks a nearly perfect, fast and cheap model above a perfect one that is slow and dear", () => {
   // Exercise
-  const fastAndCheap = paretoScore({
+  const fastAndCheap = overallScore({
     model: "a-model",
     provider: "openai",
     passed_cases: 97,
@@ -13,7 +13,7 @@ it("ranks a nearly perfect, fast and cheap model above a perfect one that is slo
     median_offset_pixels: 1,
     cost_per_thousand_queries_dollars: 4,
   });
-  const slowAndDear = paretoScore({
+  const slowAndDear = overallScore({
     model: "a-model",
     provider: "openai",
     passed_cases: 99,
@@ -30,7 +30,7 @@ it("ranks a nearly perfect, fast and cheap model above a perfect one that is slo
 
 it("keeps some value for a model as slow as 15 seconds", () => {
   // Exercise
-  const score = paretoScore({
+  const score = overallScore({
     model: "a-model",
     provider: "openai",
     passed_cases: 97,
@@ -47,7 +47,7 @@ it("keeps some value for a model as slow as 15 seconds", () => {
 
 it("gives no score to a model without a cost", () => {
   // Exercise
-  const score = paretoScore({
+  const score = overallScore({
     model: "a-model",
     provider: "openai",
     passed_cases: 97,

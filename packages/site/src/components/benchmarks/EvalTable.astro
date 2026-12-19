@@ -1,13 +1,13 @@
 ---
-// Each model's score in each eval, in the overall order, as a heatmap of the
-// yellow: the fuller, the better. Each eval's title sorts by it.
+// Each model's correctness in each eval, in the summary's order, as a heatmap
+// of the yellow: the fuller, the better. Each eval's title sorts by it.
 import type { CollectionEntry } from "astro:content";
 import type Benchmark from "../../benchmarks/Benchmark.ts";
 import modelName from "../../benchmarks/modelName.ts";
 import modelShortName from "../../benchmarks/modelShortName.ts";
 import passedShare from "../../benchmarks/passedShare.ts";
 import rankedModels from "../../benchmarks/rankedModels.ts";
-import scoreStep from "../../benchmarks/scoreStep.ts";
+import correctnessStep from "../../benchmarks/correctnessStep.ts";
 import type Language from "../../languages/Language.ts";
 
 interface Props {
@@ -76,7 +76,7 @@ const providerNames = { openai: "OpenAI", gemini: "Google" } as const;
                 <td>
                   <span
                     class="benchmarks-heat"
-                    data-step={scoreStep(passedShare(modelEval))}
+                    data-step={correctnessStep(passedShare(modelEval))}
                   >
                     {percent.format(passedShare(modelEval))}
                   </span>

@@ -12,7 +12,7 @@ export default z.object({
     rank: z.string(),
     model: z.string(),
     /**
-     * How much sense a model makes, its Pareto score: correctness, time and
+     * How much sense a model makes, its overall score: correctness, time and
      * cost together.
      */
     overall: z.string(),

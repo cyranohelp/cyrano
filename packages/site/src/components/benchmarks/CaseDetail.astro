@@ -37,7 +37,8 @@ const subtitle = [
     ? [content.screenCount.replace("{count}", String(turnCount))]
     : []),
 ].join(" · ");
-// Each screen's answers, in the order of the overall table: best score first.
+// Each screen's answers, in the order of the summary table: best overall score
+// first.
 const turnsAnswers = benchmarkCase.turns.map((_, turnIndex) =>
   rankedModels(benchmark).map((model, modelIndex): AnsweredModel => {
     const answer = turnAnswer(

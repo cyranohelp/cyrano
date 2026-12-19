@@ -7,7 +7,7 @@ import { getEntry } from "astro:content";
 import importedBenchmark from "../../benchmarks/importedBenchmark.ts";
 import EvalCases from "../../components/benchmarks/EvalCases.astro";
 import EvalTable from "../../components/benchmarks/EvalTable.astro";
-import OverallTable from "../../components/benchmarks/OverallTable.astro";
+import SummaryTable from "../../components/benchmarks/SummaryTable.astro";
 import PlatformLogos from "../../components/PlatformLogos.astro";
 import Layout from "../../layouts/Layout.astro";
 import type Language from "../../languages/Language.ts";
@@ -64,7 +64,7 @@ const runDate = new Intl.DateTimeFormat(language, { dateStyle: "long" }).format(
     </section>
     <section class="container benchmarks-section" aria-labelledby="summary">
       <h2 id="summary">{content.summaryHeading}</h2>
-      <OverallTable benchmark={benchmark} content={content} language={language} />
+      <SummaryTable benchmark={benchmark} content={content} language={language} />
     </section>
     <section class="container benchmarks-section" aria-labelledby="by-eval">
       <h2 id="by-eval">{content.evalsHeading}</h2>
