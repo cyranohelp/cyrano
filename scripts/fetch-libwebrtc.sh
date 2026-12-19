@@ -140,7 +140,14 @@ echo "fetch-libwebrtc: extracting it" >&2
 # case-insensitive file system, pairs of netfilter headers in the sysroots of a
 # Linux archive, which the build does not read, differ only in case, and the
 # later replaces the earlier, as in webrtc-sys's own extraction.
-unzip -o -q "$archive" -d "$work_directory/extracted"
+if command -v unzip > /dev/null; then
+    unzip -o -q "$archive" -d "$work_directory/extracted"
+else
+    # Git Bash on Windows has no unzip: Windows's own tar, bsdtar, reads zip
+    # archives.
+    mkdir "$work_directory/extracted"
+    "$(cygpath -u "$SYSTEMROOT")/System32/tar.exe" -xf "$archive" -C "$work_directory/extracted"
+fi
 rm -rf "$library_directory"
 mv "$work_directory/extracted/$webrtc_triple" "$library_directory"
 echo "$library_directory"
