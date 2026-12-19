@@ -17,8 +17,9 @@ l’application est ouverte, elle reste connectée au serveur relais pour que vo
 aidants puissent vous appeler : le serveur peut savoir quand Cyrano fonctionne,
 mais pas qui vous êtes. Sur un Mac, l’application consulte aussi ce site une
 fois par heure pour trouver une version plus récente, qu’elle installe pendant
-que vous ne l’utilisez pas ; nous comptons chaque vérification comme une visite,
-avec la version de l’application.
+que vous ne l’utilisez pas ou, si vous avez choisi qu’elle demande avant, quand
+vous acceptez ; nous comptons chaque vérification comme une visite, avec la
+version de l’application.
 
 Ce site n’utilise ni cookies ni suivi. Nous conservons pendant un an des
 statistiques anonymes de visites et de téléchargements (date, page, navigateur,

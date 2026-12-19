@@ -1,11 +1,13 @@
 use cyrano_ai_support_session::Problem;
 use cyrano_theme::{SECONDARY_TEXT, TEXT};
+use eframe::egui::Painter;
 
 use crate::panel::badge::Badge;
 use crate::panel::heading::Heading;
 use crate::panel::icon::Icon;
 use crate::panel::panel_painter::PanelPainter;
-use crate::theme::{TEXT_SIZE, TITLE_SIZE};
+use crate::text::UserInterfaceText;
+use crate::theme::{BORDER_WIDTH, TEXT_SIZE, TITLE_SIZE};
 use cyrano_theme::Typeface;
 
 /// The canvas's height of "cannot help".
@@ -86,6 +88,39 @@ fn screen_problem(panel_painter: &mut PanelPainter<'_>, title: &str, hint: &str)
         max_lines: None,
     }
     .paint(panel_painter);
+}
+
+/// The heading of the update offer titled `title`: the yellow status disc
+/// with an arrow down beside the title, with no hint, as the canvas draws
+/// it.
+fn update_offer_heading(title: &str) -> Heading<'_> {
+    Heading {
+        badge: Some(Badge::Icon(Icon::Download)),
+        title,
+        detail: None,
+        line_gap: 4.0,
+        inset: 0.0,
+        max_lines: None,
+    }
+}
+
+/// The height of the update offer's panel `width` wide, padded by
+/// `padding`, border included, as painting it adds up: it opens from idle.
+pub(crate) fn update_offer_height(
+    painter: &Painter,
+    width: f32,
+    padding: f32,
+    user_interface_text: &UserInterfaceText,
+) -> f32 {
+    let content_width = width - 2.0 * (BORDER_WIDTH + padding);
+    2.0 * (BORDER_WIDTH + padding)
+        + update_offer_heading(user_interface_text.update_offer_title).height(painter, content_width)
+}
+
+/// That a new version of Cyrano is ready: its "Later" and "Install now"
+/// are pills.
+pub(crate) fn paint_update_offer_panel(panel_painter: &mut PanelPainter<'_>) {
+    update_offer_heading(panel_painter.user_interface_text().update_offer_title).paint(panel_painter);
 }
 
 /// "Cannot help" and what to try instead: its "Close" is a pill.

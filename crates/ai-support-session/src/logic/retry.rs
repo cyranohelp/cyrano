@@ -35,6 +35,7 @@ pub(crate) fn retry(activity: Activity, context: &mut Context) -> Activity {
         | Activity::RemoteSupportSession(_)
         | Activity::HelperCall(_)
         | Activity::MissedCall { .. }
+        | Activity::UpdateOffer
         | Activity::Problem {
             problem:
                 Problem::AllowanceExhausted

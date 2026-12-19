@@ -3,6 +3,7 @@ use eframe::egui::Ui;
 
 use crate::preferences::read_aloud_row::read_aloud_row;
 use crate::preferences::shortcut_mode_row::shortcut_mode_row;
+use crate::preferences::update_installation_row::update_installation_row;
 use crate::setup::setup_app::SetupApp;
 use crate::text::SettingsText;
 use crate::widgets::{FormLook, ShortcutFieldText, form_row, shortcut_field};
@@ -17,8 +18,9 @@ const SETUP_FORM_LOOK: FormLook = FormLook {
 };
 
 impl SetupApp {
-    /// The shortcut that asks for help, its mode, and reading aloud: the
-    /// settings window adds the language and start at login, and says more
+    /// The shortcut that asks for help, its mode, reading aloud and, on
+    /// macOS, how updates install: the settings window adds the language,
+    /// the sound effects and start at login, and says more
     /// under the shortcut. Here no note says to hold fn on a MacBook, which
     /// the first try says, and no desktop app has registered the shortcut
     /// yet.
@@ -47,5 +49,6 @@ impl SetupApp {
         }
         shortcut_mode_row(ui, &mut self.form, &self.saved_form, preferences_text, &SETUP_FORM_LOOK);
         read_aloud_row(ui, &mut self.form, &self.saved_form, preferences_text, &SETUP_FORM_LOOK);
+        update_installation_row(ui, &mut self.form, &self.saved_form, preferences_text, &SETUP_FORM_LOOK);
     }
 }

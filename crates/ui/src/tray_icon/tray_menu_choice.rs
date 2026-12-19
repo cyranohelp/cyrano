@@ -2,6 +2,8 @@
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum TrayMenuChoice {
     StartAiSupportSession,
+    /// While an update waits for the user's yes.
+    InstallUpdate,
     OpenSettings,
     Quit,
 }
@@ -13,6 +15,7 @@ impl TrayMenuChoice {
     pub(crate) fn item_id(self) -> &'static str {
         match self {
             TrayMenuChoice::StartAiSupportSession => "start_ai_support_session",
+            TrayMenuChoice::InstallUpdate => "install_update",
             TrayMenuChoice::OpenSettings => "open_settings",
             TrayMenuChoice::Quit => "quit",
         }
@@ -22,9 +25,14 @@ impl TrayMenuChoice {
     /// nothing.
     #[cfg(target_os = "macos")]
     pub(crate) fn of_item_id(item_id: &str) -> Option<TrayMenuChoice> {
-        [TrayMenuChoice::StartAiSupportSession, TrayMenuChoice::OpenSettings, TrayMenuChoice::Quit]
-            .into_iter()
-            .find(|tray_menu_choice| tray_menu_choice.item_id() == item_id)
+        [
+            TrayMenuChoice::StartAiSupportSession,
+            TrayMenuChoice::InstallUpdate,
+            TrayMenuChoice::OpenSettings,
+            TrayMenuChoice::Quit,
+        ]
+        .into_iter()
+        .find(|tray_menu_choice| tray_menu_choice.item_id() == item_id)
     }
 }
 

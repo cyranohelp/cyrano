@@ -5,7 +5,9 @@ use objc2::runtime::{AnyClass, AnyObject, Bool, NSObject};
 use objc2::{DefinedClass, MainThreadMarker, MainThreadOnly, define_class, msg_send};
 use objc2_foundation::{NSArray, NSBundle, NSError};
 
-use crate::automatic_updates::user_update_choice::UserUpdateChoice;
+use crate::held_update::HeldUpdate;
+use crate::update_approval::UPDATE_APPROVAL;
+use crate::user_update_choice::UserUpdateChoice;
 
 /// Sparkle's `SPUUserUpdateStageInstalling`: the update is downloaded and
 /// extracted, and installs once the desktop app ends.
@@ -27,7 +29,10 @@ define_class!(
     /// desktop app, which ADR 2 rules out. It downloads every update that
     /// Sparkle finds, and installs one, which quits the desktop app and
     /// starts the new one, only while the desktop app is idle, as
-    /// [`UserUpdateChoice`] says. Sparkle calls it on the main thread.
+    /// [`UserUpdateChoice`] says. When the configuration asks first, it
+    /// holds its reply to an update until the user says yes, in the panel
+    /// that the AI support session shows instead or in the tray menu, as
+    /// [`HeldUpdate`] says. Sparkle calls it on the main thread.
     struct SilentUserDriver;
 
     impl SilentUserDriver {
@@ -52,14 +57,24 @@ define_class!(
         fn show_user_initiated_update_check(&self, _cancellation: &Block<dyn Fn()>) {}
 
         #[unsafe(method(showUpdateFoundWithAppcastItem:state:reply:))]
-        fn show_update_found(&self, appcast_item: &AnyObject, state: &AnyObject, reply: &Block<dyn Fn(isize)>) {
+        fn show_update_found(
+            &self,
+            appcast_item: &AnyObject,
+            state: &AnyObject,
+            reply: &Block<dyn Fn(isize) + 'static>,
+        ) {
             // SAFETY: SUAppcastItem's BOOL property informationOnlyUpdate, and
             // SPUUserUpdateState's NSInteger property stage.
             let (information_only, stage): (bool, isize) =
                 unsafe { (msg_send![appcast_item, isInformationOnlyUpdate], msg_send![state, stage]) };
+            let ready_to_install = stage == USER_UPDATE_STAGE_INSTALLING;
+            if self.waits_for_approval(information_only) {
+                HeldUpdate::hold(reply, ready_to_install, self.ivars().published_state.clone());
+                return;
+            }
             let user_update_choice = UserUpdateChoice::for_found_update(
                 information_only,
-                stage == USER_UPDATE_STAGE_INSTALLING,
+                ready_to_install,
                 &self.phase(),
                 settings_window_or_setup_wizard_open(),
             );
@@ -99,7 +114,11 @@ define_class!(
         fn show_extraction_progress(&self, _progress: f64) {}
 
         #[unsafe(method(showReadyToInstallAndRelaunch:))]
-        fn show_ready_to_install_and_relaunch(&self, reply: &Block<dyn Fn(isize)>) {
+        fn show_ready_to_install_and_relaunch(&self, reply: &Block<dyn Fn(isize) + 'static>) {
+            if self.waits_for_approval(false) {
+                HeldUpdate::hold(reply, true, self.ivars().published_state.clone());
+                return;
+            }
             let user_update_choice =
                 UserUpdateChoice::for_ready_update(&self.phase(), settings_window_or_setup_wizard_open());
             if user_update_choice == UserUpdateChoice::Install {
@@ -117,7 +136,9 @@ define_class!(
         }
 
         #[unsafe(method(dismissUpdateInstallation))]
-        fn dismiss_update_installation(&self) {}
+        fn dismiss_update_installation(&self) {
+            HeldUpdate::forget();
+        }
     }
 );
 
@@ -137,12 +158,20 @@ impl SilentUserDriver {
     fn phase(&self) -> Phase {
         self.ivars().published_state.current().phase
     }
+
+    /// Whether an update, `information_only` or not, waits for the user's
+    /// yes: the configuration asks first, the user has not said yes yet since
+    /// the desktop app started, nor has the server refused it, and the update
+    /// is not information-only, which is dismissed anyway.
+    fn waits_for_approval(&self, information_only: bool) -> bool {
+        UPDATE_APPROVAL.asks_first() && !UPDATE_APPROVAL.approved() && !information_only
+    }
 }
 
 /// Whether the settings window or the setup wizard is open: the processes of
 /// the app other than the desktop app's, which installing would quit with it,
 /// losing what the user was doing there.
-fn settings_window_or_setup_wizard_open() -> bool {
+pub(crate) fn settings_window_or_setup_wizard_open() -> bool {
     let Some(bundle_identifier) = NSBundle::mainBundle().bundleIdentifier() else {
         return false;
     };

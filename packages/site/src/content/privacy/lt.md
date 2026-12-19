@@ -16,8 +16,8 @@ adresų. Kol programėlė veikia, ji lieka prisijungusi prie tarpinio serverio, 
 jūsų pagalbininkai galėtų jums paskambinti: serveris gali matyti, kada Cyrano
 veikia, bet ne kas jūs esate. Mac kompiuteryje programėlė taip pat kartą per
 valandą tikrina šią svetainę, ar yra naujesnė versija, ir ją įdiegia, kai jos
-nenaudojate; kiekvieną patikrinimą skaičiuojame kaip apsilankymą, su programėlės
-versija.
+nenaudojate, arba, jei pasirinkote, kad pirma klaustų, kai sutinkate; kiekvieną
+patikrinimą skaičiuojame kaip apsilankymą, su programėlės versija.
 
 Ši svetainė nenaudoja slapukų ar sekimo. Metus saugome anoniminius apsilankymų
 ir atsisiuntimų skaičius (datą, puslapį, naršyklę, operacinę sistemą ir šalį,

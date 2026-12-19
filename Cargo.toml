@@ -64,6 +64,8 @@ cyrano-x11rb-key-observer = { path = "crates/requirement-implementations/x11rb-k
 cyrano-gnome-shell-pointer-observer = { path = "crates/requirement-implementations/gnome-shell-pointer-observer" }
 cyrano-scripted-clock = { path = "crates/requirement-implementations/scripted-clock" }
 cyrano-system-clock = { path = "crates/requirement-implementations/system-clock" }
+cyrano-sparkle-update-installer = { path = "crates/requirement-implementations/sparkle-update-installer" }
+cyrano-scripted-update-installer = { path = "crates/requirement-implementations/scripted-update-installer" }
 cyrano-scripted-helper-call-receiver = { path = "crates/requirement-implementations/scripted-helper-call-receiver" }
 cyrano-cloud-protocol = { path = "crates/cloud-protocol" }
 cyrano-cloud-client = { path = "crates/cloud-client" }

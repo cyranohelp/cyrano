@@ -18,3 +18,4 @@ cyrano-scripted-pointer-observer.workspace = true
 cyrano-scripted-key-observer.workspace = true
 cyrano-scripted-clock.workspace = true
 cyrano-scripted-helper-call-receiver.workspace = true
+cyrano-scripted-update-installer.workspace = true

@@ -2,7 +2,7 @@ use std::path::{Path, PathBuf};
 
 use crate::{
     AiProvider, ConfigurationDirectory, ConfigurationFile, GeminiOptions, GuidanceInstructions, Language, MemoryPeriod,
-    OpenAiOptions, RelayUrl, Shortcut, ShortcutMode,
+    OpenAiOptions, RelayUrl, Shortcut, ShortcutMode, UpdateInstallation,
 };
 
 /// The validated configuration that the desktop app reads at start.
@@ -35,6 +35,9 @@ pub struct Configuration {
     pub memory_directory: PathBuf,
     /// The configured relay server, or Cyrano's.
     pub relay_url: RelayUrl,
+    /// On macOS, whether a newer release installs by itself or once the user
+    /// says yes.
+    pub update_installation: UpdateInstallation,
 }
 
 impl Configuration {
@@ -70,6 +73,7 @@ impl Configuration {
             memory_keeps_conversations: configuration_file.memory_keeps_conversations.unwrap_or(false),
             memory_directory: configuration_directory.memory_directory(),
             relay_url: configuration_file.relay_url.clone().unwrap_or_default(),
+            update_installation: configuration_file.update_installation.unwrap_or_default(),
         }
     }
 }
@@ -138,6 +142,30 @@ mod tests {
 
         // Verify
         assert!(!configuration.sound_effects);
+    }
+
+    #[test]
+    fn an_empty_file_installs_updates_automatically() {
+        // Exercise
+        let configuration = load_text("").unwrap();
+
+        // Verify
+        assert_eq!(configuration.update_installation, UpdateInstallation::Automatic);
+    }
+
+    #[test]
+    fn asking_before_installing_updates_is_read() {
+        // Exercise
+        let configuration = load_text("update_installation = \"ask\"\n").unwrap();
+
+        // Verify
+        assert_eq!(configuration.update_installation, UpdateInstallation::Ask);
+    }
+
+    #[test]
+    fn an_unknown_update_installation_is_an_error() {
+        // Exercise and verify
+        assert!(load_text("update_installation = \"never\"\n").is_err());
     }
 
     #[test]

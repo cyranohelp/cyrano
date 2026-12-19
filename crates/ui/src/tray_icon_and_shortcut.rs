@@ -44,6 +44,8 @@ pub(crate) struct TrayIconAndShortcut {
     /// are told anew when it changes, as when the desktop binds the
     /// shortcut after its dialog.
     shown_registrations: ShortcutRegistrations,
+    /// Whether the tray menu shows the item that installs the waiting update.
+    shown_update_waiting: bool,
 }
 
 impl TrayIconAndShortcut {
@@ -82,9 +84,11 @@ impl TrayIconAndShortcut {
         };
         let shown_registrations = registrations(shortcut_listener.as_ref().ok(), requested_shortcut);
         keep_for_the_settings_window(&shown_registrations);
+        let shown_update_waiting = published_state.current().update_waiting;
         let tray_menu_content = TrayMenuContent {
             registered_shortcut: shown_registrations.shown_shortcut,
             bound_triggers: shown_registrations.bound_triggers.clone(),
+            update_waiting: shown_update_waiting,
             user_interface_text,
         };
         #[cfg(target_os = "macos")]
@@ -110,6 +114,7 @@ impl TrayIconAndShortcut {
                     requested_shortcut,
                     user_interface_text,
                     shown_registrations,
+                    shown_update_waiting,
                 })
             }
         }
@@ -127,11 +132,16 @@ impl TrayIconAndShortcut {
             self.change_shortcut();
         }
         let current_registrations = registrations(self.shortcut_listener.as_ref(), self.requested_shortcut);
-        if new_configuration.is_some() || current_registrations != self.shown_registrations {
+        let update_waiting = self.published_state.current().update_waiting;
+        if new_configuration.is_some()
+            || current_registrations != self.shown_registrations
+            || update_waiting != self.shown_update_waiting
+        {
             keep_for_the_settings_window(&current_registrations);
             let tray_menu_content = TrayMenuContent {
                 registered_shortcut: current_registrations.shown_shortcut,
                 bound_triggers: current_registrations.bound_triggers.clone(),
+                update_waiting,
                 user_interface_text: self.user_interface_text,
             };
             if let Some(tray_icon) = &self.tray_icon
@@ -140,6 +150,7 @@ impl TrayIconAndShortcut {
                 eprintln!("cyrano: {error}");
             }
             self.shown_registrations = current_registrations;
+            self.shown_update_waiting = update_waiting;
         }
         new_configuration.map(|_| self.user_interface_text)
     }

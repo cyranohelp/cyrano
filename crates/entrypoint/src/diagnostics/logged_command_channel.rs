@@ -123,6 +123,8 @@ fn command_name(command: &Command) -> &'static str {
         Command::SetMicrophoneOn(_) => "SetMicrophoneOn",
         Command::AnswerHelperCall => "AnswerHelperCall",
         Command::DeclineHelperCall => "DeclineHelperCall",
+        Command::InstallUpdate => "InstallUpdate",
+        Command::PostponeUpdate => "PostponeUpdate",
     }
 }
 

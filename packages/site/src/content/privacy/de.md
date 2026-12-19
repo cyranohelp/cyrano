@@ -18,7 +18,8 @@ läuft, bleibt sie mit dem Vermittlungsserver verbunden, damit deine Helfer dich
 anrufen können: Der Server kann erkennen, wann Cyrano läuft, aber nicht, wer du
 bist. Auf einem Mac prüft die App außerdem einmal pro Stunde auf dieser Website,
 ob es eine neuere Version gibt, und installiert sie, während du sie nicht
-benutzt; jede Prüfung zählen wir wie einen Besuch, mit der Version der App.
+benutzt, oder, wenn du gewählt hast, dass sie vorher fragt, sobald du zustimmst;
+jede Prüfung zählen wir wie einen Besuch, mit der Version der App.
 
 Diese Website verwendet keine Cookies und kein Tracking. Wir speichern ein Jahr
 lang anonyme Besuchs- und Downloadzahlen (Datum, Seite, Browser, Betriebssystem

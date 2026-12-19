@@ -761,7 +761,7 @@ fn a_screen_cast_within_the_hiding_time_shows_none_of_the_desktop_apps_windows()
     });
 
     // Exercise
-    user_interface.published_state.publish(State { phase: Phase::Hidden, voice: Voice::Silent });
+    user_interface.published_state.publish(State { phase: Phase::Hidden, voice: Voice::Silent, update_waiting: false });
     // The AI support session's hiding time.
     thread::sleep(Duration::from_millis(300));
     let screenshot = screen_capturer.capture();
@@ -957,6 +957,7 @@ fn in_press_twice_mode_a_press_starts_listening_and_a_second_press_ends_the_spee
     user_interface.published_state.publish(State {
         phase: Phase::Listening { levels: Vec::new(), transcript: String::new() },
         voice: Voice::Silent,
+        update_waiting: false,
     });
     gnome_shell.press_keys(&[F12_KEYSYM]).release();
     let commands_of_the_second_press = user_interface.commands_within(KEY_DELIVERY_TIMEOUT);
@@ -1094,7 +1095,8 @@ impl UserInterface {
         user_interface_configuration: UserInterfaceConfiguration,
         desktop_portal_connection: Option<zbus::Connection>,
     ) -> UserInterface {
-        let published_state = PublishedState::new(State { phase: Phase::Idle, voice: Voice::Silent });
+        let published_state =
+            PublishedState::new(State { phase: Phase::Idle, voice: Voice::Silent, update_waiting: false });
         let (command_sender, commands) = mpsc::channel();
         let (configuration_sender, configurations) = mpsc::channel();
         let user_interface_published_state = published_state.clone();
@@ -1131,7 +1133,7 @@ impl UserInterface {
     /// as when a phase draws its panel where the last one was. Returns where
     /// the panel is, in the primary display's pixels.
     fn show_settled(&self, phase: Phase) -> PixelRect {
-        self.published_state.publish(State { phase, voice: Voice::Silent });
+        self.published_state.publish(State { phase, voice: Voice::Silent, update_waiting: false });
         let deadline = Instant::now() + START_TIMEOUT;
         loop {
             match self.commands.recv_timeout(SETTLING_TIME) {

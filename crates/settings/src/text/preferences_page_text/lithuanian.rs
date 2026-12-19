@@ -20,6 +20,9 @@ pub(crate) const LITHUANIAN: PreferencesPageText = PreferencesPageText {
     sound_effects_switch: "Groja garso efektus",
     start_at_login_label: "Paleidimas",
     start_at_login_switch: "Atsidaro įjungus kompiuterį",
+    update_installation_label: "Atnaujinimai",
+    automatic_updates: "Automatiniai",
+    updates_asked_first: "Pirma klausia",
     special_key_names: SpecialKeyNames {
         calculator: "Skaičiuotuvas",
         mail: "Paštas",

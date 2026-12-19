@@ -24,6 +24,7 @@ impl Activity {
             | Activity::CannotHelp
             | Activity::HelperCall(_)
             | Activity::MissedCall { .. }
+            | Activity::UpdateOffer
             | Activity::Problem { .. }) => other_activity,
         }
     }
@@ -48,6 +49,7 @@ impl Activity {
             | Activity::CannotHelp
             | Activity::HelperCall(_)
             | Activity::MissedCall { .. }
+            | Activity::UpdateOffer
             | Activity::Problem { .. }) => other_activity,
         }
     }

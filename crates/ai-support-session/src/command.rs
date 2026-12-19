@@ -59,4 +59,10 @@ pub enum Command {
     AnswerHelperCall,
     /// Decline the helper call that rings.
     DeclineHelperCall,
+    /// Install the update that waits for the user's yes, from the panel that
+    /// offers it or the tray menu: it installs once the desktop app is idle.
+    InstallUpdate,
+    /// Leave the update that the panel offers for later: the panel offers it
+    /// again a day later.
+    PostponeUpdate,
 }

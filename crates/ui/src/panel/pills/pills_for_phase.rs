@@ -48,6 +48,8 @@ pub(crate) fn pills_for_phase(phase: &Phase, voice: Voice) -> Vec<Pill> {
         Phase::HelperCall { .. } => vec![Pill::Decline, Pill::Answer],
         // The user calls the helper back by phone, not from the desktop app.
         Phase::MissedCall { .. } => vec![Pill::Close],
+        // Leaving it for later is the way to close it.
+        Phase::UpdateOffer => vec![Pill::PostponeUpdate, Pill::InstallUpdate],
         Phase::Idle | Phase::Hidden => Vec::new(),
     }
 }
@@ -100,6 +102,15 @@ mod tests {
 
         // Verify
         assert_eq!(pills, vec![Pill::Close]);
+    }
+
+    #[test]
+    fn an_update_offer_offers_to_leave_it_for_later_or_install_it() {
+        // Exercise
+        let pills = pills_for_phase(&Phase::UpdateOffer, Voice::Off);
+
+        // Verify
+        assert_eq!(pills, vec![Pill::PostponeUpdate, Pill::InstallUpdate]);
     }
 
     #[test]

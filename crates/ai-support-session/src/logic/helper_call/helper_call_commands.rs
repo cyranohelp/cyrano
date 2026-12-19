@@ -43,7 +43,9 @@ impl Activity {
                 }
                 HelperCallActivity::ring(helper_call, helper, None, context)
             }
+            // The update offer comes back once the panel is free again.
             Activity::Idle
+            | Activity::UpdateOffer
             | Activity::NotHeard
             | Activity::Done { .. }
             | Activity::CannotHelp
@@ -94,6 +96,7 @@ impl Activity {
             | Activity::CannotHelp
             | Activity::RemoteSupportSession(_)
             | Activity::MissedCall { .. }
+            | Activity::UpdateOffer
             | Activity::Problem { .. }) => other_activity,
         }
     }
@@ -116,6 +119,7 @@ impl Activity {
             | Activity::CannotHelp
             | Activity::RemoteSupportSession(_)
             | Activity::MissedCall { .. }
+            | Activity::UpdateOffer
             | Activity::Problem { .. }) => other_activity,
         }
     }

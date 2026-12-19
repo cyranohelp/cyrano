@@ -9,3 +9,5 @@ publish.workspace = true
 
 [dependencies]
 cyrano-ai-support-session.workspace = true
+# The monotonic clock that counts the time the computer sleeps.
+libc.workspace = true

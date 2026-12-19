@@ -10,6 +10,7 @@ pub(super) const POLISH: UserInterfaceText = UserInterfaceText {
     tray_menu_start_ai_support_session: "Poproś o pomoc",
     tray_menu_open_settings: "Ustawienia",
     tray_menu_quit: "Zakończ",
+    tray_menu_install_update: "Zainstaluj aktualizację",
     cancel: "Anuluj",
     close: "Zamknij",
     retry: "Spróbuj ponownie",
@@ -46,6 +47,9 @@ pub(super) const POLISH: UserInterfaceText = UserInterfaceText {
     // Cyrano stays undeclined, as brand names ending in -o do.
     desktop_app_outdated: "Ta wersja Cyrano już nie działa.",
     desktop_app_outdated_hint: "Pobierz nową ze strony cyrano.help.",
+    update_offer_title: "Nowa wersja Cyrano jest gotowa",
+    install_update: "Zainstaluj teraz",
+    postpone_update: "Później",
     signed_out: "Musisz zalogować się ponownie.",
     signed_out_hint: "Kliknij ikonę Cyrano, potem „Ustawienia” i zaloguj się.",
     no_plan: "Twoje konto nie ma planu.",

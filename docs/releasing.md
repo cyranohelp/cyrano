@@ -195,6 +195,24 @@ the app's `Info.plist` verifies its EdDSA signature, or when the disk image
 carries a Developer ID signature of the installed app's team. Either suffices,
 which lets the signing key change.
 
+When the configuration's `update_installation` is `ask`, the app downloads
+nothing until the user says yes: while it is idle, the panel offers the release,
+"Install now" installs it as above, and "Later" offers it again a day later. The
+tray menu installs it meanwhile. A desktop app that the server no longer serves
+installs it without asking. Such an app does not read the appcast again while a
+release waits: holding a release back, as below, does not reach the apps that
+already offer it, which install it at the user's yes. To hold it back from those
+too, also delete its disk image from the downloads bucket and invalidate it, as
+its versioned name is cached as immutable: their download then fails, and they
+read the appcast again at their next check. Deleting it, rather than putting
+another release's disk image in its place, keeps `SHA256SUMS`, the manifest and
+the attestations true of every file that is served:
+
+```sh
+aws s3 rm "s3://$DOWNLOADS_BUCKET_NAME/Cyrano-<version>.dmg"
+aws cloudfront create-invalidation --distribution-id "$SITE_DISTRIBUTION_ID" --paths "/downloads/Cyrano-<version>.dmg"
+```
+
 The app updates only from `/Applications`, and only when the user may replace it
 without an administrator's password. Otherwise the user installs each release by
 hand, as on Linux without the apt repository.

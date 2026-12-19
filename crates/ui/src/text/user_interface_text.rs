@@ -42,6 +42,9 @@ pub(crate) struct UserInterfaceText {
     pub(crate) tray_menu_start_ai_support_session: &'static str,
     pub(crate) tray_menu_open_settings: &'static str,
     pub(crate) tray_menu_quit: &'static str,
+    /// The tray menu's item, while an update waits for the user's yes, that
+    /// installs it, as the update offer's "Install now".
+    pub(crate) tray_menu_install_update: &'static str,
     pub(crate) cancel: &'static str,
     pub(crate) close: &'static str,
     pub(crate) retry: &'static str,
@@ -89,6 +92,11 @@ pub(crate) struct UserInterfaceText {
     pub(crate) allowance_exhausted_hint: &'static str,
     pub(crate) desktop_app_outdated: &'static str,
     pub(crate) desktop_app_outdated_hint: &'static str,
+    /// The panel's offer of the update that waits for the user's yes, with
+    /// no hint, and its pills.
+    pub(crate) update_offer_title: &'static str,
+    pub(crate) install_update: &'static str,
+    pub(crate) postpone_update: &'static str,
     pub(crate) signed_out: &'static str,
     pub(crate) signed_out_hint: &'static str,
     pub(crate) no_plan: &'static str,

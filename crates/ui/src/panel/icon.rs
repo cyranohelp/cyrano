@@ -1,4 +1,4 @@
-use std::f32::consts::{FRAC_PI_2, PI};
+use std::f32::consts::{FRAC_PI_2, PI, TAU};
 
 use eframe::egui::{Color32, Painter, Pos2, Rect, Shape, Stroke, StrokeKind, Vec2, vec2};
 
@@ -41,6 +41,10 @@ pub(crate) enum Icon {
     ChevronRight,
     /// Back to a long indication's first page.
     ChevronLeft,
+    /// An arrow down onto a line: a new version to install.
+    Download,
+    /// A clock's face: later.
+    Clock,
 }
 
 impl Icon {
@@ -69,7 +73,9 @@ impl Icon {
             | Icon::Exclamation
             | Icon::Warning
             | Icon::ChevronRight
-            | Icon::ChevronLeft => self.paint(painter, centre, BADGE_ICON_SIZE, colour),
+            | Icon::ChevronLeft
+            | Icon::Download
+            | Icon::Clock => self.paint(painter, centre, BADGE_ICON_SIZE, colour),
         }
     }
 
@@ -161,6 +167,12 @@ impl Icon {
             ],
             Icon::ChevronRight => vec![polyline(&[(9.0, 6.0), (15.0, 12.0), (9.0, 18.0)])],
             Icon::ChevronLeft => vec![polyline(&[(15.0, 6.0), (9.0, 12.0), (15.0, 18.0)])],
+            Icon::Download => vec![
+                polyline(&[(12.0, 4.0), (12.0, 15.0)]),
+                polyline(&[(7.0, 10.5), (12.0, 15.5), (17.0, 10.5)]),
+                polyline(&[(5.0, 20.0), (19.0, 20.0)]),
+            ],
+            Icon::Clock => vec![arc(12.0, 12.0, 8.5, 0.0, TAU), polyline(&[(12.0, 7.5), (12.0, 12.0), (15.0, 14.0)])],
         };
         painter.extend(shapes);
     }
@@ -177,7 +189,9 @@ impl Icon {
             | Icon::Retry
             | Icon::AnswerHandset
             | Icon::ChevronRight
-            | Icon::ChevronLeft => 2.4,
+            | Icon::ChevronLeft
+            | Icon::Download
+            | Icon::Clock => 2.4,
             Icon::MicrophoneOff | Icon::HandsetDown | Icon::DeclineHandset => 2.2,
         }
     }

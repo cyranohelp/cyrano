@@ -5,4 +5,7 @@ use crate::{Phase, Voice};
 pub struct State {
     pub phase: Phase,
     pub voice: Voice,
+    /// Whether a newer release waits for the user's yes, which the tray menu
+    /// then offers to install, whatever the phase.
+    pub update_waiting: bool,
 }

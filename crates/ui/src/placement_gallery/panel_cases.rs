@@ -26,6 +26,7 @@ pub(crate) fn panel_cases() -> Vec<GalleryCase> {
                     transcript: String::new(),
                 },
                 voice: Voice::Silent,
+                update_waiting: false,
             },
             language: Language::Italian,
         },
@@ -75,6 +76,7 @@ pub(crate) fn panel_cases() -> Vec<GalleryCase> {
                     },
                 },
                 voice: Voice::Silent,
+                update_waiting: false,
             },
             language: Language::German,
         },
@@ -165,6 +167,7 @@ pub(crate) fn panel_cases() -> Vec<GalleryCase> {
                     },
                 },
                 voice: Voice::Silent,
+                update_waiting: false,
             },
             language: Language::Italian,
         },
@@ -189,6 +192,7 @@ pub(crate) fn panel_cases() -> Vec<GalleryCase> {
                     },
                 },
                 voice: Voice::Speaking,
+                update_waiting: false,
             },
             language: Language::Italian,
         },
@@ -196,11 +200,15 @@ pub(crate) fn panel_cases() -> Vec<GalleryCase> {
 }
 
 fn click_step(step: ClickStep) -> State {
-    State { phase: Phase::ClickStep { number: 2, step, ends_with_next_button: false }, voice: Voice::Silent }
+    State {
+        phase: Phase::ClickStep { number: 2, step, ends_with_next_button: false },
+        voice: Voice::Silent,
+        update_waiting: false,
+    }
 }
 
 fn indication(indication: Indication) -> State {
-    State { phase: Phase::Indication { indication }, voice: Voice::Silent }
+    State { phase: Phase::Indication { indication }, voice: Voice::Silent, update_waiting: false }
 }
 
 fn suggested_action(label: &str, request: &str) -> SuggestedAction {

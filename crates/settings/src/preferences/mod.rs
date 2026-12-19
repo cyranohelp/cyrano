@@ -6,3 +6,4 @@ pub(crate) mod preference_fields;
 pub(crate) mod read_aloud_row;
 pub(crate) mod shortcut_mode_row;
 pub(crate) mod sound_effects_row;
+pub(crate) mod update_installation_row;

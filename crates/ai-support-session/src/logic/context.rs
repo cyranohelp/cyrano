@@ -20,6 +20,9 @@ pub(crate) struct Context {
     /// their missed call shows once the panel is free, unless they call
     /// again first.
     pub(crate) missed_call_helper: Option<Helper>,
+    /// Until when the panel offers the waiting update no more, a day after
+    /// the user left it for later.
+    pub(crate) update_offer_hidden_until: Option<Duration>,
 }
 
 impl Context {

@@ -27,6 +27,9 @@ impl TrayMenuActions {
             TrayMenuChoice::StartAiSupportSession => {
                 let _ = self.commands.send(Command::StartAiSupportSession);
             }
+            TrayMenuChoice::InstallUpdate => {
+                let _ = self.commands.send(Command::InstallUpdate);
+            }
             TrayMenuChoice::OpenSettings => (self.open_settings)(),
             TrayMenuChoice::Quit => {
                 let _ = self.quit_sender.send(());
@@ -62,6 +65,18 @@ mod tests {
 
         // Verify
         assert_eq!(command_receiver.try_recv(), Ok(Command::StartAiSupportSession));
+    }
+
+    #[test]
+    fn choosing_install_the_update_installs_it() {
+        // Setup SUT
+        let (tray_menu_actions, command_receiver, _quit_receiver) = received_tray_menu_actions();
+
+        // Exercise
+        tray_menu_actions.choose(TrayMenuChoice::InstallUpdate);
+
+        // Verify
+        assert_eq!(command_receiver.try_recv(), Ok(Command::InstallUpdate));
     }
 
     #[test]

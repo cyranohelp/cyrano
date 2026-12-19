@@ -1,0 +1,23 @@
+[package]
+name = "cyrano-sparkle-update-installer"
+description = "On macOS, the desktop app's automatic updates through Sparkle, with a user driver that shows nothing, and the update that waits for the user's yes."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+cyrano-ai-support-session.workspace = true
+
+[target.'cfg(target_os = "macos")'.dependencies]
+block2.workspace = true
+# Starts Sparkle's updater once AppKit's run loop runs, and answers it on the
+# main thread.
+dispatch2.workspace = true
+libc.workspace = true
+objc2.workspace = true
+objc2-foundation.workspace = true
+
+[target.'cfg(target_os = "macos")'.dev-dependencies]
+tempfile.workspace = true

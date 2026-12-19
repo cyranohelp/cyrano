@@ -88,3 +88,11 @@ memory_keeps_conversations = false
 # [::1]). The environment variable CYRANO_RELAY_URL replaces it, for
 # development and testing.
 relay_url = "wss://relay.cyrano.help"
+
+# On macOS, how the desktop app installs a newer release, which it checks for
+# every hour: automatic (default), while it is idle, without asking; or ask:
+# while it is idle, the panel asks first, and "Later" asks again a day later.
+# The tray menu installs a release that waits. A desktop app that the server no
+# longer serves installs it either way. On Linux, apt installs the updates, and
+# this is ignored.
+update_installation = "automatic"

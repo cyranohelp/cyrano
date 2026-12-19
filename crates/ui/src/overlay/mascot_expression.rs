@@ -30,6 +30,7 @@ impl MascotExpression {
             | Phase::RemoteSupportSession { .. }
             | Phase::HelperCall { .. }
             | Phase::MissedCall { .. }
+            | Phase::UpdateOffer
             | Phase::Problem { .. } => None,
         };
         match caution_level {

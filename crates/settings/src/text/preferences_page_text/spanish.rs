@@ -20,6 +20,9 @@ pub(crate) const SPANISH: PreferencesPageText = PreferencesPageText {
     sound_effects_switch: "Reproduce efectos de sonido",
     start_at_login_label: "Inicio",
     start_at_login_switch: "Se abre al encender el ordenador",
+    update_installation_label: "Actualizaciones",
+    automatic_updates: "Automáticas",
+    updates_asked_first: "Pregunta antes",
     special_key_names: SpecialKeyNames {
         calculator: "Calculadora",
         mail: "Correo",

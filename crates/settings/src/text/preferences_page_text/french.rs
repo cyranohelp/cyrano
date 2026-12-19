@@ -21,6 +21,9 @@ pub(crate) const FRENCH: PreferencesPageText = PreferencesPageText {
     sound_effects_switch: "Joue des effets sonores",
     start_at_login_label: "Démarrage",
     start_at_login_switch: "S’ouvre au démarrage de l’ordinateur",
+    update_installation_label: "Mises à jour",
+    automatic_updates: "Automatiques",
+    updates_asked_first: "Demande avant",
     special_key_names: SpecialKeyNames {
         calculator: "Calculatrice",
         mail: "Courrier",

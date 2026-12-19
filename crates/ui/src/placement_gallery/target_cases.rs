@@ -136,7 +136,7 @@ fn area_case(
         name,
         description,
         screen_size,
-        state: State { phase: Phase::Indication { indication }, voice: Voice::Silent },
+        state: State { phase: Phase::Indication { indication }, voice: Voice::Silent, update_waiting: false },
         language: Language::Italian,
     }
 }
@@ -152,5 +152,9 @@ fn click_step(target: PixelRect, ends_with_next_button: bool) -> State {
         completes_request: false,
         caution_level: None,
     };
-    State { phase: Phase::ClickStep { number: 1, step, ends_with_next_button }, voice: Voice::Silent }
+    State {
+        phase: Phase::ClickStep { number: 1, step, ends_with_next_button },
+        voice: Voice::Silent,
+        update_waiting: false,
+    }
 }

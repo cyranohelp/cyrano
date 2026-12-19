@@ -45,6 +45,7 @@ pub(crate) fn marked_target(phase: &Phase, screen_mapping: &ScreenMapping) -> Op
         | Phase::CannotHelp
         | Phase::HelperCall { .. }
         | Phase::MissedCall { .. }
+        | Phase::UpdateOffer
         | Phase::Problem { .. } => None,
     }
 }

@@ -18,7 +18,7 @@ pub(crate) use spanish::SPANISH;
 
 use crate::text::SpecialKeyNames;
 /// The preferences page: the language, the shortcut, the voice, the sound
-/// effects and start at login.
+/// effects, start at login and, on macOS, how updates install.
 pub(crate) struct PreferencesPageText {
     pub(crate) title: &'static str,
     pub(crate) language_label: &'static str,
@@ -47,4 +47,9 @@ pub(crate) struct PreferencesPageText {
     pub(crate) sound_effects_switch: &'static str,
     pub(crate) start_at_login_label: &'static str,
     pub(crate) start_at_login_switch: &'static str,
+    /// On macOS, how a newer release installs: by itself, or once the user
+    /// says yes in the panel.
+    pub(crate) update_installation_label: &'static str,
+    pub(crate) automatic_updates: &'static str,
+    pub(crate) updates_asked_first: &'static str,
 }

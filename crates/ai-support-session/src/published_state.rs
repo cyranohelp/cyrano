@@ -51,7 +51,8 @@ mod tests {
     #[test]
     fn publishing_calls_every_listener() {
         // Setup SUT
-        let published_state = PublishedState::new(State { phase: Phase::Idle, voice: Voice::Silent });
+        let published_state =
+            PublishedState::new(State { phase: Phase::Idle, voice: Voice::Silent, update_waiting: false });
         let calls = Arc::new(AtomicUsize::new(0));
         for _ in 0..2 {
             let listener_calls = Arc::clone(&calls);
@@ -61,7 +62,7 @@ mod tests {
         }
 
         // Exercise
-        published_state.publish(State { phase: Phase::Transcribing, voice: Voice::Silent });
+        published_state.publish(State { phase: Phase::Transcribing, voice: Voice::Silent, update_waiting: false });
 
         // Verify
         assert_eq!(calls.load(Ordering::Relaxed), 2);

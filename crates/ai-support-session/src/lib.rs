@@ -40,7 +40,7 @@ pub use requirement_traits::{
     Clock, GuidanceConversation, GuidanceModel, Helper, HelperCall, HelperCallReceiver, KeyObserver, Microphone,
     Pending, PointerObserver, PointerSnapshot, PressCounts, RecordedAudio, Recording, RemoteSupportSession,
     RemoteSupportSessionState, RequirementError, ScreenCapturer, Screenshot, SoundEffect, SoundEffectPlayer,
-    SpeechRecognizer, SpeechSynthesizer, Transcription,
+    SpeechRecognizer, SpeechSynthesizer, Transcription, UpdateInstaller,
 };
 pub use requirements::Requirements;
 pub use run_ai_support_session::run_ai_support_session;
