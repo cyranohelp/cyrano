@@ -121,8 +121,9 @@ impl Drop for ScreenVideoCapture {
 }
 
 /// The primary display among the capturer's screens, whose pixels the
-/// helper's pointer is in: on macOS, the main display; elsewhere, the first
-/// screen listed. None leaves the capturer's own choice.
+/// helper's pointer is in: on macOS, the main display; on Windows, the
+/// primary display; elsewhere, the first screen listed. None leaves the
+/// capturer's own choice.
 fn primary_display_source(desktop_capturer: &DesktopCapturer) -> Option<CaptureSource> {
     let screens = desktop_capturer.get_source_list();
     #[cfg(target_os = "macos")]
@@ -132,5 +133,40 @@ fn primary_display_source(desktop_capturer: &DesktopCapturer) -> Option<CaptureS
             return Some(main_display.clone());
         }
     }
+    #[cfg(target_os = "windows")]
+    {
+        let primary_display_ids = windows_primary_display_ids();
+        if let Some(primary_display) = screens.iter().find(|screen| primary_display_ids.contains(&screen.id())) {
+            return Some(primary_display.clone());
+        }
+    }
     screens.into_iter().next()
+}
+
+/// The IDs that libwebrtc may give the primary display on Windows: its
+/// monitor's handle, as Windows Graphics Capture names a screen, and its
+/// index among the display devices, as the DirectX and GDI capturers do,
+/// which libwebrtc falls back on.
+#[cfg(target_os = "windows")]
+fn windows_primary_display_ids() -> Vec<u64> {
+    use windows_sys::Win32::Foundation::POINT;
+    use windows_sys::Win32::Graphics::Gdi::{
+        DISPLAY_DEVICE_PRIMARY_DEVICE, DISPLAY_DEVICEW, EnumDisplayDevicesW, MONITOR_DEFAULTTOPRIMARY, MonitorFromPoint,
+    };
+
+    // SAFETY: a plain query, which falls back on the primary monitor.
+    let primary_monitor = unsafe { MonitorFromPoint(POINT { x: 0, y: 0 }, MONITOR_DEFAULTTOPRIMARY) };
+    let mut primary_display_ids = vec![primary_monitor as usize as u64];
+    let mut display_device = DISPLAY_DEVICEW { cb: size_of::<DISPLAY_DEVICEW>() as u32, ..DISPLAY_DEVICEW::default() };
+    // SAFETY: a structure of the size that its first field says, for each
+    // device in turn, until Windows has no more.
+    let mut device_index = 0;
+    while unsafe { EnumDisplayDevicesW(std::ptr::null(), device_index, &mut display_device, 0) } != 0 {
+        if display_device.StateFlags & DISPLAY_DEVICE_PRIMARY_DEVICE != 0 {
+            primary_display_ids.push(u64::from(device_index));
+            break;
+        }
+        device_index += 1;
+    }
+    primary_display_ids
 }

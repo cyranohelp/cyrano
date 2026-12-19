@@ -37,9 +37,9 @@ use windows_sys::Win32::UI::Input::KeyboardAndMouse::{
 use windows_sys::Win32::UI::WindowsAndMessaging::{
     CreateWindowExW, DefWindowProcW, DispatchMessageW, EnumWindows, FindWindowExW, GW_HWNDNEXT, GetForegroundWindow,
     GetMenuItemCount, GetMessageW, GetWindow, GetWindowRect, GetWindowTextLengthW, GetWindowThreadProcessId, HMENU,
-    IsWindowVisible, MN_GETHMENU, MSG, PostMessageW, RegisterClassW, SendMessageW, SetCursorPos, SetForegroundWindow,
-    TranslateMessage, WA_INACTIVE, WM_ACTIVATE, WM_KILLFOCUS, WM_LBUTTONDOWN, WM_LBUTTONUP, WNDCLASSW, WS_POPUP,
-    WS_VISIBLE,
+    HWND_NOTOPMOST, IsWindowVisible, MN_GETHMENU, MSG, PostMessageW, RegisterClassW, SWP_NOACTIVATE, SWP_NOMOVE,
+    SWP_NOSIZE, SendMessageW, SetCursorPos, SetForegroundWindow, SetWindowPos, TranslateMessage, WA_INACTIVE,
+    WM_ACTIVATE, WM_KILLFOCUS, WM_LBUTTONDOWN, WM_LBUTTONUP, WNDCLASSW, WS_EX_TOPMOST, WS_POPUP, WS_VISIBLE,
 };
 use windows_sys::core::BOOL;
 
@@ -498,7 +498,9 @@ struct WindowBeneath;
 
 impl WindowBeneath {
     /// Shows it, and brings it to the front with a click, as Windows lets
-    /// only the user's input choose the window in front.
+    /// only the user's input choose the window in front. It is made topmost
+    /// for the click, so that no window of the runner's session covers it,
+    /// then made an ordinary window again, as the user's application is.
     fn in_front() -> WindowBeneath {
         // SAFETY: a plain change of the test process, before it makes a window.
         unsafe { SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2) };
@@ -515,6 +517,11 @@ impl WindowBeneath {
             );
             thread::sleep(Duration::from_millis(300));
             assert!(Instant::now() < deadline, "the window of the test never came to the front");
+        }
+        // SAFETY: a plain change of the window's order, which neither moves,
+        // resizes nor activates it.
+        unsafe {
+            SetWindowPos(window, HWND_NOTOPMOST, 0, 0, 0, 0, SWP_NOACTIVATE | SWP_NOMOVE | SWP_NOSIZE);
         }
         WINDOW_BENEATH_DEACTIVATIONS.store(0, Ordering::SeqCst);
         WindowBeneath
@@ -567,7 +574,7 @@ fn run_window_beneath(window_sender: mpsc::Sender<isize>) {
             ..WNDCLASSW::default()
         });
         let window = CreateWindowExW(
-            0,
+            WS_EX_TOPMOST,
             class_name.as_ptr(),
             class_name.as_ptr(),
             WS_POPUP | WS_VISIBLE,

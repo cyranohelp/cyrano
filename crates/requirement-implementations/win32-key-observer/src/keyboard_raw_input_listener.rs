@@ -14,12 +14,19 @@ use windows_sys::Win32::UI::Input::{
 };
 use windows_sys::Win32::UI::WindowsAndMessaging::{
     CreateWindowExW, DefWindowProcW, DestroyWindow, DispatchMessageW, GetMessageW, HWND_MESSAGE, MSG,
-    PostThreadMessageW, RI_KEY_BREAK, RegisterClassW, TranslateMessage, WM_APP, WM_INPUT, WM_QUIT, WNDCLASSW,
+    PostThreadMessageW, RI_KEY_BREAK, RegisterClassW, SetTimer, TranslateMessage, WM_APP, WM_INPUT, WM_QUIT, WM_TIMER,
+    WNDCLASSW,
 };
 
 /// The message that tells the listening thread to register its window for
 /// the keyboard's raw input again.
 const REGISTER_AGAIN: u32 = WM_APP;
+/// How often the listening thread checks that its window still has the
+/// keyboard's raw input, in milliseconds: winit's event loop takes it as it
+/// starts, after the requirements are made, and the AI support session asks
+/// the observer only when an answer comes, too late for the keys pressed
+/// while it waited for the first one.
+const REGISTRATION_CHECK_INTERVAL: u32 = 1000;
 
 /// The generic desktop controls' usage page, and its keyboard, which name the
 /// keyboard to the raw input.
@@ -181,9 +188,12 @@ fn listen(heard_key_press: LastKeyPressAt, started_sender: Sender<Result<(u32, u
             return;
         }
         let _ = started_sender.send(Ok((GetCurrentThreadId(), window as usize)));
+        // A timer of the thread, whose messages come with no window.
+        SetTimer(std::ptr::null_mut(), 0, REGISTRATION_CHECK_INTERVAL, None);
         let mut message = MSG::default();
         while GetMessageW(&mut message, std::ptr::null_mut(), 0, 0) > 0 {
-            if message.message == REGISTER_AGAIN && !register(window) {
+            let lost = message.message == WM_TIMER && message.hwnd.is_null() && !registered(window as usize);
+            if (message.message == REGISTER_AGAIN || lost) && !register(window) {
                 eprintln!("cyrano: {}", describe("the keyboard's raw input"));
             }
             TranslateMessage(&message);

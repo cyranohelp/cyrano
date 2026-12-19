@@ -473,8 +473,8 @@ holds back its notifications: the overlay covers the primary display but for its
 last row of pixels. There the pointer observer and the key observer listen to
 the raw input of the mouse and the keyboard, which Windows gives one window of a
 process only: winit's event loop registers a window of its own for it as it
-starts, after the requirements are made, and the observers take it back at their
-next poll.
+starts, after the requirements are made, and the pointer observer takes it back
+at its next poll, the key observer within a second.
 
 On Windows an application that is neither signed nor granted UI Access cannot
 reach what runs above it, and the desktop app is such an application:
