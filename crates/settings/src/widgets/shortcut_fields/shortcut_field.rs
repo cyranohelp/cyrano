@@ -270,8 +270,11 @@ mod tests {
     #[test]
     fn a_blank_shortcut_shows_its_default_key() {
         // Exercise
-        let label =
-            shortcut_label("  ", Shortcut::DEFAULT, &SettingsText::of(Language::English).preferences.special_key_names);
+        let label = shortcut_label(
+            "  ",
+            "F12".parse().unwrap(),
+            &SettingsText::of(Language::English).preferences.special_key_names,
+        );
 
         // Verify
         assert_eq!(label, "F12");
