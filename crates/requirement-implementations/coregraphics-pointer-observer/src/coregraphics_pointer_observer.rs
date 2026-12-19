@@ -3,7 +3,8 @@
 
 use cyrano_ai_support_session::{PixelPoint, PointerObserver, PointerSnapshot, RequirementError};
 
-/// Reads the global pointer position and its buttons' states on macOS.
+/// Reads the global pointer position, its buttons' states and their press
+/// counts on macOS.
 #[derive(Default)]
 pub struct CoreGraphicsPointerObserver;
 
@@ -16,6 +17,11 @@ impl CoreGraphicsPointerObserver {
 impl PointerObserver for CoreGraphicsPointerObserver {
     fn pointer(&self) -> Result<PointerSnapshot, RequirementError> {
         let location = platform::pointer_location()?;
+        // The counts before the buttons: a press that comes between the two
+        // reads then shows as a button down at the old count, an ordinary
+        // press, and never as a count gone up with the button still up,
+        // which would be taken for a whole click before its release.
+        let press_counts = platform::press_counts();
         let (primary_button_down, other_button_down) = platform::buttons_down();
         // Read at every call, like the screenshot's: the user may change the
         // primary display, or its resolution, while the desktop app runs.
@@ -24,6 +30,7 @@ impl PointerObserver for CoreGraphicsPointerObserver {
             position: PixelPoint { x: location.0 * scale_factor, y: location.1 * scale_factor },
             primary_button_down,
             other_button_down,
+            press_counts,
         })
     }
 }
@@ -32,7 +39,7 @@ impl PointerObserver for CoreGraphicsPointerObserver {
 mod platform {
     use std::ffi::c_void;
 
-    use cyrano_ai_support_session::RequirementError;
+    use cyrano_ai_support_session::{PressCounts, RequirementError};
 
     #[repr(C)]
     struct CGPoint {
@@ -50,10 +57,17 @@ mod platform {
     /// a time, at every poll, so the buttons that no ordinary mouse has are not
     /// asked.
     const OTHER_BUTTONS: [u32; 4] = [1, 2, 3, 4];
+    /// The `CGEventType`s of the presses: `kCGEventLeftMouseDown`, of the
+    /// primary button, and `kCGEventRightMouseDown` and
+    /// `kCGEventOtherMouseDown`, of every other button.
+    const PRIMARY_PRESS: u32 = 1;
+    const RIGHT_PRESS: u32 = 3;
+    const OTHER_PRESS: u32 = 25;
 
     #[link(name = "CoreGraphics", kind = "framework")]
     unsafe extern "C" {
         fn CGEventSourceButtonState(state_id: i32, button: u32) -> bool;
+        fn CGEventSourceCounterForEventType(state_id: i32, event_type: u32) -> u32;
         fn CGEventCreate(source: *const c_void) -> *mut c_void;
         fn CGEventGetLocation(event: *const c_void) -> CGPoint;
         fn CGMainDisplayID() -> u32;
@@ -91,6 +105,16 @@ mod platform {
         (button_down(PRIMARY_BUTTON), OTHER_BUTTONS.into_iter().any(button_down))
     }
 
+    /// The presses of the buttons that the session has seen since it began,
+    /// as CoreGraphics counts them for every application, synthetic ones
+    /// included.
+    pub(super) fn press_counts() -> Option<PressCounts> {
+        // SAFETY: plain queries of the session's counters, with valid
+        // constants.
+        let count = |event_type| unsafe { CGEventSourceCounterForEventType(COMBINED_SESSION_STATE, event_type) };
+        Some(PressCounts { primary: count(PRIMARY_PRESS), other: count(RIGHT_PRESS).wrapping_add(count(OTHER_PRESS)) })
+    }
+
     /// The primary display's pixels per point, from its current mode: the
     /// pixels of its backing store over its width in points.
     pub(super) fn primary_display_scale_factor() -> Result<f64, RequirementError> {
@@ -121,6 +145,10 @@ mod platform {
 
     pub(super) fn buttons_down() -> (bool, bool) {
         (false, false)
+    }
+
+    pub(super) fn press_counts() -> Option<cyrano_ai_support_session::PressCounts> {
+        None
     }
 
     pub(super) fn primary_display_scale_factor() -> Result<f64, RequirementError> {

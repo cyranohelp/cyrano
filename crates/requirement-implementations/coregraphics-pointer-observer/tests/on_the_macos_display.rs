@@ -7,7 +7,7 @@
 use std::ffi::c_void;
 use std::time::{Duration, Instant};
 
-use cyrano_ai_support_session::{PixelPoint, PointerObserver, PointerSnapshot, RequirementError};
+use cyrano_ai_support_session::{PixelPoint, PointerObserver, PointerSnapshot, PressCounts, RequirementError};
 use cyrano_coregraphics_pointer_observer::CoreGraphicsPointerObserver;
 
 /// How long a posted event may take to reach the pointer's state.
@@ -75,15 +75,36 @@ fn primary_display_scale_factor() -> f64 {
 
 /// The pointer once it is `expected`, or as it is when the posted events have
 /// had time enough to arrive: CoreGraphics delivers them asynchronously.
+/// Without its press counts, which count every press of the session, the
+/// runner's own included: the last test checks them.
 fn pointer_once(
     pointer_observer: &CoreGraphicsPointerObserver,
     expected: PointerSnapshot,
 ) -> Result<PointerSnapshot, RequirementError> {
     let deadline = Instant::now() + EVENT_DELIVERY_TIMEOUT;
     loop {
-        let pointer_snapshot = pointer_observer.pointer();
+        let pointer_snapshot = pointer_observer
+            .pointer()
+            .map(|pointer_snapshot| PointerSnapshot { press_counts: None, ..pointer_snapshot });
         if pointer_snapshot.as_ref() == Ok(&expected) || Instant::now() >= deadline {
             return pointer_snapshot;
+        }
+        std::thread::sleep(Duration::from_millis(20));
+    }
+}
+
+/// The press counts once they differ from `press_counts`, or as they are when
+/// the posted events have had time enough to arrive.
+fn press_counts_after(
+    pointer_observer: &CoreGraphicsPointerObserver,
+    press_counts: PressCounts,
+) -> Option<PressCounts> {
+    let deadline = Instant::now() + EVENT_DELIVERY_TIMEOUT;
+    loop {
+        let current_press_counts =
+            pointer_observer.pointer().ok().and_then(|pointer_snapshot| pointer_snapshot.press_counts);
+        if current_press_counts != Some(press_counts) || Instant::now() >= deadline {
+            return current_press_counts;
         }
         std::thread::sleep(Duration::from_millis(20));
     }
@@ -103,6 +124,7 @@ fn a_pressed_left_button_is_seen_down_where_the_pointer_is_in_pixels() {
         position: PixelPoint { x: 300.0 * scale_factor, y: 200.0 * scale_factor },
         primary_button_down: true,
         other_button_down: false,
+        press_counts: None,
     };
     let pointer_snapshot = pointer_once(&pointer_observer, expected);
     // Released at once, so that the next test starts with the button up.
@@ -127,6 +149,7 @@ fn a_released_left_button_is_seen_up_where_the_pointer_is_in_pixels() {
         position: PixelPoint { x: 400.0 * scale_factor, y: 250.0 * scale_factor },
         primary_button_down: false,
         other_button_down: false,
+        press_counts: None,
     };
     let pointer_snapshot = pointer_once(&pointer_observer, expected);
 
@@ -151,6 +174,7 @@ fn a_pressed_center_button_is_seen_as_another_button_down_where_the_pointer_is_i
         position: PixelPoint { x: 350.0 * scale_factor, y: 220.0 * scale_factor },
         primary_button_down: false,
         other_button_down: true,
+        press_counts: None,
     };
     let pointer_snapshot = pointer_once(&pointer_observer, expected);
     // Released at once, so that the next test starts with the button up.
@@ -158,4 +182,24 @@ fn a_pressed_center_button_is_seen_as_another_button_down_where_the_pointer_is_i
 
     // Verify
     assert_eq!(pointer_snapshot, Ok(expected));
+}
+
+#[test]
+#[ignore = "needs the macOS display and posted events: scripts/display-tests.sh runs it"]
+fn a_left_click_between_two_snapshots_adds_one_to_the_primary_press_count() {
+    // Setup SUT
+    let pointer_observer = CoreGraphicsPointerObserver::new();
+    post_mouse_event(MOUSE_MOVED, LEFT_BUTTON, 320.0, 210.0);
+    let press_counts_before = pointer_observer.pointer().unwrap().press_counts.unwrap();
+
+    // Exercise
+    post_mouse_event(LEFT_MOUSE_DOWN, LEFT_BUTTON, 320.0, 210.0);
+    post_mouse_event(LEFT_MOUSE_UP, LEFT_BUTTON, 320.0, 210.0);
+    let press_counts_after = press_counts_after(&pointer_observer, press_counts_before);
+
+    // Verify
+    assert_eq!(
+        press_counts_after,
+        Some(PressCounts { primary: press_counts_before.primary.wrapping_add(1), other: press_counts_before.other })
+    );
 }
