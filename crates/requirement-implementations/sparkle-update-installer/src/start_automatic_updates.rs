@@ -88,6 +88,18 @@ fn replaceable_by_user(app_bundle: &Path) -> bool {
     owned && folder_writable
 }
 
+/// Has Sparkle's updater check for a newer release now, in the background,
+/// as its hourly check does: on the main thread, once the updater runs.
+pub(crate) fn check_for_updates_now() {
+    UPDATER.with_borrow(|updater| {
+        if let Some(updater) = updater {
+            // SAFETY: SPUUpdater's `checkForUpdatesInBackground`, on the main
+            // thread.
+            let () = unsafe { msg_send![&**updater, checkForUpdatesInBackground] };
+        }
+    });
+}
+
 fn describe(error: &NSError) -> String {
     error.localizedDescription().to_string()
 }
