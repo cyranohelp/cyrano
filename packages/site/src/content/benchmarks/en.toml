@@ -21,7 +21,7 @@ model = "Model"
 correctness = "Correctness"
 time = "Time (p95)"
 precision = "Precision"
-cost = "Cost (1k req)"
+cost = "Cost (1k queries)"
 
 [shortColumns]
 overall = "Overall"

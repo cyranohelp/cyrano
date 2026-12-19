@@ -32,7 +32,7 @@ use crate::reports::eval_report;
 use crate::reports::review_page;
 use crate::reports::turns_jsonl;
 use crate::run_evals::run_evals;
-use crate::scene_images::write_scene_images;
+use crate::scene_images::{BenchmarkRecord, write_scene_images};
 
 fn main() -> ExitCode {
     match run() {
@@ -47,6 +47,12 @@ fn main() -> ExitCode {
 fn run() -> Result<(), String> {
     let eval_options = EvalOptions::parse(std::env::args().skip(1))?;
     let crate_directory = Path::new(env!("CARGO_MANIFEST_DIR"));
+    if let Some(benchmark_path) = &eval_options.check_benchmark {
+        let (evals, screenshots) = load_eval_cases(crate_directory, None, None)?;
+        BenchmarkRecord::read(benchmark_path)?.unchanged_cases(&evals, &screenshots)?;
+        println!("{} matches the cases and their screenshots", benchmark_path.display());
+        return Ok(());
+    }
     if let Some(benchmark_path) = &eval_options.scene_images_of {
         let directory = eval_options.scene_images_into.as_ref().ok_or("--scene-images-of needs --scene-images-into")?;
         let (evals, screenshots) = load_eval_cases(crate_directory, None, None)?;

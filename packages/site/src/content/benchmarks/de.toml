@@ -21,7 +21,7 @@ model = "Modell"
 correctness = "Korrektheit"
 time = "Zeit (p95)"
 precision = "Präzision"
-cost = "Kosten (1k Anfr.)"
+cost = "Kosten (1k Abfr.)"
 
 [shortColumns]
 overall = "Gesamt"

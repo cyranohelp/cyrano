@@ -193,41 +193,26 @@ mod tests {
     use crate::grading::TurnGrade;
     use crate::turn_result::TurnResult;
 
-    fn turn_result(failure: Option<&str>, vote_tokens: Vec<QueryTokens>) -> TurnResult {
-        TurnResult {
-            screenshot: "desktop".to_string(),
-            latency: Duration::from_secs(2),
-            vote_tokens,
-            guidance: None,
-            session_summary: None,
-            turn_grade: TurnGrade { failure: failure.map(str::to_string), offset_pixels: None, left_the_route: false },
-        }
-    }
-
-    fn case_result(model: &str, eval_name: &str, turn_results: Vec<TurnResult>) -> CaseResult {
-        CaseResult {
-            model: model.to_string(),
-            eval_name: eval_name.to_string(),
-            case_name: "a-case".to_string(),
-            repetition: 1,
-            turn_results,
-        }
-    }
-
     #[test]
     fn the_cost_of_a_thousand_queries_is_the_mean_cost_of_a_query_times_a_thousand() {
         // Setup SUT
-        let case_results = [case_result(
-            "gpt-6.2-sol",
-            "pointing",
-            vec![turn_result(
-                None,
-                vec![
+        let case_results = [CaseResult {
+            model: "gpt-6.2-sol".to_string(),
+            eval_name: "pointing".to_string(),
+            case_name: "a-case".to_string(),
+            repetition: 1,
+            turn_results: vec![TurnResult {
+                screenshot: "desktop".to_string(),
+                latency: Duration::from_secs(2),
+                vote_tokens: vec![
                     QueryTokens { input_tokens: 1000, cached_input_tokens: 0, output_tokens: 0 },
                     QueryTokens { input_tokens: 3000, cached_input_tokens: 0, output_tokens: 0 },
                 ],
-            )],
-        )];
+                guidance: None,
+                session_summary: None,
+                turn_grade: TurnGrade { failure: None, offset_pixels: None, left_the_route: false },
+            }],
+        }];
 
         // Exercise
         let cost = cost_per_thousand_queries("gpt-6.2-sol", &case_results.iter().collect::<Vec<_>>());
@@ -239,11 +224,20 @@ mod tests {
     #[test]
     fn a_model_without_a_price_has_no_cost() {
         // Setup SUT
-        let case_results = [case_result(
-            "gpt-unknown",
-            "pointing",
-            vec![turn_result(None, vec![QueryTokens { input_tokens: 1000, cached_input_tokens: 0, output_tokens: 0 }])],
-        )];
+        let case_results = [CaseResult {
+            model: "gpt-unknown".to_string(),
+            eval_name: "pointing".to_string(),
+            case_name: "a-case".to_string(),
+            repetition: 1,
+            turn_results: vec![TurnResult {
+                screenshot: "desktop".to_string(),
+                latency: Duration::from_secs(2),
+                vote_tokens: vec![QueryTokens { input_tokens: 1000, cached_input_tokens: 0, output_tokens: 0 }],
+                guidance: None,
+                session_summary: None,
+                turn_grade: TurnGrade { failure: None, offset_pixels: None, left_the_route: false },
+            }],
+        }];
 
         // Exercise
         let cost = cost_per_thousand_queries("gpt-unknown", &case_results.iter().collect::<Vec<_>>());
@@ -257,9 +251,52 @@ mod tests {
         // Setup SUT
         let evals = [Eval { name: "pointing".to_string(), cases: Vec::new() }];
         let case_results = [
-            case_result("gpt-6.2-sol", "pointing", vec![turn_result(None, Vec::new())]),
-            case_result("gpt-6.2-sol", "pointing", vec![turn_result(Some("target"), Vec::new())]),
-            case_result("gemini-4-neon", "pointing", vec![turn_result(None, Vec::new())]),
+            CaseResult {
+                model: "gpt-6.2-sol".to_string(),
+                eval_name: "pointing".to_string(),
+                case_name: "a-case".to_string(),
+                repetition: 1,
+                turn_results: vec![TurnResult {
+                    screenshot: "desktop".to_string(),
+                    latency: Duration::from_secs(2),
+                    vote_tokens: Vec::new(),
+                    guidance: None,
+                    session_summary: None,
+                    turn_grade: TurnGrade { failure: None, offset_pixels: None, left_the_route: false },
+                }],
+            },
+            CaseResult {
+                model: "gpt-6.2-sol".to_string(),
+                eval_name: "pointing".to_string(),
+                case_name: "a-case".to_string(),
+                repetition: 1,
+                turn_results: vec![TurnResult {
+                    screenshot: "desktop".to_string(),
+                    latency: Duration::from_secs(2),
+                    vote_tokens: Vec::new(),
+                    guidance: None,
+                    session_summary: None,
+                    turn_grade: TurnGrade {
+                        failure: Some("target".to_string()),
+                        offset_pixels: None,
+                        left_the_route: false,
+                    },
+                }],
+            },
+            CaseResult {
+                model: "gemini-4-neon".to_string(),
+                eval_name: "pointing".to_string(),
+                case_name: "a-case".to_string(),
+                repetition: 1,
+                turn_results: vec![TurnResult {
+                    screenshot: "desktop".to_string(),
+                    latency: Duration::from_secs(2),
+                    vote_tokens: Vec::new(),
+                    guidance: None,
+                    session_summary: None,
+                    turn_grade: TurnGrade { failure: None, offset_pixels: None, left_the_route: false },
+                }],
+            },
         ];
 
         // Exercise
@@ -282,7 +319,28 @@ mod tests {
             eval_name: "multi-step".to_string(),
             case_name: "a-case".to_string(),
             repetition: 1,
-            turn_results: vec![turn_result(None, Vec::new()), turn_result(Some("target"), Vec::new())],
+            turn_results: vec![
+                TurnResult {
+                    screenshot: "desktop".to_string(),
+                    latency: Duration::from_secs(2),
+                    vote_tokens: Vec::new(),
+                    guidance: None,
+                    session_summary: None,
+                    turn_grade: TurnGrade { failure: None, offset_pixels: None, left_the_route: false },
+                },
+                TurnResult {
+                    screenshot: "desktop".to_string(),
+                    latency: Duration::from_secs(2),
+                    vote_tokens: Vec::new(),
+                    guidance: None,
+                    session_summary: None,
+                    turn_grade: TurnGrade {
+                        failure: Some("target".to_string()),
+                        offset_pixels: None,
+                        left_the_route: false,
+                    },
+                },
+            ],
         }];
 
         // Exercise

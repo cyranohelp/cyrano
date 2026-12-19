@@ -23,6 +23,9 @@ const DEFAULT_PARALLEL_CASES: usize = 8;
 /// - `--scene-images-of <benchmark.json>` and `--scene-images-into
 ///   <directory>`: send nothing, and write only the scene images of the
 ///   benchmark into the directory, for the site's benchmarks page.
+/// - `--check-benchmark <benchmark.json>`: send nothing, and only check that
+///   the benchmark's cases and screenshots are as when it ran, as painting its
+///   scene images requires.
 pub(crate) struct EvalOptions {
     pub(crate) models: Vec<String>,
     pub(crate) eval_names: Option<Vec<String>>,
@@ -33,6 +36,7 @@ pub(crate) struct EvalOptions {
     pub(crate) review_targets: bool,
     pub(crate) scene_images_of: Option<PathBuf>,
     pub(crate) scene_images_into: Option<PathBuf>,
+    pub(crate) check_benchmark: Option<PathBuf>,
 }
 
 impl EvalOptions {
@@ -47,6 +51,7 @@ impl EvalOptions {
             review_targets: false,
             scene_images_of: None,
             scene_images_into: None,
+            check_benchmark: None,
         };
         while let Some(option) = arguments.next() {
             if option == "--review-targets" {
@@ -63,6 +68,7 @@ impl EvalOptions {
                 "--parallel" => eval_options.parallel_cases = positive_number(&option, &value)?,
                 "--scene-images-of" => eval_options.scene_images_of = Some(PathBuf::from(value)),
                 "--scene-images-into" => eval_options.scene_images_into = Some(PathBuf::from(value)),
+                "--check-benchmark" => eval_options.check_benchmark = Some(PathBuf::from(value)),
                 _ => return Err(format!("unknown option {option}")),
             }
         }

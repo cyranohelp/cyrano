@@ -21,7 +21,7 @@ model = "Modelo"
 correctness = "Corrección"
 time = "Tiempo (p95)"
 precision = "Precisión"
-cost = "Coste (1k sol.)"
+cost = "Coste (1k consultas)"
 
 [shortColumns]
 overall = "General"

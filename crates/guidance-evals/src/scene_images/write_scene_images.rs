@@ -2,50 +2,14 @@ use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 
-use cyrano_ai_support_session::{Language, State};
-use cyrano_ui::render_scene_image;
-use serde::Deserialize;
-use serde_json::Value;
-
-use crate::eval_cases::{CaseScreenshot, Eval, EvalCase};
+use crate::eval_cases::{CaseScreenshot, Eval};
+use crate::scene_images::BenchmarkRecord;
 use crate::scene_images::expected_guidance::expected_guidance;
 use crate::scene_images::expected_text::ExpectedText;
 use crate::scene_images::guidance_of_json::guidance_of_json;
 use crate::scene_images::scene_state::scene_state;
-
-/// What a scene image needs of a `benchmark.json` that `benchmark_json`
-/// wrote. Its other fields are not needed.
-#[derive(Deserialize)]
-struct BenchmarkRecord {
-    cases: Vec<CaseRecord>,
-}
-
-#[derive(Deserialize)]
-struct CaseRecord {
-    eval: String,
-    name: String,
-    turns: Vec<TurnRecord>,
-    results: Vec<ResultRecord>,
-}
-
-#[derive(Deserialize)]
-struct TurnRecord {
-    screenshot: String,
-    screenshot_sha256: String,
-}
-
-#[derive(Deserialize)]
-struct ResultRecord {
-    model: String,
-    /// The turns played, none for a case that the model did not play.
-    #[serde(default)]
-    turns: Vec<PlayedTurnRecord>,
-}
-
-#[derive(Deserialize)]
-struct PlayedTurnRecord {
-    guidance: Option<Value>,
-}
+use cyrano_ai_support_session::{Language, State};
+use cyrano_ui::render_scene_image;
 
 /// One scene image to render: where it goes, and what it shows.
 struct SceneImageJob {
@@ -61,8 +25,7 @@ struct SceneImageJob {
 /// site's benchmarks page lays over the screenshot. For each answer that has a
 /// guidance, in `<eval>/<case>/<turn>-<model>.png`, and for each screen's
 /// expected answer, in `<eval>/<case>/<turn>-expected.png`. Refuses a
-/// benchmark whose case has changed its screens, or whose screenshot has been
-/// captured again, since the run: its answers were to the screens of then.
+/// benchmark that `BenchmarkRecord::unchanged_cases` refuses.
 /// Renders on every core, as each image takes a while. Returns how many it
 /// wrote.
 pub(crate) fn write_scene_images(
@@ -71,20 +34,10 @@ pub(crate) fn write_scene_images(
     evals: &[Eval],
     screenshots: &HashMap<String, CaseScreenshot>,
 ) -> Result<usize, String> {
-    let describe = |error: &dyn std::fmt::Display| format!("{}: {error}", benchmark_path.display());
-    let benchmark_text = std::fs::read_to_string(benchmark_path).map_err(|error| describe(&error))?;
-    let benchmark: BenchmarkRecord = serde_json::from_str(&benchmark_text).map_err(|error| describe(&error))?;
+    let benchmark = BenchmarkRecord::read(benchmark_path)?;
+    let eval_cases = benchmark.unchanged_cases(evals, screenshots)?;
     let mut scene_image_jobs = Vec::new();
-    for case_record in benchmark.cases {
-        let eval_case = evals
-            .iter()
-            .filter(|eval| eval.name == case_record.eval)
-            .flat_map(|eval| &eval.cases)
-            .find(|eval_case| eval_case.name == case_record.name)
-            .ok_or_else(|| {
-                format!("the benchmark's case {} of {} is not in cases/", case_record.name, case_record.eval)
-            })?;
-        check_unchanged(&case_record, eval_case, screenshots)?;
+    for (case_record, eval_case) in benchmark.cases.iter().zip(eval_cases) {
         let language = eval_case.desktop_app_language.unwrap_or(eval_case.language).language();
         let expected_text = ExpectedText::of(eval_case.desktop_app_language.unwrap_or(eval_case.language));
         let case_directory = directory.join(&case_record.eval).join(&case_record.name);
@@ -142,38 +95,6 @@ pub(crate) fn write_scene_images(
         Some(failure) => Err(failure.clone()),
         None => Ok(scene_image_count),
     }
-}
-
-/// Refuses `case_record` if its case no longer has the same screens, or a
-/// screen's screenshot has been captured again, since the run.
-fn check_unchanged(
-    case_record: &CaseRecord,
-    eval_case: &EvalCase,
-    screenshots: &HashMap<String, CaseScreenshot>,
-) -> Result<(), String> {
-    let same_screens = eval_case.turns.len() == case_record.turns.len()
-        && eval_case
-            .turns
-            .iter()
-            .zip(&case_record.turns)
-            .all(|(case_turn, turn_record)| case_turn.screenshot == turn_record.screenshot);
-    if !same_screens {
-        return Err(format!(
-            "the case {} of {} has other screens than when the benchmark ran: run the evals again and import the run",
-            case_record.name, case_record.eval
-        ));
-    }
-    for turn_record in &case_record.turns {
-        // `load_eval_cases` loads every screenshot that a case names.
-        if screenshots[&turn_record.screenshot].sha256 != turn_record.screenshot_sha256 {
-            return Err(format!(
-                "the screenshot {} has been captured again since the benchmark ran: run the evals again and import \
-                 the run",
-                turn_record.screenshot
-            ));
-        }
-    }
-    Ok(())
 }
 
 fn write_scene_image(
