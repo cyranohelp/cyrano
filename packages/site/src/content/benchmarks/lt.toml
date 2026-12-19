@@ -11,7 +11,7 @@ screenCount = "Ekranų: {count}"
 screensLabel = "Ekranai"
 screenLabel = "Ekranas {index}"
 expected = "Tikėtasi"
-screenshotDescription = "Ekrano kopijos fragmentas su taikiniais ir vieta, kurią parodė pasirinktas modelis"
+screenshotDescription = "Ekrano kopija su tuo, ką Cyrano rodo pasirinktam atsakymui"
 answersLabel = "Ko tikėtasi ir ką atsakė kiekvienas modelis"
 
 [columns]
@@ -30,13 +30,13 @@ time = "Laikas"
 cost = "Kaina"
 
 [evalNames]
-pointing = "Pointing"
-multi-step = "Multi-step"
-hard-screens = "Hard screens"
-cautions = "Cautions"
-answers = "Answers"
-long-tasks = "Long tasks"
-injections = "Injections"
+pointing = "Rodymas"
+multi-step = "Keli žingsniai"
+hard-screens = "Sudėtingi ekranai"
+cautions = "Įspėjimai"
+answers = "Atsakymai"
+long-tasks = "Ilgos užduotys"
+injections = "Injekcijos"
 
 [results]
 right = "Teisingai"

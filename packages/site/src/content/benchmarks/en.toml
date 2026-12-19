@@ -11,7 +11,7 @@ screenCount = "{count} screens"
 screensLabel = "Screens"
 screenLabel = "Screen {index}"
 expected = "Expected"
-screenshotDescription = "Close-up of the screenshot, with the targets and where the picked model pointed"
+screenshotDescription = "The screenshot, with what Cyrano shows for the picked answer"
 answersLabel = "What was expected, and what each model answered"
 
 [columns]

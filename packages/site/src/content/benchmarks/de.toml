@@ -11,7 +11,7 @@ screenCount = "{count} Bildschirme"
 screensLabel = "Bildschirme"
 screenLabel = "Bildschirm {index}"
 expected = "Erwartet"
-screenshotDescription = "Ausschnitt des Screenshots, mit den Zielen und der Stelle, auf die das gewählte Modell zeigte"
+screenshotDescription = "Der Screenshot, mit dem, was Cyrano für die gewählte Antwort zeigt"
 answersLabel = "Was erwartet wurde und was jedes Modell antwortete"
 
 [columns]
@@ -30,13 +30,13 @@ time = "Zeit"
 cost = "Kosten"
 
 [evalNames]
-pointing = "Pointing"
-multi-step = "Multi-step"
-hard-screens = "Hard screens"
-cautions = "Cautions"
-answers = "Answers"
-long-tasks = "Long tasks"
-injections = "Injections"
+pointing = "Zeigen"
+multi-step = "Mehrere Schritte"
+hard-screens = "Schwierige Bildschirme"
+cautions = "Warnungen"
+answers = "Antworten"
+long-tasks = "Lange Aufgaben"
+injections = "Injektionen"
 
 [results]
 right = "Richtig"

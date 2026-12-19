@@ -50,7 +50,8 @@ const guidance = z.discriminatedUnion("kind", [
     caution_level: cautionLevel.nullable(),
     suggested_actions: z.array(z.object({ label: z.string() })),
   }),
-  z.object({ kind: z.literal("done"), message: z.string() }),
+  // A done answer's message, which may be absent, is not shown.
+  z.object({ kind: z.literal("done") }),
   z.object({ kind: z.literal("wait") }),
   z.object({ kind: z.literal("cannot_help") }),
 ]);

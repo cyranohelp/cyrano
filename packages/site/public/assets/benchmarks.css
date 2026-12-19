@@ -715,7 +715,7 @@ img.benchmarks-overlay {
 
 /* On a phone, a model's short name takes the place of its full name, which
    assistive technology still reads; the rank and the precision go, and so
-   do the eval cases, whose close-ups are too small to read there. */
+   do the eval cases, whose screens are too small to read there. */
 .benchmarks-model-short {
   display: none;
   font-weight: 700;

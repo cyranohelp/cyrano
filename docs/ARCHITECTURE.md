@@ -255,11 +255,13 @@ relay server.
   desktop app's queries. It depends only on those crates and the libraries that
   build them (`cyrano-guidance-prompt` and `cyrano-memory`),
   `cyrano-ai-support-session`, `cyrano-configuration` for the default
-  instructions and models, and `cyrano-cloud-client` for the platform.
-  `cyrano-transcription-evals` runs `cyrano-openai-speech-recognizer` and
-  `cyrano-gemini-speech-recognizer`, so that the evals stream exactly as the
-  desktop app does; it depends only on them, `cyrano-ai-support-session` and
-  `cyrano-configuration` for the AI providers.
+  instructions and models, `cyrano-cloud-client` for the platform, and
+  `cyrano-ui`, which paints what the desktop app shows for each answer, for the
+  site's benchmarks page. `cyrano-transcription-evals` runs
+  `cyrano-openai-speech-recognizer` and `cyrano-gemini-speech-recognizer`, so
+  that the evals stream exactly as the desktop app does; it depends only on
+  them, `cyrano-ai-support-session` and `cyrano-configuration` for the AI
+  providers.
 
 ## Untrusted boundaries
 
