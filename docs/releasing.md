@@ -49,17 +49,20 @@ the tag's, `.github/workflows/push-tag.yml`, which:
    offers it to the installed apps;
 4. builds `cyrano_<version>_amd64.deb` on Ubuntu 24.04, which sets up the
    [apt repository](#apt-repository) with the public key of `APT_SIGNING_KEY`.
-   Both builds link the prebuilt [libwebrtc](#libwebrtc) that its pin verifies;
-5. once the deployment is done, since the desktop app of the release may need
+5. builds `CyranoSetup-<version>.exe`, the [setup program](#setup-program) for
+   Windows, on Windows Server 2025, not signed. The three builds link the
+   prebuilt [libwebrtc](#libwebrtc) that its pin verifies;
+6. once the deployment is done, since the desktop app of the release may need
    what its commit changed in the relay server,
-   [attests the provenance](#provenance) of both, then uploads both to the
-   downloads bucket, under their versioned names and under `Cyrano.dmg` and
-   `cyrano_amd64.deb`, which the site links to, adds the `.deb` to the apt
+   [attests the provenance](#provenance) of the three, then uploads them to the
+   downloads bucket, under their versioned names and under `Cyrano.dmg`,
+   `cyrano_amd64.deb` and `CyranoSetup.exe`, which the site links to, adds the
+   `.deb` to the apt
    repository, uploads the appcast, then uploads the
    [manifest of the releases and their checksums](#downloads) with this release
    added: they are live at `https://cyrano.help/downloads/<name>` as soon as the
    job ends;
-6. creates a draft release of the tag, with notes generated from the pull
+7. creates a draft release of the tag, with notes generated from the pull
    requests and no files: the installers live in the downloads bucket only. Edit
    the notes and publish it on GitHub.
 
@@ -146,9 +149,10 @@ already installed: add fields, but never rename or remove one.
   `YYYY-MM-DD` in UTC.
 - `name` is the file's versioned name, served at
   `https://cyrano.help/downloads/<name>` forever.
-- `platform` is `macos` or `linux`; `format` the installer's, `dmg` or `deb`;
-  `architecture` the one it runs on, `universal` for macOS and Debian's name
-  (`amd64`) for a `.deb`. Each new kind of installer adds its values.
+- `platform` is `macos`, `linux` or `windows`; `format` the installer's, `dmg`,
+  `deb` or `exe`; `architecture` the one it runs on, `universal` for macOS,
+  Debian's name (`amd64`) for a `.deb` and Windows's (`x64`) for the setup
+  program. Each new kind of installer adds its values.
 - `size` is in bytes.
 
 ### Provenance
@@ -181,6 +185,30 @@ downloads bucket. It does not prove that the build did only what the source
 says: that rests on GitHub, its runner images, the actions that the workflow
 uses, and the pinned [libwebrtc](#libwebrtc) and [Sparkle](#sparkle). And
 whoever may push a tag `v*` may release.
+
+The site's home page reads the manifest too: it offers the download of Windows
+only once a release lists a file of the platform `windows`, since the site
+deploys at every merge, before any release holds `CyranoSetup.exe`. Until then,
+and for a visitor without scripts, Windows keeps its waiting list.
+
+## Setup program
+
+[`packaging/windows/cyrano.iss`](../packaging/windows/cyrano.iss) is the setup
+program for Windows, which Inno Setup compiles: it installs the desktop app for
+the user who runs it, with no administrator rights, in
+`%LOCALAPPDATA%\Programs\Cyrano`, with a Start menu entry, an uninstaller under
+Settings → Apps → Installed apps and the value `Cyrano` of the user's run key,
+which starts it at login, then starts it. Over a running desktop app it closes
+it first, and starts the new one at the end. The desktop app has no automatic
+update on Windows yet: a user installs each release from the site.
+
+`packaging/windows/install-inno-setup.ps1` installs the pinned Inno Setup, after
+checking its installer's SHA-256 and signature, and
+`packaging/windows/make-setup-program.ps1 <version> <cyrano.exe> <directory>`
+makes the setup program. It is not signed: SmartScreen warns whoever opens it,
+and Smart App Control, where it is on, blocks it. `scripts/windows-app-tests.sh`
+installs, updates, smoke tests and uninstalls it, which CI runs whenever the
+desktop app changes.
 
 ## Automatic updates
 

@@ -1,10 +1,11 @@
-# Sourced by deb-tests.sh and macos-app-tests.sh: the smoke test's one AI support session
-# against the fake server, the same on every platform, and the checks of what
-# the fake server got. The sourcing script sets $tests_name, $desktop_app_log and
-# $fake_server_log, and defines:
+# Sourced by deb-tests.sh, macos-app-tests.sh and windows-app-tests.sh: the
+# smoke test's one AI support session against the fake server, the same on
+# every platform, and the checks of what the fake server got. The sourcing
+# script sets $tests_name, $desktop_app_log and $fake_server_log, and defines:
 #
 # - desktop_app_exit: prints how the desktop app exited, or fails while it runs;
-# - press_shortcut and release_shortcut, of F12, the default shortcut;
+# - press_shortcut and release_shortcut, of the default shortcut, F12, and F8
+#   on Windows;
 # - click_middle_of_screen, where the fake server's click step points.
 
 fail() {
@@ -44,7 +45,7 @@ logged_phase() {
 # One AI support session, from the shortcut to the end of the request, then the checks
 # of the requests that the fake server got.
 run_smoke_ai_support_session() {
-    echo "== smoke test: holding the shortcut (F12) while speaking"
+    echo "== smoke test: holding the shortcut while speaking"
     press_shortcut
     wait_until 10 "listening" logged_phase "Listening"
     sleep 1

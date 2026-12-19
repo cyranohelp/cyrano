@@ -13,18 +13,19 @@ name: _qa
 # - gnome-shell-tests, on Ubuntu: the tests of `mise run qa` that need GNOME
 #   Shell, in a Docker container of each Ubuntu release that they run on
 #   (scripts/gnome-shell-tests.sh).
-# - deb-tests, on Ubuntu, and macos-app-tests, on macOS: install the desktop app's
-#   release build, the .deb (scripts/deb-tests.sh) or the app
-#   (scripts/macos-app-tests.sh), and run it through a smoke test. Their build
-#   has the feature development-server-urls, which a release never has: they
+# - deb-tests, on Ubuntu, macos-app-tests, on macOS, and windows-app-tests, on
+#   Windows: install the desktop app's release build, the .deb
+#   (scripts/deb-tests.sh), the app (scripts/macos-app-tests.sh) or the setup
+#   program (scripts/windows-app-tests.sh), and run it through a smoke test.
+#   Their build has the feature development-server-urls, which a release never has: they
 #   upload no artifact of it, and the release's builds, in push-tag.yml,
 #   restore no Rust cache.
 # - apt-repository, on Ubuntu: tests the apt repository that releases publish,
 #   with a throwaway key and a stand-in for the desktop app's binary
 #   (packaging/linux/test-apt-repository.sh).
 #
-# select-jobs skips macos-checks, windows-checks, gnome-shell-tests, deb-tests
-# and macos-app-tests when nothing that they check changed.
+# select-jobs skips macos-checks, windows-checks, gnome-shell-tests, deb-tests,
+# macos-app-tests and windows-app-tests when nothing that they check changed.
 on:
   workflow_call:
 
@@ -263,6 +264,39 @@ jobs:
         with:
           name: macos-app-tests-failure
           path: target/macos-app-tests-failure.png
+          if-no-files-found: ignore
+          retention-days: 7
+
+  windows-app-tests:
+    needs: select-jobs
+    if: needs.select-jobs.outputs.install_tests == 'true'
+    runs-on: windows-2025
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      # As in the windows-checks job.
+      - name: Check files out as they are committed
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Rust
+        # At the version and with the components of rust-toolchain.toml.
+        run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          # As in the qa job: only main saves, and every branch reads it.
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - name: Install, update, smoke test and uninstall the setup program
+        shell: bash
+        run: scripts/windows-app-tests.sh
+      - name: Keep the screen of a failed test
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: windows-app-tests-failure
+          path: target/windows-app-tests-failure.png
           if-no-files-found: ignore
           retention-days: 7
 

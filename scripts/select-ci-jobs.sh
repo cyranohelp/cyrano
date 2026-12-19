@@ -5,8 +5,8 @@
 # must run for the changes of the range, as `git diff` takes it, or, without
 # one, all of them. It prints the outputs of the workflow's job select-jobs:
 #
-# - install_tests, true or false: the install tests of the .deb and of the macOS
-#   app;
+# - install_tests, true or false: the install tests of the .deb, of the macOS app
+#   and of the setup program for Windows;
 # - macos_and_windows_checks, true or false: the system-dependent checks on
 #   macOS and on Windows, which Ubuntu always runs;
 # - gnome_shell_ubuntu_releases, a JSON array: the Ubuntu releases on whose
@@ -56,8 +56,8 @@ install_tests_paths=(
     ':(exclude)crates/relay-server' ':(exclude)crates/lambda-relay-server'
     ':(exclude)crates/support-wasm' ':(exclude)crates/gnome-shell-testing'
     ':(exclude,glob)crates/**/tests/on_gnome_shell.rs' assets packaging
-    Cargo.toml Cargo.lock rust-toolchain.toml scripts/deb-tests.sh scripts/macos-app-tests.sh
-    scripts/smoke-test-ai-support-session.sh
+    Cargo.toml Cargo.lock rust-toolchain.toml .cargo scripts/deb-tests.sh scripts/macos-app-tests.sh
+    scripts/windows-app-tests.sh scripts/windows-app-tests scripts/smoke-test-ai-support-session.sh
     scripts/fetch-libwebrtc.sh scripts/libwebrtc-pin.sh scripts/fetch-sparkle.sh scripts/sparkle-pin.sh
     .github/workflows/_qa.yml scripts/select-ci-jobs.sh
 )
@@ -80,7 +80,7 @@ gnome_shell_test_crates=$(cargo metadata --format-version 1 --no-deps |
         | $crates[.].manifest_path | ltrimstr($repository) | rtrimstr("/Cargo.toml")
     ' --args "${gnome_shell_test_packages[@]}")
 gnome_shell_tests_paths=(
-    $gnome_shell_test_crates assets Cargo.toml Cargo.lock rust-toolchain.toml
+    $gnome_shell_test_crates assets Cargo.toml Cargo.lock rust-toolchain.toml .cargo
     packaging/linux/install-build-dependencies.sh packaging/linux/install-gnome-shell-extension.sh
     scripts/gnome-shell-tests.sh scripts/gnome-shell-tests scripts/fetch-libwebrtc.sh scripts/libwebrtc-pin.sh
     .github/workflows/_qa.yml scripts/select-ci-jobs.sh

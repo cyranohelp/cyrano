@@ -119,8 +119,8 @@ and `style` attributes.
 
 `/downloads/<file>` serves `<file>` from the root of the downloads bucket, which
 deployments never touch. It is the installers' only home: the workflow of a
-release tag uploads them there (`Cyrano.dmg`, `cyrano_amd64.deb` and versioned
-copies), with `releases.json`, the manifest of the releases, `SHA256SUMS` and
+release tag uploads them there (`Cyrano.dmg`, `cyrano_amd64.deb`,
+`CyranoSetup.exe` and versioned copies), with `releases.json`, the manifest of the releases, `SHA256SUMS` and
 `appcast.xml`, Sparkle's appcast (`docs/releasing.md` describes them), and the
 apt repository under `apt/`, then invalidates `/downloads/*` in the site's
 distribution. CloudFront keeps them at most five minutes anyway. It does so with

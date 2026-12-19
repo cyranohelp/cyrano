@@ -8,6 +8,8 @@
 
 # The desktop app's local configuration
 config.toml
+# Cargo's own configuration, which is no desktop app's
+!/.cargo/config.toml
 additional-instructions.md
 
 # Dependencies
