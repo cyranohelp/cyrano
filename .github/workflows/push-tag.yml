@@ -3,9 +3,10 @@ name: Push of a tag
 # Releases the commit of a tag `v<version>` on main: checks it, deploys it to
 # production, builds Cyrano for macOS and Ubuntu, signs and notarizes the macOS
 # app, publishes both on the site's downloads with the manifest of the releases
-# and their checksums, adds the package for Ubuntu to the apt repository there
-# and the macOS app to Sparkle's appcast, and creates a draft release of that
-# tag for its notes. See docs/releasing.md.
+# and their checksums, attests the provenance of both installers, adds the
+# package for Ubuntu to the apt repository there and the macOS app to
+# Sparkle's appcast, and creates a draft release of that tag for its notes.
+# See docs/releasing.md.
 on:
   push:
     tags: ["v*"]
@@ -282,8 +283,11 @@ jobs:
       group: release-publish
       cancel-in-progress: false
     permissions:
-      # Takes the AWS role, without stored credentials.
+      # Takes the AWS role, without stored credentials, and signs the
+      # attestations, with a certificate of Sigstore's for this workflow.
       id-token: write
+      # Stores the attestations, which GitHub lists under the repository.
+      attestations: write
       # Creates the draft release.
       contents: write
     env:
@@ -305,6 +309,18 @@ jobs:
         with:
           name: linux
           path: dist
+      # Before anything is published, so that a release whose attestation
+      # fails publishes nothing. It binds each installer's SHA-256 to this run
+      # of this workflow, of the tag's commit, on GitHub's runners, in
+      # Sigstore's public transparency log; docs/releasing.md says how to
+      # verify it. Of the files as published: the disk image stapled, the
+      # package with the apt repository's key.
+      - name: Attest the provenance of the installers
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: |
+            dist/Cyrano-${{ env.VERSION }}.dmg
+            dist/cyrano_${{ env.VERSION }}_amd64.deb
       - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           role-to-assume: ${{ secrets.AWS_RELEASER_ROLE_ARN }}

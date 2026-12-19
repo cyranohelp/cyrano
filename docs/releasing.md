@@ -51,8 +51,9 @@ the tag's, `.github/workflows/push-tag.yml`, which:
    [apt repository](#apt-repository) with the public key of `APT_SIGNING_KEY`.
    Both builds link the prebuilt [libwebrtc](#libwebrtc) that its pin verifies;
 5. once the deployment is done, since the desktop app of the release may need
-   what its commit changed in the relay server, uploads both to the downloads
-   bucket, under their versioned names and under `Cyrano.dmg` and
+   what its commit changed in the relay server,
+   [attests the provenance](#provenance) of both, then uploads both to the
+   downloads bucket, under their versioned names and under `Cyrano.dmg` and
    `cyrano_amd64.deb`, which the site links to, adds the `.deb` to the apt
    repository, uploads the appcast, then uploads the
    [manifest of the releases and their checksums](#downloads) with this release
@@ -149,6 +150,36 @@ already installed: add fields, but never rename or remove one.
   `architecture` the one it runs on, `universal` for macOS and Debian's name
   (`amd64`) for a `.deb`. Each new kind of installer adds its values.
 - `size` is in bytes.
+
+### Provenance
+
+The release attests the provenance of both installers, with GitHub's artifact
+attestations: a statement, in SLSA's provenance format, that binds each
+installer's SHA-256 to the run of `.github/workflows/push-tag.yml` that
+published it, of the tag and its commit, on GitHub's hosted runners. A
+short-lived certificate that Sigstore issued for that workflow signs it, and
+Sigstore's public transparency log records it. The repository lists them under
+its attestations. They cover the files as published, the disk image stapled,
+from the first release after 0.11.0.
+
+To verify a download, under its versioned or its stable name, with the GitHub
+CLI, signed in, and the commit of the tag from a clone of the repository:
+
+```sh
+version=<version>
+gh attestation verify "Cyrano-$version.dmg" --repo cyranohelp/cyrano \
+    --signer-workflow cyranohelp/cyrano/.github/workflows/push-tag.yml \
+    --source-ref "refs/tags/v$version" \
+    --source-digest "$(git rev-parse "v$version^{commit}")" \
+    --deny-self-hosted-runners
+```
+
+It proves that the file is the one that this workflow published from the tag's
+commit, unchanged since: not built on another machine, nor replaced in the
+downloads bucket. It does not prove that the build did only what the source
+says: that rests on GitHub, its runner images, the actions that the workflow
+uses, and the pinned [libwebrtc](#libwebrtc) and [Sparkle](#sparkle). And
+whoever may push a tag `v*` may release.
 
 ## Automatic updates
 
