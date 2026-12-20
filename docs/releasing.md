@@ -154,6 +154,11 @@ already installed: add fields, but never rename or remove one.
   program. Each new kind of installer adds its values.
 - `size` is in bytes.
 
+The site's home page reads the manifest too: it offers the download of Windows
+only once a release lists a file of the platform `windows`, since the site
+deploys at every merge, before any release holds `CyranoSetup.exe`. Until then,
+and for a visitor without scripts, Windows keeps its waiting list.
+
 ### Provenance
 
 The release attests the provenance of the three installers, with GitHub's
@@ -184,11 +189,6 @@ downloads bucket. It does not prove that the build did only what the source
 says: that rests on GitHub, its runner images, the actions that the workflow
 uses, and the pinned [libwebrtc](#libwebrtc) and [Sparkle](#sparkle). And
 whoever may push a tag `v*` may release.
-
-The site's home page reads the manifest too: it offers the download of Windows
-only once a release lists a file of the platform `windows`, since the site
-deploys at every merge, before any release holds `CyranoSetup.exe`. Until then,
-and for a visitor without scripts, Windows keeps its waiting list.
 
 ## Setup program
 

@@ -109,7 +109,7 @@ libc = "0.2"
 # features of the parts that it calls.
 windows-sys = "0.61"
 # Windows's WinRT API, for what only it answers, such as whether the user
-# lets desktop apps use the microphone: the version that wgpu and cpal already
+# lets Windows's "desktop apps" use the microphone: the version that wgpu and cpal already
 # link on Windows, so that the desktop app links it once.
 windows = "0.62"
 # The Windows registry, where start at login lives.

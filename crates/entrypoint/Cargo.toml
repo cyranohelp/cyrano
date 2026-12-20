@@ -91,7 +91,8 @@ cyrano-gdi-screen-capturer.workspace = true
 cyrano-win32-key-observer.workspace = true
 cyrano-win32-pointer-observer.workspace = true
 uds_windows.workspace = true
-# Whether Windows lets desktop apps use the microphone, which only WinRT says.
+# Whether Windows lets its "desktop apps" use the microphone, which only WinRT
+# says.
 windows = { workspace = true, features = ["Security_Authorization_AppCapabilityAccess"] }
 # The primary display of the demo, the standard error, which the log takes
 # the place of, and Settings opened through the shell.
