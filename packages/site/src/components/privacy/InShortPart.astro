@@ -1,0 +1,28 @@
+---
+// A part of the privacy policy in short: its heading, its diagram, which the
+// page puts in the slot, and the questions it answers, one under the other.
+
+interface Props {
+  /** The heading's ID, which names the part. */
+  headingId: string;
+  heading: string;
+  questions: { question: string; answer: string }[];
+}
+
+const { headingId, heading, questions } = Astro.props;
+---
+
+<section class="in-short-part" aria-labelledby={headingId}>
+  <h2 id={headingId}>{heading}</h2>
+  <slot />
+  <div class="in-short-questions">
+    {
+      questions.map(({ question, answer }) => (
+        <div class="in-short-question">
+          <h3>{question}</h3>
+          <p>{answer}</p>
+        </div>
+      ))
+    }
+  </div>
+</section>

@@ -1,0 +1,95 @@
+---
+// The privacy policy's diagram of remote support: the helper call goes up to
+// the relay server, which passes it on to the user's computer, where it rings;
+// the remote support session that answers it goes straight between the two
+// computers, under them. `privacy.css` lays it out, as the canvas draws it.
+import type { CollectionEntry } from "astro:content";
+import DiagramArrow from "./DiagramArrow.astro";
+import DiagramNode from "./DiagramNode.astro";
+
+interface Props {
+  diagram: CollectionEntry<"privacy">["data"]["remoteSupport"]["diagram"];
+}
+
+const { diagram } = Astro.props;
+---
+
+<figure class="privacy-figure">
+  <div class="diagram diagram-with-relay-server">
+    {/* The helper call: up from the helper, across to the relay server, on
+    across and down to the user's computer. */}
+    <DiagramArrow
+      direction="down"
+      weight="plain"
+      dashed
+      head={false}
+      class="diagram-helper-call-rise"
+    />
+    <DiagramArrow
+      direction="left"
+      weight="plain"
+      dashed
+      accessibleName={diagram.helperCall.accessibleName}
+      class="diagram-helper-call"
+    />
+    <DiagramArrow
+      direction="right"
+      weight="plain"
+      dashed
+      head={false}
+      class="diagram-ring-across"
+    />
+    <DiagramArrow
+      direction="down"
+      weight="plain"
+      dashed
+      accessibleName={diagram.ring.accessibleName}
+      class="diagram-ring"
+    />
+    <span class="diagram-arrows">
+      <DiagramArrow
+        direction="right"
+        weight="strong"
+        accessibleName={diagram.screenAndVoice.accessibleName}
+        class="diagram-exchange-arrow"
+      />
+      <DiagramArrow
+        direction="left"
+        weight="plain"
+        accessibleName={diagram.voiceAndPointer.accessibleName}
+        class="diagram-exchange-arrow"
+      />
+    </span>
+    <DiagramNode
+      icon="relayServer"
+      look="passing"
+      class="diagram-node-relay-server"
+    />
+    <DiagramNode icon="computer" look="highlighted" class="diagram-node-start" />
+    <DiagramNode icon="helper" look="highlighted" class="diagram-node-end" />
+    <span class="diagram-relay-server-name"
+      ><strong>{diagram.relayServer}</strong>
+      <span>{diagram.relayServerRole}</span></span
+    >
+    {/* The arrows' names already say what their labels do. */}
+    <span aria-hidden="true" class="diagram-side-label diagram-side-label-end"
+      >{diagram.helperCall.label}</span
+    >
+    <span aria-hidden="true" class="diagram-side-label diagram-side-label-start"
+      >{diagram.ring.label}</span
+    >
+    <span aria-hidden="true" class="diagram-label diagram-label-above"
+      >{diagram.screenAndVoice.label}</span
+    >
+    <span aria-hidden="true" class="diagram-label diagram-label-below"
+      >{diagram.voiceAndPointer.label}</span
+    >
+    <span class="diagram-name diagram-name-start"
+      ><strong>{diagram.computer}</strong></span
+    >
+    <span class="diagram-name diagram-name-end"
+      ><strong>{diagram.helper}</strong></span
+    >
+  </div>
+  <figcaption>{diagram.caption}</figcaption>
+</figure>

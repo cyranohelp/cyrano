@@ -71,6 +71,9 @@
   /* What a model missed, on the benchmarks page: an orange that stands apart
      from the yellow and the white in lightness too. */
   --missed: #ff8a5c;
+  /* The dashed ring of the relay server, on the privacy policy's diagrams:
+     what only passes things on, fainter than the outline. */
+  --faint-outline: #5a606a;
   --content-width: 80rem;
   --page-padding: clamp(1rem, 4vw, 2rem);
   /* As tall as the header always is, so that a page can tell where the first

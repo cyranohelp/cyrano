@@ -1,5 +1,11 @@
 ---
+// The privacy policy: on top, the policy in short, in plain words, in two
+// parts, each a diagram over the questions it answers; under it, the details,
+// the legal text, from the Markdown.
 import { getEntry, render } from "astro:content";
+import AiSupportDiagram from "../../components/privacy/AiSupportDiagram.astro";
+import InShortPart from "../../components/privacy/InShortPart.astro";
+import RemoteSupportDiagram from "../../components/privacy/RemoteSupportDiagram.astro";
 import Layout from "../../layouts/Layout.astro";
 import type Language from "../../languages/Language.ts";
 import languageStaticPaths from "../../languages/languageStaticPaths.ts";
@@ -12,6 +18,7 @@ if (!policy) {
   throw new Error(`No privacy policy in src/content/privacy/${language}.md.`);
 }
 const { Content } = await render(policy);
+const { aiSupport, remoteSupport } = policy.data;
 ---
 
 <Layout
@@ -20,10 +27,27 @@ const { Content } = await render(policy);
   title={`${policy.data.title} · Cyrano`}
   description={policy.data.description}
 >
-  <link slot="head" rel="stylesheet" href="/assets/prose.css" />
-  <main id="main" class="container prose">
-    <h1>{policy.data.title}</h1>
+  <link slot="head" rel="stylesheet" href="/assets/privacy.css" />
+  <main id="main" class="container privacy">
+    <h1>{policy.data.heading}</h1>
     <p class="updated">{policy.data.updated}</p>
-    <Content />
+    <InShortPart
+      headingId="in-short-ai-support"
+      heading={aiSupport.heading}
+      questions={aiSupport.questions}
+    >
+      <AiSupportDiagram diagram={aiSupport.diagram} />
+    </InShortPart>
+    <InShortPart
+      headingId="in-short-remote-support"
+      heading={remoteSupport.heading}
+      questions={remoteSupport.questions}
+    >
+      <RemoteSupportDiagram diagram={remoteSupport.diagram} />
+    </InShortPart>
+    <section class="privacy-details" aria-labelledby="details">
+      <h2 id="details">{policy.data.detailsHeading}</h2>
+      <Content />
+    </section>
   </main>
 </Layout>

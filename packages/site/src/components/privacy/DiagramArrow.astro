@@ -1,0 +1,85 @@
+---
+// An arrow of the privacy policy's diagrams, or a line without a head, as long
+// as the room its diagram's grid gives it: the line runs to the end of the
+// room but for the length of the head's tip, and the head reaches the end.
+// With an accessible name it is an image that assistive technology reads;
+// without one, a mere connector, which it skips.
+
+interface Props {
+  /** Where it points: across, either way, or down. */
+  direction: "right" | "left" | "down";
+  /** Strong, thick and yellow, for what the user shares; plain, thin and grey. */
+  weight: "strong" | "plain";
+  dashed?: boolean;
+  /** False for a line without a head. */
+  head?: boolean;
+  /** From where to where it goes, and what it carries. */
+  accessibleName?: string;
+  /** Places the arrow in its diagram's grid. */
+  class: string;
+}
+
+const {
+  direction,
+  weight,
+  dashed = false,
+  head = true,
+  accessibleName,
+  class: placementClass,
+} = Astro.props;
+
+const across = direction !== "down";
+/**
+ * The head, as the canvas's arrowhead marker draws it: around the line's end,
+ * twice the stroke's width behind it and twice beyond, where its tip is.
+ */
+const HEAD_PATHS = {
+  strong: {
+    right: "M-6 -6L6 0L-6 6Z",
+    left: "M6 -6L-6 0L6 6Z",
+    down: "M6 -6L0 6L-6 -6Z",
+  },
+  plain: {
+    right: "M-4 -4L4 0L-4 4Z",
+    left: "M4 -4L-4 0L4 4Z",
+    down: "M4 -4L0 4L-4 -4Z",
+  },
+};
+/** Where the line ends, at the head: the end it points to. */
+const HEAD_POSITIONS = {
+  right: { x: "100%", y: "4" },
+  left: { x: "0", y: "4" },
+  down: { x: "4", y: "100%" },
+};
+---
+
+<span
+  class:list={[
+    "diagram-arrow",
+    `diagram-arrow-${direction}`,
+    `diagram-arrow-${weight}`,
+    { "diagram-arrow-dashed": dashed, "diagram-arrow-headless": !head },
+    placementClass,
+  ]}
+>
+  <svg
+    role={accessibleName === undefined ? undefined : "img"}
+    aria-label={accessibleName}
+    aria-hidden={accessibleName === undefined ? "true" : undefined}
+  >
+    {
+      across ? (
+        <line x1="0" y1="4" x2="100%" y2="4" />
+      ) : (
+        <line x1="4" y1="0" x2="4" y2="100%" />
+      )
+    }
+    {
+      head && (
+        <svg x={HEAD_POSITIONS[direction].x} y={HEAD_POSITIONS[direction].y}>
+          <path d={HEAD_PATHS[weight][direction]} />
+        </svg>
+      )
+    }
+  </svg>
+</span>
