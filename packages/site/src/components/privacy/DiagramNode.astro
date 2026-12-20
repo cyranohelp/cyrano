@@ -1,0 +1,50 @@
+---
+// A node of the privacy policy's diagrams: a ring with an icon, which
+// assistive technology skips, as the names beside it say what it is. Its look
+// tells its part: in yellow, the user's computer and their helper, whose
+// devices hold what they share; plain, the AI provider; dashed, the relay
+// server, which only passes things on.
+
+interface Props {
+  icon: "computer" | "aiProvider" | "relayServer" | "helper";
+  look: "highlighted" | "plain" | "passing";
+  /** Places the node in its diagram's grid. */
+  class: string;
+}
+
+const { icon, look, class: placementClass } = Astro.props;
+
+/** The paths of each icon, drawn in strokes on a 24 grid, as the canvas does. */
+const ICON_PATHS = {
+  // A screen on its stand.
+  computer: [
+    "M4.5 4h15a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 14.5v-9A1.5 1.5 0 0 1 4.5 4z",
+    "M8 20h8M12 16v4",
+  ],
+  // Two sparkles.
+  aiProvider: [
+    "M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z",
+    "M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z",
+  ],
+  // Two servers in a rack.
+  relayServer: [
+    "M4.5 4h15a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 9.5v-4A1.5 1.5 0 0 1 4.5 4z",
+    "M4.5 13h15a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5v-4A1.5 1.5 0 0 1 4.5 13z",
+    "M7 7.5h.01M7 16.5h.01",
+  ],
+  // A person.
+  helper: [
+    "M8 8a4 4 0 1 0 8 0a4 4 0 1 0-8 0",
+    "M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7",
+  ],
+};
+---
+
+<span
+  class:list={["diagram-node", `diagram-node-${look}`, placementClass]}
+  aria-hidden="true"
+>
+  <svg viewBox="0 0 24 24">
+    {ICON_PATHS[icon].map((iconPath) => <path d={iconPath} />)}
+  </svg>
+</span>

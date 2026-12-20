@@ -9,6 +9,7 @@ import guideDemoSchema from "./homeSchemas/guideDemoSchema.ts";
 import remoteSupportDemoSchema from "./homeSchemas/remoteSupportDemoSchema.ts";
 import scamDemoSchema from "./homeSchemas/scamDemoSchema.ts";
 import titledTextSchema from "./homeSchemas/titledTextSchema.ts";
+import privacyPageSchema from "./privacyPageSchema.ts";
 
 /** A text with `{count}` where a number goes. */
 const pluralForm = z.string().includes("{count}");
@@ -184,13 +185,13 @@ const home = defineCollection({
   }),
 });
 
+/**
+ * The privacy policy: the policy in short in the front matter, and the details
+ * in the Markdown.
+ */
 const privacy = defineCollection({
   loader: glob({ pattern: "*.md", base: "src/content/privacy" }),
-  schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    updated: z.string(),
-  }),
+  schema: privacyPageSchema,
 });
 
 /**
