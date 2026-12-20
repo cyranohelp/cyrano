@@ -91,7 +91,8 @@ Source: "{#Binary}"; DestDir: "{app}"; DestName: "Cyrano.exe"; Flags: ignorevers
 [Icons]
 Name: "{autoprograms}\Cyrano"; Filename: "{app}\Cyrano.exe"
 
-; The desktop app refuses a value of another type than REG_SZ.
+; The value that Windows runs at the user's login, whose presence the desktop
+; app's start at login reads.
 [Registry]
 Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "Cyrano"; ValueData: """{app}\Cyrano.exe"""; Flags: uninsdeletevalue
 

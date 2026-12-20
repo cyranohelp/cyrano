@@ -156,8 +156,8 @@ already installed: add fields, but never rename or remove one.
 
 ### Provenance
 
-The release attests the provenance of both installers, with GitHub's artifact
-attestations: a statement, in SLSA's provenance format, that binds each
+The release attests the provenance of the three installers, with GitHub's
+artifact attestations: a statement, in SLSA's provenance format, that binds each
 installer's SHA-256 to the run of `.github/workflows/push-tag.yml` that
 published it, of the tag and its commit, on GitHub's hosted runners. A
 short-lived certificate that Sigstore issued for that workflow signs it, and
@@ -409,8 +409,8 @@ of the tag that the constant `WEBRTC_TAG` of the crate `webrtc-sys-build` names.
 Left to itself, the build script of `webrtc-sys` downloads it with no checksum,
 and an asset of a release can be replaced under its tag. Nothing that is
 released or checked here links that download: the QA, the scripts of the
-display, GNOME Shell, `.deb` and macOS app tests, and both builds of the release
-set `LK_CUSTOM_WEBRTC` to the directory that
+display, GNOME Shell, `.deb`, macOS app and Windows app tests, and the three
+builds of the release set `LK_CUSTOM_WEBRTC` to the directory that
 [`scripts/fetch-libwebrtc.sh`](../scripts/fetch-libwebrtc.sh) prints. For a Rust
 target, or the host's, the script:
 

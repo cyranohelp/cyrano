@@ -55,9 +55,8 @@ https://github.com/user-attachments/assets/eb735252-4914-48e5-9360-ab777f7ec638
   [`cyrano_amd64.deb`](https://cyrano.help/downloads/cyrano_amd64.deb) (Ubuntu
   24.04+, XFCE on X11 or GNOME 50+ on Wayland) and run
   `sudo apt install ./cyrano_amd64.deb`.
-- **Windows:** Download
-  [`CyranoSetup.exe`](https://cyrano.help/downloads/CyranoSetup.exe) (Windows 11
-  x64) and run it. It is not signed yet: Windows warns before it runs it.
+- **Windows:** Coming soon. Join the waiting list on
+  [cyrano.help](https://cyrano.help).
 
 On first start, Cyrano opens a short setup wizard.
 

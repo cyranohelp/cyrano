@@ -239,7 +239,9 @@ relay server.
   requirement implementation, but for its tests against GNOME Shell, which take
   `screen-cast-portal-screen-capturer`, `cyrano-screen-cast` and
   `cyrano-desktop-portal` as dev-dependencies, to check that a screen cast shows
-  none of its windows once it has hidden them.
+  none of its windows once it has hidden them, and for its tests on the Windows
+  display, which take `gdi-screen-capturer`, to check that a screenshot leaves
+  its windows out.
 - `cyrano-configuration` depends on no workspace crate. Its types are its own:
   the entrypoint converts them into the requirement implementations' types.
 - `cyrano-settings` depends only on `cyrano-configuration`, `cyrano-theme`,
