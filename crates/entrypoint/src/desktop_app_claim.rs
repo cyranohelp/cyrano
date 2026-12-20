@@ -101,6 +101,17 @@ impl DesktopAppClaim {
 
     /// Asks the desktop app that holds the claim to open its settings window.
     pub(crate) fn ask_holder_to_open_settings(configuration_directory: &ConfigurationDirectory) -> Result<(), String> {
+        // On Windows this process, which the user just started, may bring a
+        // window to the front, and the holder, which runs in the background,
+        // may not: this hands it on, for the settings window.
+        #[cfg(windows)]
+        // SAFETY: a plain grant, which fails harmlessly when this process may
+        // not give it.
+        unsafe {
+            windows_sys::Win32::UI::WindowsAndMessaging::AllowSetForegroundWindow(
+                windows_sys::Win32::UI::WindowsAndMessaging::ASFW_ANY,
+            )
+        };
         UnixStream::connect(configuration_directory.desktop_app_socket())
             .map(|_connection| ())
             .map_err(|error| format!("asking the running desktop app to open its settings: {error}"))

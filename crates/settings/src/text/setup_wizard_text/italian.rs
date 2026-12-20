@@ -40,4 +40,5 @@ pub(super) const ITALIAN: SetupWizardText = SetupWizardText {
     back: "Indietro",
     next: "Avanti",
     finish: "Fine",
+    laptop_fn_hint: "Su alcuni portatili tieni premuto anche Fn, oppure torna indietro e scegli un altro tasto.",
 };

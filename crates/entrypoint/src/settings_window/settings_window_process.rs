@@ -55,7 +55,8 @@ impl SettingsWindowProcess {
 
 /// Lets the process of `process_id` bring its window to the front: Windows
 /// lets only the process in front, or the one that the user's input last
-/// went to, as the tray menu's or a second start's, hand that on.
+/// went to, as the tray menu's, hand that on. A second start of Cyrano hands
+/// it to this process first (see `DesktopAppClaim`).
 #[cfg(windows)]
 fn allow_to_come_to_the_front(process_id: u32) {
     // SAFETY: a plain grant to another process, which fails harmlessly when

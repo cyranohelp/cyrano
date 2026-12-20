@@ -40,4 +40,5 @@ pub(super) const PORTUGUESE: SetupWizardText = SetupWizardText {
     back: "Voltar",
     next: "Seguinte",
     finish: "Concluir",
+    laptop_fn_hint: "Em alguns portáteis, mantenha também premida a tecla Fn, ou volte atrás e escolha outra tecla.",
 };

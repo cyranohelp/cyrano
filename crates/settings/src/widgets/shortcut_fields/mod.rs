@@ -9,4 +9,4 @@ mod shortcut_field;
 mod special_key_reader;
 
 pub(crate) use bound_trigger_field::bound_trigger_field;
-pub(crate) use shortcut_field::{ShortcutFieldText, needs_fn_on_a_macbook, shortcut_field, shortcut_label};
+pub(crate) use shortcut_field::{ShortcutFieldText, needs_fn_on_a_laptop, shortcut_field, shortcut_label};

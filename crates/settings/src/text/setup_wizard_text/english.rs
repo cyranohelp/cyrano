@@ -40,4 +40,5 @@ pub(super) const ENGLISH: SetupWizardText = SetupWizardText {
     back: "Back",
     next: "Next",
     finish: "Done",
+    laptop_fn_hint: "On some laptops, hold Fn too, or go back and choose another key.",
 };

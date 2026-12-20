@@ -72,6 +72,9 @@ pub(crate) struct SetupWizardText {
     pub(crate) ask: &'static str,
     /// Under a function key, on macOS.
     pub(crate) fn_hint: &'static str,
+    /// On Windows, under the first try's instruction when its key is a
+    /// function key, which some laptops give only while Fn is held.
+    pub(crate) laptop_fn_hint: &'static str,
     /// What the user asks in the first try: how to end the wizard, whose
     /// last button the guidance then points at.
     pub(crate) first_request: &'static str,

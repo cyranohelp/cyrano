@@ -40,4 +40,5 @@ pub(super) const FRENCH: SetupWizardText = SetupWizardText {
     back: "Retour",
     next: "Suivant",
     finish: "Terminer",
+    laptop_fn_hint: "Sur certains ordinateurs portables, maintenez aussi la touche Fn, ou revenez en arrière et choisissez une autre touche.",
 };

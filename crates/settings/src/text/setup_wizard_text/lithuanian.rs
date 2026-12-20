@@ -40,4 +40,5 @@ pub(super) const LITHUANIAN: SetupWizardText = SetupWizardText {
     back: "Atgal",
     next: "Toliau",
     finish: "Baigti",
+    laptop_fn_hint: "Kai kuriuose nešiojamuosiuose kompiuteriuose kartu laikykite ir Fn arba grįžkite ir pasirinkite kitą klavišą.",
 };

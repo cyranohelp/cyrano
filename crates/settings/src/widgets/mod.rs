@@ -35,7 +35,7 @@ pub(crate) use notice::{StatusDisc, StatusTone, row_status_line, status_line, to
 pub(crate) use numbered_instruction::numbered_instruction;
 pub(crate) use settings_button::{ButtonLook, main_button, settings_button, settings_button_with_icon};
 pub(crate) use shortcut_fields::{
-    ShortcutFieldText, bound_trigger_field, needs_fn_on_a_macbook, shortcut_field, shortcut_label,
+    ShortcutFieldText, bound_trigger_field, needs_fn_on_a_laptop, shortcut_field, shortcut_label,
 };
 pub(crate) use single_line_edit::{single_line_edit, single_line_edit_with_end_room};
 pub(crate) use small_field::small_field;
