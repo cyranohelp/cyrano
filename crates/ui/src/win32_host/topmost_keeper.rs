@@ -4,7 +4,7 @@ use windows_sys::Win32::Foundation::HWND;
 use windows_sys::Win32::UI::Accessibility::{HWINEVENTHOOK, SetWinEventHook, UnhookWinEvent};
 use windows_sys::Win32::UI::WindowsAndMessaging::{
     EVENT_SYSTEM_FOREGROUND, HWND_TOPMOST, KillTimer, SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOOWNERZORDER, SWP_NOSIZE,
-    SetTimer, SetWindowPos, WINEVENT_OUTOFCONTEXT, WINEVENT_SKIPOWNPROCESS,
+    SetTimer, SetWindowPos, WINEVENT_OUTOFCONTEXT,
 };
 
 use crate::win32_host::windows_of_class::windows_of_class;
@@ -62,7 +62,9 @@ impl TopmostKeeper {
                 Some(raise_on_foreground_change),
                 0,
                 0,
-                WINEVENT_OUTOFCONTEXT | WINEVENT_SKIPOWNPROCESS,
+                // The desktop app's own processes too: raising the windows
+                // changes no foreground, and so starts no new round.
+                WINEVENT_OUTOFCONTEXT,
             )
         };
         if foreground_hook.is_null() {
