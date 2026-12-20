@@ -121,7 +121,12 @@ begin
   Service := Locator.ConnectServer('.', 'root\CIMV2');
   Processes := Service.ExecQuery(Query);
   for ProcessIndex := 0 to Processes.Count - 1 do
-    Processes.ItemIndex(ProcessIndex).Terminate();
+    try
+      Processes.ItemIndex(ProcessIndex).Terminate();
+    except
+      // The settings window's process ends with the desktop app's, maybe
+      // before its own turn: the wait below checks that all have ended.
+    end;
   for Attempt := 1 to 50 do
   begin
     if Service.ExecQuery(Query).Count = 0 then

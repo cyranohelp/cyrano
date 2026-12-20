@@ -428,9 +428,10 @@ target, or the host's, the script:
 
 The pin holds the SHA-256 of the archive of every target that something here
 builds for: `linux-x64` (CI and the `.deb`), `mac-arm64` and `mac-x64` (the
-developer's Mac, GitHub's macOS runners and the universal app), and
-`linux-arm64` (the build of the GNOME Shell tests in a container on a Mac with
-Apple Silicon). A new target adds its archive there, and its case to the script.
+developer's Mac, GitHub's macOS runners and the universal app), `win-x64` (CI's
+Windows runners and the setup program), and `linux-arm64` (the build of the
+GNOME Shell tests in a container on a Mac with Apple Silicon). A new target adds
+its archive there, and its case to the script.
 
 An upgrade of `libwebrtc` that locks a `webrtc-sys-build` with another
 `WEBRTC_TAG` fails the QA with
@@ -441,7 +442,7 @@ To pin the new tag:
 
    ```sh
    tag=<tag>
-   for triple in linux-arm64 linux-x64 mac-arm64 mac-x64; do
+   for triple in linux-arm64 linux-x64 mac-arm64 mac-x64 win-x64; do
        curl --fail --location --remote-name \
            "https://github.com/livekit/rust-sdks/releases/download/$tag/webrtc-$triple-release.zip"
    done

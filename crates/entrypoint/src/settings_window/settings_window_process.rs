@@ -9,7 +9,8 @@ use crate::settings_window::settings_window_requests::BRING_TO_FRONT_REQUEST;
 /// its window to the front, and whose end, when this process ends, has it
 /// close its window.
 pub(crate) struct SettingsWindowProcess {
-    standard_input: Mutex<Option<ChildStdin>>,
+    /// The running process's standard input, and its ID.
+    standard_input: Mutex<Option<(ChildStdin, u32)>>,
 }
 
 impl SettingsWindowProcess {
@@ -31,7 +32,8 @@ impl SettingsWindowProcess {
 
     fn start_or_bring_to_front(&self, mut settings_command: Command) -> Result<Option<Child>, String> {
         let mut standard_input = self.locked_standard_input();
-        if let Some(open_standard_input) = standard_input.as_mut() {
+        if let Some((open_standard_input, process_id)) = standard_input.as_mut() {
+            allow_to_come_to_the_front(*process_id);
             // The window may have just closed, its process ended: then
             // nothing is left to bring to the front.
             if let Err(error) = open_standard_input.write_all(BRING_TO_FRONT_REQUEST) {
@@ -41,14 +43,29 @@ impl SettingsWindowProcess {
         }
         let mut settings_child =
             settings_command.stdin(Stdio::piped()).spawn().map_err(|error| format!("the settings window: {error}"))?;
-        *standard_input = settings_child.stdin.take();
+        *standard_input =
+            settings_child.stdin.take().map(|child_standard_input| (child_standard_input, settings_child.id()));
         Ok(Some(settings_child))
     }
 
-    fn locked_standard_input(&self) -> MutexGuard<'_, Option<ChildStdin>> {
+    fn locked_standard_input(&self) -> MutexGuard<'_, Option<(ChildStdin, u32)>> {
         self.standard_input.lock().unwrap_or_else(PoisonError::into_inner)
     }
 }
+
+/// Lets the process of `process_id` bring its window to the front: Windows
+/// lets only the process in front, or the one that the user's input last
+/// went to, as the tray menu's or a second start's, hand that on.
+#[cfg(windows)]
+fn allow_to_come_to_the_front(process_id: u32) {
+    // SAFETY: a plain grant to another process, which fails harmlessly when
+    // this one may not give it.
+    unsafe { windows_sys::Win32::UI::WindowsAndMessaging::AllowSetForegroundWindow(process_id) };
+}
+
+/// Elsewhere a window comes to the front when it asks.
+#[cfg(not(windows))]
+fn allow_to_come_to_the_front(_process_id: u32) {}
 
 #[cfg(test)]
 mod tests {

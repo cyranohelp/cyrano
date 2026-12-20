@@ -2,8 +2,10 @@ use std::fs::{File, OpenOptions, TryLockError};
 use std::io::ErrorKind;
 #[cfg(unix)]
 use std::os::unix::net::{UnixListener, UnixStream};
+use std::path::Path;
 use std::sync::Arc;
 use std::thread;
+use std::time::{Duration, Instant};
 
 use cyrano_configuration::ConfigurationDirectory;
 use cyrano_settings::SettingsPage;
@@ -13,6 +15,10 @@ use cyrano_settings::SettingsPage;
 use uds_windows::{UnixListener, UnixStream};
 
 use crate::settings_window::settings_window_opener::SettingsWindowOpener;
+
+/// How long a desktop app that takes the claim waits, on Windows, for the
+/// socket of the one that held it to close.
+const SOCKET_RELEASE_TIMEOUT: Duration = Duration::from_secs(2);
 
 /// This process's claim to be the user's one running desktop app: a lock on a file,
 /// and the socket on which Cyrano's other processes, such as those that the
@@ -58,14 +64,17 @@ impl DesktopAppClaim {
     fn listen(configuration_directory: &ConfigurationDirectory, lock_file: File) -> Result<DesktopAppClaim, String> {
         let socket_path = configuration_directory.desktop_app_socket();
         let describe = |error: std::io::Error| format!("the desktop app's socket {}: {error}", socket_path.display());
-        // A desktop app that ended leaves its socket behind; the lock says that it
-        // no longer runs.
-        match std::fs::remove_file(&socket_path) {
-            Ok(()) => {}
-            Err(error) if error.kind() == ErrorKind::NotFound => {}
-            Err(error) => return Err(describe(error)),
-        }
-        let listener = UnixListener::bind(&socket_path).map_err(describe)?;
+        // Windows closes an ending process's handles in no set order: the
+        // socket of the desktop app whose lock was just released may stay
+        // open a moment longer, while Windows refuses to remove or bind it,
+        // as after a restart.
+        let deadline = Instant::now() + SOCKET_RELEASE_TIMEOUT;
+        let listener = loop {
+            match bind_anew(&socket_path) {
+                Err(_) if cfg!(windows) && Instant::now() < deadline => thread::sleep(Duration::from_millis(50)),
+                bound => break bound.map_err(describe)?,
+            }
+        };
         Ok(DesktopAppClaim { _lock_file: lock_file, listener })
     }
 
@@ -96,6 +105,16 @@ impl DesktopAppClaim {
             .map(|_connection| ())
             .map_err(|error| format!("asking the running desktop app to open its settings: {error}"))
     }
+}
+
+/// Removes the socket at `socket_path` that a desktop app that ended left
+/// behind, as the lock says that it no longer runs, and binds a new one.
+fn bind_anew(socket_path: &Path) -> std::io::Result<UnixListener> {
+    match std::fs::remove_file(socket_path) {
+        Err(error) if error.kind() != ErrorKind::NotFound => return Err(error),
+        Ok(()) | Err(_) => {}
+    }
+    UnixListener::bind(socket_path)
 }
 
 /// The lock file, created if missing, and how to describe its errors.

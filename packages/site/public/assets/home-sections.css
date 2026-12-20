@@ -480,11 +480,6 @@
   grid-column: 1 / -1;
 }
 
-/* With Windows's download, every computer has one, side by side. */
-:root[data-windows-released]:not([data-platform]) .beta-other-downloads {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
 /* There Windows has a row of its own, and the two downloads, whose labels can
    wrap on a phone, are as tall as each other. */
 :root:not([data-platform]) .beta-other-downloads {

@@ -13,7 +13,7 @@ const MICROPHONE_SETTINGS_URI: &str = "ms-settings:privacy-microphone";
 /// through its capability access: whether the user, or a policy of the
 /// computer, lets the desktop app, one of Windows's "desktop apps", the
 /// programs that are not packaged, use the microphone. Windows asks nothing:
-/// the user switches it on in Settings, with every desktop app at once.
+/// the user switches it on in Settings, for every one of them at once.
 /// Windows asks no permission to record the screen.
 pub(crate) struct WindowsPermissions;
 
@@ -52,7 +52,7 @@ impl Permissions for WindowsPermissions {
     }
 
     fn open_microphone_settings(&self) {
-        if let Err(error) = crate::window_capabilities::shell_open::shell_open(MICROPHONE_SETTINGS_URI) {
+        if let Err(error) = shell_open(MICROPHONE_SETTINGS_URI) {
             eprintln!("cyrano: opening Windows's Settings: {error}");
         }
     }
@@ -62,4 +62,29 @@ impl Permissions for WindowsPermissions {
 
     /// Never called: Windows asks no permission to record the screen.
     fn open_screen_recording_settings(&self) {}
+}
+
+/// Opens `target`, a URI or a file, as Windows's shell opens what the user
+/// clicks: a page of Settings for an `ms-settings:` URI.
+fn shell_open(target: &str) -> Result<(), String> {
+    use windows_sys::Win32::UI::Shell::ShellExecuteW;
+    use windows_sys::Win32::UI::WindowsAndMessaging::SW_SHOWNORMAL;
+
+    let wide = |text: &str| text.encode_utf16().chain([0]).collect::<Vec<u16>>();
+    let (operation, file) = (wide("open"), wide(target));
+    // SAFETY: two NUL-terminated UTF-16 strings that outlive the call, and no
+    // owner window, parameters or directory.
+    let instance = unsafe {
+        ShellExecuteW(
+            std::ptr::null_mut(),
+            operation.as_ptr(),
+            file.as_ptr(),
+            std::ptr::null(),
+            std::ptr::null(),
+            SW_SHOWNORMAL,
+        )
+    };
+    // Not a handle: a code, which is greater than 32 when the shell opened it.
+    let code = instance as isize;
+    if code > 32 { Ok(()) } else { Err(format!("{target}: error {code}")) }
 }

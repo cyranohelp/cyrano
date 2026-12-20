@@ -103,7 +103,7 @@ public static class CyranoTestDesktop {
             GetWindowTextW(window, text, text.Capacity);
             uint windowProcessId;
             GetWindowThreadProcessId(window, out windowProcessId);
-            found = (title == null || text.ToString() == title) && (processId == 0 || windowProcessId == processId);
+            found = (string.IsNullOrEmpty(title) || text.ToString() == title) && (processId == 0 || windowProcessId == processId);
             return !found;
         }, IntPtr.Zero);
         return found;

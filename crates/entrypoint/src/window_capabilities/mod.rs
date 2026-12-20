@@ -12,10 +12,6 @@ pub(crate) mod native_permissions;
 pub(crate) mod native_start_at_login;
 #[cfg(any(target_os = "macos", target_os = "windows"))]
 pub(crate) mod recording_microphone_test;
-#[cfg(target_os = "windows")]
-pub(crate) mod shell_open;
-#[cfg(all(target_os = "windows", test))]
-pub(crate) mod temporary_registry_key;
 pub(crate) mod ureq_provider_key_check;
 #[cfg(target_os = "windows")]
 pub(crate) mod windows_permissions;
