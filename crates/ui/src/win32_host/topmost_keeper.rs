@@ -12,9 +12,10 @@ use crate::win32_host::windows_of_class::windows_of_class;
 
 /// How often the windows are raised again after another window came to the
 /// front, as the foreground window, in milliseconds, and how many times: for
-/// a second.
+/// three seconds, since on GitHub's runner Windows raised the taskbar more
+/// than a second after the foreground changed, once in a few runs.
 const RAISE_INTERVAL: u32 = 50;
-const RAISES_AFTER_FOREGROUND_CHANGE: u32 = 20;
+const RAISES_AFTER_FOREGROUND_CHANGE: u32 = 60;
 
 thread_local! {
     /// The overlay's window, whose windows `TopmostKeeper` raises, while one
@@ -31,8 +32,8 @@ thread_local! {
 /// taskbar above them whenever another window comes to the front, where it
 /// would hide a target in the taskbar, such as the Start button, and the ring
 /// around it. It does so a moment after the foreground changes, at no fixed
-/// time: the windows are raised at once, then again every 50 ms for a
-/// second. Raising them changes no foreground, so it starts no new round.
+/// time: the windows are raised at once, then again every 50 ms for three
+/// seconds. Raising them changes no foreground, so it starts no new round.
 /// A popup menu of another application, which a step may point at, opens
 /// topmost above them without changing the foreground: it starts a round
 /// too. The desktop app's own changes do not, and no round raises the windows
