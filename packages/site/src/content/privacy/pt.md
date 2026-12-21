@@ -254,5 +254,3 @@ proteção de dados do país da UE onde vive.
 ### Alterações a esta política
 
 Quando alteramos esta política, alteramo-la nesta página, com a data no topo.
-
-<!-- TO CONFIRM: whether changes are announced in any other way, such as an email to the waiting list. -->

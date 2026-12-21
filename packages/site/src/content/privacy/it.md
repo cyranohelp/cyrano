@@ -252,5 +252,3 @@ all'autorità per la protezione dei dati del Paese dell'UE in cui vivi.
 
 Quando modifichiamo questa informativa, la modifichiamo su questa pagina, con la
 data in alto.
-
-<!-- TO CONFIRM: whether changes are announced in any other way, such as an email to the waiting list. -->

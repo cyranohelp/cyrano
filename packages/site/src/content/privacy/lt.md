@@ -250,5 +250,3 @@ apsaugos institucijai.
 ### Šios politikos pakeitimai
 
 Kai keičiame šią politiką, keičiame ją šiame puslapyje, su data viršuje.
-
-<!-- TO CONFIRM: whether changes are announced in any other way, such as an email to the waiting list. -->

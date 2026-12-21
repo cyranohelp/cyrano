@@ -262,5 +262,3 @@ organu ochrony danych kraju UE, w którym mieszkasz.
 ### Zmiany tej polityki
 
 Gdy zmieniamy tę politykę, zmieniamy ją na tej stronie, z datą na górze.
-
-<!-- TO CONFIRM: whether changes are announced in any other way, such as an email to the waiting list. -->
