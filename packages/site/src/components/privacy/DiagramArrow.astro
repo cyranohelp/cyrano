@@ -1,64 +1,55 @@
 ---
-// An arrow of the privacy policy's diagrams, or a line without a head, as long
-// as the room its diagram's grid gives it: the line runs to the end of the
-// room but for the length of the head's tip, and the head reaches the end.
-// With an accessible name it is an image that assistive technology reads;
-// without one, a mere connector, which it skips.
+// A line of the privacy policy's diagrams, as long as the room its diagram's
+// grid gives it, with an open head at the end it points to, or none. With an
+// accessible name it is an image that assistive technology reads, the one
+// name of its flow; without one, a mere connector, which it skips.
 
 interface Props {
-  /** Where it points: across, either way, or down. */
-  direction: "right" | "left" | "down";
-  /** Strong, thick and yellow, for what the user shares; plain, thin and grey. */
-  weight: "strong" | "plain";
-  dashed?: boolean;
+  /** Where it points: across, either way, or up or down. */
+  direction: "right" | "left" | "down" | "up";
+  /**
+   * Yellow, for what the user shares; grey, for what comes back to them;
+   * dashed, for the helper call.
+   */
+  look: "yellow" | "grey" | "dashed";
   /** False for a line without a head. */
   head?: boolean;
   /** From where to where it goes, and what it carries. */
   accessibleName?: string;
-  /** Places the arrow in its diagram's grid. */
+  /** Places the line in its diagram's grid. */
   class: string;
 }
 
 const {
   direction,
-  weight,
-  dashed = false,
+  look,
   head = true,
   accessibleName,
   class: placementClass,
 } = Astro.props;
 
-const across = direction !== "down";
-/**
- * The head, as the canvas's arrowhead marker draws it: around the line's end,
- * twice the stroke's width behind it and twice beyond, where its tip is.
- */
+const across = direction === "right" || direction === "left";
+/** The open head, its tip at the line's end. */
 const HEAD_PATHS = {
-  strong: {
-    right: "M-6 -6L6 0L-6 6Z",
-    left: "M6 -6L-6 0L6 6Z",
-    down: "M6 -6L0 6L-6 -6Z",
-  },
-  plain: {
-    right: "M-4 -4L4 0L-4 4Z",
-    left: "M4 -4L-4 0L4 4Z",
-    down: "M4 -4L0 4L-4 -4Z",
-  },
+  right: "M-6 -6L0 0L-6 6",
+  left: "M6 -6L0 0L6 6",
+  down: "M-6 -6L0 0L6 -6",
+  up: "M-6 6L0 0L6 6",
 };
-/** Where the line ends, at the head: the end it points to. */
+/** Where the line ends, at its head. */
 const HEAD_POSITIONS = {
-  right: { x: "100%", y: "4" },
-  left: { x: "0", y: "4" },
-  down: { x: "4", y: "100%" },
+  right: { x: "100%", y: "8" },
+  left: { x: "0", y: "8" },
+  down: { x: "8", y: "100%" },
+  up: { x: "8", y: "0" },
 };
 ---
 
 <span
   class:list={[
     "diagram-arrow",
-    `diagram-arrow-${direction}`,
-    `diagram-arrow-${weight}`,
-    { "diagram-arrow-dashed": dashed, "diagram-arrow-headless": !head },
+    `diagram-arrow-${across ? "across" : "upright"}`,
+    `diagram-arrow-${look}`,
     placementClass,
   ]}
 >
@@ -69,15 +60,15 @@ const HEAD_POSITIONS = {
   >
     {
       across ? (
-        <line x1="0" y1="4" x2="100%" y2="4" />
+        <line x1="0" y1="8" x2="100%" y2="8" />
       ) : (
-        <line x1="4" y1="0" x2="4" y2="100%" />
+        <line x1="8" y1="0" x2="8" y2="100%" />
       )
     }
     {
       head && (
         <svg x={HEAD_POSITIONS[direction].x} y={HEAD_POSITIONS[direction].y}>
-          <path d={HEAD_PATHS[weight][direction]} />
+          <path d={HEAD_PATHS[direction]} />
         </svg>
       )
     }

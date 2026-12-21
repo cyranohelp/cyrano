@@ -10,15 +10,29 @@
   padding-bottom: 4rem;
 }
 
+/* The title, with the date beside it in a pill, which goes under it where
+   the line has no room. */
+.privacy-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+}
+
 .privacy h1 {
   margin: 0;
-  font-size: clamp(2.2rem, 5vw, 2.8rem);
-  line-height: 1.1;
+  font-size: clamp(1.6rem, 4vw, 2rem);
+  line-height: 1.15;
 }
 
 .updated {
-  margin: 0.8rem 0 0;
+  margin: 0;
+  padding: 0.15rem 0.75rem;
+  border-radius: 999px;
+  background: var(--surface);
   color: var(--secondary-text);
+  font-size: 0.8rem;
+  line-height: 1.4;
 }
 
 .privacy h2 {
@@ -36,21 +50,116 @@
   margin-top: 3.6rem;
 }
 
+/* The questions: each a row that opens on its answer, between thin rules. */
+
 .in-short-questions {
+  border-top: 1px solid var(--border);
+}
+
+.in-short-question {
+  border-bottom: 1px solid var(--border);
+}
+
+/* The question is a control: a click opens it, and selects none of its
+   words, as the menu of the languages does. */
+.in-short-question summary {
+  -webkit-user-select: none;
+  user-select: none;
   display: flex;
-  flex-direction: column;
-  gap: 1.6rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 0.2rem;
+  border-radius: 8px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.in-short-question summary::-webkit-details-marker {
+  display: none;
+}
+
+/* The marker, as the menu of the languages draws its own: down while closed,
+   up while open. */
+.in-short-question summary::after {
+  content: "";
+  flex: none;
+  width: 0.7rem;
+  height: 0.42rem;
+  background: var(--secondary-text);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.in-short-question summary:hover::after {
+  background: var(--yellow);
+}
+
+.in-short-question[open] summary::after {
+  clip-path: polygon(0 100%, 100% 100%, 50% 0);
 }
 
 .in-short-question h3 {
-  margin: 0 0 0.4rem;
-  font-size: 1.2rem;
-  line-height: 1.3;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.4;
 }
 
 .in-short-question p {
   margin: 0;
+  padding: 0 0.2rem 1rem;
   color: var(--secondary-text);
+}
+
+/*
+ * The answer opens and closes in 200 ms. Where the browser animates to and
+ * from the height of the content, the disclosure's box does; elsewhere, the
+ * answer comes in, fading and sliding down, as it opens. Without motion, it
+ * shows at once.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  /* An animation, not a transition from a starting style: WebKit gives an
+     answer that was hidden in a closed disclosure no starting style. */
+  .in-short-question[open] p {
+    animation: in-short-answer-in 200ms ease;
+  }
+
+  @keyframes in-short-answer-in {
+    from {
+      opacity: 0;
+      translate: 0 -0.4rem;
+    }
+  }
+
+  @supports (interpolate-size: allow-keywords) {
+    .in-short-questions {
+      interpolate-size: allow-keywords;
+    }
+
+    .in-short-question::details-content {
+      block-size: 0;
+      overflow: hidden;
+      transition:
+        block-size 200ms ease,
+        content-visibility 200ms allow-discrete;
+    }
+
+    .in-short-question[open]::details-content {
+      block-size: auto;
+    }
+  }
+}
+
+/* On paper, every answer shows. */
+@media print {
+  .in-short-question::details-content {
+    content-visibility: visible;
+    block-size: auto;
+    overflow: visible;
+  }
+
+  .in-short-question summary::after {
+    display: none;
+  }
 }
 
 .privacy-figure {
@@ -71,51 +180,34 @@
   }
 }
 
-.privacy-figure figcaption {
-  font-size: 0.9rem;
-  line-height: 1.4;
-  color: var(--secondary-text);
-  text-align: center;
-}
-
 /*
- * A diagram: the canvas's stage of 760 pixels, as a grid that stretches with
- * the figure, so that its words wrap rather than shrink. Its columns are lined
- * up on the nodes: the edge, each side node's centre, and the relay server's
- * column in the middle. Two computers, side by side, pass two arrows between
- * them, in the row `arrows`, with a label above and below; their names are
- * under them. The diagram of remote support adds, above, the relay server,
- * with its name under it and the helper call's dashed path around it.
+ * A diagram, as a grid that stretches with the figure, so that its words wrap
+ * rather than shrink. Its columns are lined up on the nodes, at the edges, and
+ * on the pills, in the middle, as wide as their words: the edge, each end
+ * node's centre, the lines' room, and the pills. The nodes stand at the middle
+ * of the pills, with their names under them.
  */
 .diagram {
-  --node-size: 88px;
-  --node-icon-size: 40px;
-  --relay-server-size: 72px;
-  --relay-server-icon-size: 32px;
+  --node-size: 60px;
+  --node-icon-size: 30px;
+  --relay-server-size: 48px;
+  --relay-server-icon-size: 24px;
   /* From the diagram's edge to the centre of the node at it. */
-  --node-centre: 90px;
-  /* Between a node and the end of an arrow beside it. */
-  --arrow-gap: 16px;
-  /* How much shorter than the arrows their labels are, at each end. */
-  --arrow-label-inset: 20px;
-  /* How far a side node's name reaches past its column, at each end. */
-  --name-overhang: 30px;
-  /* How far a node stands out of the row of the arrows, 36 pixels tall,
-     above it and below it. */
-  --node-overhang: calc(var(--node-size) / 2 - 18px);
-  --arrows-inset: calc(var(--node-size) / 2 + var(--arrow-gap));
+  --node-centre: 64px;
+  /* How far a node's name may reach past its column, at each side. */
+  --name-overhang: 40px;
+  /* Between a node and the end of a line beside it. */
+  --line-gap: 14px;
+  --pill-height: 36px;
+  --pill-gap: 8px;
   display: grid;
   grid-template-columns:
     [start] var(--node-centre) [start-centre] var(--node-centre)
-    [middle-start] minmax(0, 1fr) [relay-server-start] var(--relay-server-size)
-    [relay-server-end] minmax(0, 1fr) [middle-end] var(--node-centre)
+    [lines-start] minmax(28px, 1fr) [pills-start] max-content
+    [pills-end] minmax(28px, 1fr) [lines-end] var(--node-centre)
     [end-centre] var(--node-centre) [end];
-  grid-template-rows:
-    [above] minmax(var(--node-overhang), auto) [arrows] 36px
-    [below] minmax(calc(var(--node-overhang) + 12px), auto) [names] auto;
   width: 100%;
-  max-width: 760px;
-  padding-top: 14px;
+  max-width: 820px;
   font-size: 0.8rem;
   line-height: 1.3;
   color: var(--secondary-text);
@@ -123,17 +215,19 @@
   hyphens: auto;
 }
 
-.diagram-with-relay-server {
-  grid-template-rows:
-    [relay-server] var(--relay-server-size) [relay-server-name] auto
-    [sides] auto [above] minmax(var(--node-overhang), auto) [arrows] 36px
-    [below] minmax(calc(var(--node-overhang) + 12px), auto) [names] auto;
-  padding-top: 8px;
+.diagram strong {
+  color: var(--text);
 }
 
-.diagram strong {
-  display: block;
-  color: var(--text);
+.diagram-icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--yellow);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .diagram-node {
@@ -147,266 +241,558 @@
   background: var(--ink);
 }
 
-.diagram-node svg {
+.diagram-node .diagram-icon {
   width: var(--node-icon-size);
   height: var(--node-icon-size);
-  fill: none;
   stroke: var(--text);
   stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
 .diagram-node-highlighted {
   border-color: var(--yellow);
 }
 
-.diagram-node-highlighted svg {
+.diagram-node-highlighted .diagram-icon {
   stroke: var(--yellow);
 }
 
-.diagram-node-passing {
-  width: var(--relay-server-size);
-  height: var(--relay-server-size);
-  border: 2px dashed var(--faint-outline);
-}
-
-.diagram-node-passing svg {
-  width: var(--relay-server-icon-size);
-  height: var(--relay-server-icon-size);
-  stroke: var(--outline);
-}
-
-/* A node is placed at the top of the arrows' row, and stands out of it as
-   much above as below. */
-.diagram-node-start,
-.diagram-node-end {
-  grid-row: arrows;
+/* An end of the diagram: its node, at the middle of the pills, and its name
+   under it, which may reach past the column. */
+.diagram-end {
+  grid-row: pills / -1;
   align-self: start;
-  justify-self: center;
-  margin-top: calc(-1 * var(--node-overhang));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  margin-top: calc((var(--pills-height) - var(--node-size)) / 2);
+  margin-inline: calc(-1 * var(--name-overhang));
+  text-align: center;
 }
 
-.diagram-node-start {
-  grid-column: start / middle-start;
+.diagram-end .diagram-node {
+  margin-bottom: 0.6rem;
 }
 
-.diagram-node-end {
-  grid-column: middle-end / end;
+.diagram-end strong {
+  font-size: 0.9rem;
 }
 
-.diagram-node-relay-server {
-  grid-row: relay-server;
-  grid-column: relay-server-start / relay-server-end;
-  justify-self: center;
+.diagram-end-start {
+  grid-column: start / lines-start;
 }
 
-/* An arrow's line runs to the end of its room but for its head's tip, which
-   reaches the end. */
+.diagram-end-end {
+  grid-column: lines-end / end;
+}
+
+/* The pills, which say what goes where. */
+
+.diagram-pills {
+  position: relative;
+  z-index: 1;
+  grid-row: pills / after;
+  grid-column: pills-start / pills-end;
+  display: flex;
+  flex-direction: column;
+  gap: var(--pill-gap);
+}
+
+.diagram-ai-support .diagram-pill {
+  min-width: 190px;
+}
+
+.diagram-pill {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--pill-height);
+  padding: 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--ink);
+  font-size: 0.85rem;
+  line-height: 1.2;
+}
+
+/* A line: as long as its room, with an open head at the end it points to. */
+
 .diagram-arrow {
   display: block;
-  --arrow-tip: 4px;
-  color: var(--outline);
-  stroke-width: 2;
+  color: var(--yellow);
 }
 
 .diagram-arrow svg {
   display: block;
   overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-.diagram-arrow line {
-  stroke: currentColor;
+.diagram-arrow-across svg {
+  width: 100%;
+  height: 16px;
 }
 
-.diagram-arrow path {
-  fill: currentColor;
-  stroke: none;
+.diagram-arrow-upright svg {
+  width: 16px;
+  height: 100%;
 }
 
-.diagram-arrow-strong {
-  --arrow-tip: 6px;
-  color: var(--yellow);
-  stroke-width: 3;
+.diagram-arrow-grey {
+  color: var(--secondary-text);
 }
 
-.diagram-arrow-headless {
-  --arrow-tip: 0px;
+.diagram-arrow-dashed {
+  color: var(--outline);
 }
 
 .diagram-arrow-dashed line {
-  stroke-dasharray: 6 6;
+  stroke-dasharray: 6 7;
 }
 
-.diagram-arrow-right svg,
-.diagram-arrow-left svg {
-  width: calc(100% - var(--arrow-tip));
-  height: 8px;
+/*
+ * The AI support session: the line fans out through the three pills, each in
+ * a row of its own, and joins again into an arrow. The fans' curves stretch
+ * with their room; their strokes do not.
+ */
+.diagram-ai-support {
+  --pills-height: calc(3 * var(--pill-height) + 2 * var(--pill-gap));
+  grid-template-rows:
+    [pills] var(--pill-height) var(--pill-gap) var(--pill-height)
+    var(--pill-gap) var(--pill-height) [after] auto;
 }
 
-.diagram-arrow-left svg {
-  margin-left: var(--arrow-tip);
+.diagram-fan {
+  position: relative;
+  grid-row: pills / after;
 }
 
-.diagram-arrow-down svg {
-  width: 8px;
-  height: calc(100% - var(--arrow-tip));
+.diagram-fan svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--yellow);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.diagram-arrows {
-  grid-row: arrows;
-  grid-column: start-centre / end-centre;
+.diagram-fan-in {
+  grid-column: start-centre / pills-start;
+  margin-left: calc(var(--node-size) / 2 + var(--line-gap));
+}
+
+.diagram-fan-out {
+  grid-column: pills-end / end-centre;
+  margin-right: calc(var(--node-size) / 2 + var(--line-gap));
+}
+
+/* The arrow's head, at the end of the joined line. */
+.diagram-fan-out .diagram-fan-head {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.diagram-flow-downward,
+.diagram-helper-call-path,
+.diagram-ring-downward,
+.diagram-shared-downward,
+.diagram-returned-upward {
+  display: none;
+}
+
+/*
+ * Remote support: above, the relay server, with its name and role under it,
+ * and the helper call's dashed path around it, from over the helper to over the
+ * user's computer; below, the session's two pills, one over the other, which
+ * share their columns, so that their words line up.
+ */
+.diagram-remote-support {
+  --pill-height: 38px;
+  --pill-gap: 12px;
+  --pills-height: calc(2 * var(--pill-height) + var(--pill-gap));
+  grid-template-rows:
+    [relay-server] var(--relay-server-size) [relay-server-text] auto
+    [pills] var(--pill-height) var(--pill-gap) [returned] var(--pill-height)
+    [after] auto;
+  padding-top: 0.6rem;
+}
+
+.diagram-remote-support .diagram-pills {
+  display: grid;
+  grid-template-columns: auto auto auto;
+  row-gap: var(--pill-gap);
+}
+
+.diagram-remote-support .diagram-pill {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  column-gap: 16px;
+  min-height: var(--pill-height);
+}
+
+.diagram-pill-part {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.diagram-pill-conjunction {
+  color: var(--secondary-text);
+}
+
+.diagram-pill-returned .diagram-icon {
+  stroke: var(--secondary-text);
+}
+
+.diagram-relay-server {
+  position: relative;
+  z-index: 1;
+  grid-row: relay-server;
+  grid-column: pills-start / pills-end;
+  justify-self: center;
+  border-radius: 50%;
+  /* Parts the dashed path from the node, as the canvas does. */
+  box-shadow: 0 0 0 8px var(--surface);
+}
+
+.diagram-relay-server .diagram-node {
+  --node-size: var(--relay-server-size);
+  --node-icon-size: var(--relay-server-icon-size);
+}
+
+.diagram-relay-server-text {
+  grid-row: relay-server-text;
+  grid-column: lines-start / lines-end;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  margin-inline: var(--arrows-inset);
+  gap: 0.15rem;
+  margin: 0.6rem 0 1.4rem;
+  text-align: center;
 }
 
-.diagram-label {
+.diagram-relay-server-text > strong {
+  font-size: 0.9rem;
+}
+
+/* The helper call's path: up from over the helper, across to the relay
+   server, and on across and down to over the user's computer, ending as far
+   above the nodes as the canvas does. */
+.diagram-relay-path {
+  position: relative;
+  grid-row: relay-server / pills;
   grid-column: start-centre / end-centre;
-  margin-inline: calc(var(--arrows-inset) + var(--arrow-label-inset));
-  text-align: center;
+  margin: calc(var(--relay-server-size) / 2 - 1px) -1px
+    calc(18px - (var(--pills-height) - var(--node-size)) / 2);
+  border: 2px dashed var(--outline);
+  border-bottom: none;
+  border-radius: 16px 16px 0 0;
 }
 
-.diagram-label-above {
-  grid-row: above;
-  align-self: end;
-  margin-bottom: 8px;
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--text);
+.diagram-relay-path svg {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  fill: none;
+  stroke: var(--outline);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.diagram-label-below {
-  grid-row: below;
-  align-self: start;
-  margin-top: 8px;
+.diagram-relay-path-call {
+  top: -1px;
+  left: calc(50% + var(--relay-server-size) / 2 + 8px);
 }
 
-.diagram-name {
-  grid-row: names;
-  margin-inline: calc(-1 * var(--name-overhang));
-  font-size: 0.85rem;
-  text-align: center;
+.diagram-relay-path-ring {
+  bottom: 0;
+  left: -1px;
 }
 
-.diagram-name-start {
-  grid-column: start / middle-start;
-}
-
-.diagram-name-end {
-  grid-column: middle-end / end;
-}
-
-/* The helper call's path: from the helper's centre up, across to the relay
-   server, then on across and down to the top of the user's computer. */
-
-.diagram-helper-call-rise,
-.diagram-ring {
-  grid-row: relay-server / arrows;
-  justify-self: start;
-  width: 8px;
-  margin-top: calc(var(--relay-server-size) / 2);
-  margin-left: -4px;
-}
-
-/* Down to the top of the node under it, which stands out of the arrows' row
-   above it; the ring's tip stops a pixel short. */
-.diagram-helper-call-rise {
-  grid-column: end-centre / end;
-  margin-bottom: var(--node-overhang);
-}
-
-.diagram-ring {
-  grid-column: start-centre / middle-start;
-  margin-bottom: calc(var(--node-overhang) + 1px);
-}
-
-.diagram-helper-call,
-.diagram-ring-across {
+.diagram-path-label {
   grid-row: relay-server;
-  align-self: center;
-}
-
-.diagram-helper-call {
-  grid-column: relay-server-end / end-centre;
-  margin-left: 1px;
-}
-
-.diagram-ring-across {
-  grid-column: start-centre / relay-server-start;
-}
-
-.diagram-relay-server-name {
-  grid-row: relay-server-name;
-  grid-column: middle-start / middle-end;
+  align-self: end;
   justify-self: center;
-  max-width: 260px;
-  margin: 8px 0 38px;
-  text-align: center;
+  margin-bottom: calc(var(--relay-server-size) / 2 + 8px);
+  font-weight: 700;
 }
 
-.diagram-side-label {
-  grid-row: relay-server-name;
+.diagram-ring-label {
+  grid-column: start-centre / pills-start;
+}
+
+.diagram-helper-call-label {
+  grid-column: pills-end / end-centre;
+}
+
+/* Each way of the session: from a node to its pill, and on from the pill to
+   the other node, the piece with the head. */
+
+.diagram-shared-tail,
+.diagram-shared-head,
+.diagram-returned-tail,
+.diagram-returned-head {
   align-self: center;
 }
 
-.diagram-side-label-start {
-  grid-column: start-centre / relay-server-start;
-  justify-self: start;
-  margin-left: 12px;
+.diagram-shared-tail,
+.diagram-shared-head {
+  grid-row: pills;
 }
 
-.diagram-side-label-end {
-  grid-column: relay-server-end / end-centre;
-  justify-self: end;
-  margin-right: 12px;
+.diagram-returned-tail,
+.diagram-returned-head {
+  grid-row: returned;
 }
 
-/* On a phone, the nodes shrink to the diagram's edges, so that the arrows
-   keep room for their labels; the side nodes' names reach to the middle,
-   each from its edge, and the helper call's labels move under the relay
-   server's name, which takes the width between the dashed lines. */
+.diagram-shared-tail,
+.diagram-returned-head {
+  grid-column: start-centre / pills-start;
+  margin-left: calc(var(--node-size) / 2 + var(--line-gap));
+}
+
+.diagram-shared-head,
+.diagram-returned-tail {
+  grid-column: pills-end / end-centre;
+  margin-right: calc(var(--node-size) / 2 + var(--line-gap));
+}
+
+/* The facts, the drawing's footer, in a row between thin rules. */
+
+.diagram-facts {
+  align-self: stretch;
+}
+
+.diagram-facts ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  row-gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.diagram-facts li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0 1.1rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.diagram-facts li + li {
+  border-left: 1px solid var(--border);
+}
+
+.diagram-facts .diagram-icon {
+  width: 22px;
+  height: 22px;
+}
+
+/*
+ * Where the row has no room, the flow runs down: the AI support session from
+ * the computer through the pills, one under the other, to the AI provider;
+ * remote support from the relay server down to the computer, then through the
+ * pills to the helper, while the helper call's path climbs beside them, from
+ * the helper back to the relay server. The facts stand in a column.
+ */
 @container (max-width: 559px) {
-  .diagram {
-    --node-size: 56px;
-    --node-icon-size: 28px;
-    --relay-server-size: 48px;
-    --relay-server-icon-size: 22px;
-    --node-centre: 28px;
-    --arrow-gap: 8px;
-    --arrow-label-inset: 0px;
+  .diagram-ai-support {
+    --pill-height: 40px;
+    grid-template-columns: [start] minmax(0, 1fr) [end];
+    grid-template-rows: auto 28px auto 36px auto;
+    grid-template-areas: "start" "flow-in" "pills" "flow-out" "end";
   }
 
-  .diagram-name {
+  .diagram-ai-support .diagram-end {
+    margin: 0;
+  }
+
+  .diagram-ai-support .diagram-end-start {
+    grid-area: start;
+  }
+
+  .diagram-ai-support .diagram-end-end {
+    grid-area: end;
+  }
+
+  .diagram-ai-support .diagram-pills {
+    grid-area: pills;
+    justify-self: center;
+    max-width: 100%;
+  }
+
+  .diagram-fan {
+    display: none;
+  }
+
+  .diagram-flow-downward {
+    display: block;
+    grid-row: flow-in-start / flow-out-end;
     grid-column: start / end;
-    max-width: calc(50% - 6px);
-    margin-inline: 0;
+    justify-self: center;
+    margin: 6px 0 8px;
+  }
+}
+
+@container (max-width: 799px) {
+  .diagram-remote-support {
+    --node-size: 52px;
+    --node-icon-size: 26px;
+    --relay-server-size: 44px;
+    --relay-server-icon-size: 22px;
+    grid-template-columns: [main-start] 1fr [centre] 1fr [lane-start] 36px [lane-end];
+    grid-template-rows: var(
+        --relay-server-size
+      ) auto 44px auto 28px auto 36px auto;
+    grid-template-areas:
+      "relay-server relay-server lane"
+      "relay-server-text relay-server-text lane"
+      "ring ring lane"
+      "start start lane"
+      "flow-in flow-in lane"
+      "pills pills lane"
+      "flow-out flow-out lane"
+      "end end lane";
+    padding-top: 1.4rem;
   }
 
-  .diagram-name-start {
+  .diagram-relay-path,
+  .diagram-shared-tail,
+  .diagram-shared-head,
+  .diagram-returned-tail,
+  .diagram-returned-head {
+    display: none;
+  }
+
+  .diagram-remote-support .diagram-end {
+    margin: 0;
+  }
+
+  .diagram-remote-support .diagram-end-start {
+    grid-area: start;
+  }
+
+  .diagram-remote-support .diagram-end-end {
+    grid-area: end;
+  }
+
+  .diagram-relay-server {
+    grid-area: relay-server;
+  }
+
+  .diagram-relay-server-text {
+    grid-area: relay-server-text;
+    margin: 0.6rem 0 0;
+  }
+
+  .diagram-remote-support .diagram-pills {
+    grid-area: pills;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .diagram-remote-support .diagram-pill {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 10px;
+    row-gap: 2px;
+    padding: 8px 14px;
+  }
+
+  .diagram-ring-downward {
+    display: block;
+    grid-area: ring;
+    justify-self: center;
+    margin: 6px 0 8px;
+  }
+
+  .diagram-ring-label {
+    grid-area: ring;
+    align-self: center;
     justify-self: start;
-    text-align: start;
+    margin: 0 0 0 calc(50% + 14px);
   }
 
-  .diagram-name-end {
+  .diagram-helper-call-label {
+    grid-row: relay-server;
+    grid-column: centre / lane-end;
     justify-self: end;
-    text-align: end;
+    margin-bottom: calc(var(--relay-server-size) / 2 + 6px);
   }
 
-  .diagram-relay-server-name {
-    grid-column: start-centre / end-centre;
-    max-width: none;
-    margin: 8px 12px 12px;
+  .diagram-shared-downward,
+  .diagram-returned-upward {
+    display: block;
+    grid-row: flow-in-start / flow-out-end;
+    grid-column: main-start / lane-start;
+    justify-self: center;
+    margin: 6px 0 8px;
   }
 
-  .diagram-side-label {
-    grid-row: sides;
-    grid-column: start-centre / end-centre;
-    max-width: calc(50% - 18px);
-    margin-bottom: 20px;
+  .diagram-shared-downward {
+    translate: -14px 0;
+  }
+
+  .diagram-returned-upward {
+    translate: 14px 0;
+  }
+
+  /* Up from beside the helper, along the lane, and back to the relay
+     server. */
+  .diagram-helper-call-path {
+    display: block;
+    position: relative;
+    grid-row: relay-server-start / end-start;
+    grid-column: centre / lane-end;
+    margin: calc(var(--relay-server-size) / 2 - 1px) 1px
+      calc(-1 * var(--node-size) / 2 - 1px) calc(var(--node-size) / 2 + 10px);
+    border: 2px dashed var(--outline);
+    border-left: none;
+    border-radius: 0 16px 16px 0;
+  }
+
+  .diagram-helper-call-path svg {
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    overflow: visible;
+    fill: none;
+    stroke: var(--outline);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+/* The facts' row has room for the longest language's facts from this width
+   on; a wrapped row would start a line with a rule. */
+@container (max-width: 799px) {
+  .diagram-facts ul {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .diagram-facts li + li {
+    border-left: none;
   }
 }
 

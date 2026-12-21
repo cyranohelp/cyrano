@@ -29,8 +29,10 @@ const { aiSupport, remoteSupport } = policy.data;
 >
   <link slot="head" rel="stylesheet" href="/assets/privacy.css" />
   <main id="main" class="container privacy">
-    <h1>{policy.data.heading}</h1>
-    <p class="updated">{policy.data.updated}</p>
+    <div class="privacy-title">
+      <h1>{policy.data.heading}</h1>
+      <p class="updated">{policy.data.updated}</p>
+    </div>
     <InShortPart
       headingId="in-short-ai-support"
       heading={aiSupport.heading}

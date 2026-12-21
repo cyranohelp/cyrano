@@ -1,10 +1,16 @@
 ---
-// The privacy policy's diagram of remote support: the helper call goes up to
-// the relay server, which passes it on to the user's computer, where it rings;
-// the remote support session that answers it goes straight between the two
-// computers, under them. `privacy.css` lays it out, as the canvas draws it.
+// The privacy policy's diagram of remote support: the helper call goes up
+// from the helper to the relay server, which passes it on, down to the user's
+// computer, where it rings, along a dashed path; the remote support session
+// that answers it goes straight between the two computers, each way through a
+// pill of what it carries; under it, the facts. On a phone the session runs
+// down from the computer to the helper, and the helper call's path climbs
+// beside it to the relay server. `privacy.css` lays it out, as the canvas
+// draws it.
 import type { CollectionEntry } from "astro:content";
 import DiagramArrow from "./DiagramArrow.astro";
+import DiagramFacts from "./DiagramFacts.astro";
+import DiagramIcon from "./DiagramIcon.astro";
 import DiagramNode from "./DiagramNode.astro";
 
 interface Props {
@@ -12,84 +18,141 @@ interface Props {
 }
 
 const { diagram } = Astro.props;
+const { helperCall, ring, screenAndVoice, voiceAndPointer } = diagram;
 ---
 
 <figure class="privacy-figure">
-  <div class="diagram diagram-with-relay-server">
-    {/* The helper call: up from the helper, across to the relay server, on
-    across and down to the user's computer. */}
+  <div class="diagram diagram-remote-support">
+    {/* The helper call's path, around the relay server: its heads carry the
+    names of its two arrows. Above a phone's width only. */}
+    <span class="diagram-relay-path">
+      <svg
+        class="diagram-relay-path-call"
+        role="img"
+        aria-label={helperCall.accessibleName}
+        ><path d="M6 -6L0 0L6 6" /></svg
+      >
+      <svg
+        class="diagram-relay-path-ring"
+        role="img"
+        aria-label={ring.accessibleName}
+        ><path d="M-6 -6L0 0L6 -6" /></svg
+      >
+    </span>
+    {/* On a phone: up from the helper, beside the session, to the relay
+    server; and down from the relay server to the computer. */}
+    <span class="diagram-helper-call-path">
+      <svg role="img" aria-label={helperCall.accessibleName}
+        ><path d="M6 -6L0 0L6 6" /></svg
+      >
+    </span>
     <DiagramArrow
       direction="down"
-      weight="plain"
-      dashed
-      head={false}
-      class="diagram-helper-call-rise"
+      look="dashed"
+      accessibleName={ring.accessibleName}
+      class="diagram-ring-downward"
     />
+    {/* The arrows' names already say what their labels do. */}
+    <span aria-hidden="true" class="diagram-path-label diagram-ring-label"
+      >{ring.label}</span
+    >
+    <span aria-hidden="true" class="diagram-path-label diagram-helper-call-label"
+      >{helperCall.label}</span
+    >
+    <span class="diagram-relay-server">
+      <DiagramNode icon="relayServer" look="plain" />
+    </span>
+    <span class="diagram-relay-server-text">
+      <strong>{diagram.relayServer}</strong>
+      <span
+        >{
+          diagram.relayServerRole.map((roleRun) =>
+            roleRun.emphasised ? <strong>{roleRun.text}</strong> : roleRun.text,
+          )
+        }</span
+      >
+    </span>
+    <span class="diagram-end diagram-end-start">
+      <DiagramNode icon="computer" look="highlighted" />
+      <strong>{diagram.computer}</strong>
+    </span>
+    {/* The arrows' names say what the pills do. */}
+    <span class="diagram-pills" aria-hidden="true">
+      <span class="diagram-pill diagram-pill-shared">
+        <span class="diagram-pill-part"
+          ><DiagramIcon icon="computer" /><strong>{screenAndVoice.screen}</strong
+          ></span
+        >
+        <span class="diagram-pill-conjunction">{screenAndVoice.conjunction}</span>
+        <span class="diagram-pill-part"
+          ><DiagramIcon icon="microphone" /><strong>{screenAndVoice.voice}</strong
+          ></span
+        >
+      </span>
+      <span class="diagram-pill diagram-pill-returned">
+        <span class="diagram-pill-part"
+          ><DiagramIcon icon="microphone" /><strong
+            >{voiceAndPointer.voice}</strong
+          ></span
+        >
+        <span class="diagram-pill-conjunction"
+          >{voiceAndPointer.conjunction}</span
+        >
+        <span class="diagram-pill-part"
+          ><DiagramIcon icon="pointer" /><strong
+            >{voiceAndPointer.pointer}</strong
+          ></span
+        >
+      </span>
+    </span>
+    {/* Each way of the session: across, in two pieces around its pill, the
+    one with the head named; on a phone, down or up, in one. */}
     <DiagramArrow
-      direction="left"
-      weight="plain"
-      dashed
-      accessibleName={diagram.helperCall.accessibleName}
-      class="diagram-helper-call"
+      direction="right"
+      look="yellow"
+      head={false}
+      class="diagram-shared-tail"
     />
     <DiagramArrow
       direction="right"
-      weight="plain"
-      dashed
+      look="yellow"
+      accessibleName={screenAndVoice.accessibleName}
+      class="diagram-shared-head"
+    />
+    <DiagramArrow
+      direction="left"
+      look="grey"
       head={false}
-      class="diagram-ring-across"
+      class="diagram-returned-tail"
+    />
+    <DiagramArrow
+      direction="left"
+      look="grey"
+      accessibleName={voiceAndPointer.accessibleName}
+      class="diagram-returned-head"
     />
     <DiagramArrow
       direction="down"
-      weight="plain"
-      dashed
-      accessibleName={diagram.ring.accessibleName}
-      class="diagram-ring"
+      look="yellow"
+      accessibleName={screenAndVoice.accessibleName}
+      class="diagram-shared-downward"
     />
-    <span class="diagram-arrows">
-      <DiagramArrow
-        direction="right"
-        weight="strong"
-        accessibleName={diagram.screenAndVoice.accessibleName}
-        class="diagram-exchange-arrow"
-      />
-      <DiagramArrow
-        direction="left"
-        weight="plain"
-        accessibleName={diagram.voiceAndPointer.accessibleName}
-        class="diagram-exchange-arrow"
-      />
+    <DiagramArrow
+      direction="up"
+      look="grey"
+      accessibleName={voiceAndPointer.accessibleName}
+      class="diagram-returned-upward"
+    />
+    <span class="diagram-end diagram-end-end">
+      <DiagramNode icon="helper" look="highlighted" />
+      <strong>{diagram.helper}</strong>
     </span>
-    <DiagramNode
-      icon="relayServer"
-      look="passing"
-      class="diagram-node-relay-server"
-    />
-    <DiagramNode icon="computer" look="highlighted" class="diagram-node-start" />
-    <DiagramNode icon="helper" look="highlighted" class="diagram-node-end" />
-    <span class="diagram-relay-server-name"
-      ><strong>{diagram.relayServer}</strong>
-      <span>{diagram.relayServerRole}</span></span
-    >
-    {/* The arrows' names already say what their labels do. */}
-    <span aria-hidden="true" class="diagram-side-label diagram-side-label-end"
-      >{diagram.helperCall.label}</span
-    >
-    <span aria-hidden="true" class="diagram-side-label diagram-side-label-start"
-      >{diagram.ring.label}</span
-    >
-    <span aria-hidden="true" class="diagram-label diagram-label-above"
-      >{diagram.screenAndVoice.label}</span
-    >
-    <span aria-hidden="true" class="diagram-label diagram-label-below"
-      >{diagram.voiceAndPointer.label}</span
-    >
-    <span class="diagram-name diagram-name-start"
-      ><strong>{diagram.computer}</strong></span
-    >
-    <span class="diagram-name diagram-name-end"
-      ><strong>{diagram.helper}</strong></span
-    >
   </div>
-  <figcaption>{diagram.caption}</figcaption>
+  <DiagramFacts
+    facts={[
+      { icon: "clock", text: diagram.facts.when },
+      { icon: "padlock", text: diagram.facts.how },
+      { icon: "shield", text: diagram.facts.where },
+    ]}
+  />
 </figure>

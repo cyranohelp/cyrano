@@ -4,7 +4,7 @@ description:
   "Kur keliauja jūsų ekranas, balsas ir duomenys, kai naudojatės Cyrano: trumpai
   ir išsamiai."
 updated: "2026 m. gruodis"
-heading: "Jūsų privatumas trumpai"
+heading: "Jūsų privatumas"
 aiSupport:
   heading: "Kai prašote Cyrano pagalbos"
   diagram:
@@ -12,15 +12,15 @@ aiSupport:
     aiProvider: "Jūsų DI teikėjas"
     aiProviders: "OpenAI arba Google Gemini"
     toAiProvider:
-      label: "Ekrano nuotraukos, jūsų balsas, atmintis"
+      screenshots: "Ekrano nuotraukos"
+      voice: "Balsas"
+      memory: "Atmintis"
       accessibleName:
-        "Iš jūsų kompiuterio jūsų DI teikėjui: ekrano nuotraukos, jūsų balsas ir
+        "Iš jūsų kompiuterio jūsų DI teikėjui: ekrano nuotraukos, balsas ir
         atmintis"
-    answer:
-      label: "Kitas žingsnis"
-      accessibleName:
-        "Iš jūsų DI teikėjo atgal į jūsų kompiuterį: kitas žingsnis"
-    caption: "Tik kol prašote pagalbos. Nieko negauname."
+    facts:
+      when: "Tik kol prašote pagalbos."
+      where: "Nieko negauname."
   questions:
     - question: "Ar Cyrano stebi mano ekraną?"
       answer:
@@ -52,27 +52,34 @@ remoteSupport:
   heading: "Kai jums skambina pagalbininkas"
   diagram:
     relayServer: "Mūsų tarpinis serveris"
-    relayServerRole: "perduoda skambutį, negali jo perskaityti"
+    relayServerRole: "Sujungia skambutį, *negali* perskaityti žinučių"
     helperCall:
-      label: "skambutis"
+      label: "Skambina"
       accessibleName: "Iš jūsų pagalbininko mūsų tarpiniam serveriui: skambutis"
     ring:
-      label: "skamba"
+      label: "Skamba"
       accessibleName:
         "Iš mūsų tarpinio serverio į jūsų kompiuterį: skambutis skamba"
     screenAndVoice:
-      label: "Jūsų ekranas ir balsas"
+      screen: "Jūsų ekranas"
+      conjunction: "ir"
+      voice: "balsas"
       accessibleName:
         "Iš jūsų kompiuterio jūsų pagalbininkui: jūsų ekranas ir balsas,
         užšifruoti"
     voiceAndPointer:
-      label: "Jo balsas ir žymeklis"
+      voice: "Jo balsas"
+      conjunction: "ir"
+      pointer: "žymeklis"
       accessibleName:
         "Iš jūsų pagalbininko į jūsų kompiuterį: jo balsas ir žymeklis,
         užšifruoti"
     computer: "Jūsų kompiuteris"
     helper: "Jūsų pagalbininkas"
-    caption: "Užšifruota, tiesiai tarp jūsų dviejų: niekada per mūsų serverį."
+    facts:
+      when: "Tik kai atsiliepiate"
+      how: "Užšifruota"
+      where: "Niekada per mūsų serverį"
   questions:
     - question: "Kas gali man paskambinti?"
       answer:

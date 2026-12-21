@@ -4,7 +4,7 @@ description:
   "Dokąd trafiają twój ekran, twój głos i twoje dane, gdy korzystasz z Cyrano: w
   skrócie i szczegółowo."
 updated: "Grudzień 2026"
-heading: "Twoja prywatność w skrócie"
+heading: "Twoja prywatność"
 aiSupport:
   heading: "Gdy prosisz Cyrano o pomoc"
   diagram:
@@ -12,15 +12,15 @@ aiSupport:
     aiProvider: "Twój dostawca AI"
     aiProviders: "OpenAI lub Google Gemini"
     toAiProvider:
-      label: "Zrzuty ekranu, twój głos, pamięć"
+      screenshots: "Zrzuty ekranu"
+      voice: "Głos"
+      memory: "Pamięć"
       accessibleName:
-        "Z twojego komputera do twojego dostawcy AI: zrzuty ekranu, twój głos i
+        "Z twojego komputera do twojego dostawcy AI: zrzuty ekranu, głos i
         pamięć"
-    answer:
-      label: "Następny krok"
-      accessibleName:
-        "Od twojego dostawcy AI z powrotem do twojego komputera: następny krok"
-    caption: "Tylko gdy prosisz o pomoc. Nic nie trafia do nas."
+    facts:
+      when: "Tylko gdy prosisz o pomoc."
+      where: "Nic nie trafia do nas."
   questions:
     - question: "Czy Cyrano patrzy na mój ekran?"
       answer:
@@ -53,29 +53,36 @@ remoteSupport:
   heading: "Gdy dzwoni do ciebie pomocnik"
   diagram:
     relayServer: "Nasz serwer pośredniczący"
-    relayServerRole: "przekazuje połączenie, nie może go odczytać"
+    relayServerRole: "Łączy rozmowę, *nie może* odczytać wiadomości"
     helperCall:
-      label: "połączenie"
+      label: "Dzwoni"
       accessibleName:
         "Od twojego pomocnika do naszego serwera pośredniczącego: połączenie"
     ring:
-      label: "dzwoni"
+      label: "Komputer dzwoni"
       accessibleName:
         "Od naszego serwera pośredniczącego do twojego komputera: twój komputer
         dzwoni"
     screenAndVoice:
-      label: "Twój ekran i twój głos"
+      screen: "Twój ekran"
+      conjunction: "i"
+      voice: "twój głos"
       accessibleName:
         "Z twojego komputera do twojego pomocnika: twój ekran i twój głos,
         zaszyfrowane"
     voiceAndPointer:
-      label: "Jego głos i jego wskaźnik"
+      voice: "Jego głos"
+      conjunction: "i"
+      pointer: "jego wskaźnik"
       accessibleName:
         "Od twojego pomocnika do twojego komputera: jego głos i jego wskaźnik,
         zaszyfrowane"
     computer: "Twój komputer"
     helper: "Twój pomocnik"
-    caption: "Zaszyfrowane, prosto między wami: nigdy przez nasz serwer."
+    facts:
+      when: "Tylko po odebraniu"
+      how: "Zaszyfrowane"
+      where: "Nigdy przez nasz serwer"
   questions:
     - question: "Kto może do mnie dzwonić?"
       answer:

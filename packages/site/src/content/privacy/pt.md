@@ -4,7 +4,7 @@ description:
   "Para onde vão o seu ecrã, a sua voz e os seus dados quando usa o Cyrano, em
   resumo e em detalhe."
 updated: "Dezembro de 2026"
-heading: "A sua privacidade, em resumo"
+heading: "A sua privacidade"
 aiSupport:
   heading: "Quando pede ajuda ao Cyrano"
   diagram:
@@ -12,15 +12,15 @@ aiSupport:
     aiProvider: "O seu fornecedor de IA"
     aiProviders: "OpenAI ou Google Gemini"
     toAiProvider:
-      label: "Capturas de ecrã, a sua voz, a memória"
+      screenshots: "Capturas de ecrã"
+      voice: "Voz"
+      memory: "Memória"
       accessibleName:
-        "Do seu computador para o seu fornecedor de IA: capturas de ecrã, a sua
-        voz e a memória"
-    answer:
-      label: "O passo seguinte"
-      accessibleName:
-        "Do seu fornecedor de IA de volta ao seu computador: o passo seguinte"
-    caption: "Só enquanto pede ajuda. Nada chega até nós."
+        "Do seu computador para o seu fornecedor de IA: capturas de ecrã, voz e
+        memória"
+    facts:
+      when: "Só enquanto pede ajuda."
+      where: "Nada chega até nós."
   questions:
     - question: "O Cyrano vê o meu ecrã?"
       answer:
@@ -51,29 +51,36 @@ remoteSupport:
   heading: "Quando um ajudante lhe liga"
   diagram:
     relayServer: "O nosso servidor de retransmissão"
-    relayServerRole: "passa a chamada, não a consegue ler"
+    relayServerRole: "Estabelece a chamada, *não consegue* ler as mensagens"
     helperCall:
-      label: "a chamada"
+      label: "Liga"
       accessibleName:
         "Do seu ajudante para o nosso servidor de retransmissão: a chamada"
     ring:
-      label: "toca"
+      label: "Toca"
       accessibleName:
         "Do nosso servidor de retransmissão para o seu computador: a chamada
         toca"
     screenAndVoice:
-      label: "O seu ecrã e a sua voz"
+      screen: "O seu ecrã"
+      conjunction: "e"
+      voice: "a sua voz"
       accessibleName:
         "Do seu computador para o seu ajudante: o seu ecrã e a sua voz,
         encriptados"
     voiceAndPointer:
-      label: "A voz e o ponteiro do ajudante"
+      voice: "A voz do ajudante"
+      conjunction: "e"
+      pointer: "o ponteiro"
       accessibleName:
         "Do seu ajudante para o seu computador: a voz e o ponteiro do ajudante,
         encriptados"
     computer: "O seu computador"
     helper: "O seu ajudante"
-    caption: "Encriptado, diretamente entre os dois: nunca pelo nosso servidor."
+    facts:
+      when: "Só depois de atender"
+      how: "Encriptado"
+      where: "Nunca pelo nosso servidor"
   questions:
     - question: "Quem me pode ligar?"
       answer:
