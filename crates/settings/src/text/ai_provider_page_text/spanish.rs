@@ -5,7 +5,7 @@ pub(crate) const SPANISH: AiProviderPageText = AiProviderPageText {
     provider_label: "Proveedor",
     provider_cyrano: "Cyrano",
     provider_openai: "OpenAI",
-    provider_gemini: "Gemini",
+    provider_gemini: "Google Gemini",
     provider_key_label: "Clave",
     provider_key_load_problem: "No se ha podido leer el llavero del sistema, así que aquí no puedes editar la \
                                 clave.",

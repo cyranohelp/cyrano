@@ -1,0 +1,324 @@
+{
+  "benchmarks_page_paths": {
+    "de": "/de/benchmarks/",
+    "en": "/benchmarks/",
+    "es": "/es/benchmarks/",
+    "fr": "/fr/benchmarks/",
+    "it": "/it/benchmarks/",
+    "lt": "/lt/benchmarks/",
+    "pl": "/pl/benchmarks/",
+    "pt": "/pt/benchmarks/"
+  },
+  "models": {
+    "openai": [
+      {
+        "id": "gpt-6.1-terra",
+        "name": "GPT-6.1 Terra",
+        "best": {
+          "correctness": true,
+          "time": true,
+          "cost": true
+        },
+        "figures": {
+          "de": {
+            "correctness": "97 %",
+            "time": "5,1 s",
+            "cost": "3,60 $"
+          },
+          "en": {
+            "correctness": "97%",
+            "time": "5.1 s",
+            "cost": "3.60 $"
+          },
+          "es": {
+            "correctness": "97 %",
+            "time": "5,1 s",
+            "cost": "3,60 $"
+          },
+          "fr": {
+            "correctness": "97 %",
+            "time": "5,1 s",
+            "cost": "3,60 $"
+          },
+          "it": {
+            "correctness": "97%",
+            "time": "5,1 s",
+            "cost": "3,60 $"
+          },
+          "lt": {
+            "correctness": "97 %",
+            "time": "5,1 s",
+            "cost": "3,60 $"
+          },
+          "pl": {
+            "correctness": "97%",
+            "time": "5,1 s",
+            "cost": "3,60 $"
+          },
+          "pt": {
+            "correctness": "97%",
+            "time": "5,1 s",
+            "cost": "3,60 $"
+          }
+        }
+      },
+      {
+        "id": "gpt-6.2-sol",
+        "name": "GPT-6.2 Sol",
+        "best": {
+          "correctness": false,
+          "time": false,
+          "cost": false
+        },
+        "figures": {
+          "de": {
+            "correctness": "91 %",
+            "time": "5,9 s",
+            "cost": "12,48 $"
+          },
+          "en": {
+            "correctness": "91%",
+            "time": "5.9 s",
+            "cost": "12.48 $"
+          },
+          "es": {
+            "correctness": "91 %",
+            "time": "5,9 s",
+            "cost": "12,48 $"
+          },
+          "fr": {
+            "correctness": "91 %",
+            "time": "5,9 s",
+            "cost": "12,48 $"
+          },
+          "it": {
+            "correctness": "91%",
+            "time": "5,9 s",
+            "cost": "12,48 $"
+          },
+          "lt": {
+            "correctness": "91 %",
+            "time": "5,9 s",
+            "cost": "12,48 $"
+          },
+          "pl": {
+            "correctness": "91%",
+            "time": "5,9 s",
+            "cost": "12,48 $"
+          },
+          "pt": {
+            "correctness": "91%",
+            "time": "5,9 s",
+            "cost": "12,48 $"
+          }
+        }
+      },
+      {
+        "id": "gpt-6.3-astra",
+        "name": "GPT-6.3 Astra",
+        "best": {
+          "correctness": false,
+          "time": false,
+          "cost": false
+        },
+        "figures": {
+          "de": {
+            "correctness": "94 %",
+            "time": "6,4 s",
+            "cost": "48,86 $"
+          },
+          "en": {
+            "correctness": "94%",
+            "time": "6.4 s",
+            "cost": "48.86 $"
+          },
+          "es": {
+            "correctness": "94 %",
+            "time": "6,4 s",
+            "cost": "48,86 $"
+          },
+          "fr": {
+            "correctness": "94 %",
+            "time": "6,4 s",
+            "cost": "48,86 $"
+          },
+          "it": {
+            "correctness": "94%",
+            "time": "6,4 s",
+            "cost": "48,86 $"
+          },
+          "lt": {
+            "correctness": "94 %",
+            "time": "6,4 s",
+            "cost": "48,86 $"
+          },
+          "pl": {
+            "correctness": "94%",
+            "time": "6,4 s",
+            "cost": "48,86 $"
+          },
+          "pt": {
+            "correctness": "94%",
+            "time": "6,4 s",
+            "cost": "48,86 $"
+          }
+        }
+      }
+    ],
+    "gemini": [
+      {
+        "id": "gemini-4-helium",
+        "name": "Gemini Helium",
+        "best": {
+          "correctness": false,
+          "time": true,
+          "cost": false
+        },
+        "figures": {
+          "de": {
+            "correctness": "94 %",
+            "time": "5,6 s",
+            "cost": "15,19 $"
+          },
+          "en": {
+            "correctness": "94%",
+            "time": "5.6 s",
+            "cost": "15.19 $"
+          },
+          "es": {
+            "correctness": "94 %",
+            "time": "5,6 s",
+            "cost": "15,19 $"
+          },
+          "fr": {
+            "correctness": "94 %",
+            "time": "5,6 s",
+            "cost": "15,19 $"
+          },
+          "it": {
+            "correctness": "94%",
+            "time": "5,6 s",
+            "cost": "15,19 $"
+          },
+          "lt": {
+            "correctness": "94 %",
+            "time": "5,6 s",
+            "cost": "15,19 $"
+          },
+          "pl": {
+            "correctness": "94%",
+            "time": "5,6 s",
+            "cost": "15,19 $"
+          },
+          "pt": {
+            "correctness": "94%",
+            "time": "5,6 s",
+            "cost": "15,19 $"
+          }
+        }
+      },
+      {
+        "id": "gemini-4-neon",
+        "name": "Gemini Neon",
+        "best": {
+          "correctness": true,
+          "time": false,
+          "cost": false
+        },
+        "figures": {
+          "de": {
+            "correctness": "99 %",
+            "time": "13,3 s",
+            "cost": "33,69 $"
+          },
+          "en": {
+            "correctness": "99%",
+            "time": "13.3 s",
+            "cost": "33.69 $"
+          },
+          "es": {
+            "correctness": "99 %",
+            "time": "13,3 s",
+            "cost": "33,69 $"
+          },
+          "fr": {
+            "correctness": "99 %",
+            "time": "13,3 s",
+            "cost": "33,69 $"
+          },
+          "it": {
+            "correctness": "99%",
+            "time": "13,3 s",
+            "cost": "33,69 $"
+          },
+          "lt": {
+            "correctness": "99 %",
+            "time": "13,3 s",
+            "cost": "33,69 $"
+          },
+          "pl": {
+            "correctness": "99%",
+            "time": "13,3 s",
+            "cost": "33,69 $"
+          },
+          "pt": {
+            "correctness": "99%",
+            "time": "13,3 s",
+            "cost": "33,69 $"
+          }
+        }
+      },
+      {
+        "id": "gemini-3.8-flash",
+        "name": "Gemini 3.8 Flash",
+        "best": {
+          "correctness": false,
+          "time": false,
+          "cost": true
+        },
+        "figures": {
+          "de": {
+            "correctness": "90 %",
+            "time": "12,1 s",
+            "cost": "9,99 $"
+          },
+          "en": {
+            "correctness": "90%",
+            "time": "12.1 s",
+            "cost": "9.99 $"
+          },
+          "es": {
+            "correctness": "90 %",
+            "time": "12,1 s",
+            "cost": "9,99 $"
+          },
+          "fr": {
+            "correctness": "90 %",
+            "time": "12,1 s",
+            "cost": "9,99 $"
+          },
+          "it": {
+            "correctness": "90%",
+            "time": "12,1 s",
+            "cost": "9,99 $"
+          },
+          "lt": {
+            "correctness": "90 %",
+            "time": "12,1 s",
+            "cost": "9,99 $"
+          },
+          "pl": {
+            "correctness": "90%",
+            "time": "12,1 s",
+            "cost": "9,99 $"
+          },
+          "pt": {
+            "correctness": "90%",
+            "time": "12,1 s",
+            "cost": "9,99 $"
+          }
+        }
+      }
+    ]
+  }
+}

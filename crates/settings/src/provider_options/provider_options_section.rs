@@ -2,6 +2,8 @@ use cyrano_configuration::{GeminiOptions, GeminiVoice, KeyedAiProvider, Language
 use cyrano_theme::{TEXT, Typeface};
 use eframe::egui::{Label, RichText, Ui};
 
+use crate::provider_options::guidance_model::guidance_model_row::guidance_model_row;
+use crate::provider_options::guidance_model::model_menu_benchmark::ModelMenuBenchmark;
 use crate::provider_options::model_row::model_row;
 use crate::provider_options::reasoning_level_row::reasoning_level_row;
 use crate::provider_options::speed_row::speed_row;
@@ -17,9 +19,10 @@ use crate::{SampledVoice, VoiceSample};
 const HEADING_SPACE: f32 = 6.0;
 
 /// Under their heading, the provider options of `keyed_ai_provider`, each
-/// AI provider's its own: the guidance model, the reasoning level, its
-/// faster answers, the transcription model, the speech model and the voice,
-/// which a voice sample reads aloud in the window's `language`.
+/// AI provider's its own: the guidance model, with the menu of the
+/// benchmarked models and the link to the benchmarks page, the reasoning
+/// level, its faster answers, the transcription model, the speech model and
+/// the voice, which a voice sample reads aloud, in the window's `language`.
 pub(crate) fn provider_options_section(
     ui: &mut Ui,
     form: &mut SettingsForm,
@@ -54,12 +57,14 @@ pub(crate) fn provider_options_section(
                 sentence: provider_options_text.voice_sample_sentence,
                 language,
             });
-            model_row(
+            guidance_model_row(
                 ui,
-                provider_options_text.guidance_model_label,
                 &mut configuration_file.openai_guidance_model,
                 OpenAiOptions::DEFAULT_GUIDANCE_MODEL,
-                text.text_field_menu,
+                KeyedAiProvider::OpenAi,
+                ModelMenuBenchmark::embedded(),
+                text,
+                language,
             );
             reasoning_level_row(
                 ui,
@@ -110,12 +115,14 @@ pub(crate) fn provider_options_section(
                 sentence: provider_options_text.voice_sample_sentence,
                 language,
             });
-            model_row(
+            guidance_model_row(
                 ui,
-                provider_options_text.guidance_model_label,
                 &mut configuration_file.gemini_guidance_model,
                 GeminiOptions::DEFAULT_GUIDANCE_MODEL,
-                text.text_field_menu,
+                KeyedAiProvider::Gemini,
+                ModelMenuBenchmark::embedded(),
+                text,
+                language,
             );
             reasoning_level_row(
                 ui,

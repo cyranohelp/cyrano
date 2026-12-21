@@ -68,7 +68,7 @@ description = "Serve the site at http://localhost:4321, reloading on every chang
 run = ["pnpm install --frozen-lockfile", "pnpm --filter @cyrano/site dev"]
 
 [tasks."site:import-benchmark"]
-description = "Import a run of the guidance model's evals into the site's benchmarks page, by its directory under crates/guidance-evals/results: its benchmark, in place of the run imported before"
+description = "Import a run of the guidance model's evals into the site's benchmarks page, by its directory under crates/guidance-evals/results: its benchmark, in place of the run imported before, and what the settings window's menu of guidance models shows of it"
 usage = 'arg "<run_directory>"'
 run = [
   "pnpm install --frozen-lockfile",

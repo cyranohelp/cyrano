@@ -5,7 +5,7 @@ pub(crate) const ENGLISH: AiProviderPageText = AiProviderPageText {
     provider_label: "Provider",
     provider_cyrano: "Cyrano",
     provider_openai: "OpenAI",
-    provider_gemini: "Gemini",
+    provider_gemini: "Google Gemini",
     provider_key_label: "Key",
     provider_key_load_problem: "The system's keychain could not be read, so the key cannot be edited here.",
     provider_key_checking: "Checking the key…",

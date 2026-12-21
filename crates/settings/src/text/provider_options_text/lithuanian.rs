@@ -3,6 +3,12 @@ use super::ProviderOptionsText;
 pub(crate) const LITHUANIAN: ProviderOptionsText = ProviderOptionsText {
     heading: "Išplėstinės parinktys",
     guidance_model_label: "Modelis",
+    model_menu_button: "Pasirinkite modelį",
+    correctness_column: "Teisingumas",
+    time_column: "Laikas (p95)",
+    cost_column: "Kaina (1k užkl.)",
+    best_model_link: "Kuris modelis geriausias?",
+    not_benchmarked_note: "Jo nėra palyginimuose.",
     reasoning_level_label: "Mąstymas",
     reasoning_level_minimal: "Minimalus",
     reasoning_level_low: "Žemas",
