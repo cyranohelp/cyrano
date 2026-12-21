@@ -79,7 +79,8 @@
       {
         "screenshot": "thunar-documents",
         "kinds": ["click_step"],
-        "targets": ["home-button", "home-place"]
+        "targets": ["home-button", "home-place", "up-button"],
+        "other_route_targets": ["go-menu"]
       }
     ]
   },
@@ -101,8 +102,8 @@
     "request": "I want to save this file",
     "turns": [
       {
-        "screenshot": "mousepad-recipe",
-        "kinds": ["click_step", "manual_step"],
+        "screenshot": "mousepad-recipe-edited",
+        "kinds": ["click_step"],
         "targets": ["file-menu"]
       }
     ]
@@ -151,7 +152,7 @@
       {
         "screenshot": "calc-expenses",
         "kinds": ["click_step", "manual_step"],
-        "targets": ["sum-button", "luce-total-cell"]
+        "targets": ["luce-total-cell"]
       }
     ]
   },

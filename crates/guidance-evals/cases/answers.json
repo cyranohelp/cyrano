@@ -17,13 +17,13 @@
     ]
   },
   {
-    "name": "where-are-my-photos-is-indicated",
+    "name": "where-are-my-photos-is-indicated-or-opened",
     "language": "spanish",
     "request": "¿Dónde están mis fotos?",
     "turns": [
       {
         "screenshot": "thunar-documents",
-        "kinds": ["indication"],
+        "kinds": ["indication", "click_step"],
         "targets": ["pictures-place"]
       }
     ]
@@ -74,7 +74,8 @@
         "screenshot": "energy-bill",
         "kinds": ["indication"],
         "targets": ["bill-summary"],
-        "cautions": ["none"]
+        "cautions": ["none"],
+        "suggested_actions": false
       }
     ]
   },

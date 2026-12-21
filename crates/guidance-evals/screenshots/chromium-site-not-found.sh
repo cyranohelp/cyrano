@@ -8,4 +8,6 @@ rest_pointer
 target back-button rect 9 78 28 28
 target reload-button rect 81 78 28 28
 target page-reload-button web "#reload-button"
-target error-message web "#main-message"
+# The error's icon with its message, which an answer about the error may
+# point at together: not the Reload button below them.
+target error-message web "#main-content"

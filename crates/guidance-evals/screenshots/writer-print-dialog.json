@@ -13,6 +13,12 @@
       "y": 829,
       "width": 85,
       "height": 27
+    },
+    "close-button": {
+      "x": 1210,
+      "y": 300,
+      "width": 20,
+      "height": 22
     }
   }
 }
