@@ -102,13 +102,13 @@ detailsHeading: "Išsamiai"
 
 ### Kas atsakingas
 
-Cyrano kuria floor 0 Vilniuje, Lietuvoje. floor 0 atsako už asmens duomenis,
-kuriuos aprašo ši politika: BDAR, Europos Sąjungos duomenų apsaugos reglamento,
-žodžiais, tai duomenų valdytojas. Dėl bet kokio klausimo apie savo duomenis arba
-norėdami pasinaudoti savo teisėmis, rašykite adresu
-[privacy@cyrano.help](mailto:privacy@cyrano.help).
+Cyrano kuria Paolo Scanferla, vardu floor 0, Vilniuje, Lietuvoje. Asmens
+duomenis, kuriuos aprašo ši politika, valdo ir už juos atsako Paolo Scanferla,
+kaip tai apibrėžia BDAR, Europos Sąjungos duomenų apsaugos reglamentas. Dėl bet
+kokio klausimo apie savo duomenis arba norėdami pasinaudoti savo teisėmis,
+rašykite adresu [privacy@cyrano.help](mailto:privacy@cyrano.help).
 
-<!-- TO CONFIRM: floor 0's legal form, company code and postal address, which the GDPR asks to give here. -->
+<!-- TO CONFIRM: when floor 0 is registered as a company, in January 2027, name it here as the controller, with its legal form, company code and postal address. -->
 
 ### Ko niekada negauname
 

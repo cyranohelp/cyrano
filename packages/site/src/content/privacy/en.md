@@ -96,13 +96,13 @@ detailsHeading: "The details"
 
 ### Who is responsible
 
-Cyrano is made by floor 0, in Vilnius, Lithuania. floor 0 is responsible for the
-personal data that this policy describes: in the words of the GDPR, the European
-Union's data protection law, it is the controller. For any question about your
-data, or to use your rights, write to
+Cyrano is made by Paolo Scanferla, working as floor 0, in Vilnius, Lithuania,
+who is responsible for the personal data that this policy describes: in the
+words of the GDPR, the European Union's data protection law, the controller. For
+any question about your data, or to use your rights, write to
 [privacy@cyrano.help](mailto:privacy@cyrano.help).
 
-<!-- TO CONFIRM: floor 0's legal form, company code and postal address, which the GDPR asks to give here. -->
+<!-- TO CONFIRM: when floor 0 is registered as a company, in January 2027, name it here as the controller, with its legal form, company code and postal address. -->
 
 ### What never reaches us
 
