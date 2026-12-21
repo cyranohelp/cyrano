@@ -63,6 +63,11 @@ export default z.object({
   screensLabel: z.string(),
   /** Names each of those buttons, which show only `{index}`. */
   screenLabel: z.string().includes("{index}"),
+  /**
+   * Names, in place of `screenLabel`, the button of a screen on which at least
+   * one model missed the case.
+   */
+  screenMissedLabel: z.string().includes("{index}"),
   /** Before the kinds of guidance and the cautions that a screen expects. */
   expected: z.string(),
   /**
@@ -94,8 +99,16 @@ export default z.object({
      * with `{fact}` for the value, quoted by `quotedFact`.
      */
     missingFact: z.string().includes("{fact}"),
+    /**
+     * For a model that missed the case on another screen than the one shown,
+     * with `{index}` for that screen's number.
+     */
+    missedOnScreen: z.string().includes("{index}"),
     notPlayed: z.string(),
-    /** For a screen after the one where the model's case ended. */
+    /**
+     * For a screen after the one where the model's case ended, where it did not
+     * end on a miss.
+     */
     notReached: z.string(),
     /** For a screen where no query got an answer. */
     noAnswer: z.string(),

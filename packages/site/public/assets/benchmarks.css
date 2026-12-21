@@ -685,6 +685,7 @@
 }
 
 .benchmarks-screens button {
+  position: relative;
   width: 2.2rem;
   height: 2.2rem;
   border: 2px solid var(--border);
@@ -701,6 +702,26 @@
   border-color: var(--yellow);
   background: var(--yellow);
   color: var(--ink);
+}
+
+/* On a screen's button where a model missed the case, a small cross in the
+   missed colour, on the button's corner, so that it changes neither its size
+   nor its pressed look. */
+.benchmarks-screen-missed {
+  position: absolute;
+  top: -0.3rem;
+  right: -0.3rem;
+  width: 0.85rem;
+  height: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--missed);
+  box-shadow: 0 0 0 2px var(--background);
+  color: var(--ink);
+  font-size: 0.5rem;
+  line-height: 1;
 }
 
 /* The screen: the whole screenshot, under the picked answer's scene image,
@@ -874,6 +895,26 @@ img.benchmarks-scene-image {
   button[data-outcome="missed"]
   .benchmarks-answer-text
   span {
+  color: var(--missed);
+}
+
+/* A line of outcome that ends by saying on which other screen the model
+   missed the case: what it did on this screen is cut short first, so that
+   the miss shows whole wherever it fits. */
+.benchmarks-answer-outcome {
+  display: flex;
+}
+
+.benchmarks-answer-outcome > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.benchmarks-answer-outcome > .benchmarks-answer-missed-elsewhere {
+  flex: none;
+  max-width: 100%;
   color: var(--missed);
 }
 
