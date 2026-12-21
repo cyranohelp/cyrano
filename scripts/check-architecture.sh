@@ -19,84 +19,104 @@ fail() {
 
 source_files=$(find crates -name '*.rs' -not -path '*/target/*' | sort)
 
-# Lines before the test module. Integration tests under tests/ are all test
-# code and are not counted.
-for file in $source_files; do
-    case "$file" in */tests/*) continue ;; esac
-    lines=$(awk '/^#\[cfg\(test\)\]/ { exit } { count++ } END { print count + 0 }' "$file")
-    if [ "$lines" -gt "$MAXIMUM_LINES" ]; then
-        fail "$file has $lines lines outside its tests (at most $MAXIMUM_LINES)"
-    fi
-done
+# The rules that read the source files, in one pass of awk over them all: a
+# process or more per file took a minute on CI's macOS runner. It prints a line
+# per problem.
+source_file_problems=$(awk -v maximum_lines="$MAXIMUM_LINES" -v maximum_files_per_folder="$MAXIMUM_FILES_PER_FOLDER" '
+    # Names compare without underscores, so that `AppKitHost` lives in
+    # `appkit_host.rs`.
+    function squashed(name) {
+        gsub(/_/, "", name)
+        return tolower(name)
+    }
 
-for folder in $(printf '%s\n' $source_files | xargs -n1 dirname | sort -u); do
-    count=$(find "$folder" -maxdepth 1 -name '*.rs' | wc -l | tr -d ' ')
-    if [ "$count" -gt "$MAXIMUM_FILES_PER_FOLDER" ]; then
-        fail "$folder has $count source files (at most $MAXIMUM_FILES_PER_FOLDER)"
-    fi
-done
+    # What the file just read says only once it is read whole.
+    function finish_file() {
+        if (file == "") return
+        # Lines before the test module. Integration tests under tests/ are all
+        # test code and are not counted.
+        if (!is_integration_test && line_count > maximum_lines)
+            print file " has " line_count " lines outside its tests (at most " maximum_lines ")"
+        # A source file holds one public item and is named after it: at most
+        # one `pub` item besides constants, and the file named after it. A file
+        # with no `pub` item but one `pub(crate)` item is named after that one.
+        # Constants, the `pub(crate)` helpers, and files of several
+        # `pub(crate)` items or of `impl` blocks only, have no name to match.
+        if (public_count > 1)
+            print file " holds several public items:" public_names
+        else if (public_count == 1 && squashed(public_names) != " " squashed(stem))
+            print file " is not named after its public item" public_names
+        else if (public_count == 0 && crate_count == 1 && squashed(crate_names) != " " squashed(stem))
+            print file " is not named after its item" crate_names
+        if (offending != "")
+            print file " does more than declare modules and re-export:" offending
+    }
 
-# A source file holds one public item and is named after it: at most one `pub`
-# item besides constants, and the file named after it. A file with no `pub`
-# item but one `pub(crate)` item is named after that one. Constants, a file's
-# `pub(crate)` helpers, and files of several `pub(crate)` items or of `impl`
-# blocks only, have no name to match. Names compare without underscores, so
-# that `AppKitHost` lives in `appkit_host.rs`.
-squashed() {
-    tr -d '_' | tr 'A-Z' 'a-z'
-}
-for file in $(printf '%s\n' $source_files | grep '/src/' | grep -v -E '/(lib|mod|main)\.rs$'); do
-    # "visibility name" of each top-level item before the test module.
-    items=$(awk '
-        /^#\[cfg\(test\)\]/ { exit }
-        /^pub(\(crate\))? +(async +|unsafe +|const +)*(fn|struct|enum|trait|type|union) +[A-Za-z_]/ {
-            visibility = ($0 ~ /^pub\(crate\)/) ? "crate" : "public"
-            line = $0
-            sub(/^pub(\(crate\))? +(async +|unsafe +|const +)*(fn|struct|enum|trait|type|union) +/, "", line)
-            match(line, /^[A-Za-z_][A-Za-z0-9_]*/)
-            print visibility " " substr(line, RSTART, RLENGTH)
+    FNR == 1 {
+        finish_file()
+        file = FILENAME
+        stem = file
+        sub(/^.*\//, "", stem)
+        folder = substr(file, 1, length(file) - length(stem) - 1)
+        files_in_folder[folder]++
+        sub(/\.rs$/, "", stem)
+        is_integration_test = file ~ /\/tests\//
+        declares_modules = (stem == "lib" || stem == "mod") && !is_integration_test
+        holds_items = file ~ /\/src\// && stem != "lib" && stem != "mod" && stem != "main"
+        # A lib.rs re-exports only the public items of its crate; a mod.rs may
+        # re-export items private to the crate too.
+        re_export = stem == "lib" ? "^pub use " : "^pub([(]crate[)])? use "
+        in_test_module = in_use = line_count = public_count = crate_count = 0
+        public_names = crate_names = offending = ""
+        split("", seen)
+    }
+
+    /^#\[cfg\(test\)\]/ { in_test_module = 1 }
+    !in_test_module { line_count++ }
+
+    # Each top-level item before the test module.
+    holds_items && !in_test_module && /^pub(\(crate\))? +(async +|unsafe +|const +)*(fn|struct|enum|trait|type|union) +[A-Za-z_]/ {
+        visibility = /^pub\(crate\)/ ? "crate" : "public"
+        name = $0
+        sub(/^pub(\(crate\))? +(async +|unsafe +|const +)*(fn|struct|enum|trait|type|union) +/, "", name)
+        match(name, /^[A-Za-z_][A-Za-z0-9_]*/)
+        name = substr(name, RSTART, RLENGTH)
+        if (!((visibility, name) in seen)) {
+            seen[visibility, name] = 1
+            if (visibility == "public") {
+                public_count++
+                public_names = public_names " " name
+            } else {
+                crate_count++
+                crate_names = crate_names " " name
+            }
         }
-    ' "$file")
-    if [ -z "$items" ]; then
-        continue
-    fi
-    stem=$(basename "$file" .rs | squashed)
-    public_names=$(printf '%s\n' "$items" | awk '$1 == "public" { print $2 }' | sort -u)
-    crate_names=$(printf '%s\n' "$items" | awk '$1 == "crate" { print $2 }' | sort -u)
-    public_count=$(printf '%s' "$public_names" | grep -c . || true)
-    crate_count=$(printf '%s' "$crate_names" | grep -c . || true)
-    if [ "$public_count" -gt 1 ]; then
-        fail "$file holds several public items: $(echo $public_names)"
-    elif [ "$public_count" -eq 1 ]; then
-        if [ "$(printf '%s' "$public_names" | squashed)" != "$stem" ]; then
-            fail "$file is not named after its public item $public_names"
-        fi
-    elif [ "$crate_count" -eq 1 ] && [ "$(printf '%s' "$crate_names" | squashed)" != "$stem" ]; then
-        fail "$file is not named after its item $crate_names"
-    fi
-done
+    }
 
-# lib.rs and mod.rs: comments, attributes, module declarations, re-exports.
-# A lib.rs re-exports only the crate's public items; a mod.rs may re-export
-# items private to the crate too.
-for file in $(printf '%s\n' $source_files | grep -E '/(lib|mod)\.rs$' | grep -v '/tests/'); do
-    case "$file" in
-        */lib.rs) re_export='^pub use ' ;;
-        *) re_export='^pub([(]crate[)])? use ' ;;
-    esac
-    offending=$(awk -v re_export="$re_export" '
-        in_use { if ($0 ~ /;[[:space:]]*$/) in_use = 0; next }
-        /^[[:space:]]*$/ { next }
-        /^\/\// { next }
-        /^#!?\[/ { next }
-        /^(pub(\(crate\))? )?mod [a-z0-9_]+;$/ { next }
-        $0 ~ re_export { if ($0 !~ /;[[:space:]]*$/) in_use = 1; next }
-        { print FILENAME ":" NR ": " $0 }
-    ' "$file")
-    if [ -n "$offending" ]; then
-        fail "$file does more than declare modules and re-export:"$'\n'"$offending"
-    fi
-done
+    # lib.rs and mod.rs: comments, attributes, module declarations, re-exports.
+    declares_modules {
+        if (in_use) {
+            if ($0 ~ /;[[:space:]]*$/) in_use = 0
+        } else if ($0 ~ re_export) {
+            if ($0 !~ /;[[:space:]]*$/) in_use = 1
+        } else if ($0 !~ /^[[:space:]]*$/ && $0 !~ /^\/\// && $0 !~ /^#!?\[/ &&
+            $0 !~ /^(pub(\(crate\))? )?mod [a-z0-9_]+;$/) {
+            offending = offending " line " FNR ": " $0
+        }
+    }
+
+    END {
+        finish_file()
+        for (folder in files_in_folder)
+            if (files_in_folder[folder] > maximum_files_per_folder)
+                print folder " has " files_in_folder[folder] " source files (at most " maximum_files_per_folder ")"
+    }
+' $source_files)
+if [ -n "$source_file_problems" ]; then
+    while IFS= read -r problem; do
+        fail "$problem"
+    done <<< "$source_file_problems"
+fi
 
 # The workspace crates that a manifest's [dependencies] name.
 workspace_dependencies() {

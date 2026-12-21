@@ -528,7 +528,9 @@ must be transparent (on XFCE, with the compositor on).
   pointer's buttons with XTest or posted events. `#[ignore]` marks these tests,
   and only these: it means that a test needs a display.
   `scripts/display-tests.sh` runs them, and the QA runs it on Linux and in CI.
-  CI runs the QA on Ubuntu 24.04 and on macOS 27 for every commit.
+  CI runs the QA on Ubuntu 24.04 for every commit, and its checks whose result
+  depends on the system on macOS 27 too, unless a pull request changes nothing
+  that the Rust crates read.
 - What runs only under GNOME Shell on Wayland, the pointer observer that calls
   the GNOME Shell extension, the screen capturer that casts the screen, the user
   interface's windows through XWayland and its shortcut through the global
@@ -551,7 +553,9 @@ must be transparent (on XFCE, with the compositor on).
   load. `#[ignore]` marks these tests too, in each package's
   `tests/on_gnome_shell.rs`, which share `cyrano-gnome-shell-testing`:
   `scripts/gnome-shell-tests.sh` runs them, each in a process of its own, with
-  Podman or Docker, and the QA runs it on Linux and in CI.
+  Podman or Docker, and the QA runs it on Linux and in CI, where a pull request
+  runs them only when it changes something that they depend on
+  (`scripts/select-ci-jobs.sh`).
 - The install tests install what users install, but for one feature: the package
   under test is built with the feature `development-server-urls`, which the
   released one never has, and differs from the release only in reading

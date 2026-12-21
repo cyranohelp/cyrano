@@ -1,11 +1,20 @@
 [tools]
 node = "26.15.0"
 pnpm = "12.29.0"
-# The support app's WebAssembly bindings: exactly the version of the
-# wasm-bindgen crate in Cargo.toml, which its output must match.
-"cargo:wasm-bindgen-cli" = "0.2.130"
 # The QA's audit of the Rust dependencies, against deny.toml.
 cargo-deny = "0.22.3"
+
+# The support app's WebAssembly bindings: exactly the version of the
+# wasm-bindgen crate in Cargo.toml, which its output must match. The project's
+# own binary, since compiling the crate wasm-bindgen-cli takes minutes in CI. A
+# new version has new checksums, those of the files .sha256sum of its release,
+# for CI's Ubuntu and the developer's Mac.
+[tools."github:wasm-bindgen/wasm-bindgen"]
+version = "0.2.130"
+
+[tools."github:wasm-bindgen/wasm-bindgen".platforms]
+linux-x64 = { checksum = "sha256:9687f3bb551b9f66f37ed32a40d7913a00f7962db653054e56857bc306c3227f" }
+macos-arm64 = { checksum = "sha256:b90ddb9357f584b1af897d58ad77e4cce2b48fc17e2a967bc249a87f72809444" }
 
 # The repository's top-level commands: `mise run <task>`, or `mise tasks` to
 # list them.

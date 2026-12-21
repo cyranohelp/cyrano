@@ -234,7 +234,7 @@ chacha20poly1305 = { version = "0.11", default-features = false, features = ["al
 # randomness that the protocol draws from getrandom.
 libcrux-ml-kem = { version = "0.0.13", default-features = false, features = ["mlkem768"] }
 # The support app's bindings of the support protocol: exactly the version of
-# wasm-bindgen-cli in mise.toml, whose output must match it.
+# the wasm-bindgen in mise.toml, whose output must match it.
 wasm-bindgen = "=0.2.130"
 
 # The desktop app's binary without its symbol table, which the installers
