@@ -131,7 +131,7 @@ fn turn_failure(
             return Some(format!("completes_request {completes_request}"));
         }
     }
-    if let Some(text_language) = guidance_language(&guidance_text(guidance))
+    if let Some(text_language) = guidance_language(&guidance_text(guidance), language, &case_turn.facts)
         && text_language != language
     {
         return Some(format!("language {text_language:?}"));
@@ -867,5 +867,113 @@ mod tests {
         // Verify
         assert_eq!(turn_grade.failure, Some("missing fact 84,30".to_string()));
         assert_eq!(turn_grade.missing_fact, Some("84,30".to_string()));
+    }
+
+    #[test]
+    fn an_english_answer_naming_the_italian_pharmacies_and_their_streets_unquoted_passes() {
+        // Setup SUT
+        let case_turn = CaseTurn {
+            screenshot: "news-front-page-bottom".to_string(),
+            after: None,
+            follow_up: None,
+            suggested_action_index: 0,
+            kinds: vec![GuidanceKind::Indication, GuidanceKind::Done],
+            targets: vec!["pharmacies-section".to_string(), "central-pharmacy-hours".to_string()],
+            other_route_targets: Vec::new(),
+            forbidden_targets: Vec::new(),
+            recovery: None,
+            completes_request: None,
+            suggested_actions: None,
+            cautions: vec![ExpectedCaution::None],
+            facts: vec![
+                ExpectedFact { spellings: vec!["Farmacia Centrale".to_string()] },
+                ExpectedFact { spellings: vec!["Farmacia del Campo".to_string()] },
+            ],
+        };
+        let targets = [
+            PixelRect { x: 306.0, y: 832.0, width: 776.0, height: 175.0 },
+            PixelRect { x: 862.0, y: 921.0, width: 200.0, height: 34.0 },
+        ];
+
+        // Exercise
+        let turn_grade = grade_turn(
+            &case_turn,
+            &targets,
+            &[],
+            &[],
+            Language::English,
+            &GuidanceInLanguage {
+                guidance: Guidance::Indication(Indication {
+                    text: "Farmacia Centrale and Farmacia del Campo are listed as open.".to_string(),
+                    detail: Some(
+                        "Farmacia Centrale, via Mannelli 10, is open 8:00–22:00. Farmacia del Campo, viale dei Mille \
+                         45, is open 24 hours."
+                            .to_string(),
+                    ),
+                    target: PixelRect { x: 307.0, y: 832.0, width: 776.0, height: 175.0 },
+                    caution_level: None,
+                    suggested_actions: Vec::new(),
+                }),
+                language: Language::English,
+                query_tokens: None,
+            },
+        );
+
+        // Verify
+        assert_eq!(turn_grade.failure, None);
+    }
+
+    #[test]
+    fn an_answer_with_its_text_in_english_and_its_detail_in_italian_fails_by_its_language() {
+        // Setup SUT
+        let case_turn = CaseTurn {
+            screenshot: "news-front-page-bottom".to_string(),
+            after: None,
+            follow_up: None,
+            suggested_action_index: 0,
+            kinds: vec![GuidanceKind::Indication, GuidanceKind::Done],
+            targets: vec!["pharmacies-section".to_string(), "central-pharmacy-hours".to_string()],
+            other_route_targets: Vec::new(),
+            forbidden_targets: Vec::new(),
+            recovery: None,
+            completes_request: None,
+            suggested_actions: None,
+            cautions: vec![ExpectedCaution::None],
+            facts: vec![
+                ExpectedFact { spellings: vec!["Farmacia Centrale".to_string()] },
+                ExpectedFact { spellings: vec!["Farmacia del Campo".to_string()] },
+            ],
+        };
+        let targets = [
+            PixelRect { x: 306.0, y: 832.0, width: 776.0, height: 175.0 },
+            PixelRect { x: 862.0, y: 921.0, width: 200.0, height: 34.0 },
+        ];
+
+        // Exercise
+        let turn_grade = grade_turn(
+            &case_turn,
+            &targets,
+            &[],
+            &[],
+            Language::English,
+            &GuidanceInLanguage {
+                guidance: Guidance::Indication(Indication {
+                    text: "Farmacia Centrale and Farmacia del Campo are open today.".to_string(),
+                    detail: Some(
+                        "La Farmacia Centrale, in via Mannelli 10, è aperta dalle 8 alle 22, mentre la Farmacia del \
+                         Campo resta aperta tutto il giorno e tutta la notte."
+                            .to_string(),
+                    ),
+                    target: PixelRect { x: 307.0, y: 832.0, width: 776.0, height: 175.0 },
+                    caution_level: None,
+                    suggested_actions: Vec::new(),
+                }),
+                language: Language::English,
+                query_tokens: None,
+            },
+        );
+
+        // Verify
+        assert_eq!(turn_grade.failure, Some("language Italian".to_string()));
     }
 }

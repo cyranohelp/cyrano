@@ -9,7 +9,7 @@ pub(crate) fn grade_session_summary(language: Language, session_summary: Option<
     let Some(session_summary) = session_summary else {
         return Some("no session summary".to_string());
     };
-    guidance_language(session_summary)
+    guidance_language(session_summary, language, &[])
         .filter(|summary_language| *summary_language != language)
         .map(|summary_language| format!("session summary in {summary_language:?}"))
 }
