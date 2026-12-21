@@ -40,7 +40,7 @@ ai_provider = "openai"
 # How Cyrano uses OpenAI with your own provider key. Blank or missing models
 # are the defaults, so that a model that OpenAI retires can be replaced here.
 # The model that guides.
-openai_guidance_model = "gpt-6.1-terra"
+openai_guidance_model = "gpt-6.2-sol"
 # How much it reasons before each answer: minimal, low (default), medium or
 # high. Higher is more accurate, but slower and dearer. minimal asks for no
 # reasoning, as OpenAI's models since GPT-5.1 have no minimal effort.
