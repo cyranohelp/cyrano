@@ -20,7 +20,9 @@ pub struct OpenAiOptions {
 }
 
 impl OpenAiOptions {
-    pub const DEFAULT_GUIDANCE_MODEL: &str = "gpt-6.1-terra";
+    /// OpenAI's model of the best overall score in the benchmark, which
+    /// weighs its correctness, its response time and its cost.
+    pub const DEFAULT_GUIDANCE_MODEL: &str = "gpt-6.2-sol";
     /// It sends the words as it hears them, which OpenAI's other
     /// transcription models do only once the audio is committed. Cyrano's
     /// server configures the same. The transcription evals compare it with
@@ -64,7 +66,7 @@ mod tests {
         assert_eq!(
             openai_options,
             OpenAiOptions {
-                guidance_model: "gpt-6.1-terra".to_string(),
+                guidance_model: "gpt-6.2-sol".to_string(),
                 reasoning_level: ReasoningLevel::Low,
                 fast_mode: false,
                 transcription_model: "gpt-live-transcribe".to_string(),
@@ -82,7 +84,7 @@ mod tests {
         let openai_options = OpenAiOptions::of_file(&configuration_file);
 
         // Verify
-        assert_eq!(openai_options.guidance_model, "gpt-6.1-terra");
+        assert_eq!(openai_options.guidance_model, "gpt-6.2-sol");
     }
 
     #[test]
