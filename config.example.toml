@@ -56,7 +56,7 @@ openai_speech_model = "gpt-realtime-2.1-mini"
 openai_voice = "echo"
 
 # How Cyrano uses Gemini with your own provider key, as above.
-gemini_guidance_model = "gemini-4-hydrogen"
+gemini_guidance_model = "gemini-helium"
 # Gemini's models of generation 4 reason no less than low: minimal is low.
 gemini_reasoning_level = "low"
 # true: the guidance model answers sooner, with Gemini's priority inference,

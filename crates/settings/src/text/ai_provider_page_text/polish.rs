@@ -5,7 +5,7 @@ pub(crate) const POLISH: AiProviderPageText = AiProviderPageText {
     provider_label: "Dostawca",
     provider_cyrano: "Cyrano",
     provider_openai: "OpenAI",
-    provider_gemini: "Gemini",
+    provider_gemini: "Google Gemini",
     provider_key_label: "Klucz",
     provider_key_load_problem: "Nie udało się odczytać systemowego pęku kluczy, więc nie można tutaj edytować \
                                 klucza.",

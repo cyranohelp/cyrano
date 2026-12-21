@@ -5,7 +5,7 @@ pub(crate) const LITHUANIAN: AiProviderPageText = AiProviderPageText {
     provider_label: "Teikėjas",
     provider_cyrano: "Cyrano",
     provider_openai: "OpenAI",
-    provider_gemini: "Gemini",
+    provider_gemini: "Google Gemini",
     provider_key_label: "Raktas",
     provider_key_load_problem: "Sistemos raktinės nepavyko perskaityti, todėl čia rakto pakeisti negalima.",
     provider_key_checking: "Tikrinamas raktas…",

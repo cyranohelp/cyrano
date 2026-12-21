@@ -21,6 +21,18 @@ pub(crate) use spanish::SPANISH;
 pub(crate) struct ProviderOptionsText {
     pub(crate) heading: &'static str,
     pub(crate) guidance_model_label: &'static str,
+    /// The button that opens the guidance model's menu, which names it.
+    pub(crate) model_menu_button: &'static str,
+    /// The titles of the menu's figures, as the benchmarks page titles its
+    /// columns.
+    pub(crate) correctness_column: &'static str,
+    pub(crate) time_column: &'static str,
+    pub(crate) cost_column: &'static str,
+    /// The link to the benchmarks page, under the guidance model's field.
+    pub(crate) best_model_link: &'static str,
+    /// Under the guidance model's field, when the benchmark does not list its
+    /// model.
+    pub(crate) not_benchmarked_note: &'static str,
     pub(crate) reasoning_level_label: &'static str,
     pub(crate) reasoning_level_minimal: &'static str,
     pub(crate) reasoning_level_low: &'static str,

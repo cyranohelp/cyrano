@@ -4,9 +4,9 @@ use crate::thinking_level::ThinkingLevel;
 
 /// The most tokens of an answer, thinking included. It only stops a runaway
 /// answer, which it cuts as an incomplete one: each thinking level fits, the
-/// high one too, as this is nearly the 65,536 tokens that the default
-/// guidance model, Gemini 4 Hydrogen, writes at most in a request that is
-/// not a long decode. In practice the request's timeout of 120 seconds
+/// high one too, as this is nearly the 65,536 tokens that a Gemini model
+/// writes at most in a request that is not a long decode. In practice the
+/// request's timeout of 120 seconds
 /// limits a long answer, well before it writes this many tokens. The limit
 /// costs nothing in itself: only the tokens written are paid.
 const MAXIMUM_OUTPUT_TOKENS: u32 = 64_000;

@@ -16,6 +16,10 @@ eframe.workspace = true
 # that the user picks, JPEGs or PNGs.
 image = { workspace = true, features = ["jpeg"] }
 rfd.workspace = true
+# The guidance model's menu: the benchmarked models that the site's import
+# writes as JSON, which the crate embeds.
+serde.workspace = true
+serde_json.workspace = true
 
 [target.'cfg(target_os = "linux")'.dependencies]
 # The special keys, such as a laptop's Calculator key, which egui does not

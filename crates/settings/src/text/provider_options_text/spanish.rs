@@ -3,6 +3,12 @@ use super::ProviderOptionsText;
 pub(crate) const SPANISH: ProviderOptionsText = ProviderOptionsText {
     heading: "Opciones avanzadas",
     guidance_model_label: "Modelo",
+    model_menu_button: "Elige un modelo",
+    correctness_column: "Corrección",
+    time_column: "Tiempo (p95)",
+    cost_column: "Coste (1k consultas)",
+    best_model_link: "¿Qué modelo es el mejor?",
+    not_benchmarked_note: "No está en los benchmarks.",
     reasoning_level_label: "Razonamiento",
     reasoning_level_minimal: "Mínimo",
     reasoning_level_low: "Bajo",

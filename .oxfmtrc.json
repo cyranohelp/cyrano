@@ -25,7 +25,8 @@
     "target/**",
     "crates/cloud-protocol/released-protocol.json",
     "crates/configuration/src/default_guidance_instructions.md",
-    "packages/site/src/benchmarks/benchmark.json"
+    "packages/site/src/benchmarks/benchmark.json",
+    "crates/settings/src/provider_options/guidance_model/model_menu_benchmark.json"
   ],
   "overrides": [
     {

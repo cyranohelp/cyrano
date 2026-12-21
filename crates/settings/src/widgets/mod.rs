@@ -37,7 +37,7 @@ pub(crate) use settings_button::{ButtonLook, main_button, settings_button, setti
 pub(crate) use shortcut_fields::{
     ShortcutFieldText, bound_trigger_field, needs_fn_on_a_macbook, shortcut_field, shortcut_label,
 };
-pub(crate) use single_line_edit::single_line_edit;
+pub(crate) use single_line_edit::{single_line_edit, single_line_edit_with_end_room};
 pub(crate) use small_field::small_field;
 pub(crate) use switch::switch;
 pub(crate) use text_field_with_menu::text_field_with_menu;

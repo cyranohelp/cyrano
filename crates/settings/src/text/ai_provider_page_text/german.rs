@@ -5,7 +5,7 @@ pub(crate) const GERMAN: AiProviderPageText = AiProviderPageText {
     provider_label: "Anbieter",
     provider_cyrano: "Cyrano",
     provider_openai: "OpenAI",
-    provider_gemini: "Gemini",
+    provider_gemini: "Google Gemini",
     provider_key_label: "Schlüssel",
     provider_key_load_problem: "Der Schlüsselbund des Systems konnte nicht gelesen werden, deshalb lässt sich der \
                                 Schlüssel hier nicht bearbeiten.",

@@ -241,16 +241,18 @@ through a nameplate of the relay server.
   the entrypoint converts them into the requirement implementations' types.
 - `cyrano-settings` depends only on `cyrano-configuration`, `cyrano-theme`,
   `cyrano-memory`, which it shows and forgets, its windowing libraries, an image
-  library and a file dialog library for the helpers' photos, and on X11 x11rb,
-  whose raw key presses give the shortcut the keys that egui does not report. It
-  never imports the cloud client, the network, the support protocol, the
-  system's permissions or its start at login: the entrypoint hands it a
-  `CloudAccount` for signing in, the account and invitation codes, a
-  `ProviderKeyCheck`, a `VoiceSampleReader`, which reads a voice sample aloud
-  with the AI provider's speech synthesizer, a `HelperList` for the helpers and
-  the pairing that gives their support keys, the system's `Permissions` where it
-  has any, under Wayland the `PortalPermissions` that bind the shortcut and cast
-  the screen once for the setup wizard, and its `StartAtLogin`.
+  library and a file dialog library for the helpers' photos, serde for the
+  benchmarked models that its menu of guidance models embeds, which the site's
+  import writes, and on X11 x11rb, whose raw key presses give the shortcut the
+  keys that egui does not report. It never imports the cloud client, the
+  network, the support protocol, the system's permissions or its start at login:
+  the entrypoint hands it a `CloudAccount` for signing in, the account and
+  invitation codes, a `ProviderKeyCheck`, a `VoiceSampleReader`, which reads a
+  voice sample aloud with the AI provider's speech synthesizer, a `HelperList`
+  for the helpers and the pairing that gives their support keys, the system's
+  `Permissions` where it has any, under Wayland the `PortalPermissions` that
+  bind the shortcut and cast the screen once for the setup wizard, and its
+  `StartAtLogin`.
 - Only the entrypoint imports the requirement implementations. It selects them
   from the configuration and owns their lifetimes. The exceptions are the evals:
   `cyrano-guidance-evals` runs `cyrano-openai-guidance-model` and

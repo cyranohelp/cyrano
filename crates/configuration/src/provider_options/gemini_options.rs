@@ -24,7 +24,9 @@ pub struct GeminiOptions {
 }
 
 impl GeminiOptions {
-    pub const DEFAULT_GUIDANCE_MODEL: &str = "gemini-4-hydrogen";
+    /// Gemini Helium, which Gemini's API serves as `gemini-4-helium` too:
+    /// Google's documentation lists only this ID.
+    pub const DEFAULT_GUIDANCE_MODEL: &str = "gemini-helium";
     /// The transcription evals compare it with others.
     pub const DEFAULT_TRANSCRIPTION_MODEL: &str = "gemini-transcribe-live-1";
     /// It reads a text word for word when the instructions ask for it.
@@ -66,7 +68,7 @@ mod tests {
         assert_eq!(
             gemini_options,
             GeminiOptions {
-                guidance_model: "gemini-4-hydrogen".to_string(),
+                guidance_model: "gemini-helium".to_string(),
                 reasoning_level: ReasoningLevel::Low,
                 priority_inference: false,
                 transcription_model: "gemini-transcribe-live-1".to_string(),

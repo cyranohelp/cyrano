@@ -7,7 +7,7 @@ pub(crate) const FRENCH: AiProviderPageText = AiProviderPageText {
     provider_label: "Fournisseur",
     provider_cyrano: "Cyrano",
     provider_openai: "OpenAI",
-    provider_gemini: "Gemini",
+    provider_gemini: "Google Gemini",
     provider_key_label: "Clé",
     provider_key_load_problem: "Impossible de lire le trousseau du système\u{a0}: la clé ne peut donc pas être \
                                 modifiée ici.",
