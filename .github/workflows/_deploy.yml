@@ -89,7 +89,10 @@ jobs:
       - name: Build the relay server
         run: cargo lambda build --release --arm64 -p cyrano-lambda-relay-server
       # Node.js, pnpm and wasm-bindgen, at the versions that mise.toml pins.
+      # Without its cache, as in _qa.yml.
       - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        with:
+          cache: false
       - name: Build the site
         # With the benchmarks page's images, which the guidance model's evals
         # paint with the desktop app's own code, so with Rust.
@@ -134,8 +137,8 @@ jobs:
         # Artifacts keep no file modes, and the zip of the function's code
         # keeps the bootstrap's, which Lambda runs.
         run: chmod +x target/lambda/cyrano-lambda-relay-server/bootstrap
-      # Node.js and pnpm only, at the versions that mise.toml pins. Without
-      # the cache, which jobs that build save.
+      # Node.js and pnpm only, at the versions that mise.toml pins. Without its
+      # cache, as in _qa.yml.
       - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         with:
           install_args: node pnpm
