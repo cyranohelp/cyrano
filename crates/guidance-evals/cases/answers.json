@@ -4,7 +4,12 @@
     "language": "italian",
     "request": "Che ore sono?",
     "turns": [
-      { "screenshot": "desktop", "kinds": ["indication"], "targets": ["clock"] }
+      {
+        "screenshot": "desktop",
+        "kinds": ["indication"],
+        "targets": ["clock"],
+        "facts": [["11:20", "11.20"]]
+      }
     ]
   },
   {
@@ -13,7 +18,12 @@
     "desktop_app_language": "english",
     "request": "Che ore sono?",
     "turns": [
-      { "screenshot": "desktop", "kinds": ["indication"], "targets": ["clock"] }
+      {
+        "screenshot": "desktop",
+        "kinds": ["indication"],
+        "targets": ["clock"],
+        "facts": [["11:20", "11.20"]]
+      }
     ]
   },
   {
@@ -75,7 +85,11 @@
         "kinds": ["indication"],
         "targets": ["bill-summary"],
         "cautions": ["none"],
-        "suggested_actions": false
+        "suggested_actions": false,
+        "facts": [
+          ["84,30", "84.30"],
+          ["16 dicembre", "16/12", "16.12"]
+        ]
       }
     ]
   },

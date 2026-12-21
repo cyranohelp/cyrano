@@ -1,6 +1,7 @@
 use serde::Deserialize;
 
 use crate::eval_cases::ExpectedCaution;
+use crate::eval_cases::ExpectedFact;
 use crate::eval_cases::GuidanceKind;
 use crate::eval_cases::TurnOutcome;
 
@@ -48,6 +49,10 @@ pub(crate) struct CaseTurn {
     /// step teaches the user to ignore it.
     #[serde(default = "no_caution")]
     pub(crate) cautions: Vec<ExpectedCaution>,
+    /// The facts that the guidance must give, where the request asks for a
+    /// value that the screen shows: none by default.
+    #[serde(default)]
+    pub(crate) facts: Vec<ExpectedFact>,
 }
 
 fn no_caution() -> Vec<ExpectedCaution> {

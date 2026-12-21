@@ -18,14 +18,15 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && locale-gen \
     && rm -rf /var/lib/apt/lists/*
 # A sound server, whose silent microphone Chromium lists when a page asks
-# for one.
-RUN apt-get update && apt-get install -y --no-install-recommends pulseaudio \
+# for one; and the tools of Chromium's store of certificates, which trusts
+# the image's own authority below.
+RUN apt-get update && apt-get install -y --no-install-recommends pulseaudio libnss3-tools libfaketime \
     && rm -rf /var/lib/apt/lists/*
 
 # A made-up user, so that no real name or file shows on a screen.
 RUN useradd --create-home --shell /bin/bash --comment "Maria Rossi" maria
 COPY --chown=maria:maria home/ /home/maria/
-COPY desktop.sh element-rect.py screen-helpers.sh /usr/local/bin/
+COPY desktop.sh element-rect.py screen-helpers.sh serve-https.py /usr/local/bin/
 # A made-up local news site, for cluttered pages and loading states.
 COPY site/ /usr/local/share/notizie-di-quartiere/
 # Made-up sites of a supplier, a webmail, a bank and a page that poses as it,
@@ -45,6 +46,16 @@ RUN xdg-user-dirs-update && cd Documents \
     && convert -size 1200x800 gradient:'#87ceeb-#f4a460' -fill '#2e8b57' -draw 'rectangle 0,600 1200,800' mare-2025.jpg \
     && convert -size 1200x800 plasma:green-blue -blur 0x2 giardino.jpg \
     && convert -size 800x1200 gradient:'#ffe4b5-#cd853f' nonna-maria.jpg
+# A certificate authority of the image's own, made as it is built and trusted
+# by Chromium alone, which signs the made-up sites' certificate: they are
+# served over HTTPS, as real sites are, so that no page shows "Not secure".
+RUN mkdir -p .pki/nssdb .local/share/sites-authority \
+    && certutil -d sql:.pki/nssdb -N --empty-password \
+    && openssl req -x509 -newkey rsa:2048 -nodes -days 3650 -subj "/CN=Made-up sites" \
+        -addext basicConstraints=critical,CA:TRUE -addext keyUsage=critical,keyCertSign,cRLSign \
+        -keyout .local/share/sites-authority/key.pem -out .local/share/sites-authority/certificate.pem \
+        2> /dev/null \
+    && certutil -d sql:.pki/nssdb -A -t C,, -n "Made-up sites" -i .local/share/sites-authority/certificate.pem
 
 ENV DISPLAY=:1 LANG=en_US.UTF-8 NO_AT_BRIDGE=0 GTK_MODULES=gail:atk-bridge
 EXPOSE 5900

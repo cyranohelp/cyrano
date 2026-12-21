@@ -20,6 +20,11 @@
   miss turns out to be a valid path, add its element rather than keep a false
   failure. A case follows one route: the elements of other valid routes, whose
   screenshots it lacks, go in `other_route_targets`.
+- A turn whose request asks for a value that the screen shows, such as a time,
+  an amount or a date, lists it in `facts`, with every spelling that a right
+  answer in the request's language may use. An explanation lists none.
+- Every capture's clock shows the one moment that `capture/desktop.sh` sets. A
+  page or a file that shows a date or a time agrees with it.
 - Web pages beyond a few public ones are made up and served in the container,
   under a reserved `.example` name, so that no real site is copied.
 - Cases come in every language the desktop app speaks, at least three in each.

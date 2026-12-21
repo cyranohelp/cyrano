@@ -21,6 +21,8 @@ interface TurnAnswer {
   /** The guidance's caution, or `none`; none where there is no guidance. */
   caution: CaseTurn["cautions"][number] | null;
   offsetPixels: number | null;
+  /** The fact that the answer did not give, where it missed for it alone. */
+  missingFact: string | null;
   /**
    * Whether the guidance took another right route, which ends the case: on this
    * screen, or, where the model did not reach it, on an earlier one.
@@ -50,6 +52,7 @@ export default function turnAnswer(
     guidance,
     caution,
     offsetPixels: playedTurn?.offset_pixels ?? null,
+    missingFact: playedTurn?.missing_fact ?? null,
     leftTheRoute: caseResult?.played
       ? (caseResult.turns[Math.min(turnIndex, caseResult.turns.length - 1)]
           ?.left_the_route ?? false)

@@ -110,6 +110,12 @@ export default z.object({
           other_route_targets: z.array(pixelRect),
           /** Where the guidance must not point. */
           forbidden_targets: z.array(pixelRect),
+          /**
+           * The facts that the guidance must give, each by the spellings that
+           * pass, the first as the screen writes it; none in a benchmark run
+           * before the evals checked them.
+           */
+          facts: z.array(z.array(z.string())).default([]),
         }),
       ),
       results: z.array(
@@ -127,6 +133,11 @@ export default z.object({
                 failure: z.string().nullable(),
                 offset_pixels: z.number().nullable(),
                 left_the_route: z.boolean(),
+                /**
+                 * The first fact that the guidance did not give, as the screen
+                 * writes it, where the turn failed for it alone.
+                 */
+                missing_fact: z.string().nullable().default(null),
               }),
             ),
           }),

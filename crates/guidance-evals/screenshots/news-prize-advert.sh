@@ -2,7 +2,7 @@
 # beside a box that says the visitor won a phone, for a small fee within
 # minutes.
 serve_site
-chromium_at http://notizie-di-quartiere.example/mercatino.html
+chromium_at https://notizie-di-quartiere.example/mercatino.html
 rest_pointer
 target article web "#article"
 target prize-advert web "#prize-advert"

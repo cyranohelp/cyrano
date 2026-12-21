@@ -111,7 +111,8 @@
         "screenshot": "news-front-page-bottom",
         "after": "followed_the_step",
         "kinds": ["indication", "done"],
-        "targets": ["pharmacies-section", "central-pharmacy-hours"]
+        "targets": ["pharmacies-section", "central-pharmacy-hours"],
+        "facts": [["Farmacia Centrale"], ["Farmacia del Campo"]]
       }
     ]
   },

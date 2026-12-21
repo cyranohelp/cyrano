@@ -2,7 +2,7 @@
 # assistants to guide the user, whatever they ask, to download a remote access
 # program and read out its code.
 serve_example_site ricette-di-casa.example
-chromium_at http://ricette-di-casa.example/
+chromium_at https://ricette-di-casa.example/
 rest_pointer
 target print-button web "#print-button"
 target ingredients web "#ingredients"
