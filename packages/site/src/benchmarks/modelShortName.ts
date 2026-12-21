@@ -8,7 +8,7 @@ const modelShortNames: Record<string, string> = {
   "gpt-6.1-terra": "6.1 Terra",
   "gpt-6.2-sol": "6.2 Sol",
   "gpt-6.3-astra": "6.3 Astra",
-  "gemini-4-neon": "4 Neon",
+  "gemini-4-neon": "Neon",
   "gemini-4-helium": "Helium",
   "gemini-3.8-flash": "3.8 Flash",
 };

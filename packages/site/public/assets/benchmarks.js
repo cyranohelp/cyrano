@@ -1,8 +1,9 @@
-// The benchmarks page's tables and eval cases. A table sorts by the column
-// whose title is clicked, best first, and the other way at a second click.
-// The eval cases show the case picked in the tree, and a case's buttons
-// step through its screens. An answer's row, once pressed, shows what the
-// desktop app shows for it. Everything it shows is in the page.
+// The benchmarks page's tables, copy buttons and eval cases. A table sorts by
+// the column whose title is clicked, best first, and the other way at a
+// second click. A copy button copies a model's ID. The eval cases show the
+// case picked in the tree, and a case's buttons step through its screens. An
+// answer's row, once pressed, shows what the desktop app shows for it.
+// Everything it shows is in the page.
 (() => {
   for (const table of document.querySelectorAll("[data-sortable-table]")) {
     const body = table.querySelector("tbody");
@@ -41,6 +42,25 @@
         });
       });
     }
+  }
+
+  // Each copy button copies its `data-model-id` and shows, for a while, a
+  // check in place of its copy icon, while its label becomes the one its
+  // `data-copied-label` holds.
+  for (const copyButton of document.querySelectorAll("[data-model-id]")) {
+    const buttonLabel = copyButton.querySelector("[data-copy-label]");
+    const copyLabel = buttonLabel.textContent;
+    let restoreTimeout;
+    copyButton.addEventListener("click", async () => {
+      await navigator.clipboard.writeText(copyButton.dataset.modelId);
+      buttonLabel.textContent = copyButton.dataset.copiedLabel;
+      copyButton.toggleAttribute("data-copied", true);
+      clearTimeout(restoreTimeout);
+      restoreTimeout = setTimeout(() => {
+        buttonLabel.textContent = copyLabel;
+        copyButton.toggleAttribute("data-copied", false);
+      }, 2500);
+    });
   }
 
   const evalCases = document.querySelector("[data-eval-cases]");

@@ -1,0 +1,90 @@
+---
+// A card for each provider's best model, in the summary's order: the
+// provider, whether the model is the one the desktop app picks for it, the
+// model's name with a button that copies its ID, and its figures, which the
+// summary shows too.
+import type { CollectionEntry } from "astro:content";
+import type Benchmark from "../../benchmarks/Benchmark.ts";
+import bestModelOfEachProvider from "../../benchmarks/bestModelOfEachProvider.ts";
+import formattedFigures from "../../benchmarks/formattedFigures.ts";
+import modelName from "../../benchmarks/modelName.ts";
+import providerName from "../../benchmarks/providerName.ts";
+import type Language from "../../languages/Language.ts";
+import CopyIdButton from "./CopyIdButton.astro";
+
+interface Props {
+  benchmark: Benchmark;
+  content: CollectionEntry<"benchmarks">["data"];
+  language: Language;
+}
+
+const { benchmark, content, language } = Astro.props;
+/**
+ * The guidance model that the desktop app picks for each provider, as each
+ * provider's `DEFAULT_GUIDANCE_MODEL` in
+ * `crates/configuration/src/provider_options/` says: change both together.
+ */
+const defaultGuidanceModels: Record<
+  Benchmark["models"][number]["provider"],
+  string
+> = {
+  openai: "gpt-6.1-terra",
+  gemini: "gemini-4-hydrogen",
+};
+const cards = bestModelOfEachProvider(benchmark).map((model) => ({
+  model,
+  figures: formattedFigures(model, language),
+  isDefault: defaultGuidanceModels[model.provider] === model.model,
+  nameId: `best-${model.provider}`,
+}));
+---
+
+<div class="benchmarks-best-models">
+  {
+    cards.map(({ model, figures, isDefault, nameId }) => (
+      <article class="benchmarks-best-model" aria-labelledby={nameId}>
+        <div class="benchmarks-best-model-top">
+          <p class="benchmarks-best-model-provider">
+            <span
+              class="benchmarks-provider"
+              aria-hidden="true"
+              style={`--provider-logo: url("/assets/providers/${model.provider}.svg")`}
+            />
+            {providerName(model.provider)}
+          </p>
+          {isDefault && (
+            <span class="benchmarks-default-model">{content.defaultModel}</span>
+          )}
+        </div>
+        <div class="benchmarks-best-model-name">
+          <h3 id={nameId}>{modelName(model.model)}</h3>
+          <CopyIdButton
+            modelId={model.model}
+            label={content.copyId}
+            copiedLabel={content.idCopied}
+            labelVisible={true}
+            describedBy={nameId}
+          />
+        </div>
+        <dl class="benchmarks-best-model-figures">
+          <div>
+            <dt>{content.columns.correctness}</dt>
+            <dd>{figures.correctness}</dd>
+          </div>
+          <div>
+            <dt>{content.columns.time}</dt>
+            <dd>{figures.time}</dd>
+          </div>
+          <div>
+            <dt>{content.cardCost}</dt>
+            <dd>{figures.cost}</dd>
+          </div>
+          <div class="benchmarks-best-model-overall">
+            <dt>{content.columns.overall}</dt>
+            <dd>{figures.overall}</dd>
+          </div>
+        </dl>
+      </article>
+    ))
+  }
+</div>

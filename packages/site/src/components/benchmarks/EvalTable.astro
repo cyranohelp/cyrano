@@ -6,6 +6,7 @@ import type Benchmark from "../../benchmarks/Benchmark.ts";
 import modelName from "../../benchmarks/modelName.ts";
 import modelShortName from "../../benchmarks/modelShortName.ts";
 import passedShare from "../../benchmarks/passedShare.ts";
+import providerName from "../../benchmarks/providerName.ts";
 import rankedModels from "../../benchmarks/rankedModels.ts";
 import correctnessStep from "../../benchmarks/correctnessStep.ts";
 import type Language from "../../languages/Language.ts";
@@ -19,8 +20,6 @@ interface Props {
 const { benchmark, content, language } = Astro.props;
 const percent = new Intl.NumberFormat(language, { style: "percent" });
 const models = rankedModels(benchmark);
-/** The AI providers' names, which no language translates, for their logos. */
-const providerNames = { openai: "OpenAI", gemini: "Google" } as const;
 ---
 
 <div class="benchmarks-table-box">
@@ -60,7 +59,7 @@ const providerNames = { openai: "OpenAI", gemini: "Google" } as const;
               <span
                 class="benchmarks-provider"
                 role="img"
-                aria-label={providerNames[model.provider]}
+                aria-label={providerName(model.provider)}
                 style={`--provider-logo: url("/assets/providers/${model.provider}.svg")`}
               />
               <span class="benchmarks-model">{modelName(model.model)}</span>

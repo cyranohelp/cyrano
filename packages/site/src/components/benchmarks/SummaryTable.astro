@@ -2,15 +2,19 @@
 // The summary: each model's correctness on every case, its precision,
 // response time and cost, and its overall score, best overall score first.
 // Each column's title sorts by it, best first, and again the other way; the
-// best of each column is highlighted.
+// best of each column is highlighted. Beside each model's name, a button
+// copies its ID, which the table does not show.
 import type { CollectionEntry } from "astro:content";
 import type Benchmark from "../../benchmarks/Benchmark.ts";
+import formattedFigures from "../../benchmarks/formattedFigures.ts";
 import modelName from "../../benchmarks/modelName.ts";
 import modelShortName from "../../benchmarks/modelShortName.ts";
 import overallScore from "../../benchmarks/overallScore.ts";
 import passedShare from "../../benchmarks/passedShare.ts";
+import providerName from "../../benchmarks/providerName.ts";
 import rankedModels from "../../benchmarks/rankedModels.ts";
 import type Language from "../../languages/Language.ts";
+import CopyIdButton from "./CopyIdButton.astro";
 
 interface Props {
   benchmark: Benchmark;
@@ -19,19 +23,11 @@ interface Props {
 }
 
 const { benchmark, content, language } = Astro.props;
-const percent = new Intl.NumberFormat(language, { style: "percent" });
-const decimal = new Intl.NumberFormat(language, { maximumFractionDigits: 1 });
-const wholeNumber = new Intl.NumberFormat(language, {
-  maximumFractionDigits: 0,
-});
-const cents = new Intl.NumberFormat(language, {
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 2,
-});
 const models = rankedModels(benchmark).map((model) => ({
   ...model,
   overall: overallScore(model),
   correctness: passedShare(model),
+  figures: formattedFigures(model, language),
 }));
 /** The best value of a column, where lower is better: none without values. */
 const lowest = (values: (number | null)[]) => {
@@ -82,12 +78,9 @@ const sortColumns = [
     highestBest: false,
   },
 ] as const;
-/**
- * The AI providers' names, which no language translates, for their logos:
- * Gemini's from Simple Icons, OpenAI's from Lobe Icons.
- */
-const providerNames = { openai: "OpenAI", gemini: "Google" } as const;
 const sortValue = (value: number | null) => (value === null ? "" : String(value));
+// The providers' logos come from Simple Icons, Gemini's, and from Lobe Icons,
+// OpenAI's.
 ---
 
 <div class="benchmarks-table-box">
@@ -134,23 +127,34 @@ const sortValue = (value: number | null) => (value === null ? "" : String(value)
             <td class="benchmarks-rank" data-rank>
               {index + 1}
             </td>
-            <th scope="row">
+            {/* Named by the provider and the model only: the copy button's
+            name would otherwise be read with every cell of the row. */}
+            <th
+              scope="row"
+              aria-label={`${providerName(model.provider)} ${modelName(model.model)}`}
+            >
               <span
                 class="benchmarks-provider"
                 role="img"
-                aria-label={providerNames[model.provider]}
+                aria-label={providerName(model.provider)}
                 style={`--provider-logo: url("/assets/providers/${model.provider}.svg")`}
               />
               <span class="benchmarks-model">{modelName(model.model)}</span>
               <span class="benchmarks-model-short" aria-hidden="true">
                 {modelShortName(model.model)}
               </span>
+              <CopyIdButton
+                modelId={model.model}
+                label={content.copyModelId.replace("{model}", modelName(model.model))}
+                copiedLabel={content.idCopied}
+                labelVisible={false}
+              />
             </th>
             <td
               class="benchmarks-number"
               data-best={model.correctness === best.correctness ? "" : undefined}
             >
-              {percent.format(model.correctness)}
+              {model.figures.correctness}
             </td>
             <td
               class="benchmarks-number benchmarks-precision"
@@ -158,17 +162,13 @@ const sortValue = (value: number | null) => (value === null ? "" : String(value)
                 model.median_offset_pixels === best.precision ? "" : undefined
               }
             >
-              {model.median_offset_pixels === null
-                ? "–"
-                : `${decimal.format(model.median_offset_pixels)} px`}
+              {model.figures.precision}
             </td>
             <td
               class="benchmarks-number"
               data-best={model.p95_response_seconds === best.time ? "" : undefined}
             >
-              {model.p95_response_seconds === null
-                ? "–"
-                : `${decimal.format(model.p95_response_seconds)} s`}
+              {model.figures.time}
             </td>
             <td
               class="benchmarks-number benchmarks-cost"
@@ -178,15 +178,13 @@ const sortValue = (value: number | null) => (value === null ? "" : String(value)
                   : undefined
               }
             >
-              {model.cost_per_thousand_queries_dollars === null
-                ? "–"
-                : `${cents.format(model.cost_per_thousand_queries_dollars)} $`}
+              {model.figures.cost}
             </td>
             <td
               class="benchmarks-number benchmarks-overall"
               data-best={model.overall === best.overall ? "" : undefined}
             >
-              {model.overall === null ? "–" : wholeNumber.format(model.overall)}
+              {model.figures.overall}
             </td>
           </tr>
         ))

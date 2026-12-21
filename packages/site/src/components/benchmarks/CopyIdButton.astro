@@ -1,0 +1,44 @@
+---
+// A button that copies a model's ID, which the desktop app's settings take:
+// a copy icon that turns into a check for a while once it has copied, and a
+// label that becomes the copied one, which `benchmarks.js` makes work. The
+// label shows beside the icon, or, where the button is an icon only, is read
+// by assistive technology alone.
+interface Props {
+  /** The ID the button copies. */
+  modelId: string;
+  label: string;
+  /** The label once the button has copied. */
+  copiedLabel: string;
+  /** Whether the label shows, rather than only the icon. */
+  labelVisible: boolean;
+  /** The ID of the element that says whose ID the button copies, if any. */
+  describedBy?: string;
+}
+
+const { modelId, label, copiedLabel, labelVisible, describedBy } = Astro.props;
+---
+
+<button
+  type="button"
+  class:list={[
+    "benchmarks-copy-id",
+    labelVisible ? "benchmarks-copy-id-labelled" : "benchmarks-copy-id-icon",
+  ]}
+  data-model-id={modelId}
+  data-copied-label={copiedLabel}
+  aria-describedby={describedBy}
+>
+  <svg class="benchmarks-copy-icon" viewBox="0 0 24 24" aria-hidden="true"
+    ><rect x="8" y="8" width="12" height="12" rx="2"></rect><path
+      d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg
+  >
+  <svg class="benchmarks-copied-icon" viewBox="0 0 24 24" aria-hidden="true"
+    ><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg
+  >
+  <span
+    class={labelVisible ? undefined : "benchmarks-visually-hidden"}
+    data-copy-label
+    aria-live="polite">{label}</span
+  >
+</button>
