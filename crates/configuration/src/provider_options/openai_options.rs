@@ -20,6 +20,7 @@ pub struct OpenAiOptions {
 }
 
 impl OpenAiOptions {
+    // Repeated in `defaultGuidanceModels` of the site's `BestForEachProvider.astro`: change both together.
     pub const DEFAULT_GUIDANCE_MODEL: &str = "gpt-6.1-terra";
     /// It sends the words as it hears them, which OpenAI's other
     /// transcription models do only once the audio is committed. Cyrano's

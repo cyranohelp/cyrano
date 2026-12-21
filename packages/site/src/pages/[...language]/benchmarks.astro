@@ -1,10 +1,13 @@
 ---
 // The benchmarks page: a run of the guidance model evals, for those who
-// compare models at guiding on a screen. Its tables sort by any column, and
-// its eval cases show where each model pointed; `benchmarks.js` makes both
-// work. It exists only once a run is imported.
+// compare models at guiding on a screen. Each provider's best model comes
+// first, then the tables, which sort by any column, and the eval cases, which
+// show where each model pointed. `benchmarks.js` makes the tables, the eval
+// cases and the buttons that copy a model's ID work. It exists only once a run
+// is imported.
 import { getEntry } from "astro:content";
 import importedBenchmark from "../../benchmarks/importedBenchmark.ts";
+import BestForEachProvider from "../../components/benchmarks/BestForEachProvider.astro";
 import EvalCases from "../../components/benchmarks/EvalCases.astro";
 import EvalTable from "../../components/benchmarks/EvalTable.astro";
 import SummaryTable from "../../components/benchmarks/SummaryTable.astro";
@@ -61,6 +64,14 @@ const runDate = new Intl.DateTimeFormat(language, { dateStyle: "long" }).format(
         </p>
       </div>
       <p class="benchmarks-lead">{content.lead}</p>
+    </section>
+    <section class="container benchmarks-section" aria-labelledby="best-models">
+      <h2 id="best-models">{content.bestModelsHeading}</h2>
+      <BestForEachProvider
+        benchmark={benchmark}
+        content={content}
+        language={language}
+      />
     </section>
     <section class="container benchmarks-section" aria-labelledby="summary">
       <h2 id="summary">{content.summaryHeading}</h2>

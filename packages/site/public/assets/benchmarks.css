@@ -1,9 +1,10 @@
 /*
- * The benchmarks page: two tables that sort by any column, and the eval
- * cases, in three columns: every case, the picked case's screen with what
- * the desktop app shows for the picked answer, and the answers to pick from. The type
- * stays at 20 pixels and over, as in the home page's sections; the tables'
- * figures and titles are a little smaller.
+ * The benchmarks page: a card for each provider's best model, two tables that
+ * sort by any column, and the eval cases, in three columns: every case, the
+ * picked case's screen with what the desktop app shows for the picked answer,
+ * and the answers to pick from. The type stays at 20 pixels and over, as in the
+ * home page's sections; the tables' figures and titles, and the cards' labels,
+ * pill and button, are a little smaller.
  */
 
 .benchmarks {
@@ -55,6 +56,203 @@
 .benchmarks-section h2 {
   margin-bottom: 0.5em;
   font-size: 1.3rem;
+}
+
+/* The buttons that copy a model's ID: a copy icon that turns into a green
+   check for a while, with the label beside it on a card. */
+.benchmarks-copy-id {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.benchmarks-copy-id svg {
+  flex: none;
+  width: 0.9rem;
+  height: 0.9rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.benchmarks-copy-id .benchmarks-copied-icon {
+  stroke-width: 2.6;
+}
+
+.benchmarks-copied-icon,
+.benchmarks-copy-id[data-copied] .benchmarks-copy-icon {
+  display: none;
+}
+
+.benchmarks-copy-id[data-copied] .benchmarks-copied-icon {
+  display: block;
+}
+
+.benchmarks-copy-id[data-copied] {
+  color: var(--success);
+}
+
+.benchmarks-copy-id-labelled {
+  min-height: 2.2rem;
+  padding: 0 0.8rem;
+  border: 2px solid var(--outline);
+  border-radius: 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.benchmarks-copy-id-labelled:hover {
+  background: var(--border);
+}
+
+.benchmarks-copy-id-labelled[data-copied] {
+  border-color: var(--success);
+}
+
+/* In the summary, an icon after the model's name, in the grey of the
+   provider's logo: the yellow there marks the best figures. Its padding
+   makes it a target large enough for a finger; on its right, the padding
+   lies over the cell's own, so that the button widens the model's column by
+   its icon and the gap before it only. */
+.benchmarks-copy-id-icon {
+  margin-left: 0.3em;
+  margin-right: -0.3em;
+  padding: 0.3em;
+  border-radius: 0.4em;
+  color: var(--secondary-text);
+  vertical-align: middle;
+}
+
+.benchmarks-copy-id-icon svg {
+  width: 1em;
+  height: 1em;
+}
+
+.benchmarks-copy-id-icon:hover {
+  background: var(--border);
+  color: var(--text);
+}
+
+/* Each provider's best model: a card of the surface for each, side by side
+   where two fit. */
+.benchmarks-best-models {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(21rem, 100%), 1fr));
+  gap: 1rem;
+}
+
+.benchmarks-best-model {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.1rem 1.3rem 1.2rem;
+  border-radius: 1rem;
+  background: var(--surface);
+  container-type: inline-size;
+}
+
+/* The provider, with its logo, and the pill that says the model is the
+   desktop app's pick for it. */
+.benchmarks-best-model-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.8rem;
+}
+
+.benchmarks-best-model-provider {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  color: var(--secondary-text);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.benchmarks-best-model-provider .benchmarks-provider {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+}
+
+.benchmarks-default-model {
+  padding: 0.05rem 0.6rem;
+  border: 1.5px solid var(--yellow);
+  border-radius: 999px;
+  color: var(--yellow);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.benchmarks-best-model-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+}
+
+.benchmarks-best-model-name h3 {
+  margin: 0;
+  font-size: 1.6rem;
+  line-height: 1.15;
+}
+
+/* The figures, in a row of four, or two rows of two on a narrow card. A
+   label that wraps keeps its figure on the line of the others: each label
+   sits at the foot of the labels' row. */
+.benchmarks-best-model-figures {
+  display: grid;
+  /* At the card's foot, so that the figures of cards side by side stay on
+     one line when one card's name wraps and the other's does not. */
+  margin: auto 0 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--border);
+}
+
+.benchmarks-best-model-figures > div {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 0.1rem;
+}
+
+.benchmarks-best-model-figures dt {
+  align-self: end;
+  color: var(--secondary-text);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.benchmarks-best-model-figures dd {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.benchmarks-best-model-overall dd {
+  color: var(--yellow);
+  font-size: 1.3rem;
+}
+
+@container (width < 24rem) {
+  .benchmarks-best-model-figures {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 /* The tables: in a rounded box of the surface, which scrolls sideways on a
@@ -713,6 +911,21 @@ img.benchmarks-scene-image {
   }
 }
 
+/* Between a phone and a wide window, the cells keep less room at their
+   sides, so that the summary, with its copy buttons, fits whole down to the
+   widths where it did without them. */
+@media (40rem <= width < 72rem) {
+  .benchmarks-table-box th,
+  .benchmarks-table-box td,
+  .benchmarks-table-box .benchmarks-overall {
+    padding-inline: 0.42rem;
+  }
+
+  .benchmarks-table-box .benchmarks-cost {
+    padding-right: 0.55rem;
+  }
+}
+
 /* On a phone, a model's short name takes the place of its full name, which
    assistive technology still reads; the rank and the precision go, and so
    do the eval cases, whose screens are too small to read there. */
@@ -805,7 +1018,7 @@ img.benchmarks-scene-image {
 
   .benchmarks-table-box th,
   .benchmarks-table-box td {
-    padding: 0.55rem 0.18rem;
+    padding: 0.55rem 0.12rem;
   }
 
   .benchmarks-table-box thead th,
@@ -818,7 +1031,7 @@ img.benchmarks-scene-image {
 
   .benchmarks-summary tr > :nth-child(2),
   .benchmarks-evals tr > :first-child {
-    padding-left: 0.6rem;
+    padding-left: 0.45rem;
   }
 
   .benchmarks-table-box tr > :last-child {
@@ -826,7 +1039,7 @@ img.benchmarks-scene-image {
   }
 
   .benchmarks-table-box tr > .benchmarks-overall {
-    padding-inline: 0.45rem;
+    padding-inline: 0.35rem;
   }
 
   .benchmarks-table-box .benchmarks-cost {
@@ -835,6 +1048,19 @@ img.benchmarks-scene-image {
 
   .benchmarks-provider {
     margin-right: 0.3em;
+  }
+
+  /* The copy button keeps close to the short name, so that the summary
+     still fits the width whole; nothing else to tap lies near it. */
+  .benchmarks-copy-id-icon {
+    margin-left: 0.1em;
+    margin-right: -0.1em;
+    padding: 0.1em;
+  }
+
+  .benchmarks-copy-id-icon svg {
+    width: 0.9em;
+    height: 0.9em;
   }
 
   /* The table by eval still scrolls, its model's column narrow. */

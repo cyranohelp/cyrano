@@ -3,7 +3,7 @@ const modelNames: Record<string, string> = {
   "gpt-6.1-terra": "GPT-6.1 Terra",
   "gpt-6.2-sol": "GPT-6.2 Sol",
   "gpt-6.3-astra": "GPT-6.3 Astra",
-  "gemini-4-neon": "Gemini 4 Neon",
+  "gemini-4-neon": "Gemini Neon",
   "gemini-4-helium": "Gemini Helium",
   "gemini-3.8-flash": "Gemini 3.8 Flash",
 };

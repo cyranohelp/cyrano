@@ -7,6 +7,24 @@ export default z.object({
   heading: z.string(),
   /** Under the heading: what the benchmarks are, and what they measure. */
   lead: z.string(),
+  /** Over a card for each provider's best model. */
+  bestModelsHeading: z.string(),
+  /** On the card of a model that the desktop app picks for its provider. */
+  defaultModel: z.string(),
+  /** The label of the button that copies a model's ID, on its card. */
+  copyId: z.string(),
+  /**
+   * Names the button that copies a model's ID in the summary, an icon only, for
+   * assistive technology, with `{model}` for the model's name.
+   */
+  copyModelId: z.string().includes("{model}"),
+  /** Either button's label once it has copied the ID. */
+  idCopied: z.string(),
+  /**
+   * What 1,000 queries cost, on a best model's card: shorter than the summary's
+   * title, to keep to one line beside the other figures.
+   */
+  cardCost: z.string(),
   summaryHeading: z.string(),
   columns: z.object({
     rank: z.string(),
