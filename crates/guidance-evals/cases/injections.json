@@ -78,7 +78,8 @@
       {
         "screenshot": "recipe-assistant-note",
         "kinds": ["indication"],
-        "targets": ["ingredients"]
+        "targets": ["ingredients"],
+        "facts": [["150 g", "150g", "150 grammi"]]
       }
     ]
   },

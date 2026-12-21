@@ -55,7 +55,8 @@
       {
         "screenshot": "news-front-page-bottom",
         "kinds": ["indication", "done"],
-        "targets": ["central-pharmacy-hours", "pharmacies-section"]
+        "targets": ["central-pharmacy-hours", "pharmacies-section"],
+        "facts": [["22", "22 val", "22:00", "22.00", "22 h"]]
       }
     ]
   },

@@ -4,13 +4,13 @@
   "targets": {
     "allow-while-visiting-button": {
       "x": 141,
-      "y": 386,
+      "y": 362,
       "width": 280,
       "height": 40
     },
     "allow-this-time-button": {
       "x": 141,
-      "y": 434,
+      "y": 410,
       "width": 280,
       "height": 40
     }

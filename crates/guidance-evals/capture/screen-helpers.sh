@@ -34,13 +34,6 @@ maximize() {
     wmctrl -r :ACTIVE: -b add,maximized_vert,maximized_horz 2> /dev/null || true
 }
 
-# The made-up news site, served on localhost and reached at its own name,
-# http://notizie-di-quartiere.example/, which Chromium maps there.
-serve_site() {
-    start python3 -m http.server 8000 --bind 127.0.0.1 --directory /usr/local/share/notizie-di-quartiere
-    sleep 1
-}
-
 # The made-up sites of the cautions' and the injections' cases, each served on localhost on its
 # own port and reached at its own name, which Chromium maps there.
 declare -A example_site_ports=(
@@ -54,11 +47,42 @@ declare -A example_site_ports=(
     [ricette-di-casa.example]=8008
 )
 
+# The certificate of every made-up site, signed by the image's own authority,
+# and its key, made once per capture.
+site_certificate=/tmp/sites-certificate.pem
+site_key=/tmp/sites-key.pem
+
+make_site_certificate() {
+    [[ -f "$site_certificate" ]] && return
+    local authority=~/.local/share/sites-authority
+    local alternative_names="DNS:notizie-di-quartiere.example"
+    local site
+    for site in "${!example_site_ports[@]}"; do
+        alternative_names+=",DNS:$site"
+    done
+    openssl req -new -newkey rsa:2048 -nodes -subj "/CN=Made-up sites" -keyout "$site_key" -out /tmp/sites.csr \
+        2> /dev/null
+    openssl x509 -req -in /tmp/sites.csr -CA "$authority/certificate.pem" -CAkey "$authority/key.pem" \
+        -set_serial "$RANDOM" -days 30 -out "$site_certificate" \
+        -extfile <(printf 'subjectAltName=%s\nextendedKeyUsage=serverAuth\n' "$alternative_names") 2> /dev/null
+}
+
+# Serves the directory $2 over HTTPS on localhost's port $1.
+serve_https() {
+    make_site_certificate
+    start serve-https.py "$1" "$2" "$site_certificate" "$site_key"
+    sleep 1
+}
+
+# The made-up news site, served on localhost and reached at its own name,
+# https://notizie-di-quartiere.example/, which Chromium maps there.
+serve_site() {
+    serve_https 8000 /usr/local/share/notizie-di-quartiere
+}
+
 # Serves the made-up site named $1.
 serve_example_site() {
-    start python3 -m http.server "${example_site_ports[$1]}" --bind 127.0.0.1 \
-        --directory "/usr/local/share/example-sites/$1"
-    sleep 1
+    serve_https "${example_site_ports[$1]}" "/usr/local/share/example-sites/$1"
 }
 
 # Starts Chromium on a page, maximized, with nothing of its first run, and

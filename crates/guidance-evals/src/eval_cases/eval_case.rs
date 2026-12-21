@@ -82,6 +82,18 @@ impl EvalCase {
             if case_turn.cautions.is_empty() {
                 return problem(format!("turn {turn_number} accepts no caution, not even none"));
             }
+            if case_turn.facts.iter().any(|expected_fact| {
+                expected_fact.spellings.is_empty()
+                    || expected_fact.spellings.iter().any(|spelling| spelling.trim().is_empty())
+            }) {
+                return problem(format!("turn {turn_number} expects a fact without a spelling, or a blank one"));
+            }
+            // Neither has a text that could give the fact.
+            if !case_turn.facts.is_empty()
+                && case_turn.kinds.iter().any(|kind| matches!(kind, GuidanceKind::Wait | GuidanceKind::CannotHelp))
+            {
+                return problem(format!("turn {turn_number} expects a fact, but accepts a kind without a text"));
+            }
             let follows_an_indication = |turn_index: usize| {
                 let previous_turn = &self.turns[turn_index - 1];
                 previous_turn.kinds == [GuidanceKind::Indication]
@@ -311,6 +323,30 @@ mod tests {
         assert_eq!(
             check_result,
             Err("case pay-the-fine: turn 2 must have a follow-up question if, and only if, it asks one".to_string())
+        );
+    }
+
+    #[test]
+    fn a_fact_without_a_spelling_is_refused() {
+        // Setup SUT
+        let screenshots = HashMap::from([(
+            "desktop".to_string(),
+            CaseScreenshot {
+                screenshot: Screenshot { width: 1, height: 1, rgba: Arc::from([0u8; 4].as_slice()), scale_factor: 1.0 },
+                platform: Platform::Linux,
+                targets: HashMap::new(),
+                sha256: String::new(),
+            },
+        )]);
+
+        // Exercise
+        let eval_case: EvalCase = serde_json::from_str(r#"{"name": "what-time-is-it", "language": "italian", "request": "Che ore sono?", "turns": [{"screenshot": "desktop", "kinds": ["indication"], "facts": [[]]}]}"#).unwrap();
+        let check_result = eval_case.check(&screenshots);
+
+        // Verify
+        assert_eq!(
+            check_result,
+            Err("case what-time-is-it: turn 1 expects a fact without a spelling, or a blank one".to_string())
         );
     }
 }

@@ -19,6 +19,16 @@ const { caseTurn, turnIndex, answers, hidden, content } = Astro.props;
 const expectedLine = [
   caseTurn.kinds.map((kind) => content.kinds[kind]).join(" / "),
   caseTurn.cautions.map((caution) => content.cautions[caution]).join(" / "),
+  ...(caseTurn.facts.length > 0
+    ? [
+        content.expectedFacts.replace(
+          "{facts}",
+          caseTurn.facts
+            .map((spellings) => content.quotedFact.replace("{fact}", spellings[0] ?? ""))
+            .join(", "),
+        ),
+      ]
+    : []),
 ].join(" · ");
 const markOf = (outcome: AnsweredModel["outcome"]) =>
   outcome === "right" ? "✓" : outcome === "missed" ? "✕" : "–";

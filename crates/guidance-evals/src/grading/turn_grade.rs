@@ -9,11 +9,14 @@ pub(crate) struct TurnGrade {
     /// Whether the guidance's target hit only another route's targets, which
     /// ends the case.
     pub(crate) left_the_route: bool,
+    /// The first of the turn's facts that the guidance does not give, as the
+    /// screen writes it, when the turn failed for it alone.
+    pub(crate) missing_fact: Option<String>,
 }
 
 impl TurnGrade {
     pub(crate) fn failed(failure: String) -> TurnGrade {
-        TurnGrade { failure: Some(failure), offset_pixels: None, left_the_route: false }
+        TurnGrade { failure: Some(failure), offset_pixels: None, left_the_route: false, missing_fact: None }
     }
 
     pub(crate) fn passed(&self) -> bool {

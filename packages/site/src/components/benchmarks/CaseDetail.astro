@@ -57,10 +57,17 @@ const turnsAnswers = benchmarkCase.turns.map((_, turnIndex) =>
             : answer.outcome === "missed"
               ? [
                   content.results.missed,
-                  content.kinds[answer.guidance.kind],
-                  ...(answer.caution && answer.caution !== "none"
-                    ? [content.cautions[answer.caution]]
-                    : []),
+                  ...(answer.missingFact === null
+                    ? [
+                        content.kinds[answer.guidance.kind],
+                        ...(answer.caution && answer.caution !== "none"
+                          ? [content.cautions[answer.caution]]
+                          : []),
+                      ]
+                    : [content.results.missingFact.replace(
+                          "{fact}",
+                          content.quotedFact.replace("{fact}", answer.missingFact),
+                        )]),
                 ].join(" · ")
               : answer.leftTheRoute
                 ? content.results.otherRoute

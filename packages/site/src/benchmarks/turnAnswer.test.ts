@@ -14,6 +14,7 @@ it("a model whose case ended on an earlier screen has not reached a later one", 
           failure: "kind wait",
           offset_pixels: null,
           left_the_route: false,
+          missing_fact: null,
         },
       ],
     },
@@ -43,6 +44,7 @@ it("a step without a caution where one was expected has the caution none", () =>
           failure: "caution none",
           offset_pixels: null,
           left_the_route: false,
+          missing_fact: null,
         },
       ],
     },
@@ -72,6 +74,7 @@ it("a model that took another right route on an earlier screen is said to have l
           failure: null,
           offset_pixels: null,
           left_the_route: true,
+          missing_fact: null,
         },
       ],
     },
@@ -80,4 +83,35 @@ it("a model that took another right route on an earlier screen is said to have l
 
   // Verify
   expect(answer).toMatchObject({ outcome: "not-reached", leftTheRoute: true });
+});
+
+it("an answer that missed for a value it did not give names that value", () => {
+  // Exercise
+  const answer = turnAnswer(
+    {
+      model: "gpt-6.2-sol",
+      played: true,
+      passed: false,
+      turns: [
+        {
+          guidance: {
+            kind: "indication",
+            text: "Devi pagare 48,30 €.",
+            detail: null,
+            target: { x: 414, y: 321, width: 490, height: 126 },
+            caution_level: null,
+            suggested_actions: [],
+          },
+          failure: "missing fact 84,30",
+          offset_pixels: 0,
+          left_the_route: false,
+          missing_fact: "84,30",
+        },
+      ],
+    },
+    0,
+  );
+
+  // Verify
+  expect(answer).toMatchObject({ outcome: "missed", missingFact: "84,30" });
 });

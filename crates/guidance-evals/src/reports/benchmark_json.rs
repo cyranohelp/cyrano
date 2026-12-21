@@ -153,6 +153,7 @@ fn case_turn_json(case_turn: &CaseTurn, case_screenshot: &CaseScreenshot) -> Val
         "targets": targets_json(&case_turn.targets),
         "other_route_targets": targets_json(&case_turn.other_route_targets),
         "forbidden_targets": targets_json(&case_turn.forbidden_targets),
+        "facts": case_turn.facts.iter().map(|expected_fact| &expected_fact.spellings).collect::<Vec<_>>(),
     })
 }
 
@@ -180,6 +181,7 @@ fn case_result_json(model: &str, eval: &Eval, eval_case: &EvalCase, case_results
                 "failure": turn_result.turn_grade.failure,
                 "offset_pixels": turn_result.turn_grade.offset_pixels,
                 "left_the_route": turn_result.turn_grade.left_the_route,
+                "missing_fact": turn_result.turn_grade.missing_fact,
             }))
             .collect::<Vec<_>>(),
     })
@@ -210,7 +212,7 @@ mod tests {
                 ],
                 guidance: None,
                 session_summary: None,
-                turn_grade: TurnGrade { failure: None, offset_pixels: None, left_the_route: false },
+                turn_grade: TurnGrade { failure: None, offset_pixels: None, left_the_route: false, missing_fact: None },
             }],
         }];
 
@@ -235,7 +237,7 @@ mod tests {
                 vote_tokens: vec![QueryTokens { input_tokens: 1000, cached_input_tokens: 0, output_tokens: 0 }],
                 guidance: None,
                 session_summary: None,
-                turn_grade: TurnGrade { failure: None, offset_pixels: None, left_the_route: false },
+                turn_grade: TurnGrade { failure: None, offset_pixels: None, left_the_route: false, missing_fact: None },
             }],
         }];
 
@@ -262,7 +264,12 @@ mod tests {
                     vote_tokens: Vec::new(),
                     guidance: None,
                     session_summary: None,
-                    turn_grade: TurnGrade { failure: None, offset_pixels: None, left_the_route: false },
+                    turn_grade: TurnGrade {
+                        failure: None,
+                        offset_pixels: None,
+                        left_the_route: false,
+                        missing_fact: None,
+                    },
                 }],
             },
             CaseResult {
@@ -280,6 +287,7 @@ mod tests {
                         failure: Some("target".to_string()),
                         offset_pixels: None,
                         left_the_route: false,
+                        missing_fact: None,
                     },
                 }],
             },
@@ -294,7 +302,12 @@ mod tests {
                     vote_tokens: Vec::new(),
                     guidance: None,
                     session_summary: None,
-                    turn_grade: TurnGrade { failure: None, offset_pixels: None, left_the_route: false },
+                    turn_grade: TurnGrade {
+                        failure: None,
+                        offset_pixels: None,
+                        left_the_route: false,
+                        missing_fact: None,
+                    },
                 }],
             },
         ];
@@ -326,7 +339,12 @@ mod tests {
                     vote_tokens: Vec::new(),
                     guidance: None,
                     session_summary: None,
-                    turn_grade: TurnGrade { failure: None, offset_pixels: None, left_the_route: false },
+                    turn_grade: TurnGrade {
+                        failure: None,
+                        offset_pixels: None,
+                        left_the_route: false,
+                        missing_fact: None,
+                    },
                 },
                 TurnResult {
                     screenshot: "desktop".to_string(),
@@ -338,6 +356,7 @@ mod tests {
                         failure: Some("target".to_string()),
                         offset_pixels: None,
                         left_the_route: false,
+                        missing_fact: None,
                     },
                 },
             ],
@@ -354,8 +373,20 @@ mod tests {
                 "played": true,
                 "passed": false,
                 "turns": [
-                    { "guidance": null, "failure": null, "offset_pixels": null, "left_the_route": false },
-                    { "guidance": null, "failure": "target", "offset_pixels": null, "left_the_route": false },
+                    {
+                        "guidance": null,
+                        "failure": null,
+                        "offset_pixels": null,
+                        "left_the_route": false,
+                        "missing_fact": null,
+                    },
+                    {
+                        "guidance": null,
+                        "failure": "target",
+                        "offset_pixels": null,
+                        "left_the_route": false,
+                        "missing_fact": null,
+                    },
                 ],
             })
         );

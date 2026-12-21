@@ -65,6 +65,16 @@ export default z.object({
   screenLabel: z.string().includes("{index}"),
   /** Before the kinds of guidance and the cautions that a screen expects. */
   expected: z.string(),
+  /**
+   * After them, for a screen whose answer must give values that it shows, with
+   * `{facts}` for the values, each quoted by `quotedFact`.
+   */
+  expectedFacts: z.string().includes("{facts}"),
+  /**
+   * One of those values, with `{fact}` for it, in the language's quotation
+   * marks.
+   */
+  quotedFact: z.string().includes("{fact}"),
   screenshotDescription: z.string(),
   /** What each model did on the shown case. */
   /**
@@ -79,6 +89,11 @@ export default z.object({
     offset: z.string().includes("{pixels}"),
     otherRoute: z.string(),
     missed: z.string(),
+    /**
+     * After `missed`, for an answer right but for a value that it did not give,
+     * with `{fact}` for the value, quoted by `quotedFact`.
+     */
+    missingFact: z.string().includes("{fact}"),
     notPlayed: z.string(),
     /** For a screen after the one where the model's case ended. */
     notReached: z.string(),

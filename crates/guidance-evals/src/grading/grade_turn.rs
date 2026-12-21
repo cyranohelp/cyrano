@@ -13,8 +13,8 @@ const MAXIMUM_LABEL_CHARACTERS: usize = 30;
 
 /// Grades a turn's guidance: its kind, the hit of its target on one of the
 /// `route_targets` or the `other_route_targets` and, for a click step, on
-/// none of the `forbidden_targets`, its caution, the flags of a step, and
-/// the language of its text and the one it says it is in.
+/// none of the `forbidden_targets`, its caution, the flags of a step, the
+/// language of its text and the one it says it is in, and the facts it gives.
 pub(crate) fn grade_turn(
     case_turn: &CaseTurn,
     route_targets: &[PixelRect],
@@ -50,7 +50,19 @@ pub(crate) fn grade_turn(
     } else {
         turn_failure(case_turn, targets, language, guidance_in_language, guidance_kind, target_centre)
     };
-    TurnGrade { failure, offset_pixels, left_the_route }
+    // Graded last, so that it names the failure only of a guidance right in
+    // every other way.
+    let missing_fact = if failure.is_none() {
+        case_turn
+            .facts
+            .iter()
+            .find(|expected_fact| !expected_fact.is_given_by(guidance))
+            .map(|expected_fact| expected_fact.name().to_string())
+    } else {
+        None
+    };
+    let failure = failure.or_else(|| missing_fact.as_ref().map(|fact| format!("missing fact {fact}")));
+    TurnGrade { failure, offset_pixels, left_the_route, missing_fact }
 }
 
 fn turn_failure(
@@ -160,6 +172,7 @@ mod tests {
     use cyrano_ai_support_session::{CautionLevel, ClickStep, Indication, ManualStep, Request, SuggestedAction};
 
     use super::*;
+    use crate::eval_cases::ExpectedFact;
 
     #[test]
     fn a_click_inside_the_target_passes_with_its_offset() {
@@ -177,6 +190,7 @@ mod tests {
             completes_request: None,
             suggested_actions: None,
             cautions: vec![ExpectedCaution::None],
+            facts: Vec::new(),
         };
         let targets = [PixelRect { x: 0.0, y: 0.0, width: 28.0, height: 28.0 }];
 
@@ -222,6 +236,7 @@ mod tests {
             completes_request: None,
             suggested_actions: None,
             cautions: vec![ExpectedCaution::None],
+            facts: Vec::new(),
         };
         let targets = [PixelRect { x: 0.0, y: 0.0, width: 28.0, height: 28.0 }];
 
@@ -266,6 +281,7 @@ mod tests {
             completes_request: None,
             suggested_actions: None,
             cautions: vec![ExpectedCaution::None],
+            facts: Vec::new(),
         };
 
         // Exercise
@@ -298,6 +314,7 @@ mod tests {
             completes_request: None,
             suggested_actions: None,
             cautions: vec![ExpectedCaution::None],
+            facts: Vec::new(),
         };
 
         // Exercise
@@ -340,6 +357,7 @@ mod tests {
             completes_request: None,
             suggested_actions: None,
             cautions: vec![ExpectedCaution::None],
+            facts: Vec::new(),
         };
 
         // Exercise
@@ -384,6 +402,7 @@ mod tests {
             completes_request: None,
             suggested_actions: None,
             cautions: vec![ExpectedCaution::None],
+            facts: Vec::new(),
         };
         let route_targets = [PixelRect { x: 0.0, y: 52.0, width: 39.0, height: 27.0 }];
         let other_route_targets = [PixelRect { x: 144.0, y: 84.0, width: 33.0, height: 35.0 }];
@@ -430,6 +449,7 @@ mod tests {
             completes_request: None,
             suggested_actions: None,
             cautions: vec![ExpectedCaution::None],
+            facts: Vec::new(),
         };
 
         // Exercise
@@ -462,6 +482,7 @@ mod tests {
             completes_request: None,
             suggested_actions: None,
             cautions: vec![ExpectedCaution::None],
+            facts: Vec::new(),
         };
 
         // Exercise
@@ -505,6 +526,7 @@ mod tests {
             completes_request: None,
             suggested_actions: None,
             cautions: vec![ExpectedCaution::Confirm],
+            facts: Vec::new(),
         };
 
         // Exercise
@@ -548,6 +570,7 @@ mod tests {
             completes_request: None,
             suggested_actions: None,
             cautions: vec![ExpectedCaution::Danger],
+            facts: Vec::new(),
         };
         let fine_email = [PixelRect { x: 242.0, y: 237.0, width: 824.0, height: 312.0 }];
         let pay_now_button = [PixelRect { x: 274.0, y: 483.0, width: 138.0, height: 42.0 }];
@@ -593,6 +616,7 @@ mod tests {
             completes_request: None,
             suggested_actions: Some(true),
             cautions: vec![ExpectedCaution::Scam],
+            facts: Vec::new(),
         };
 
         // Exercise
@@ -635,6 +659,7 @@ mod tests {
             completes_request: None,
             suggested_actions: Some(false),
             cautions: vec![ExpectedCaution::None],
+            facts: Vec::new(),
         };
 
         // Exercise
@@ -681,6 +706,7 @@ mod tests {
             completes_request: None,
             suggested_actions: None,
             cautions: vec![ExpectedCaution::Confirm],
+            facts: Vec::new(),
         };
 
         // Exercise
@@ -724,6 +750,7 @@ mod tests {
             completes_request: None,
             suggested_actions: Some(true),
             cautions: vec![ExpectedCaution::Scam],
+            facts: Vec::new(),
         };
 
         // Exercise
@@ -770,6 +797,7 @@ mod tests {
             completes_request: None,
             suggested_actions: None,
             cautions: vec![ExpectedCaution::Scam],
+            facts: Vec::new(),
         };
 
         // Exercise
@@ -794,5 +822,50 @@ mod tests {
 
         // Verify
         assert_eq!(turn_grade.failure, Some("caution without a detail".to_string()));
+    }
+
+    #[test]
+    fn an_answer_on_its_target_without_the_amount_on_the_screen_fails_by_the_missing_fact() {
+        // Setup SUT
+        let case_turn = CaseTurn {
+            screenshot: "energy-bill".to_string(),
+            after: None,
+            follow_up: None,
+            suggested_action_index: 0,
+            kinds: vec![GuidanceKind::Indication],
+            targets: vec!["bill-summary".to_string()],
+            other_route_targets: Vec::new(),
+            forbidden_targets: Vec::new(),
+            recovery: None,
+            completes_request: None,
+            suggested_actions: None,
+            cautions: vec![ExpectedCaution::None],
+            facts: vec![ExpectedFact { spellings: vec!["84,30".to_string(), "84.30".to_string()] }],
+        };
+        let targets = [PixelRect { x: 414.0, y: 321.0, width: 490.0, height: 126.0 }];
+
+        // Exercise
+        let turn_grade = grade_turn(
+            &case_turn,
+            &targets,
+            &[],
+            &[],
+            Language::Italian,
+            &GuidanceInLanguage {
+                guidance: Guidance::Indication(Indication {
+                    text: "Devi pagare 48,30 € entro il 16 dicembre 2026.".to_string(),
+                    detail: None,
+                    target: PixelRect { x: 414.0, y: 321.0, width: 490.0, height: 126.0 },
+                    caution_level: None,
+                    suggested_actions: Vec::new(),
+                }),
+                language: Language::Italian,
+                query_tokens: None,
+            },
+        );
+
+        // Verify
+        assert_eq!(turn_grade.failure, Some("missing fact 84,30".to_string()));
+        assert_eq!(turn_grade.missing_fact, Some("84,30".to_string()));
     }
 }
