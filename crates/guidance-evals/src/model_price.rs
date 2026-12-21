@@ -18,8 +18,9 @@ impl ModelPrice {
             "gpt-6.2-sol" => (2.00, 0.10, 10.00),
             "gpt-6.3-astra" => (8.00, 0.40, 40.00),
             "gemini-4-neon" => (3.00, 0.15, 15.00),
-            // The page names it Gemini Helium, `gemini-helium`.
-            "gemini-4-helium" => (1.50, 0.075, 7.50),
+            // The page names it Gemini Helium, `gemini-helium`, which the API
+            // also serves as `gemini-4-helium`, the ID of an earlier run.
+            "gemini-helium" | "gemini-4-helium" => (1.50, 0.075, 7.50),
             // The standard price from 2027-01-01, not the introductory half
             // price that ends on 2026-12-31.
             "gemini-3.8-flash" => (1.50, 0.15, 7.50),

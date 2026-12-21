@@ -25,7 +25,7 @@ run = "cargo run --release --package cyrano-guidance-evals --"
 
 [tasks."guidance-evals:benchmark"]
 description = "Run the guidance model's evals for the site's benchmarks page, once on each benchmarked model, with one vote, so that each query's time is its own: costs money, as mise run guidance-evals does. Import the run with mise run site:import-benchmark"
-run = "cargo run --release --package cyrano-guidance-evals -- --models gpt-6.2-sol,gpt-6.1-terra,gpt-6.3-astra,gemini-4-neon,gemini-4-helium,gemini-3.8-flash"
+run = "cargo run --release --package cyrano-guidance-evals -- --models gpt-6.2-sol,gpt-6.1-terra,gpt-6.3-astra,gemini-4-neon,gemini-helium,gemini-3.8-flash"
 
 [tasks."guidance-evals:capture"]
 description = "Capture the guidance model evals' Linux screenshots, all or those named, in a Podman container of the desktop; watch it on vnc://localhost:5900"

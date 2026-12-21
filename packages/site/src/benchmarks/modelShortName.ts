@@ -9,6 +9,8 @@ const modelShortNames: Record<string, string> = {
   "gpt-6.2-sol": "6.2 Sol",
   "gpt-6.3-astra": "6.3 Astra",
   "gemini-4-neon": "Neon",
+  "gemini-helium": "Helium",
+  // The same model, by the ID of an earlier run.
   "gemini-4-helium": "Helium",
   "gemini-3.8-flash": "3.8 Flash",
 };
