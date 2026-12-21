@@ -1,0 +1,12 @@
+{
+  "platform": "linux",
+  "scale_factor": 1,
+  "targets": {
+    "file-menu": {
+      "x": 0,
+      "y": 52,
+      "width": 39,
+      "height": 27
+    }
+  }
+}

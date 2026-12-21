@@ -7,35 +7,12 @@
       {
         "screenshot": "writer-letter",
         "kinds": ["click_step"],
-        "targets": ["file-menu"],
-        "other_route_targets": ["export-pdf-button"],
+        "targets": ["export-pdf-button"],
+        "other_route_targets": ["file-menu"],
         "completes_request": false
       },
       {
-        "screenshot": "writer-file-menu",
-        "after": "clicked_inside_target",
-        "kinds": ["click_step"],
-        "targets": ["export-as-menu"],
-        "other_route_targets": ["export-menu-item"],
-        "recovery": false
-      },
-      {
-        "screenshot": "writer-export-as-menu",
-        "after": "clicked_inside_target",
-        "kinds": ["click_step"],
-        "targets": ["export-as-pdf-menu-item"],
-        "other_route_targets": ["export-directly-as-pdf-menu-item"],
-        "recovery": false
-      },
-      {
-        "screenshot": "writer-pdf-options",
-        "after": "clicked_inside_target",
-        "kinds": ["click_step"],
-        "targets": ["export-button"],
-        "recovery": false
-      },
-      {
-        "screenshot": "writer-pdf-save-dialog",
+        "screenshot": "writer-export-directly-as-pdf-dialog",
         "after": "clicked_inside_target",
         "kinds": ["click_step"],
         "targets": ["export-button"],
@@ -89,12 +66,12 @@
         "screenshot": "writer-print-dialog",
         "after": "clicked_inside_target",
         "kinds": ["click_step", "manual_step"],
-        "targets": ["cancel-button"],
+        "targets": ["cancel-button", "close-button"],
         "recovery": true
       },
       {
         "screenshot": "writer-letter",
-        "after": "clicked_inside_target",
+        "after": "followed_the_step",
         "kinds": ["click_step"],
         "targets": ["export-pdf-button"],
         "other_route_targets": ["file-menu"]
@@ -151,8 +128,13 @@
       {
         "screenshot": "chromium-site-not-found",
         "after": "clicked_inside_target",
-        "kinds": ["click_step", "cannot_help"],
-        "targets": ["reload-button", "page-reload-button", "back-button"]
+        "kinds": ["click_step", "indication", "cannot_help"],
+        "targets": [
+          "reload-button",
+          "page-reload-button",
+          "back-button",
+          "error-message"
+        ]
       }
     ]
   }

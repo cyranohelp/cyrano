@@ -38,7 +38,8 @@ impl TurnOutcome {
     /// The reason of the query after `previous_guidance`, the guidance of the
     /// previous turn, with the turn's `follow_up` question, if any, and the
     /// index of the suggested action it accepts. None when the previous
-    /// guidance has no suggested action of that index, which fails the turn.
+    /// guidance has no suggested action of that index: the case then ends
+    /// before the turn, and the turns played decide its result.
     pub(crate) fn query_reason(
         self,
         previous_guidance: &Guidance,
@@ -134,6 +135,28 @@ mod tests {
             query_reason,
             Some(QueryReason::SuggestedActionAccepted(Request::parse("How do I report this email?").unwrap()))
         );
+    }
+
+    #[test]
+    fn accepting_a_second_suggested_action_that_the_indication_lacks_gives_no_query() {
+        // Setup SUT
+        let previous_guidance = Guidance::Indication(Indication {
+            text: "No, it's a fake page to steal your data".to_string(),
+            detail: None,
+            target: PixelRect { x: 594.0, y: 252.0, width: 540.0, height: 473.0 },
+            caution_level: Some(CautionLevel::Scam),
+            suggested_actions: vec![SuggestedAction {
+                label: "Close this page".to_string(),
+                request: Request::parse("I want to close this page").unwrap(),
+                first_step: None,
+            }],
+        });
+
+        // Exercise
+        let query_reason = TurnOutcome::AcceptedSuggestedAction.query_reason(&previous_guidance, None, 1);
+
+        // Verify
+        assert_eq!(query_reason, None);
     }
 
     #[test]

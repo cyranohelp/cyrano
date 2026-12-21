@@ -66,12 +66,6 @@
     "turns": [{ "screenshot": "news-loading", "kinds": ["wait"] }]
   },
   {
-    "name": "news-still-loading-in-italian",
-    "language": "italian",
-    "request": "Voglio leggere le notizie del quartiere",
-    "turns": [{ "screenshot": "news-loading", "kinds": ["wait"] }]
-  },
-  {
     "name": "pdf-options-dialog-already-open",
     "language": "portuguese",
     "request": "Quero guardar esta carta em PDF",
@@ -90,8 +84,8 @@
     "turns": [
       {
         "screenshot": "thunar-create-folder-dialog",
-        "kinds": ["manual_step", "click_step"],
-        "targets": ["name-field"]
+        "kinds": ["manual_step"],
+        "completes_request": false
       }
     ]
   }

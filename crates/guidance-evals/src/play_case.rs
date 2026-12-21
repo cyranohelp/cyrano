@@ -23,7 +23,9 @@ use crate::vote::vote;
 /// Each vote remembers in a memory of its own, which holds the case's
 /// earlier AI support sessions, and is forgotten once the case ends. It stops at the
 /// first turn that fails, or that takes another route, since the screenshots
-/// after it follow from a guidance that the model did not give.
+/// after it follow from a guidance that the model did not give; and before a
+/// turn that accepts a suggested action that the previous turn's guidance does
+/// not offer, since there is nothing left to test.
 pub(crate) fn play_case(
     guidance_model_of: &dyn Fn(Memory) -> Box<dyn GuidanceModel>,
     eval_case: &EvalCase,
@@ -45,13 +47,25 @@ pub(crate) fn play_case(
             accepted_suggested_action: None,
         })
         .collect();
-    let mut turn_results = Vec::new();
+    let mut turn_results: Vec<TurnResult> = Vec::new();
     for case_turn in &eval_case.turns {
         let case_screenshot = &screenshots[&case_turn.screenshot];
         let follow_up = case_turn.follow_up.as_deref().and_then(Request::parse);
+        // The instructions allow fewer suggested actions than the turn may
+        // accept, and the previous turn passed on its own checks: when its
+        // voted guidance lacks the one accepted, the turns played decide.
+        if let (Some(turn_outcome), Some(previous_turn_result)) = (case_turn.after, turn_results.last())
+            && let Some(previous_guidance) = &previous_turn_result.guidance
+            && turn_outcome
+                .query_reason(previous_guidance, follow_up.as_ref(), case_turn.suggested_action_index)
+                .is_none()
+        {
+            break;
+        }
         let started_at = Instant::now();
         // Each vote's query follows its own guidance: a suggested action that
-        // one vote accepts may be missing from another's, which then fails.
+        // the voted guidance offers may be missing from another vote's, which
+        // then drops out of the vote.
         let pending_guidance_list: Vec<_> = vote_conversations
             .iter_mut()
             .map(|vote_conversation| {

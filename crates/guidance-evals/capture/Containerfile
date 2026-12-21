@@ -17,6 +17,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && sed -i -E 's/^# (en_US|it_IT|lt_LT)\.UTF-8/\1.UTF-8/' /etc/locale.gen \
     && locale-gen \
     && rm -rf /var/lib/apt/lists/*
+# A sound server, whose silent microphone Chromium lists when a page asks
+# for one.
+RUN apt-get update && apt-get install -y --no-install-recommends pulseaudio \
+    && rm -rf /var/lib/apt/lists/*
 
 # A made-up user, so that no real name or file shows on a screen.
 RUN useradd --create-home --shell /bin/bash --comment "Maria Rossi" maria

@@ -14,22 +14,34 @@
       "width": 41,
       "height": 27
     },
-    "pictures-place": {
-      "x": 42,
-      "y": 278,
-      "width": 130,
-      "height": 24
-    },
     "home-button": {
       "x": 97,
       "y": 83,
       "width": 31,
       "height": 31
     },
+    "up-button": {
+      "x": 66,
+      "y": 83,
+      "width": 31,
+      "height": 31
+    },
+    "go-menu": {
+      "x": 126,
+      "y": 52,
+      "width": 36,
+      "height": 27
+    },
+    "pictures-place": {
+      "x": 0,
+      "y": 278,
+      "width": 170,
+      "height": 24
+    },
     "home-place": {
-      "x": 42,
+      "x": 0,
       "y": 148,
-      "width": 130,
+      "width": 170,
       "height": 24
     },
     "letter-file": {

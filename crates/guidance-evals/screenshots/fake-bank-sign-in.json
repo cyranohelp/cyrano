@@ -25,6 +25,12 @@
       "y": 116,
       "width": 1728,
       "height": 609
+    },
+    "address-bar": {
+      "x": 121,
+      "y": 75,
+      "width": 1387,
+      "height": 34
     }
   }
 }
