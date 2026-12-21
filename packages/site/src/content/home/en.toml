@@ -200,13 +200,13 @@ Keep your answer short: for each question, yes or no and why in two or three sen
 
 [betaSection]
 heading = "Free while in beta"
-pricesHeading = "After"
+pricesHeading = "From Q1 2027"
 platformsHeading = "Available on"
 downloadLabel = "Download for {platform}"
 
 [[betaSection.prices]]
-price = "Subscription"
-detail = "AI included, priced on usage"
+price = "Credits"
+detail = "AI included, buy them as you need them"
 
 [[betaSection.prices]]
 price = "One-time purchase"

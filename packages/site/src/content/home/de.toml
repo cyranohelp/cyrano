@@ -200,13 +200,13 @@ Fasse dich kurz: zu jeder Frage ja oder nein und warum, in zwei oder drei Sätze
 
 [betaSection]
 heading = "Kostenlos in der Beta"
-pricesHeading = "Danach"
+pricesHeading = "Ab dem 1. Quartal 2027"
 platformsHeading = "Verfügbar für"
 downloadLabel = "Für {platform} herunterladen"
 
 [[betaSection.prices]]
-price = "Abo"
-detail = "KI inklusive, Preis nach Nutzung"
+price = "Credits"
+detail = "KI inklusive, nach Bedarf kaufen"
 
 [[betaSection.prices]]
 price = "Einmalkauf"

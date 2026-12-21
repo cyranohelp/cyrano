@@ -204,13 +204,13 @@ Sé breve: para cada pregunta, sí o no y por qué, en dos o tres frases."""
 
 [betaSection]
 heading = "Gratis durante la beta"
-pricesHeading = "Después"
+pricesHeading = "A partir del primer trimestre de 2027"
 platformsHeading = "Disponible para"
 downloadLabel = "Descargar para {platform}"
 
 [[betaSection.prices]]
-price = "Suscripción"
-detail = "IA incluida, precio según el uso"
+price = "Créditos"
+detail = "IA incluida, compra los que necesites"
 
 [[betaSection.prices]]
 price = "Pago único"

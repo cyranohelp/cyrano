@@ -200,13 +200,13 @@ Sê breve: para cada pergunta, sim ou não e porquê, em duas ou três frases.""
 
 [betaSection]
 heading = "Grátis durante a beta"
-pricesHeading = "Depois"
+pricesHeading = "A partir do 1.º trimestre de 2027"
 platformsHeading = "Disponível para"
 downloadLabel = "Descarregar para {platform}"
 
 [[betaSection.prices]]
-price = "Subscrição"
-detail = "IA incluída, preço consoante o uso"
+price = "Créditos"
+detail = "IA incluída, compre-os quando precisar"
 
 [[betaSection.prices]]
 price = "Compra única"

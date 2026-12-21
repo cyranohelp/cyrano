@@ -200,13 +200,13 @@ Rispondi in breve: per ogni domanda, sì o no e perché, in due o tre frasi."""
 
 [betaSection]
 heading = "Gratis durante la beta"
-pricesHeading = "Dopo"
+pricesHeading = "Dal primo trimestre 2027"
 platformsHeading = "Disponibile per"
 downloadLabel = "Scarica per {platform}"
 
 [[betaSection.prices]]
-price = "Abbonamento"
-detail = "IA inclusa, prezzo in base all'uso"
+price = "Crediti"
+detail = "IA inclusa, li compri quando ti servono"
 
 [[betaSection.prices]]
 price = "Acquisto una tantum"
