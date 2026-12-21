@@ -1,11 +1,11 @@
 import { z } from "astro/zod";
 
 /**
- * An arrow of a diagram: the words beside it, and its accessible name, which
- * says from where to where it goes and what it carries, for assistive
- * technology.
+ * A dashed arrow of the helper call's path: the word beside it, and its
+ * accessible name, which says from where to where it goes and what it carries,
+ * for assistive technology, which skips the word.
  */
-const diagramArrow = z.object({
+const helperCallArrow = z.object({
   label: z.string(),
   accessibleName: z.string(),
 });
@@ -14,40 +14,74 @@ const diagramArrow = z.object({
 const question = z.object({ question: z.string(), answer: z.string() });
 
 /**
- * What the user's computer sends their AI provider when they ask for help, and
- * what comes back.
+ * What the user's computer sends their AI provider when they ask for help: the
+ * three things, each in a pill of its own, labelled by a bare noun, and the
+ * arrow's accessible name, which says them all, for assistive technology, which
+ * skips the pills. Under the drawing, two facts: when, and that nothing reaches
+ * us.
  */
 const aiSupportDiagram = z.object({
   computer: z.string(),
   aiProvider: z.string(),
   /** Under the AI provider: the providers that the user can choose. */
   aiProviders: z.string(),
-  /** The user's computer to their AI provider. */
-  toAiProvider: diagramArrow,
-  /** The AI provider back to the user's computer. */
-  answer: diagramArrow,
-  caption: z.string(),
+  toAiProvider: z.object({
+    screenshots: z.string(),
+    voice: z.string(),
+    memory: z.string(),
+    accessibleName: z.string(),
+  }),
+  facts: z.object({ when: z.string(), where: z.string() }),
 });
 
 /**
  * A helper call, which the relay server passes on, and the remote support
- * session that answers it, straight between the two computers.
+ * session that answers it, straight between the two computers: each way, a pill
+ * of two things joined by the language's "and", and the arrow's accessible
+ * name, which says them, for assistive technology, which skips the pill. Under
+ * the drawing, three facts: when, how, and that it never goes through our
+ * server.
  */
 const remoteSupportDiagram = z.object({
   relayServer: z.string(),
-  /** Under the relay server's name: what it does, and what it cannot. */
-  relayServerRole: z.string(),
+  /**
+   * Under the relay server's name: what it does, and what it cannot, with the
+   * word that it emphasises, the negation, between asterisks. Parsed into its
+   * runs of plain and emphasised text.
+   */
+  relayServerRole: z
+    .string()
+    .refine(
+      (relayServerRole) => relayServerRole.split("*").length === 3,
+      "The relay server's role emphasises exactly one phrase, between asterisks.",
+    )
+    .transform((relayServerRole) =>
+      relayServerRole.split("*").map((text, index) => ({
+        text,
+        emphasised: index % 2 === 1,
+      })),
+    ),
   /** The helper call, from the helper to the relay server. */
-  helperCall: diagramArrow,
-  /** The relay server to the user's computer. */
-  ring: diagramArrow,
+  helperCall: helperCallArrow,
+  /** The relay server to the user's computer, which rings. */
+  ring: helperCallArrow,
   /** The user's computer to the helper, in the remote support session. */
-  screenAndVoice: diagramArrow,
+  screenAndVoice: z.object({
+    screen: z.string(),
+    conjunction: z.string(),
+    voice: z.string(),
+    accessibleName: z.string(),
+  }),
   /** The helper to the user's computer, in the remote support session. */
-  voiceAndPointer: diagramArrow,
+  voiceAndPointer: z.object({
+    voice: z.string(),
+    conjunction: z.string(),
+    pointer: z.string(),
+    accessibleName: z.string(),
+  }),
   computer: z.string(),
   helper: z.string(),
-  caption: z.string(),
+  facts: z.object({ when: z.string(), how: z.string(), where: z.string() }),
 });
 
 /**
@@ -61,7 +95,7 @@ export default z.object({
   description: z.string(),
   /** When the policy last changed, as the page shows it. */
   updated: z.string(),
-  /** The page's heading, over the policy in short. */
+  /** The page's heading, beside the date. */
   heading: z.string(),
   aiSupport: z.object({
     heading: z.string(),

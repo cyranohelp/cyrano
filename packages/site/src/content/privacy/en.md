@@ -4,7 +4,7 @@ description:
   "Where your screen, your voice and your data go when you use Cyrano, in short
   and in detail."
 updated: "December 2026"
-heading: "Your privacy, in short"
+heading: "Your privacy"
 aiSupport:
   heading: "When you ask Cyrano for help"
   diagram:
@@ -12,15 +12,14 @@ aiSupport:
     aiProvider: "Your AI provider"
     aiProviders: "OpenAI or Google Gemini"
     toAiProvider:
-      label: "Screenshots, your voice, your memory"
+      screenshots: "Screenshots"
+      voice: "Voice"
+      memory: "Memory"
       accessibleName:
-        "From your computer to your AI provider: screenshots, your voice and
-        your memory"
-    answer:
-      label: "The next step"
-      accessibleName:
-        "From your AI provider back to your computer: the next step"
-    caption: "Only while you ask for help. Nothing reaches us."
+        "From your computer to your AI provider: screenshots, voice and memory"
+    facts:
+      when: "Only while you ask for help."
+      where: "Nothing reaches us."
   questions:
     - question: "Does Cyrano watch my screen?"
       answer:
@@ -50,27 +49,33 @@ remoteSupport:
   heading: "When a helper calls you"
   diagram:
     relayServer: "Our relay server"
-    relayServerRole: "passes on the call, can't read it"
+    relayServerRole: "Connects the call, *cannot* read the messages"
     helperCall:
-      label: "the call"
+      label: "Calls"
       accessibleName: "From your helper to our relay server: the call"
     ring:
-      label: "rings"
+      label: "Rings"
       accessibleName: "From our relay server to your computer: the call rings"
     screenAndVoice:
-      label: "Your screen and your voice"
+      screen: "Your screen"
+      conjunction: "and"
+      voice: "your voice"
       accessibleName:
         "From your computer to your helper: your screen and your voice,
         encrypted"
     voiceAndPointer:
-      label: "Their voice and their pointer"
+      voice: "Their voice"
+      conjunction: "and"
+      pointer: "their pointer"
       accessibleName:
         "From your helper to your computer: their voice and their pointer,
         encrypted"
     computer: "Your computer"
     helper: "Your helper"
-    caption:
-      "Encrypted, straight between the two of you: never through our server."
+    facts:
+      when: "Only after you answer"
+      how: "Encrypted"
+      where: "Never through our server"
   questions:
     - question: "Who can call me?"
       answer:

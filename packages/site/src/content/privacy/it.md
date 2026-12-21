@@ -4,7 +4,7 @@ description:
   "Dove vanno il tuo schermo, la tua voce e i tuoi dati quando usi Cyrano, in
   breve e nel dettaglio."
 updated: "Dicembre 2026"
-heading: "La tua privacy, in breve"
+heading: "La tua privacy"
 aiSupport:
   heading: "Quando chiedi aiuto a Cyrano"
   diagram:
@@ -12,15 +12,14 @@ aiSupport:
     aiProvider: "Il tuo provider di IA"
     aiProviders: "OpenAI o Google Gemini"
     toAiProvider:
-      label: "Screenshot, la tua voce, la memoria"
+      screenshots: "Screenshot"
+      voice: "Voce"
+      memory: "Memoria"
       accessibleName:
-        "Dal tuo computer al tuo provider di IA: screenshot, la tua voce e la
-        memoria"
-    answer:
-      label: "Il passo successivo"
-      accessibleName:
-        "Dal tuo provider di IA di ritorno al tuo computer: il passo successivo"
-    caption: "Solo mentre chiedi aiuto. Nulla arriva a noi."
+        "Dal tuo computer al tuo provider di IA: screenshot, voce e memoria"
+    facts:
+      when: "Solo mentre chiedi aiuto."
+      where: "Nulla arriva a noi."
   questions:
     - question: "Cyrano guarda il mio schermo?"
       answer:
@@ -53,28 +52,34 @@ remoteSupport:
   heading: "Quando un aiutante ti chiama"
   diagram:
     relayServer: "Il nostro server di inoltro"
-    relayServerRole: "inoltra la chiamata, non può leggerla"
+    relayServerRole: "Collega la chiamata, *non può* leggere i messaggi"
     helperCall:
-      label: "la chiamata"
+      label: "Chiama"
       accessibleName:
         "Dal tuo aiutante al nostro server di inoltro: la chiamata"
     ring:
-      label: "squilla"
+      label: "Squilla"
       accessibleName:
         "Dal nostro server di inoltro al tuo computer: la chiamata squilla"
     screenAndVoice:
-      label: "Il tuo schermo e la tua voce"
+      screen: "Il tuo schermo"
+      conjunction: "e"
+      voice: "la tua voce"
       accessibleName:
         "Dal tuo computer al tuo aiutante: il tuo schermo e la tua voce, cifrati"
     voiceAndPointer:
-      label: "La sua voce e il suo puntatore"
+      voice: "La sua voce"
+      conjunction: "e"
+      pointer: "il suo puntatore"
       accessibleName:
         "Dal tuo aiutante al tuo computer: la sua voce e il suo puntatore,
         cifrati"
     computer: "Il tuo computer"
     helper: "Il tuo aiutante"
-    caption:
-      "Cifrato, direttamente tra voi due: mai attraverso il nostro server."
+    facts:
+      when: "Solo dopo che rispondi"
+      how: "Cifrato"
+      where: "Mai attraverso il nostro server"
   questions:
     - question: "Chi può chiamarmi?"
       answer:

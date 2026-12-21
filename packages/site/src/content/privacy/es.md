@@ -4,7 +4,7 @@ description:
   "Adónde van tu pantalla, tu voz y tus datos cuando usas Cyrano, en resumen y
   en detalle."
 updated: "Diciembre de 2026"
-heading: "Tu privacidad, en resumen"
+heading: "Tu privacidad"
 aiSupport:
   heading: "Cuando pides ayuda a Cyrano"
   diagram:
@@ -12,15 +12,15 @@ aiSupport:
     aiProvider: "Tu proveedor de IA"
     aiProviders: "OpenAI o Google Gemini"
     toAiProvider:
-      label: "Capturas de pantalla, tu voz, la memoria"
+      screenshots: "Capturas de pantalla"
+      voice: "Voz"
+      memory: "Memoria"
       accessibleName:
-        "De tu ordenador a tu proveedor de IA: capturas de pantalla, tu voz y la
+        "De tu ordenador a tu proveedor de IA: capturas de pantalla, voz y
         memoria"
-    answer:
-      label: "El siguiente paso"
-      accessibleName:
-        "De tu proveedor de IA de vuelta a tu ordenador: el siguiente paso"
-    caption: "Solo mientras pides ayuda. Nada llega a nosotros."
+    facts:
+      when: "Solo mientras pides ayuda."
+      where: "Nada llega a nosotros."
   questions:
     - question: "¿Cyrano mira mi pantalla?"
       answer:
@@ -51,26 +51,33 @@ remoteSupport:
   heading: "Cuando te llama un ayudante"
   diagram:
     relayServer: "Nuestro servidor de retransmisión"
-    relayServerRole: "pasa la llamada, no puede leerla"
+    relayServerRole: "Conecta la llamada, *no puede* leer los mensajes"
     helperCall:
-      label: "la llamada"
+      label: "Llama"
       accessibleName:
         "De tu ayudante a nuestro servidor de retransmisión: la llamada"
     ring:
-      label: "suena"
+      label: "Suena"
       accessibleName:
         "De nuestro servidor de retransmisión a tu ordenador: la llamada suena"
     screenAndVoice:
-      label: "Tu pantalla y tu voz"
+      screen: "Tu pantalla"
+      conjunction: "y"
+      voice: "tu voz"
       accessibleName:
         "De tu ordenador a tu ayudante: tu pantalla y tu voz, cifradas"
     voiceAndPointer:
-      label: "Su voz y su puntero"
+      voice: "Su voz"
+      conjunction: "y"
+      pointer: "su puntero"
       accessibleName:
         "De tu ayudante a tu ordenador: su voz y su puntero, cifrados"
     computer: "Tu ordenador"
     helper: "Tu ayudante"
-    caption: "Cifrado, directamente entre los dos: nunca por nuestro servidor."
+    facts:
+      when: "Solo tras contestar"
+      how: "Cifrado"
+      where: "Nunca por nuestro servidor"
   questions:
     - question: "¿Quién puede llamarme?"
       answer:

@@ -1,9 +1,13 @@
 ---
-// The privacy policy's diagram of an AI support session: what the user's
-// computer sends their AI provider, and the next step that comes back, with
-// nothing to us. `privacy.css` lays it out, as the canvas draws it.
+// The privacy policy's diagram of an AI support session: one yellow line
+// leaves the user's computer, fans out through the three things it carries,
+// each in a pill, and joins again into an arrow to their AI provider; under it,
+// the facts. On a phone the flow runs down, through the pills one under the
+// other. `privacy.css` lays it out, as the canvas draws it.
 import type { CollectionEntry } from "astro:content";
 import DiagramArrow from "./DiagramArrow.astro";
+import DiagramFacts from "./DiagramFacts.astro";
+import DiagramIcon from "./DiagramIcon.astro";
 import DiagramNode from "./DiagramNode.astro";
 
 interface Props {
@@ -11,40 +15,89 @@ interface Props {
 }
 
 const { diagram } = Astro.props;
+const { toAiProvider } = diagram;
+
+/**
+ * The fan's branches, in a box 100 wide and as tall as the three pills, whose
+ * centres are at 18, 62 and 106: they part from one line, and curve level with
+ * the pills; mirrored, they join again.
+ */
+const FAN_IN_PATHS = [
+  "M0 62H29C47 62 48 18 66 18H100",
+  "M0 62H100",
+  "M0 62H29C47 62 48 106 66 106H100",
+];
+const FAN_OUT_PATHS = [
+  "M0 18H5C23 18 32 62 50 62H100",
+  "M0 62H100",
+  "M0 106H5C23 106 32 62 50 62H100",
+];
+const PILLS = [
+  { icon: "screenshot", text: toAiProvider.screenshots },
+  { icon: "microphone", text: toAiProvider.voice },
+  { icon: "memory", text: toAiProvider.memory },
+] as const;
 ---
 
 <figure class="privacy-figure">
-  <div class="diagram">
-    <span class="diagram-arrows">
-      <DiagramArrow
-        direction="right"
-        weight="strong"
-        accessibleName={diagram.toAiProvider.accessibleName}
-        class="diagram-exchange-arrow"
-      />
-      <DiagramArrow
-        direction="left"
-        weight="plain"
-        accessibleName={diagram.answer.accessibleName}
-        class="diagram-exchange-arrow"
-      />
+  <div class="diagram diagram-ai-support">
+    <span class="diagram-end diagram-end-start">
+      <DiagramNode icon="computer" look="highlighted" />
+      <strong>{diagram.computer}</strong>
     </span>
-    <DiagramNode icon="computer" look="highlighted" class="diagram-node-start" />
-    <DiagramNode icon="aiProvider" look="plain" class="diagram-node-end" />
-    {/* The arrows' names already say what their labels do. */}
-    <span aria-hidden="true" class="diagram-label diagram-label-above"
-      >{diagram.toAiProvider.label}</span
-    >
-    <span aria-hidden="true" class="diagram-label diagram-label-below"
-      >{diagram.answer.label}</span
-    >
-    <span class="diagram-name diagram-name-start"
-      ><strong>{diagram.computer}</strong></span
-    >
-    <span class="diagram-name diagram-name-end"
-      ><strong>{diagram.aiProvider}</strong>
-      <span>{diagram.aiProviders}</span></span
-    >
+    <span class="diagram-fan diagram-fan-in" aria-hidden="true">
+      <svg viewBox="0 0 100 124" preserveAspectRatio="none">
+        {
+          FAN_IN_PATHS.map((fanPath) => (
+            <path d={fanPath} vector-effect="non-scaling-stroke" />
+          ))
+        }
+      </svg>
+    </span>
+    {/* The arrow's accessible name says what the pills do. */}
+    <span class="diagram-pills" aria-hidden="true">
+      {
+        PILLS.map((pill) => (
+          <span class="diagram-pill">
+            <DiagramIcon icon={pill.icon} />
+            <strong>{pill.text}</strong>
+          </span>
+        ))
+      }
+    </span>
+    <span class="diagram-fan diagram-fan-out">
+      <svg
+        viewBox="0 0 100 124"
+        preserveAspectRatio="none"
+        role="img"
+        aria-label={toAiProvider.accessibleName}
+      >
+        {
+          FAN_OUT_PATHS.map((fanPath) => (
+            <path d={fanPath} vector-effect="non-scaling-stroke" />
+          ))
+        }
+      </svg>
+      <svg class="diagram-fan-head" aria-hidden="true">
+        <path d="M-6 -6L0 0L-6 6" />
+      </svg>
+    </span>
+    <DiagramArrow
+      direction="down"
+      look="yellow"
+      accessibleName={toAiProvider.accessibleName}
+      class="diagram-flow-downward"
+    />
+    <span class="diagram-end diagram-end-end">
+      <DiagramNode icon="aiProvider" look="plain" />
+      <strong>{diagram.aiProvider}</strong>
+      <span>{diagram.aiProviders}</span>
+    </span>
   </div>
-  <figcaption>{diagram.caption}</figcaption>
+  <DiagramFacts
+    facts={[
+      { icon: "clock", text: diagram.facts.when },
+      { icon: "shield", text: diagram.facts.where },
+    ]}
+  />
 </figure>

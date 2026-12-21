@@ -4,7 +4,7 @@ description:
   "Où vont votre écran, votre voix et vos données quand vous utilisez Cyrano, en
   bref et en détail."
 updated: "Décembre 2026"
-heading: "Votre vie privée, en bref"
+heading: "Votre vie privée"
 aiSupport:
   heading: "Quand vous demandez de l’aide à Cyrano"
   diagram:
@@ -12,16 +12,15 @@ aiSupport:
     aiProvider: "Votre fournisseur d’IA"
     aiProviders: "OpenAI ou Google Gemini"
     toAiProvider:
-      label: "Captures d’écran, votre voix, la mémoire"
+      screenshots: "Captures d’écran"
+      voice: "Voix"
+      memory: "Mémoire"
       accessibleName:
-        "De votre ordinateur à votre fournisseur d’IA : captures d’écran, votre
-        voix et la mémoire"
-    answer:
-      label: "L’étape suivante"
-      accessibleName:
-        "De votre fournisseur d’IA vers votre ordinateur : l’étape suivante"
-    caption:
-      "Seulement pendant que vous demandez de l’aide. Rien ne nous parvient."
+        "De votre ordinateur à votre fournisseur d’IA : captures d’écran, voix
+        et mémoire"
+    facts:
+      when: "Seulement pendant que vous demandez de l’aide."
+      where: "Rien ne nous parvient."
   questions:
     - question: "Cyrano regarde-t-il mon écran ?"
       answer:
@@ -55,26 +54,33 @@ remoteSupport:
   heading: "Quand un aidant vous appelle"
   diagram:
     relayServer: "Notre serveur relais"
-    relayServerRole: "transmet l’appel, ne peut pas le lire"
+    relayServerRole: "Relaie l’appel, ne peut *pas* lire les messages"
     helperCall:
-      label: "l’appel"
+      label: "Appelle"
       accessibleName: "De votre aidant à notre serveur relais : l’appel"
     ring:
-      label: "sonne"
+      label: "Sonne"
       accessibleName:
         "De notre serveur relais à votre ordinateur : l’appel sonne"
     screenAndVoice:
-      label: "Votre écran et votre voix"
+      screen: "Votre écran"
+      conjunction: "et"
+      voice: "votre voix"
       accessibleName:
         "De votre ordinateur à votre aidant : votre écran et votre voix,
         chiffrés"
     voiceAndPointer:
-      label: "Sa voix et son pointeur"
+      voice: "Sa voix"
+      conjunction: "et"
+      pointer: "son pointeur"
       accessibleName:
         "De votre aidant à votre ordinateur : sa voix et son pointeur, chiffrés"
     computer: "Votre ordinateur"
     helper: "Votre aidant"
-    caption: "Chiffré, directement entre vous deux : jamais par notre serveur."
+    facts:
+      when: "Seulement après votre réponse"
+      how: "Chiffré"
+      where: "Jamais par notre serveur"
   questions:
     - question: "Qui peut m’appeler ?"
       answer:

@@ -1,0 +1,26 @@
+---
+// The facts under a diagram of the privacy policy, its caption: under a thin
+// rule, in a row, each with its icon, between thin rules; in a column, where
+// the row has no room.
+import type { ComponentProps } from "astro/types";
+import DiagramIcon from "./DiagramIcon.astro";
+
+interface Props {
+  facts: { icon: ComponentProps<typeof DiagramIcon>["icon"]; text: string }[];
+}
+
+const { facts } = Astro.props;
+---
+
+<figcaption class="diagram-facts">
+  <ul>
+    {
+      facts.map((fact) => (
+        <li>
+          <DiagramIcon icon={fact.icon} />
+          <span>{fact.text}</span>
+        </li>
+      ))
+    }
+  </ul>
+</figcaption>

@@ -4,7 +4,7 @@ description:
   "Wohin dein Bildschirm, deine Stimme und deine Daten gehen, wenn du Cyrano
   nutzt, kurz und im Detail."
 updated: "Dezember 2026"
-heading: "Dein Datenschutz, kurz gesagt"
+heading: "Dein Datenschutz"
 aiSupport:
   heading: "Wenn du Cyrano um Hilfe bittest"
   diagram:
@@ -12,15 +12,15 @@ aiSupport:
     aiProvider: "Dein KI-Anbieter"
     aiProviders: "OpenAI oder Google Gemini"
     toAiProvider:
-      label: "Bildschirmfotos, deine Stimme, das Gedächtnis"
+      screenshots: "Bildschirmfotos"
+      voice: "Stimme"
+      memory: "Gedächtnis"
       accessibleName:
-        "Von deinem Computer zu deinem KI-Anbieter: Bildschirmfotos, deine
-        Stimme und das Gedächtnis"
-    answer:
-      label: "Der nächste Schritt"
-      accessibleName:
-        "Von deinem KI-Anbieter zurück zu deinem Computer: der nächste Schritt"
-    caption: "Nur während du um Hilfe bittest. Nichts davon gelangt zu uns."
+        "Von deinem Computer zu deinem KI-Anbieter: Bildschirmfotos, Stimme und
+        Gedächtnis"
+    facts:
+      when: "Nur während du um Hilfe bittest."
+      where: "Nichts gelangt zu uns."
   questions:
     - question: "Schaut Cyrano auf meinen Bildschirm?"
       answer:
@@ -54,29 +54,35 @@ remoteSupport:
   heading: "Wenn dich ein Helfer anruft"
   diagram:
     relayServer: "Unser Vermittlungsserver"
-    relayServerRole: "leitet den Anruf weiter, kann ihn nicht lesen"
+    relayServerRole: "Verbindet den Anruf, kann die Nachrichten *nicht* lesen"
     helperCall:
-      label: "der Anruf"
+      label: "Ruft an"
       accessibleName:
         "Von deinem Helfer zu unserem Vermittlungsserver: der Anruf"
     ring:
-      label: "klingelt"
+      label: "Klingelt"
       accessibleName:
         "Von unserem Vermittlungsserver zu deinem Computer: der Anruf klingelt"
     screenAndVoice:
-      label: "Dein Bildschirm und deine Stimme"
+      screen: "Dein Bildschirm"
+      conjunction: "und"
+      voice: "deine Stimme"
       accessibleName:
         "Von deinem Computer zu deinem Helfer: dein Bildschirm und deine Stimme,
         verschlüsselt"
     voiceAndPointer:
-      label: "Seine Stimme und sein Zeiger"
+      voice: "Seine Stimme"
+      conjunction: "und"
+      pointer: "sein Zeiger"
       accessibleName:
         "Von deinem Helfer zu deinem Computer: seine Stimme und sein Zeiger,
         verschlüsselt"
     computer: "Dein Computer"
     helper: "Dein Helfer"
-    caption:
-      "Verschlüsselt, direkt zwischen euch beiden: nie über unseren Server."
+    facts:
+      when: "Erst wenn du annimmst"
+      how: "Verschlüsselt"
+      where: "Nie über unseren Server"
   questions:
     - question: "Wer kann mich anrufen?"
       answer:

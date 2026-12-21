@@ -1,6 +1,9 @@
 ---
 // A part of the privacy policy in short: its heading, its diagram, which the
-// page puts in the slot, and the questions it answers, one under the other.
+// page puts in the slot, and the questions it answers, one under the other,
+// each a row that opens on its answer, all closed at first. The browser's own
+// disclosure, with no script, keeps the answers within reach of find in page,
+// and `privacy.css` prints them open.
 
 interface Props {
   /** The heading's ID, which names the part. */
@@ -18,10 +21,12 @@ const { headingId, heading, questions } = Astro.props;
   <div class="in-short-questions">
     {
       questions.map(({ question, answer }) => (
-        <div class="in-short-question">
-          <h3>{question}</h3>
+        <details class="in-short-question">
+          <summary>
+            <h3>{question}</h3>
+          </summary>
           <p>{answer}</p>
-        </div>
+        </details>
       ))
     }
   </div>
