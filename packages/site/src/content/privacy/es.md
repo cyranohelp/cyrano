@@ -253,5 +253,3 @@ protección de datos del país de la UE donde vives.
 
 Cuando cambiamos esta política, la cambiamos en esta página, con la fecha
 arriba.
-
-<!-- TO CONFIRM: whether changes are announced in any other way, such as an email to the waiting list. -->

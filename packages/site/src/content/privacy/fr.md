@@ -265,5 +265,3 @@ données du pays de l’UE où vous vivez.
 
 Quand nous modifions cette politique, nous la modifions sur cette page, avec la
 date en haut.
-
-<!-- TO CONFIRM: whether changes are announced in any other way, such as an email to the waiting list. -->

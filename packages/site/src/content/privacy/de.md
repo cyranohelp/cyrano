@@ -265,5 +265,3 @@ Datenschutzbehörde des EU-Landes, in dem du lebst.
 
 Wenn wir diese Erklärung ändern, ändern wir sie auf dieser Seite, mit dem Datum
 oben.
-
-<!-- TO CONFIRM: whether changes are announced in any other way, such as an email to the waiting list. -->

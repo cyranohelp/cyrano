@@ -234,5 +234,3 @@ EU country where you live.
 ### Changes to this policy
 
 When we change this policy, we change it on this page, with the date at the top.
-
-<!-- TO CONFIRM: whether changes are announced in any other way, such as an email to the waiting list. -->
