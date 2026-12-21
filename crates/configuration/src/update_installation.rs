@@ -6,6 +6,13 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Deserialize, Serialize)]
 pub enum UpdateInstallation {
     /// Installed while the desktop app is idle, without asking.
+    ///
+    /// The default, because Cyrano is installed for an older relative by
+    /// whoever helps them, who wants it kept up to date without anyone
+    /// having to act: its users would not update it by themselves, and an
+    /// outdated app is the bigger risk for them. Whoever prefers can choose
+    /// [`UpdateInstallation::Ask`] instead, in the setup wizard or the
+    /// settings window.
     #[default]
     #[serde(rename = "automatic")]
     Automatic,

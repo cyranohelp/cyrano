@@ -68,6 +68,20 @@ On first start, Cyrano opens a short setup wizard.
   </picture>
 </p>
 
+## Updates
+
+On macOS, Cyrano updates itself through [Sparkle](https://sparkle-project.org):
+it checks for a new release every hour and installs it while it is idle. It does
+so by default because you install it for someone who would not update it by
+themselves, and you want it kept up to date without anyone having to act: an
+outdated app is the bigger risk for them. To be asked first, choose "Asks first"
+under "Updates" in the setup wizard or the settings window. Sparkle installs
+only an update signed with Cyrano's update key or its Apple Developer ID, and
+both the app and its disk image are notarized by Apple.
+
+On Linux, the `.deb` adds Cyrano's apt repository, signed with its own key, so
+new releases come with the system's updates.
+
 ## Security
 
 See [`SECURITY.md`](SECURITY.md) for how to report a vulnerability privately.
