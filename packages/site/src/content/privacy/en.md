@@ -185,9 +185,8 @@ up to you, and you can ask us to delete it at any time.
 
 ### Emails you write to us
 
-If you write to us, we keep your email to answer it and to handle what you ask.
-
-<!-- TO CONFIRM: how long emails to us, and the waiting list's emails, are kept, and who hosts the mailbox that receives them, to name under "Who else handles it". -->
+If you write to us, we keep your email to answer it and to handle what you ask,
+for a year, and then delete it.
 
 ### Why we hold it, and for how long
 
@@ -199,9 +198,7 @@ If you write to us, we keep your email to answer it and to handle what you ask.
 - **Your waiting-list email**: because you asked us to write to you, which is
   your consent. Kept until we've written to you.
 - **Emails you write to us**: to answer you, as our legitimate interest, or
-  because the law requires it when you use your rights.
-
-<!-- TO CONFIRM: the legal basis chosen for each: legitimate interest for the counts and update checks, the performance of a contract for the relay server's connection, consent for the waiting list, and legitimate interest or a legal obligation for emails. -->
+  because the law requires it when you use your rights. Kept a year.
 
 We never sell your data or use it for advertising, and we make no automatic
 decisions about you.
@@ -215,6 +212,13 @@ to you, which may be outside the European Union. AWS handles your data only on
 our instructions.
 
 <!-- TO CONFIRM: the AWS company that the data processing agreement is with, and the safeguards, such as the standard contractual clauses, for what CloudFront handles outside the European Union. -->
+
+Our mailbox, which receives the emails you write to us and the waiting list's
+addresses, is hosted by FounderMail, an email service of the Italian company
+Webco S.r.l.s. It stores email in the United States, in Microsoft's data
+centres, under the safeguards that EU law requires for that: the EU–US Data
+Privacy Framework and the European Commission's standard contractual clauses. It
+handles them only on our instructions.
 
 ### Your rights
 

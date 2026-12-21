@@ -209,10 +209,8 @@ löschen.
 
 ### E-Mails, die du uns schreibst
 
-Wenn du uns schreibst, behalten wir deine E-Mail, um sie zu beantworten und dein
-Anliegen zu bearbeiten.
-
-<!-- TO CONFIRM: how long emails to us, and the waiting list's emails, are kept, and who hosts the mailbox that receives them, to name under "Who else handles it". -->
+Wenn du uns schreibst, behalten wir deine E-Mail ein Jahr lang, um sie zu
+beantworten und dein Anliegen zu bearbeiten, und löschen sie danach.
 
 ### Warum wir sie haben, und wie lange
 
@@ -227,9 +225,8 @@ Anliegen zu bearbeiten.
   schreiben, also mit deiner Einwilligung. Aufbewahrt, bis wir dir geschrieben
   haben.
 - **E-Mails, die du uns schreibst**: um dir zu antworten, als unser berechtigtes
-  Interesse, oder weil das Gesetz es verlangt, wenn du deine Rechte ausübst.
-
-<!-- TO CONFIRM: the legal basis chosen for each: legitimate interest for the counts and update checks, the performance of a contract for the relay server's connection, consent for the waiting list, and legitimate interest or a legal obligation for emails. -->
+  Interesse, oder weil das Gesetz es verlangt, wenn du deine Rechte ausübst. Ein
+  Jahr lang aufbewahrt.
 
 Wir verkaufen deine Daten nie, nutzen sie nicht für Werbung und treffen keine
 automatisierten Entscheidungen über dich.
@@ -244,6 +241,14 @@ außerhalb der Europäischen Union liegen. AWS verarbeitet deine Daten nur nach
 unseren Anweisungen.
 
 <!-- TO CONFIRM: the AWS company that the data processing agreement is with, and the safeguards, such as the standard contractual clauses, for what CloudFront handles outside the European Union. -->
+
+Unser Postfach, das die E-Mails, die du uns schreibst, und die Adressen der
+Warteliste empfängt, stellt FounderMail bereit, ein E-Mail-Dienst des
+italienischen Unternehmens Webco S.r.l.s. FounderMail speichert E-Mails in den
+Vereinigten Staaten, in den Rechenzentren von Microsoft, mit den Garantien, die
+das EU-Recht dafür verlangt: dem Datenschutzrahmen EU-USA und den
+Standardvertragsklauseln der Europäischen Kommission. FounderMail verarbeitet
+sie nur nach unseren Anweisungen.
 
 ### Deine Rechte
 

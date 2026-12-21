@@ -200,10 +200,8 @@ cancellarla in qualsiasi momento.
 
 ### Le email che ci scrivi
 
-Se ci scrivi, conserviamo la tua email per risponderti e per gestire ciò che ci
-chiedi.
-
-<!-- TO CONFIRM: how long emails to us, and the waiting list's emails, are kept, and who hosts the mailbox that receives them, to name under "Who else handles it". -->
+Se ci scrivi, conserviamo la tua email per un anno per risponderti e per gestire
+ciò che ci chiedi, e poi la cancelliamo.
 
 ### Perché li abbiamo, e per quanto tempo
 
@@ -216,9 +214,8 @@ chiedi.
 - **La tua email nella lista d'attesa**: perché ci hai chiesto di scriverti,
   cioè con il tuo consenso. Conservata finché non ti abbiamo scritto.
 - **Le email che ci scrivi**: per risponderti, come nostro legittimo interesse,
-  o perché la legge lo richiede quando eserciti i tuoi diritti.
-
-<!-- TO CONFIRM: the legal basis chosen for each: legitimate interest for the counts and update checks, the performance of a contract for the relay server's connection, consent for the waiting list, and legitimate interest or a legal obligation for emails. -->
+  o perché la legge lo richiede quando eserciti i tuoi diritti. Conservate un
+  anno.
 
 Non vendiamo mai i tuoi dati, non li usiamo per la pubblicità e non prendiamo
 decisioni automatizzate su di te.
@@ -232,6 +229,14 @@ dal punto più vicino a te, che può trovarsi fuori dall'Unione europea. AWS
 tratta i tuoi dati solo secondo le nostre istruzioni.
 
 <!-- TO CONFIRM: the AWS company that the data processing agreement is with, and the safeguards, such as the standard contractual clauses, for what CloudFront handles outside the European Union. -->
+
+La nostra casella di posta, che riceve le email che ci scrivi e gli indirizzi
+della lista d'attesa, è ospitata da FounderMail, un servizio di posta
+elettronica della società italiana Webco S.r.l.s. Conserva le email negli Stati
+Uniti, nei data center di Microsoft, con le garanzie che il diritto dell'UE
+richiede per questo: il quadro UE-USA per la protezione dei dati personali e le
+clausole contrattuali tipo della Commissione europea. Le tratta solo secondo le
+nostre istruzioni.
 
 ### I tuoi diritti
 

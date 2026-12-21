@@ -207,10 +207,8 @@ ciebie, i w każdej chwili możesz poprosić nas o jego usunięcie.
 
 ### E-maile, które do nas piszesz
 
-Jeśli do nas napiszesz, zachowamy twoją wiadomość, żeby odpowiedzieć i załatwić
-twoją sprawę.
-
-<!-- TO CONFIRM: how long emails to us, and the waiting list's emails, are kept, and who hosts the mailbox that receives them, to name under "Who else handles it". -->
+Jeśli do nas napiszesz, zachowamy twoją wiadomość przez rok, żeby odpowiedzieć i
+załatwić twoją sprawę, a potem ją usuniemy.
 
 ### Dlaczego je mamy i jak długo
 
@@ -226,9 +224,7 @@ twoją sprawę.
   napiszemy.
 - **E-maile, które do nas piszesz**: żeby ci odpowiedzieć, w ramach naszego
   prawnie uzasadnionego interesu, albo dlatego, że wymaga tego prawo, gdy
-  korzystasz ze swoich praw.
-
-<!-- TO CONFIRM: the legal basis chosen for each: legitimate interest for the counts and update checks, the performance of a contract for the relay server's connection, consent for the waiting list, and legitimate interest or a legal obligation for emails. -->
+  korzystasz ze swoich praw. Przechowywane przez rok.
 
 Nigdy nie sprzedajemy twoich danych, nie wykorzystujemy ich do reklam i nie
 podejmujemy wobec ciebie żadnych zautomatyzowanych decyzji.
@@ -243,6 +239,13 @@ znajdować poza Unią Europejską. AWS przetwarza twoje dane wyłącznie na nasz
 polecenie.
 
 <!-- TO CONFIRM: the AWS company that the data processing agreement is with, and the safeguards, such as the standard contractual clauses, for what CloudFront handles outside the European Union. -->
+
+Naszą skrzynkę pocztową, do której trafiają e-maile, które do nas piszesz, i
+adresy z listy oczekujących, obsługuje FounderMail, usługa poczty e-mail
+włoskiej firmy Webco S.r.l.s. Przechowuje ona wiadomości w Stanach
+Zjednoczonych, w centrach danych Microsoftu, z zabezpieczeniami, których wymaga
+do tego prawo UE: ramami ochrony danych UE–USA i standardowymi klauzulami
+umownymi Komisji Europejskiej. Przetwarza je wyłącznie na nasze polecenie.
 
 ### Twoje prawa
 
