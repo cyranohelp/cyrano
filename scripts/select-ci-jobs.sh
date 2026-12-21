@@ -62,9 +62,9 @@ install_tests_paths=(
 )
 select_job install_tests true false "${install_tests_paths[@]}"
 
-# Everything but what no Rust crate reads: the TypeScript packages and the
-# documents.
-select_job macos_checks true false . ':(exclude)packages' ':(exclude)docs' ':(exclude,glob)*.md'
+# Everything but what no Rust crate reads: the TypeScript packages, with the
+# lockfile of their dependencies, and the documents.
+select_job macos_checks true false . ':(exclude)packages' ':(exclude)pnpm-lock.yaml' ':(exclude)docs' ':(exclude,glob)*.md'
 
 # The packages with tests that need GNOME Shell, and every workspace crate that
 # they depend on, dev-dependencies included, as their manifests say; the assets,
