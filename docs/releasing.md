@@ -349,12 +349,12 @@ app reads the pointer under Wayland on GNOME. Its `metadata.json` lists, in
 marks any other out of date and does not load it, and the desktop app then reads
 no pointer. GNOME releases a major version every March and September, and Ubuntu
 ships it a month later, in its release of April or October. Once that Ubuntu
-release is out, add it to the releases of `scripts/gnome-shell-tests.sh`, run
+release is out, add it to `scripts/gnome-shell-tests/ubuntu-releases.sh`, run
 `mise run test:gnome-shell`, fix what differs, add the version to
 `shell-version`, and release. The tests then run on the GNOME of Ubuntu's latest
 release and of its latest LTS release, 26.04, whose GNOME 50 is the oldest on
 whose Wayland the desktop app runs. Drop an interim release from the tested list
-when the next one replaces it, since each release adds some minutes to the QA in
+when the next one replaces it, since each release adds a job of some minutes to
 CI, but keep its version in `shell-version`, as every version from 50 up: users
 of that release, still supported for months, and of other distributions on that
 GNOME, update the `.deb` too, and without their version the extension would be
@@ -395,9 +395,9 @@ target, or the host's, the script:
    keeping nothing, when the download has another;
 3. extracts the archive again, at every run, so that a directory restored from a
    cache of CI, which no hash covers, is never used, and prints its path. Only
-   the display and GNOME Shell tests that the QA runs reuse, for the same
-   target, the directory that the QA's own run of the script extracted, which
-   the QA names to them in `CYRANO_QA_VERIFIED_LIBWEBRTC_DIRECTORY`.
+   the display tests that the QA runs reuse, for the same target, the directory
+   that the QA's own run of the script extracted, which the QA names to them in
+   `CYRANO_QA_VERIFIED_LIBWEBRTC_DIRECTORY`.
 
 The pin holds the SHA-256 of the archive of every target that something here
 builds for: `linux-x64` (CI and the `.deb`), `mac-arm64` and `mac-x64` (the

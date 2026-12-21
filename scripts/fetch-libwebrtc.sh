@@ -20,10 +20,10 @@
 # The verified archive stays in target/libwebrtc/<tag>/, and is checked again
 # at each run; the directory is extracted from it again at each run, so that
 # one restored from a cache, which no hash covers, is never used. Only within
-# a run of scripts/qa.sh, which names the directory it extracted in
-# CYRANO_QA_VERIFIED_LIBWEBRTC_DIRECTORY, do the scripts it runs reuse that
-# directory, for the same target, without checking the archive or extracting
-# it again. Assign LK_CUSTOM_WEBRTC only when this script succeeds, never with
+# a run of scripts/qa/system-dependent-checks.sh, which names the directory it
+# extracted in CYRANO_QA_VERIFIED_LIBWEBRTC_DIRECTORY, do the scripts it runs
+# reuse that directory, for the same target, without checking the archive or
+# extracting it again. Assign LK_CUSTOM_WEBRTC only when this script succeeds, never with
 # `export LK_CUSTOM_WEBRTC=$(...)`, which ignores its failure: webrtc-sys's
 # build script downloads into a directory that does not exist, unverified.
 set -euo pipefail
@@ -80,10 +80,10 @@ archive=$archive_directory/$archive_name
 # builds the bindings again: it watches the variable, not the files.
 library_directory=$archive_directory/$webrtc_triple-${pinned_sha256:0:12}
 
-# Set by scripts/qa.sh, for the scripts it runs, to the directory that this
-# script extracted in the same run of the QA, from the archive it verified;
-# never LK_CUSTOM_WEBRTC, which a developer may export with a directory that no
-# run checked. Reused only if it is the one of this target and this pin, which
+# Set by scripts/qa/system-dependent-checks.sh, for the scripts it runs, to the
+# directory that this script extracted in the same run of the QA, from the
+# archive it verified; never LK_CUSTOM_WEBRTC, which a developer may export with
+# a directory that no run checked. Reused only if it is the one of this target and this pin, which
 # its name holds, and if it still exists: webrtc-sys's build script downloads
 # into a LK_CUSTOM_WEBRTC that does not, unverified. Otherwise this run fetches
 # and verifies its own.

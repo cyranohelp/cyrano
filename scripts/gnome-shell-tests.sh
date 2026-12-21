@@ -1,12 +1,15 @@
 #!/usr/bin/env bash
+# Usage: scripts/gnome-shell-tests.sh [<Ubuntu release>...]
+#
 # The tests that need GNOME Shell on Wayland: those in the tests/on_gnome_shell.rs
 # of the packages that scripts/gnome-shell-tests/packages.sh lists, which
 # `#[ignore]` marks, as it marks every test that needs a display.
 # `scripts/qa.sh` runs them on Linux; `mise run test:gnome-shell` runs them
 # alone, on macOS too.
 #
-# For each version of GNOME below, a container of the Ubuntu that ships it runs
-# a headless GNOME Shell on Wayland (scripts/gnome-shell-tests/), with XWayland,
+# For each Ubuntu release given, or each of
+# scripts/gnome-shell-tests/ubuntu-releases.sh, a container of it runs a
+# headless GNOME Shell on Wayland (scripts/gnome-shell-tests/), with XWayland,
 # Cyrano's GNOME Shell extension and .desktop file installed as the .deb
 # installs them, PipeWire and GNOME's desktop portal, and a native Wayland
 # window; the tests run in its desktop session, one at a time,
@@ -28,10 +31,10 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 source scripts/gnome-shell-tests/packages.sh
-# The Ubuntu releases whose GNOME the tests run on: 26.10 has GNOME 51, the
-# latest; 26.04 GNOME 50, the oldest on whose Wayland Cyrano runs. Each adds
-# some minutes to CI's QA.
-ubuntu_releases=(26.10 26.04)
+source scripts/gnome-shell-tests/ubuntu-releases.sh
+if [[ $# -gt 0 ]]; then
+    ubuntu_releases=("$@")
+fi
 # How long GNOME Shell may take to start, rendering in software.
 start_limit_seconds=180
 # The test that runs alone right after GNOME Shell starts again, with Cyrano's
@@ -163,11 +166,9 @@ run_tests() {
 }
 
 for ubuntu_release in "${ubuntu_releases[@]}"; do
-    image=localhost/cyrano-gnome-shell-tests:$ubuntu_release
     container=cyrano-gnome-shell-tests-$ubuntu_release
     echo "== GNOME Shell of Ubuntu $ubuntu_release: building its image"
-    "$engine" build --quiet --tag "$image" --build-arg "BASE=docker.io/library/ubuntu:$ubuntu_release" \
-        --file scripts/gnome-shell-tests/Containerfile scripts/gnome-shell-tests > /dev/null
+    image=$(scripts/gnome-shell-tests/build-image.sh "$engine" "$ubuntu_release")
     "$engine" rm --force "$container" > /dev/null 2>&1 || true
     containers+=("$container")
     "$engine" run --detach --name "$container" \
@@ -272,14 +273,6 @@ for ubuntu_release in "${ubuntu_releases[@]}"; do
     done
     run_tests "$container" --exact "$starting_test"
     "$engine" rm --force "$container" > /dev/null
-    # CI's runner keeps nothing from one job to the next, and the rest of the
-    # QA needs its disk: elsewhere the image stays, for the next run.
-    if [[ -n "${CI:-}" ]]; then
-        "$engine" rmi "$image" > /dev/null
-        if [[ $engine == docker ]]; then
-            docker builder prune --force > /dev/null
-        fi
-    fi
 done
 
 if [[ $failures -gt 0 ]]; then

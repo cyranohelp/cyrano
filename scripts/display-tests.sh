@@ -2,8 +2,8 @@
 # The tests that need a display, which `#[ignore]` marks: those of the
 # requirement implementations that capture the screen and read the pointer.
 # They run one at a time, since they paint or cover the screen and move the
-# pointer. `scripts/qa.sh` runs them on Linux, and on macOS in CI; `mise run
-# test:display` runs them alone. Those that need GNOME Shell on Wayland run in
+# pointer. scripts/qa/system-dependent-checks.sh runs them on Linux, and on
+# macOS in CI; `mise run test:display` runs them alone. Those that need GNOME Shell on Wayland run in
 # scripts/gnome-shell-tests.sh instead.
 #
 # - On Linux, under Xvfb, on a display of their own.
