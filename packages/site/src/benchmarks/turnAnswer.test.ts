@@ -115,3 +115,129 @@ it("an answer that missed for a value it did not give names that value", () => {
   // Verify
   expect(answer).toMatchObject({ outcome: "missed", missingFact: "84,30" });
 });
+
+it("a model that missed a later screen is said to have missed there on an earlier one", () => {
+  // Exercise
+  const answer = turnAnswer(
+    {
+      model: "gpt-6.1-terra",
+      played: true,
+      passed: false,
+      turns: [
+        {
+          guidance: { kind: "wait" },
+          failure: null,
+          offset_pixels: null,
+          left_the_route: false,
+          missing_fact: null,
+        },
+        {
+          guidance: { kind: "done" },
+          failure: "kind done",
+          offset_pixels: null,
+          left_the_route: false,
+          missing_fact: null,
+        },
+      ],
+    },
+    0,
+  );
+
+  // Verify
+  expect(answer).toMatchObject({
+    outcome: "right",
+    missedElsewhereTurnIndex: 1,
+  });
+});
+
+it("a model that missed an earlier screen is said to have missed there on a later one that it did not reach", () => {
+  // Exercise
+  const answer = turnAnswer(
+    {
+      model: "gemini-3.8-flash",
+      played: true,
+      passed: false,
+      turns: [
+        {
+          guidance: { kind: "wait" },
+          failure: "kind wait",
+          offset_pixels: null,
+          left_the_route: false,
+          missing_fact: null,
+        },
+      ],
+    },
+    2,
+  );
+
+  // Verify
+  expect(answer).toMatchObject({
+    outcome: "not-reached",
+    missedElsewhereTurnIndex: 0,
+  });
+});
+
+it("a model is not said to have missed elsewhere on the screen where it missed", () => {
+  // Exercise
+  const answer = turnAnswer(
+    {
+      model: "gpt-6.1-terra",
+      played: true,
+      passed: false,
+      turns: [
+        {
+          guidance: { kind: "wait" },
+          failure: null,
+          offset_pixels: null,
+          left_the_route: false,
+          missing_fact: null,
+        },
+        {
+          guidance: { kind: "done" },
+          failure: "kind done",
+          offset_pixels: null,
+          left_the_route: false,
+          missing_fact: null,
+        },
+      ],
+    },
+    1,
+  );
+
+  // Verify
+  expect(answer).toMatchObject({
+    outcome: "missed",
+    missedElsewhereTurnIndex: null,
+  });
+});
+
+it("a model that passed the case is not said to have missed on any screen", () => {
+  // Exercise
+  const answer = turnAnswer(
+    {
+      model: "gpt-6.1-terra",
+      played: true,
+      passed: true,
+      turns: [
+        {
+          guidance: { kind: "wait" },
+          failure: null,
+          offset_pixels: null,
+          left_the_route: false,
+          missing_fact: null,
+        },
+        {
+          guidance: { kind: "done" },
+          failure: null,
+          offset_pixels: null,
+          left_the_route: false,
+          missing_fact: null,
+        },
+      ],
+    },
+    0,
+  );
+
+  // Verify
+  expect(answer.missedElsewhereTurnIndex).toBeNull();
+});

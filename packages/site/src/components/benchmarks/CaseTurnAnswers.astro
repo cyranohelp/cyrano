@@ -2,7 +2,10 @@
 // The right column for one screen of a case: the expected answer first, then
 // each model's, each a button that shows its answer on the screen. Every row
 // is one line of name and one of outcome, cut short where it does not fit,
-// so that the column keeps its size.
+// so that the column keeps its size. The mark is for this screen; where the
+// model missed the case on another, the line of outcome ends by saying on
+// which, a part cut last, so that the row agrees with the cases' counts
+// whichever screen is shown.
 import type { CollectionEntry } from "astro:content";
 import type Benchmark from "../../benchmarks/Benchmark.ts";
 import type AnsweredModel from "../../benchmarks/AnsweredModel.ts";
@@ -60,7 +63,19 @@ const markOf = (outcome: AnsweredModel["outcome"]) =>
           </span>
           <span class="benchmarks-answer-text">
             <strong>{answer.model}</strong>
-            <span>{answer.note}</span>
+            <span class="benchmarks-answer-outcome">
+              {answer.note !== null && <span>{answer.note}</span>}
+              {answer.missedElsewhereTurnIndex !== null && (
+                <span class="benchmarks-answer-missed-elsewhere">
+                  {/* A no-break space, which the start of the line keeps. */}
+                  {answer.note !== null && "\u00a0· "}
+                  {content.results.missedOnScreen.replace(
+                    "{index}",
+                    String(answer.missedElsewhereTurnIndex + 1),
+                  )}
+                </span>
+              )}
+            </span>
           </span>
         </button>
       </li>

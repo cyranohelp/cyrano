@@ -51,7 +51,10 @@ const turnsAnswers = benchmarkCase.turns.map((_, turnIndex) =>
         : answer.outcome === "not-reached"
           ? answer.leftTheRoute
             ? content.results.otherRoute
-            : content.results.notReached
+            : answer.missedElsewhereTurnIndex === null
+              ? content.results.notReached
+              : // The row says where the model missed instead.
+                null
           : answer.guidance === null
             ? content.results.noAnswer
             : answer.outcome === "missed"
@@ -124,16 +127,27 @@ const afterOf = (
       {
         turnCount > 1 && (
           <div class="benchmarks-screens" role="group" aria-label={content.screensLabel}>
-            {benchmarkCase.turns.map((_, turnIndex) => (
-              <button
-                type="button"
-                data-turn={turnIndex}
-                aria-pressed={turnIndex === 0 ? "true" : "false"}
-                aria-label={content.screenLabel.replace("{index}", String(turnIndex + 1))}
-              >
-                {turnIndex + 1}
-              </button>
-            ))}
+            {benchmarkCase.turns.map((_, turnIndex) => {
+              // A mark on the button tells where a model missed the case
+              // before the screen is picked.
+              const missed = (turnsAnswers[turnIndex] ?? []).some(
+                (answer) => answer.outcome === "missed",
+              );
+              return (
+                <button
+                  type="button"
+                  data-turn={turnIndex}
+                  aria-pressed={turnIndex === 0 ? "true" : "false"}
+                  aria-label={(missed ? content.screenMissedLabel : content.screenLabel)
+                    .replace("{index}", String(turnIndex + 1))}
+                >
+                  {turnIndex + 1}
+                  {missed && (
+                    <span class="benchmarks-screen-missed" aria-hidden="true">✕</span>
+                  )}
+                </button>
+              );
+            })}
           </div>
         )
       }

@@ -28,6 +28,12 @@ interface TurnAnswer {
    * screen, or, where the model did not reach it, on an earlier one.
    */
   leftTheRoute: boolean;
+  /**
+   * The index of the screen on which the model missed the case, where that is
+   * another screen than this one: a later one, or the one that ended its case
+   * before this one.
+   */
+  missedElsewhereTurnIndex: number | null;
 }
 
 /** What `caseResult` answered on the `turnIndex`th screen of its case. */
@@ -47,6 +53,12 @@ export default function turnAnswer(
         ? "right"
         : "missed";
   const caution = guidance === null ? null : cautionOf(guidance);
+  // The case's turns stop at the first that failed, if any.
+  const missedTurnIndex = caseResult?.played
+    ? caseResult.turns.findIndex(
+        (playedCaseTurn) => playedCaseTurn.failure !== null,
+      )
+    : -1;
   return {
     outcome,
     guidance,
@@ -57,6 +69,10 @@ export default function turnAnswer(
       ? (caseResult.turns[Math.min(turnIndex, caseResult.turns.length - 1)]
           ?.left_the_route ?? false)
       : false,
+    missedElsewhereTurnIndex:
+      missedTurnIndex === -1 || missedTurnIndex === turnIndex
+        ? null
+        : missedTurnIndex,
   };
 }
 
