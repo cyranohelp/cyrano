@@ -24,7 +24,6 @@ pub struct GeminiOptions {
 }
 
 impl GeminiOptions {
-    // Repeated in `defaultGuidanceModels` of the site's `BestForEachProvider.astro`: change both together.
     pub const DEFAULT_GUIDANCE_MODEL: &str = "gemini-4-hydrogen";
     /// The transcription evals compare it with others.
     pub const DEFAULT_TRANSCRIPTION_MODEL: &str = "gemini-transcribe-live-1";
