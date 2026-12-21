@@ -150,11 +150,12 @@ const home = defineCollection({
      */
     betaSection: z.object({
       heading: z.string(),
-      /** Over the prices that follow the beta. */
+      /** Over the prices that follow the beta: when they start. */
       pricesHeading: z.string(),
       /**
-       * Each plan after the beta, and what it gives, if anything more: a
-       * subscription, a one-time purchase, and Linux, free.
+       * Each plan after the beta, and what it gives, if anything more: credits,
+       * bought in packs and spent as Cyrano helps, the AI included; a one-time
+       * purchase; and Linux, free.
        */
       prices: z
         .array(z.object({ price: z.string(), detail: z.string().optional() }))

@@ -205,13 +205,13 @@ Atsakyk trumpai: į kiekvieną klausimą taip arba ne ir kodėl, dviem ar trimis
 
 [betaSection]
 heading = "Nemokamas, kol vyksta beta"
-pricesHeading = "Vėliau"
+pricesHeading = "Nuo 2027 m. I ketvirčio"
 platformsHeading = "Prieinama"
 downloadLabel = "Atsisiųsti {platform} versiją"
 
 [[betaSection.prices]]
-price = "Prenumerata"
-detail = "DI įskaičiuotas, kaina pagal naudojimą"
+price = "Kreditai"
+detail = "DI įskaičiuotas, perkami pagal poreikį"
 
 [[betaSection.prices]]
 price = "Vienkartinis pirkimas"

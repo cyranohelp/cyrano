@@ -202,13 +202,13 @@ Odpowiedz krótko: na każde pytanie tak lub nie i dlaczego, w dwóch lub trzech
 
 [betaSection]
 heading = "Za darmo w wersji beta"
-pricesHeading = "Potem"
+pricesHeading = "Od I kwartału 2027 r."
 platformsHeading = "Dostępny na"
 downloadLabel = "Pobierz dla systemu {platform}"
 
 [[betaSection.prices]]
-price = "Subskrypcja"
-detail = "AI w cenie, opłata zależna od użycia"
+price = "Kredyty"
+detail = "AI w cenie, kupowane w miarę potrzeb"
 
 [[betaSection.prices]]
 price = "Jednorazowy zakup"

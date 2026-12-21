@@ -200,13 +200,13 @@ Sois bref\u00A0: pour chaque question, oui ou non et pourquoi, en deux ou trois 
 
 [betaSection]
 heading = "Gratuit pendant la bêta"
-pricesHeading = "Ensuite"
+pricesHeading = "Dès le 1er trimestre 2027"
 platformsHeading = "Disponible sur"
 downloadLabel = "Télécharger pour {platform}"
 
 [[betaSection.prices]]
-price = "Abonnement"
-detail = "IA incluse, prix selon l’usage"
+price = "Crédits"
+detail = "IA incluse, à acheter selon vos besoins"
 
 [[betaSection.prices]]
 price = "Achat unique"
