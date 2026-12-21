@@ -36,7 +36,7 @@ const FIGURE_COLUMN_MIN_WIDTHS: [f32; 3] = [96.0, 96.0, 120.0];
 /// The menu of `benchmarked_models`, best overall score first, with their
 /// correctness, time and cost in `language`, the best of each in yellow
 /// bold, under `anchor_rect`, as wide as it, or above it where there is no
-/// room below. It opens and closes as `menu_button_clicked` says, and closes
+/// room below. It opens and closes as `menu_open_command` says, and closes
 /// at any click, at Escape and at a pick, with the pointer or the keyboard.
 /// `effective_model` has the chosen look of a tile; picking a model chooses
 /// it, and picking `default_model` empties the field.
@@ -45,7 +45,7 @@ pub(crate) fn model_menu(
     ui: &Ui,
     menu_id: Id,
     anchor_rect: Rect,
-    menu_button_clicked: bool,
+    menu_open_command: Option<SetOpenCommand>,
     model: &mut Option<String>,
     default_model: &str,
     effective_model: &str,
@@ -61,7 +61,7 @@ pub(crate) fn model_menu(
         .shadow(Shadow { offset: [0, 16], blur: 40, spread: 0, color: Color32::from_black_alpha(140) });
     let content_width = anchor_rect.width() - 2.0 * (f32::from(MENU_PADDING) + MENU_OUTLINE_WIDTH);
     Popup::new(menu_id, ui.ctx().clone(), anchor_rect, ui.layer_id())
-        .open_memory(menu_button_clicked.then_some(SetOpenCommand::Toggle))
+        .open_memory(menu_open_command)
         .close_behavior(PopupCloseBehavior::CloseOnClick)
         .align(RectAlign::BOTTOM_START)
         .align_alternatives(&[RectAlign::TOP_START])
