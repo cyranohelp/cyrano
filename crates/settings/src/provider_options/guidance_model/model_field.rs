@@ -22,8 +22,8 @@ const ARROW_HEIGHT: f32 = 6.0;
 /// that `benchmarked_models` lists, any other model as written, and the
 /// default's name, or else its ID, as its hint while blank. While the user
 /// writes in it, it keeps what they write: a benchmarked model's name, the
-/// default's included, chooses that model. Returns the field's rectangle,
-/// and the menu's button.
+/// default's included, chooses that model. Returns the field and the
+/// menu's button.
 pub(crate) fn model_field(
     ui: &mut Ui,
     model: &mut Option<String>,
@@ -32,7 +32,7 @@ pub(crate) fn model_field(
     menu_open: bool,
     menu_button_label: &str,
     text_field_menu_text: &TextFieldMenuText,
-) -> (Rect, Response) {
+) -> (Response, Response) {
     let field_id = ui.make_persistent_id("guidance_model_field");
     let written_id = field_id.with("written");
     // What the user writes stays as written until the field loses the
@@ -62,7 +62,7 @@ pub(crate) fn model_field(
     }
     ui.data_mut(|data| data.insert_temp(written_id, written_model));
     let menu_button = menu_button(ui, field.rect, field_id, menu_open, menu_button_label);
-    (field.rect, menu_button)
+    (field, menu_button)
 }
 
 /// The button with the menu's arrow, inside `field_rect` at its right,

@@ -1,6 +1,6 @@
 use cyrano_configuration::{KeyedAiProvider, Language};
 use cyrano_theme::YELLOW;
-use eframe::egui::{Align, Hyperlink, Layout, Popup, Rect, RichText, Ui, pos2};
+use eframe::egui::{Align, Hyperlink, Layout, Popup, Rect, RichText, SetOpenCommand, Ui, pos2};
 
 use crate::provider_options::guidance_model::model_field::model_field;
 use crate::provider_options::guidance_model::model_menu::model_menu;
@@ -17,8 +17,11 @@ const NOTE_LINE_HEIGHT: f32 = 22.0;
 /// for `default_model`, with the menu of the models that
 /// `model_menu_benchmark` lists, as wide as the form; and under it, a note
 /// when the benchmark does not list the model, beside the link to the
-/// benchmarks page in `language`. A menu that the keyboard closed gives the
-/// focus back to its button, so that the next Tab goes on from there.
+/// benchmarks page in `language`. The menu opens when the field gets the
+/// focus, and its button opens and closes it. A menu that the keyboard
+/// closed gives the focus back to its button, so that the next Tab goes on
+/// from there, unless the field has the focus, where the user goes on
+/// writing.
 pub(crate) fn guidance_model_row(
     ui: &mut Ui,
     model: &mut Option<String>,
@@ -34,7 +37,7 @@ pub(crate) fn guidance_model_row(
     let menu_was_open = Popup::is_id_open(ui.ctx(), menu_id);
     let form_left = ui.cursor().left();
     form_row(ui, &SETTINGS_FORM_LOOK, provider_options_text.guidance_model_label, |ui| {
-        let (field_rect, menu_button) = model_field(
+        let (field, menu_button) = model_field(
             ui,
             model,
             default_model,
@@ -46,14 +49,23 @@ pub(crate) fn guidance_model_row(
         // The model that guides: blank is the default.
         let effective_model =
             model.as_deref().map(str::trim).filter(|model| !model.is_empty()).unwrap_or(default_model).to_string();
+        // A press on the button gives the field the focus too: the button's
+        // click then decides alone, or it would close what the press opened.
+        let menu_open_command = if menu_button.clicked() {
+            Some(SetOpenCommand::Toggle)
+        } else if field.gained_focus() && !menu_button.is_pointer_button_down_on() {
+            Some(SetOpenCommand::Bool(true))
+        } else {
+            None
+        };
         // Shown right after its button, so that Tab goes from the button to
         // the menu's models before the link, which the menu may cover. The
         // menu is an area of its own, and takes no room in the row.
         model_menu(
             ui,
             menu_id,
-            Rect::from_min_max(pos2(form_left, field_rect.top()), field_rect.max),
-            menu_button.clicked(),
+            Rect::from_min_max(pos2(form_left, field.rect.top()), field.rect.max),
+            menu_open_command,
             model,
             default_model,
             &effective_model,
@@ -62,7 +74,7 @@ pub(crate) fn guidance_model_row(
             language,
         );
         let menu_closed = menu_was_open && !Popup::is_id_open(ui.ctx(), menu_id);
-        if menu_closed && !ui.input(|input| input.pointer.any_click()) {
+        if menu_closed && !field.has_focus() && !ui.input(|input| input.pointer.any_click()) {
             menu_button.request_focus();
         }
         let model_is_benchmarked =
@@ -262,6 +274,49 @@ mod tests {
     }
 
     #[test]
+    fn giving_the_field_the_focus_opens_the_menu() {
+        // Setup SUT
+        let figures = json!({ "correctness": "97%", "time": "5.1 s", "cost": "3.60 $" });
+        let model_menu_benchmark: ModelMenuBenchmark = serde_json::from_value(json!({
+            "benchmarks_page_paths": {
+                "de": "/de/benchmarks/", "en": "/benchmarks/", "es": "/es/benchmarks/", "fr": "/fr/benchmarks/",
+                "it": "/it/benchmarks/", "lt": "/lt/benchmarks/", "pl": "/pl/benchmarks/", "pt": "/pt/benchmarks/",
+            },
+            "models": {
+                "openai": [
+                    {
+                        "id": "gpt-6.1-terra",
+                        "name": "GPT-6.1 Terra",
+                        "best": { "correctness": true, "time": true, "cost": true },
+                        "figures": {
+                            "de": figures, "en": figures, "es": figures, "fr": figures,
+                            "it": figures, "lt": figures, "pl": figures, "pt": figures,
+                        },
+                    },
+                    {
+                        "id": "gpt-6.2-sol",
+                        "name": "GPT-6.2 Sol",
+                        "best": { "correctness": false, "time": false, "cost": false },
+                        "figures": {
+                            "de": figures, "en": figures, "es": figures, "fr": figures,
+                            "it": figures, "lt": figures, "pl": figures, "pt": figures,
+                        },
+                    },
+                ],
+                "gemini": [],
+            },
+        }))
+        .unwrap();
+        let mut row_window = RowWindow::new(None, "gpt-6.1-terra", model_menu_benchmark);
+
+        // Exercise
+        row_window.press(Key::Tab);
+
+        // Verify
+        assert!(row_window.menu_is_open());
+    }
+
+    #[test]
     fn picking_a_model_from_the_menu_chooses_its_id() {
         // Setup SUT
         let figures = json!({ "correctness": "97%", "time": "5.1 s", "cost": "3.60 $" });
@@ -430,8 +485,6 @@ mod tests {
         let mut row_window = RowWindow::new(None, "gpt-6.1-terra", model_menu_benchmark);
 
         // Exercise
-        row_window.tab_to("Choose a model");
-        row_window.press(Key::Enter);
         row_window.tab_to("GPT-6.2 Sol");
         row_window.press(Key::Enter);
 
@@ -476,8 +529,6 @@ mod tests {
         let mut row_window = RowWindow::new(None, "gpt-6.1-terra", model_menu_benchmark);
 
         // Exercise
-        row_window.tab_to("Choose a model");
-        row_window.press(Key::Enter);
         row_window.tab_to("GPT-6.2 Sol");
         row_window.press(Key::Enter);
 
@@ -522,8 +573,6 @@ mod tests {
         let mut row_window = RowWindow::new(None, "gpt-6.1-terra", model_menu_benchmark);
 
         // Exercise
-        row_window.tab_to("Choose a model");
-        row_window.press(Key::Enter);
         row_window.tab_to("GPT-6.2 Sol");
         row_window.press(Key::Escape);
 
@@ -532,7 +581,7 @@ mod tests {
     }
 
     #[test]
-    fn one_tab_after_opening_the_menu_from_the_keyboard_focuses_the_first_model() {
+    fn one_tab_after_the_arrow_button_of_an_open_menu_focuses_the_first_model() {
         // Setup SUT
         let figures = json!({ "correctness": "97%", "time": "5.1 s", "cost": "3.60 $" });
         let model_menu_benchmark: ModelMenuBenchmark = serde_json::from_value(json!({
@@ -569,7 +618,6 @@ mod tests {
 
         // Exercise
         row_window.tab_to("Choose a model");
-        row_window.press(Key::Enter);
         row_window.press(Key::Tab);
 
         // Verify
