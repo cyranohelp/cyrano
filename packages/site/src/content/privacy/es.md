@@ -199,10 +199,8 @@ momento.
 
 ### Los correos que nos escribes
 
-Si nos escribes, guardamos tu correo para contestarte y atender lo que nos
-pides.
-
-<!-- TO CONFIRM: how long emails to us, and the waiting list's emails, are kept, and who hosts the mailbox that receives them, to name under "Who else handles it". -->
+Si nos escribes, guardamos tu correo durante un año para contestarte y atender
+lo que nos pides, y después lo borramos.
 
 ### Por qué lo tenemos, y durante cuánto tiempo
 
@@ -215,9 +213,8 @@ pides.
 - **Tu correo en la lista de espera**: porque nos pediste que te escribiéramos,
   es decir, con tu consentimiento. Se guarda hasta que te hayamos escrito.
 - **Los correos que nos escribes**: para contestarte, como interés legítimo
-  nuestro, o porque la ley lo exige cuando ejerces tus derechos.
-
-<!-- TO CONFIRM: the legal basis chosen for each: legitimate interest for the counts and update checks, the performance of a contract for the relay server's connection, consent for the waiting list, and legitimate interest or a legal obligation for emails. -->
+  nuestro, o porque la ley lo exige cuando ejerces tus derechos. Se guardan un
+  año.
 
 Nunca vendemos tus datos ni los usamos para publicidad, y no tomamos decisiones
 automatizadas sobre ti.
@@ -232,6 +229,13 @@ fuera de la Unión Europea. AWS trata tus datos solo siguiendo nuestras
 instrucciones.
 
 <!-- TO CONFIRM: the AWS company that the data processing agreement is with, and the safeguards, such as the standard contractual clauses, for what CloudFront handles outside the European Union. -->
+
+Nuestro buzón, que recibe los correos que nos escribes y las direcciones de la
+lista de espera, lo aloja FounderMail, un servicio de correo de la empresa
+italiana Webco S.r.l.s. Guarda el correo en Estados Unidos, en los centros de
+datos de Microsoft, con las garantías que exige para ello la ley de la UE: el
+Marco de Privacidad de Datos UE-EE. UU. y las cláusulas contractuales tipo de la
+Comisión Europea. Solo los trata siguiendo nuestras instrucciones.
 
 ### Tus derechos
 

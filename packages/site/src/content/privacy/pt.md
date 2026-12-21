@@ -203,10 +203,8 @@ apagar a qualquer momento.
 
 ### Os emails que nos escreve
 
-Se nos escrever, guardamos o seu email para lhe responder e tratar do que nos
-pede.
-
-<!-- TO CONFIRM: how long emails to us, and the waiting list's emails, are kept, and who hosts the mailbox that receives them, to name under "Who else handles it". -->
+Se nos escrever, guardamos o seu email durante um ano para lhe responder e
+tratar do que nos pede, e depois apagamo-lo.
 
 ### Porque os temos, e durante quanto tempo
 
@@ -219,9 +217,8 @@ pede.
 - **O seu email na lista de espera**: porque nos pediu para lhe escrever, ou
   seja, com o seu consentimento. Guardado até lhe termos escrito.
 - **Os emails que nos escreve**: para lhe responder, como interesse legítimo
-  nosso, ou porque a lei o exige quando exerce os seus direitos.
-
-<!-- TO CONFIRM: the legal basis chosen for each: legitimate interest for the counts and update checks, the performance of a contract for the relay server's connection, consent for the waiting list, and legitimate interest or a legal obligation for emails. -->
+  nosso, ou porque a lei o exige quando exerce os seus direitos. Guardados
+  durante um ano.
 
 Nunca vendemos os seus dados nem os usamos para publicidade, e não tomamos
 decisões automatizadas sobre si.
@@ -235,6 +232,13 @@ ajudantes a partir do local mais próximo de si, que pode ficar fora da União
 Europeia. A AWS trata os seus dados apenas segundo as nossas instruções.
 
 <!-- TO CONFIRM: the AWS company that the data processing agreement is with, and the safeguards, such as the standard contractual clauses, for what CloudFront handles outside the European Union. -->
+
+A nossa caixa de correio, que recebe os emails que nos escreve e os endereços da
+lista de espera, é alojada pelo FounderMail, um serviço de email da empresa
+italiana Webco S.r.l.s. Guarda o email nos Estados Unidos, nos centros de dados
+da Microsoft, com as garantias que a lei da UE exige para isso: o Quadro de
+Privacidade de Dados UE-EUA e as cláusulas contratuais-tipo da Comissão
+Europeia. Só os trata segundo as nossas instruções.
 
 ### Os seus direitos
 

@@ -198,10 +198,8 @@ mūsų jį ištrinti.
 
 ### Jūsų mums rašomi laiškai
 
-Jei mums parašote, saugome jūsų laišką, kad galėtume atsakyti ir įvykdyti jūsų
-prašymą.
-
-<!-- TO CONFIRM: how long emails to us, and the waiting list's emails, are kept, and who hosts the mailbox that receives them, to name under "Who else handles it". -->
+Jei mums parašote, jūsų laišką saugome metus, kad galėtume atsakyti ir įvykdyti
+jūsų prašymą, o tada ištriname.
 
 ### Kodėl tai turime ir kiek laiko
 
@@ -215,9 +213,7 @@ prašymą.
   parašyti, t. y. jūsų sutikimu. Saugoma, kol jums parašome.
 - **Jūsų mums rašomi laiškai**: kad jums atsakytume, kaip mūsų teisėtas
   interesas, arba todėl, kad to reikalauja įstatymas, kai naudojatės savo
-  teisėmis.
-
-<!-- TO CONFIRM: the legal basis chosen for each: legitimate interest for the counts and update checks, the performance of a contract for the relay server's connection, consent for the waiting list, and legitimate interest or a legal obligation for emails. -->
+  teisėmis. Saugoma metus.
 
 Niekada neparduodame jūsų duomenų, nenaudojame jų reklamai ir nepriimame apie
 jus jokių automatizuotų sprendimų.
@@ -231,6 +227,13 @@ programėlėje atsako iš jums artimiausios vietos, kuri gali būti ir už Europ
 Sąjungos ribų. AWS tvarko jūsų duomenis tik pagal mūsų nurodymus.
 
 <!-- TO CONFIRM: the AWS company that the data processing agreement is with, and the safeguards, such as the standard contractual clauses, for what CloudFront handles outside the European Union. -->
+
+Mūsų pašto dėžutę, į kurią ateina jūsų mums rašomi laiškai ir laukiančiųjų
+sąrašo adresai, teikia FounderMail – Italijos įmonės Webco S.r.l.s. el. pašto
+paslauga. Ji saugo laiškus Jungtinėse Valstijose, Microsoft duomenų centruose,
+taikydama apsaugos priemones, kurių tam reikalauja ES teisė: ES ir JAV duomenų
+privatumo sistemą ir Europos Komisijos standartines sutarčių sąlygas. Laiškus ji
+tvarko tik pagal mūsų nurodymus.
 
 ### Jūsų teisės
 

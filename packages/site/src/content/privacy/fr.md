@@ -208,10 +208,8 @@ moment.
 
 ### Les e-mails que vous nous écrivez
 
-Si vous nous écrivez, nous gardons votre e-mail pour vous répondre et traiter
-votre demande.
-
-<!-- TO CONFIRM: how long emails to us, and the waiting list's emails, are kept, and who hosts the mailbox that receives them, to name under "Who else handles it". -->
+Si vous nous écrivez, nous gardons votre e-mail pendant un an pour vous répondre
+et traiter votre demande, puis nous le supprimons.
 
 ### Pourquoi nous les avons, et combien de temps
 
@@ -227,8 +225,7 @@ votre demande.
   vous ayons écrit.
 - **Les e-mails que vous nous écrivez** : pour vous répondre, au titre de notre
   intérêt légitime, ou parce que la loi l’exige quand vous exercez vos droits.
-
-<!-- TO CONFIRM: the legal basis chosen for each: legitimate interest for the counts and update checks, the performance of a contract for the relay server's connection, consent for the waiting list, and legitimate interest or a legal obligation for emails. -->
+  Gardés un an.
 
 Nous ne vendons jamais vos données, nous ne les utilisons pas pour la publicité
 et nous ne prenons aucune décision automatisée à votre sujet.
@@ -243,6 +240,14 @@ se trouver hors de l’Union européenne. AWS ne traite vos données que selon n
 instructions.
 
 <!-- TO CONFIRM: the AWS company that the data processing agreement is with, and the safeguards, such as the standard contractual clauses, for what CloudFront handles outside the European Union. -->
+
+Notre boîte mail, qui reçoit les e-mails que vous nous écrivez et les adresses
+de la liste d’attente, est hébergée par FounderMail, un service de messagerie de
+la société italienne Webco S.r.l.s. Il stocke les e-mails aux États-Unis, dans
+les centres de données de Microsoft, avec les garanties que le droit de l’UE
+exige pour cela : le cadre de protection des données UE–États-Unis et les
+clauses contractuelles types de la Commission européenne. Il ne les traite que
+selon nos instructions.
 
 ### Vos droits
 
