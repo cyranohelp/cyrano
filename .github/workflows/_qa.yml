@@ -69,6 +69,13 @@ jobs:
         run: scripts/qa/system-independent-checks.sh
       - name: System-dependent checks
         run: scripts/qa/system-dependent-checks.sh
+      - name: Build the tests that need GNOME Shell, for the cache
+        # The gnome-shell-tests jobs restore this job's cache, and building
+        # their packages alone gives the dependencies other features than
+        # building the whole workspace: without this step, those jobs would
+        # compile a fifth of them again, for minutes.
+        if: github.ref == 'refs/heads/main'
+        run: scripts/gnome-shell-tests/build-tests.sh
 
   select-jobs:
     runs-on: ubuntu-24.04
@@ -163,7 +170,7 @@ jobs:
         run: rustup toolchain install
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
-          # The qa job's, which builds the same dependencies.
+          # The qa job's, which on main builds these tests too.
           shared-key: qa
           save-if: false
       - name: GNOME Shell tests
