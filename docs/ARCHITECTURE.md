@@ -583,8 +583,8 @@ must be transparent (on XFCE, with the compositor on).
   `CYRANO_LOG_STATES` makes it write to its standard error, and from the
   requests that the fake server received. `scripts/deb-tests.sh` and
   `scripts/macos-app-tests.sh` run both tests, the same AI support session; they
-  need a release build, so CI runs them only when the desktop app, its packaging
-  or its assets change.
+  need a release build, so a pull request runs them only when it changes the
+  desktop app, its packaging or its assets.
 - The guidance model evals measure the live model, not the code: a run of
   `mise run guidance-evals` sends real queries, on screenshots captured in a
   container of the Linux desktop, and grades the answers. Nothing runs them on

@@ -66,20 +66,12 @@ cleanup() {
 }
 trap cleanup EXIT
 
-package_arguments=()
-for package in "${gnome_shell_test_packages[@]}"; do
-    package_arguments+=(--package "$package")
-done
-
 # The test binaries, which cargo lists in its messages, into
 # $work_directory/tests, where every container finds them.
 echo "== building the tests that need GNOME Shell"
 mkdir "$work_directory/tests"
 if [[ "$(uname -s)" == Linux ]]; then
-    # The prebuilt libwebrtc of scripts/libwebrtc-pin.sh, verified.
-    LK_CUSTOM_WEBRTC=$(scripts/fetch-libwebrtc.sh)
-    export LK_CUSTOM_WEBRTC
-    cargo test --locked "${package_arguments[@]}" --test on_gnome_shell --no-run --message-format=json-render-diagnostics \
+    scripts/gnome-shell-tests/build-tests.sh --message-format=json-render-diagnostics \
         > "$work_directory/cargo-messages.json"
     repository_in_build=$PWD
 else
@@ -105,6 +97,10 @@ else
         echo "GNOME Shell tests: libwebrtc is outside the repository, at $libwebrtc_directory" >&2
         exit 1
     fi
+    package_arguments=()
+    for package in "${gnome_shell_test_packages[@]}"; do
+        package_arguments+=(--package "$package")
+    done
     "$engine" run --rm --volume "$PWD:/repository" --workdir /repository \
         --volume cyrano-gnome-shell-tests-cargo-registry:/usr/local/cargo/registry \
         --env RUSTUP_TOOLCHAIN="$toolchain" --env CARGO_TARGET_DIR=/repository/target/gnome-shell-tests \
