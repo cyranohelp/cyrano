@@ -104,13 +104,14 @@ detailsHeading: "Os detalhes"
 
 ### Quem é responsável
 
-O Cyrano é desenvolvido por floor 0, em Vilnius, Lituânia. floor 0 é responsável
-pelos dados pessoais que esta política descreve: nas palavras do RGPD, a lei de
-proteção de dados da União Europeia, é o responsável pelo tratamento. Para
-qualquer pergunta sobre os seus dados, ou para exercer os seus direitos, escreva
-para [privacy@cyrano.help](mailto:privacy@cyrano.help).
+O Cyrano é desenvolvido por Paolo Scanferla, com o nome floor 0, em Vilnius,
+Lituânia. Nas palavras do RGPD, a lei de proteção de dados da União Europeia, a
+responsabilidade pelo tratamento dos dados pessoais que esta política descreve
+cabe a Paolo Scanferla. Para qualquer pergunta sobre os seus dados, ou para
+exercer os seus direitos, escreva para
+[privacy@cyrano.help](mailto:privacy@cyrano.help).
 
-<!-- TO CONFIRM: floor 0's legal form, company code and postal address, which the GDPR asks to give here. -->
+<!-- TO CONFIRM: when floor 0 is registered as a company, in January 2027, name it here as the controller, with its legal form, company code and postal address. -->
 
 ### O que nunca chega até nós
 

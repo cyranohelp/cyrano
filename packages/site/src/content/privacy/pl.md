@@ -106,13 +106,14 @@ detailsHeading: "Szczegóły"
 
 ### Kto odpowiada
 
-Cyrano jest tworzony przez floor 0 w Wilnie na Litwie. floor 0 odpowiada za dane
-osobowe, które opisuje ta polityka: w języku RODO, unijnego prawa o ochronie
-danych, jest administratorem. W każdej sprawie dotyczącej twoich danych albo aby
-skorzystać ze swoich praw, napisz na adres
+Cyrano jest tworzony przez Paolo Scanferla pod nazwą floor 0, w Wilnie na
+Litwie. Za dane osobowe, które opisuje ta polityka, odpowiada Paolo Scanferla: w
+rozumieniu RODO, unijnego prawa o ochronie danych, to Paolo Scanferla decyduje o
+celach i sposobach ich przetwarzania. W każdej sprawie dotyczącej twoich danych
+albo aby skorzystać ze swoich praw, napisz na adres
 [privacy@cyrano.help](mailto:privacy@cyrano.help).
 
-<!-- TO CONFIRM: floor 0's legal form, company code and postal address, which the GDPR asks to give here. -->
+<!-- TO CONFIRM: when floor 0 is registered as a company, in January 2027, name it here as the controller, with its legal form, company code and postal address. -->
 
 ### Co nigdy do nas nie trafia
 

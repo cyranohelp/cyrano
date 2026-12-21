@@ -106,13 +106,13 @@ detailsHeading: "Die Details"
 
 ### Wer verantwortlich ist
 
-Cyrano wird von floor 0 in Vilnius, Litauen, entwickelt. floor 0 ist für die
-personenbezogenen Daten verantwortlich, die diese Erklärung beschreibt: In den
-Worten der DSGVO, des Datenschutzgesetzes der Europäischen Union, ist floor 0
-der Verantwortliche. Für jede Frage zu deinen Daten, oder um deine Rechte
-auszuüben, schreib an [privacy@cyrano.help](mailto:privacy@cyrano.help).
+Cyrano wird von Paolo Scanferla unter dem Namen floor 0 in Vilnius, Litauen,
+entwickelt. Verantwortlich im Sinne der DSGVO, des Datenschutzgesetzes der
+Europäischen Union, für die personenbezogenen Daten, die diese Erklärung
+beschreibt, ist Paolo Scanferla. Für jede Frage zu deinen Daten, oder um deine
+Rechte auszuüben, schreib an [privacy@cyrano.help](mailto:privacy@cyrano.help).
 
-<!-- TO CONFIRM: floor 0's legal form, company code and postal address, which the GDPR asks to give here. -->
+<!-- TO CONFIRM: when floor 0 is registered as a company, in January 2027, name it here as the controller, with its legal form, company code and postal address. -->
 
 ### Was nie zu uns gelangt
 
