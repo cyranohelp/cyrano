@@ -1,0 +1,10 @@
+{
+  // The site's type check, in which Astro's content mapper lets tsc read the
+  // .astro files. Apart from tsconfig.json, which oxlint's type-aware rules
+  // read: oxlint refuses a project with content mappers. Merge the two once it
+  // takes them.
+  "extends": "./tsconfig.json",
+  "contentMappers": [
+    { "package": "@astrojs/ts-content-mapper", "extensions": [".astro"] }
+  ]
+}
