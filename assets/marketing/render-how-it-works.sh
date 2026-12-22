@@ -49,33 +49,23 @@ STEP_SCALE=0.77
 STEP_TOP=61
 
 CAPTION_SIZE=42
-CAPTION_LINE_HEIGHT=50
-CAPTION_MIDDLE=533
+CAPTION_MIDDLE=512
 BADGE_RADIUS=32
 BADGE_GAP=18
 
-# A step's number and caption, centred together under its illustration, the
-# number and the caption's lines all centred on the same height.
-# Arguments: number, badge outline, text colour, lines.
+# A step's number and caption, centred together under its illustration.
+# Arguments: number, badge outline, text colour, caption.
 caption() {
-    local number=$1 badge_stroke=$2 fill=$3
-    shift 3
-    local line text_width=0 line_width
-    for line in "$@"; do
-        line_width=$(magick -font "$BOLD_FONT" -pointsize "$CAPTION_SIZE" label:"$line" -format "%w" info:)
-        if ((line_width > text_width)); then text_width=$line_width; fi
-    done
+    local number=$1 badge_stroke=$2 fill=$3 text=$4
+    local text_width
+    text_width=$(magick -font "$BOLD_FONT" -pointsize "$CAPTION_SIZE" label:"$text" -format "%w" info:)
     local left=$((250 - (2 * BADGE_RADIUS + BADGE_GAP + text_width) / 2))
     local badge_x=$((left + BADGE_RADIUS)) text_x=$((left + 2 * BADGE_RADIUS + BADGE_GAP))
+    # Half of the capitals' height, 0.67 of the type's size, under the middle.
+    local baseline=$((CAPTION_MIDDLE + CAPTION_SIZE * 67 / 200))
     echo "<circle cx='$badge_x' cy='$CAPTION_MIDDLE' r='$BADGE_RADIUS' fill='$YELLOW' stroke='$badge_stroke' stroke-width='3'/>"
     echo "<text x='$badge_x' y='$((CAPTION_MIDDLE + 13))' text-anchor='middle' font-size='38' fill='$INK'>$number</text>"
-    # The lines reach from the first one's capitals, 0.67 of the type's size
-    # high, to the last one's baseline.
-    local baseline=$((CAPTION_MIDDLE + (CAPTION_SIZE * 67 / 100 - ($# - 1) * CAPTION_LINE_HEIGHT) / 2))
-    for line in "$@"; do
-        echo "<text x='$text_x' y='$baseline' font-size='$CAPTION_SIZE' fill='$fill'>$line</text>"
-        baseline=$((baseline + CAPTION_LINE_HEIGHT))
-    done
+    echo "<text x='$text_x' y='$baseline' font-size='$CAPTION_SIZE' fill='$fill'>$text</text>"
 }
 
 # Arguments: output, theme (dark|light).
@@ -113,7 +103,7 @@ render_how_it_works() {
     fi
 
     cat >"$work_directory/how-it-works.svg" <<EOF
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1676 576" width="1676" height="576" font-family="Atkinson Hyperlegible" font-weight="700">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1676 552" width="1676" height="552" font-family="Atkinson Hyperlegible" font-weight="700">
   <defs>
     <linearGradient id="key-face" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="$key_face_top"/><stop offset="1" stop-color="$key_face_bottom"/>
@@ -161,7 +151,7 @@ render_how_it_works() {
       $rays_outline
       <path d="$rays" stroke="$YELLOW" stroke-width="13"/>
     </g>
-    $(caption 1 "$shape_stroke" "$primary" "They hold F12.")
+    $(caption 1 "$shape_stroke" "$primary" "They press a key")
   </g>
 
   <!-- Step 2: the man, his question, and his voice. -->
@@ -181,7 +171,7 @@ render_how_it_works() {
       $bars_outline
       <path d="$bars" stroke="$YELLOW" stroke-width="$bar_width"/>
     </g>
-    $(caption 2 "$shape_stroke" "$primary" "They ask in their" "own words.")
+    $(caption 2 "$shape_stroke" "$primary" "They ask")
   </g>
 
   <!-- Step 3: a window as Cyrano dims it, with the target left bright. -->
@@ -224,7 +214,7 @@ render_how_it_works() {
         fill="$INK" stroke="$YELLOW" stroke-width="4" stroke-linejoin="round"/>
       <text x="235" y="366" text-anchor="middle" font-size="34" fill="$WHITE">Click Attach</text>
     </g>
-    $(caption 3 "$shape_stroke" "$primary" "Cyrano points at" "what to click next.")
+    $(caption 3 "$shape_stroke" "$primary" "Cyrano guides them")
   </g>
 </svg>
 EOF

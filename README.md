@@ -12,7 +12,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/marketing/how-it-works.png">
     <source media="(prefers-color-scheme: light)" srcset="assets/marketing/how-it-works-light.png">
-    <img src="assets/marketing/how-it-works.png" alt="How it works: 1. They hold F12. 2. They ask in their own words, such as “How do I attach a photo to this email?”. 3. Cyrano points at what to click next, such as the Attach button." width="838">
+    <img src="assets/marketing/how-it-works.png" alt="How it works: 1. They press a key, F12. 2. They ask, for example “How do I attach a photo to this email?”. 3. Cyrano guides them, here by pointing at the Attach button." width="838">
   </picture>
 </p>
 
