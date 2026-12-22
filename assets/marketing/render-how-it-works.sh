@@ -121,11 +121,11 @@ render_how_it_works() {
     </filter>
   </defs>
 
-  <!-- The title, over the hero's brush stroke. -->
-  <svg x="650.5" y="114" width="375" height="18" viewBox="0 0 300 18" preserveAspectRatio="none">
+  <!-- The title, over the hero's brush stroke, in line with the first step. -->
+  <svg x="38.5" y="114" width="357" height="18" viewBox="0 0 300 18" preserveAspectRatio="none">
     <path fill="$YELLOW" d="M3 11 C40 4 150 1 297 5 C299 5 299 8 296 8 C190 8 90 11 6 17 C1 17 0 12 3 11 Z"/>
   </svg>
-  <text x="838" y="111" text-anchor="middle" font-size="58" letter-spacing="-1" fill="$primary">How it works</text>
+  <text x="44.6" y="111" font-size="58" letter-spacing="-1" fill="$primary">How it works</text>
 
   <!-- The arrows between the steps. -->
   <g fill="none" stroke="$arrow" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
