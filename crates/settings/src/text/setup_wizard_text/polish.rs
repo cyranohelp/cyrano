@@ -40,4 +40,5 @@ pub(super) const POLISH: SetupWizardText = SetupWizardText {
     back: "Wstecz",
     next: "Dalej",
     finish: "Gotowe",
+    laptop_fn_hint: "Na niektórych laptopach przytrzymaj też Fn albo wróć i wybierz inny klawisz.",
 };

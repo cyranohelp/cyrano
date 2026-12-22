@@ -25,6 +25,7 @@ impl SettingsApp {
                     | Some(
                         SaveOutcome::InvalidShortcut
                         | SaveOutcome::NoAutostartEntry
+                        | SaveOutcome::NoRunValue
                         | SaveOutcome::RequiresSystemApproval
                         | SaveOutcome::Failed(_),
                     ),

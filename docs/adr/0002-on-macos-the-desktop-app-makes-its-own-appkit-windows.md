@@ -37,10 +37,13 @@ its own.
   with a refresh of the display, through a display link, and any other from the
   main dispatch queue. AppKit's own run loop drives it.
 - `DesktopAppScene` holds everything the windows paint and every command they
-  send, with no windowing code. The macOS host and the eframe host on Linux are
-  thin around it. Put new behaviour in the scene, never in one host.
+  send, with no windowing code. The hosts of macOS, Linux and Windows are thin
+  around it. Put new behaviour in the scene, never in one host.
 - On Linux the windows stay eframe's, through XWayland under Wayland too: see
-  ADR 5.
+  ADR 5. On Windows they stay eframe's too, which `crates/ui/src/win32_host/`
+  adapts through their handles: a window procedure ahead of winit's keeps them
+  from taking focus (`WS_EX_NOACTIVATE`, `MA_NOACTIVATE`), without a fork of
+  winit.
 - Known costs: the host forwards only what the desktop app uses. That is mouse
   movement, clicks of any button and the cursor icon. It does not forward the
   keyboard, scrolling, text input or AccessKit. A control that needs one of

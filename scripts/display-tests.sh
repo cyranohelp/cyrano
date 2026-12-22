@@ -1,16 +1,19 @@
 #!/usr/bin/env bash
 # The tests that need a display, which `#[ignore]` marks: those of the
-# requirement implementations that capture the screen and read the pointer.
+# requirement implementations that capture the screen and read the pointer,
+# and on Windows those of the user interface's windows.
 # They run one at a time, since they paint or cover the screen and move the
 # pointer. scripts/qa/system-dependent-checks.sh runs them on Linux, and on
-# macOS in CI; `mise run test:display` runs them alone. Those that need GNOME Shell on Wayland run in
-# scripts/gnome-shell-tests.sh instead.
+# macOS and Windows in CI; `mise run test:display` runs them alone. Those that
+# need GNOME Shell on Wayland run in scripts/gnome-shell-tests.sh instead.
 #
 # - On Linux, under Xvfb, on a display of their own.
 # - On macOS, on the display of the desktop session, whose pointer they move:
 #   the process that runs them needs the permissions to record the screen and to
 #   post events, which GitHub's macOS runners grant to their jobs. Elsewhere
 #   macOS asks for them, for the terminal, at the first run.
+# - On Windows, in Git Bash, on the display of the interactive session, whose
+#   pointer they move, as GitHub's Windows runners have one.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -40,6 +43,23 @@ case "$(uname -s)" in
         ;;
     Darwin)
         cargo test --workspace --tests -- --ignored --test-threads=1
+        ;;
+    MINGW* | MSYS*)
+        cargo test --workspace --exclude cyrano-ui --tests -- --ignored --test-threads=1
+        # The tests of the user interface's windows, each in a process of its
+        # own, since winit makes one event loop per process. The list is
+        # taken apart from the loop: a command substitution in the loop's word
+        # list fails without stopping the script, which would then run no test
+        # and succeed.
+        ui_tests=(cargo test --quiet --package cyrano-ui --test on_the_windows_display -- --ignored)
+        test_names=$("${ui_tests[@]}" --list --format=terse | tr -d '\r' | sed -n 's/: test$//p')
+        if [[ -z "$test_names" ]]; then
+            echo "display tests: the user interface's tests of the Windows display list no test" >&2
+            exit 1
+        fi
+        for test_name in $test_names; do
+            "${ui_tests[@]}" --exact "$test_name"
+        done
         ;;
     *)
         echo "display tests: no display tests for $(uname -s)" >&2

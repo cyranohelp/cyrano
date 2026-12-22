@@ -25,8 +25,19 @@ pub struct Shortcut {
 }
 
 impl Shortcut {
-    /// The shortcut that asks for help, unless the configuration sets one.
+    /// The shortcut that asks for help, unless the configuration sets one:
+    /// one key, easy to hold while speaking, that applications seldom take.
+    /// F12 opens only the browsers' developer tools.
+    #[cfg(not(windows))]
     pub const DEFAULT: Shortcut = Shortcut { modifiers: Modifiers::empty(), code: Code::F12 };
+    /// On Windows, F8: Windows reserves F12 for debuggers, and Microsoft says
+    /// not to register it as a shortcut. The keys next to it are taken: F11
+    /// makes the browsers and Explorer full screen, F10 opens the menu bar of
+    /// Windows's own applications, and Shift+F10 the context menu, and F9
+    /// toggles Firefox's Reader View; F8 is free in the browsers, Explorer
+    /// and Windows itself.
+    #[cfg(windows)]
+    pub const DEFAULT: Shortcut = Shortcut { modifiers: Modifiers::empty(), code: Code::F8 };
 }
 
 impl FromStr for Shortcut {

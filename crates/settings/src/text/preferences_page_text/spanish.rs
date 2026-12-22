@@ -32,4 +32,5 @@ pub(crate) const SPANISH: PreferencesPageText = PreferencesPageText {
         search: "Buscar",
         favourites: "Favoritos",
     },
+    shortcut_laptop_fn_hint: "En algunos portátiles, mantén pulsada también Fn.",
 };

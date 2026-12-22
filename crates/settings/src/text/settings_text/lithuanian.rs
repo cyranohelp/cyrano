@@ -14,6 +14,7 @@ pub(super) const LITHUANIAN: SettingsText = SettingsText {
     not_saved: "Neišsaugota:",
     invalid_shortcut: "spartusis klavišas nėra tinkamas klavišų derinys.",
     no_autostart_entry: "nėra automatinio paleidimo įrašo, kuris paleistų Cyrano: įdiekite jį su jo paketu.",
+    no_run_value: "Cyrano nėra tarp Windows paleisties programėlių: iš naujo įdiekite jį iš cyrano.help.",
     switch_on_in_login_items: "įjunkite Cyrano programoje „System Settings“ → „General“ → „Login Items“.",
     configuration_load_problem: "Nustatymų nepavyko perskaityti, todėl forma tuščia; išsaugojus jie bus pakeisti.",
     close: "Uždaryti",

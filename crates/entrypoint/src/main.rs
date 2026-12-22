@@ -27,6 +27,9 @@
 //! process only when it starts: a new desktop app then waits for this one to end, and
 //! opens the settings window where the user left it.
 
+// A release on Windows opens no console: it lives in the notification area.
+#![cfg_attr(all(target_os = "windows", not(debug_assertions)), windows_subsystem = "windows")]
+
 mod ai_provider_readiness;
 mod cloud_client;
 mod cloud_urls;
@@ -243,5 +246,5 @@ fn readiness(home: &Path) -> Result<AiProviderReadiness, String> {
 }
 
 fn home() -> Result<PathBuf, String> {
-    std::env::var_os("HOME").map(PathBuf::from).ok_or("HOME is not set".to_string())
+    std::env::home_dir().ok_or("the user's home is unknown".to_string())
 }

@@ -7,6 +7,8 @@ pub(crate) enum SaveOutcome {
     InvalidShortcut,
     /// No autostart entry runs the desktop app, to start it at login.
     NoAutostartEntry,
+    /// No value of the run key runs the desktop app, to start it at login.
+    NoRunValue,
     /// The user must switch Cyrano on in System Settings' login items.
     RequiresSystemApproval,
     /// A file could not be written. The message is the system's.
@@ -21,6 +23,7 @@ impl SaveOutcome {
             SaveOutcome::Saved => None,
             SaveOutcome::InvalidShortcut => Some(format!("{} {}", text.not_saved, text.invalid_shortcut)),
             SaveOutcome::NoAutostartEntry => Some(format!("{} {}", text.not_saved, text.no_autostart_entry)),
+            SaveOutcome::NoRunValue => Some(format!("{} {}", text.not_saved, text.no_run_value)),
             SaveOutcome::RequiresSystemApproval => {
                 Some(format!("{} {}", text.not_saved, text.switch_on_in_login_items))
             }

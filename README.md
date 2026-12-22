@@ -10,7 +10,7 @@
 
 ### How it works
 
-1. They hold `F12`.
+1. They hold `F12` (`F8` on Windows).
 2. They ask in their own words.
 3. Cyrano points at what to click next.
 

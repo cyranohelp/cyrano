@@ -348,7 +348,9 @@
    and the one for the other computers, with their download, lie one over the
    other, each laid out wherever the page shows the other, so that the box is
    as tall on every computer. Each keeps its parts at its bottom. Where the
-   page cannot tell the computer, only the other computers' shows. */
+   page cannot tell the computer, only the other computers' shows, and once a
+   release holds Windows's setup program, as the page's head tells it, Windows
+   has the other computers' layout too, and no waiting list. */
 .beta-layouts {
   flex: 0 0 100%;
   min-width: 0;
@@ -369,7 +371,19 @@
   visibility: hidden;
 }
 
-:root:not([data-platform]) .beta-layout-windows {
+:root:not([data-platform]) .beta-layout-windows,
+:root[data-windows-released] .beta-layout-windows {
+  display: none;
+}
+
+:root[data-windows-released][data-platform="windows"] .beta-layout-installable {
+  visibility: visible;
+}
+
+:root[data-windows-released] .beta-waiting-list-item,
+:root:not([data-windows-released])
+  .beta-other-downloads
+  li[data-platform="windows"]:not(.beta-waiting-list-item) {
   display: none;
 }
 
@@ -388,7 +402,9 @@
 }
 
 [data-platform="macos"] .beta-download[data-platform="macos"],
-[data-platform="linux"] .beta-download[data-platform="linux"] {
+[data-platform="linux"] .beta-download[data-platform="linux"],
+:root[data-windows-released][data-platform="windows"]
+  .beta-download[data-platform="windows"] {
   display: flex;
 }
 
@@ -456,11 +472,11 @@
   flex-direction: column;
 }
 
-.beta-other-downloads li[data-platform="windows"] {
+.beta-other-downloads .beta-waiting-list-item {
   order: 1;
 }
 
-:root:not([data-platform]) .beta-other-downloads li[data-platform="windows"] {
+:root:not([data-platform]) .beta-other-downloads .beta-waiting-list-item {
   grid-column: 1 / -1;
 }
 

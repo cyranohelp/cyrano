@@ -4,7 +4,9 @@
 use cyrano_ai_support_session::{PixelPoint, PointerObserver, PointerSnapshot, RequirementError};
 
 /// Reads the global pointer position, its buttons' states and their press
-/// counts on macOS.
+/// counts on macOS. CoreGraphics reads the session's own state of the
+/// buttons, which no application in front hides from another: a poll fails
+/// only when the primary display is gone.
 #[derive(Default)]
 pub struct CoreGraphicsPointerObserver;
 

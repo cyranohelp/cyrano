@@ -25,6 +25,7 @@ impl DesktopAppUserAgent {
         let platform_name = match self.platform {
             Platform::Macos => "macos",
             Platform::Linux => "linux",
+            Platform::Windows => "windows",
         };
         format!("cyrano/{} ({platform_name})", self.version)
     }
@@ -60,7 +61,7 @@ mod tests {
 
     #[test]
     fn the_header_of_each_platform_parses_back_into_its_user_agent() {
-        for platform in [Platform::Macos, Platform::Linux] {
+        for platform in [Platform::Macos, Platform::Linux, Platform::Windows] {
             // Setup SUT
             let desktop_app_user_agent = DesktopAppUserAgent { version: Version::new(1, 10, 3), platform };
 
@@ -81,7 +82,7 @@ mod tests {
     #[test]
     fn an_unknown_platform_is_not_the_desktop_apps() {
         // Exercise and verify
-        assert_eq!(DesktopAppUserAgent::parse("cyrano/0.2.0 (windows)"), None);
+        assert_eq!(DesktopAppUserAgent::parse("cyrano/0.2.0 (freebsd)"), None);
     }
 
     #[test]

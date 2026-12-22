@@ -36,6 +36,12 @@ pub(crate) const HEADER_MARGIN: Margin = match CloseControlLook::OF_SYSTEM {
         top: 0,
         bottom: 0,
     },
+    CloseControlLook::Windows => Margin {
+        left: 18,
+        right: (CloseControlLook::Windows.extent_from_edge() + HEADER_CLOSE_CONTROL_GAP) as i8,
+        top: 0,
+        bottom: 0,
+    },
 };
 /// Beside the footer's buttons.
 pub(crate) const FOOTER_HORIZONTAL_MARGIN: i8 = 24;

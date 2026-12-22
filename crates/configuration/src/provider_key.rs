@@ -2,7 +2,8 @@ use crate::KeyedAiProvider;
 use crate::keychain_entry::KeychainEntry;
 
 /// The user's own key for an AI provider, kept in the system's keychain
-/// (macOS's Keychain, the Secret Service on Linux), never in the
+/// (macOS's Keychain, the Secret Service on Linux, Windows's Credential
+/// Manager), never in the
 /// configuration file. Each provider's key is kept apart, so that switching
 /// provider keeps the other's.
 pub struct ProviderKey;

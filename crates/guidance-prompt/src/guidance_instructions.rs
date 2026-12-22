@@ -16,6 +16,7 @@ pub fn guidance_instructions(
     let desktop_description = match desktop {
         Desktop::Macos => "macOS, with a mouse or a trackpad",
         Desktop::Linux => "Ubuntu with the XFCE desktop, with a mouse",
+        Desktop::Windows => "Windows 11, with a mouse or a touchpad",
     };
     let example_phrases = ExamplePhrases::of(language);
     // The model writes in the request's language, which may not be the
@@ -74,6 +75,20 @@ mod tests {
         // Verify
         assert!(instructions.contains("They use macOS, with a mouse or a trackpad."));
         assert!(instructions.contains("or is too short to tell, write in Lithuanian."));
+    }
+
+    #[test]
+    fn the_default_template_names_windows_on_windows() {
+        // Exercise
+        let instructions = guidance_instructions(
+            GuidanceInstructions::DEFAULT,
+            Desktop::Windows,
+            Language::English,
+            TargetConvention::ImagePixels,
+        );
+
+        // Verify
+        assert!(instructions.contains("They use Windows 11, with a mouse or a touchpad."), "{instructions}");
     }
 
     #[test]

@@ -36,7 +36,8 @@ const GNOME_SHELL_BUS_NAME: &str = "org.gnome.Shell";
 /// nothing else shows an application the pointer over another application's
 /// window. The extension gives the position in the primary display's pixels,
 /// from its top-left corner, like the screenshot's, whatever the displays'
-/// scales.
+/// scales. GNOME Shell sees the buttons over every window; a poll fails when
+/// the extension does not answer.
 ///
 /// Every poll is a call into GNOME Shell's main loop, as every poll of the X11
 /// pointer observer is a round trip to the X server. Measured on a virtual
@@ -50,10 +51,10 @@ const GNOME_SHELL_BUS_NAME: &str = "org.gnome.Shell";
 /// protocol to start and stop that polling.
 ///
 /// If the extension stops answering while the desktop app runs, as when the
-/// user disables it in the Extensions app, every poll fails, and the AI
-/// support session skips it: a click step then sees no click, and shows no
-/// next button either, until the desktop app connects again, at its next
-/// start or when the settings window closes.
+/// user disables it in the Extensions app, every poll fails: once they have
+/// failed for a second, a click step ends with the next button, as where the
+/// desktop app has no pointer observer, until the desktop app connects
+/// again, at its next start or when the settings window closes.
 pub struct GnomeShellPointerObserver {
     connection: Connection,
 }

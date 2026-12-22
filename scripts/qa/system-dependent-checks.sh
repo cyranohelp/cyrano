@@ -3,8 +3,8 @@
 # crates compile different code on each: the check of the pinned libwebrtc
 # against Cargo.lock (scripts/fetch-libwebrtc.sh), Clippy with warnings denied,
 # and the Rust tests, with those that need a display on Linux and in CI.
-# scripts/qa.sh runs them, and CI, on Ubuntu and on macOS. The first fetch of
-# libwebrtc needs the network.
+# scripts/qa.sh runs them, and CI, on Ubuntu, on macOS and, in Git Bash, on
+# Windows. The first fetch of libwebrtc needs the network.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 
@@ -28,12 +28,12 @@ cargo clippy --workspace --all-targets -- -D warnings -D clippy::wildcard_enum_m
 cargo clippy --package cyrano-configuration --all-targets --features development-secrets -- -D warnings -D clippy::wildcard_enum_match_arm
 echo "== cargo test"
 cargo test --workspace
-# On a developer's Mac they would move the pointer and cover the screen, and
-# macOS would ask the terminal for permissions: `mise run test:display` runs
-# them there on request.
+# On a developer's Mac or Windows PC they would move the pointer and cover the
+# screen, and macOS would ask the terminal for permissions: `mise run
+# test:display` runs them there on request.
 if [[ "$(uname -s)" == Linux || -n "${CI:-}" ]]; then
     echo "== tests that need a display"
     scripts/display-tests.sh
 else
-    echo "== tests that need a display: skipped outside CI on macOS (mise run test:display runs them)"
+    echo "== tests that need a display: skipped outside CI on macOS and Windows (mise run test:display runs them)"
 fi

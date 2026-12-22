@@ -1,5 +1,6 @@
 use std::fs::{DirBuilder, OpenOptions};
 use std::io::{ErrorKind, Write};
+#[cfg(unix)]
 use std::os::unix::fs::{DirBuilderExt, OpenOptionsExt};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -172,14 +173,23 @@ impl Drop for MemoryRecord {
 }
 
 /// Makes `record_directory`, readable by the user alone, in the memory's,
-/// which [`Memory::start_record`] made: none when it has gone since.
+/// which [`Memory::start_record`] made: none when it has gone since. On
+/// Windows it takes the access list of the memory's directory, as
+/// `MemoryGeneration::make` says.
 fn create_record_directory(record_directory: &Path) -> std::io::Result<()> {
-    DirBuilder::new().mode(0o700).create(record_directory)
+    #[cfg(unix)]
+    return DirBuilder::new().mode(0o700).create(record_directory);
+    #[cfg(not(unix))]
+    return DirBuilder::new().create(record_directory);
 }
 
-/// Opens `file` to write, readable by the user alone, creating it.
+/// Opens `file` to write, readable by the user alone, creating it. On
+/// Windows it takes the access list of its directory.
 fn open_private_file(file: &Path, open_options: &mut OpenOptions) -> std::io::Result<std::fs::File> {
-    open_options.create(true).mode(0o600).open(file)
+    open_options.create(true);
+    #[cfg(unix)]
+    open_options.mode(0o600);
+    open_options.open(file)
 }
 
 fn append_line(record_directory: &Path, line: &str) -> std::io::Result<()> {
@@ -198,6 +208,7 @@ fn replace_ai_support_session_file(record_directory: &Path, file_text: &str) -> 
 
 #[cfg(test)]
 mod tests {
+    #[cfg(unix)]
     use std::os::unix::fs::PermissionsExt;
     use std::time::{Duration, UNIX_EPOCH};
 
@@ -364,6 +375,9 @@ mod tests {
         assert_eq!(remembered_ai_support_sessions[0].ending, Some(AiSupportSessionEnding::Done));
     }
 
+    // Windows gives no file a mode: the access list of the user's Local
+    // AppData keeps the record theirs.
+    #[cfg(unix)]
     #[test]
     fn a_record_is_readable_by_the_user_alone() {
         // Setup SUT

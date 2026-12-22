@@ -32,7 +32,7 @@ use crate::{BoundTriggers, SettingsWindowCapabilities, SettingsWindowOutcome};
 /// they take the window's top left corner.
 const SIDEBAR_TOP_MARGIN: i8 = match CloseControlLook::OF_SYSTEM {
     CloseControlLook::Macos => 48,
-    CloseControlLook::Xfce => 28,
+    CloseControlLook::Xfce | CloseControlLook::Windows => 28,
 };
 
 /// The settings window's state. Its pages are drawn by the `pages` modules.

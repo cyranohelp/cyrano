@@ -1,0 +1,6 @@
+# LiveKit's prebuilt libwebrtc links Microsoft's C runtime statically (/MT),
+# and one Windows program links it one way only: the whole desktop app links
+# it statically, the C and C++ code that the cc crate builds too, which also
+# spares its users the installer of the Visual C++ runtime.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

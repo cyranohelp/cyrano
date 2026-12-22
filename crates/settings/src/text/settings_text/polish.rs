@@ -14,6 +14,7 @@ pub(super) const POLISH: SettingsText = SettingsText {
     not_saved: "Nie zapisano:",
     invalid_shortcut: "skrót nie jest prawidłową kombinacją klawiszy.",
     no_autostart_entry: "żaden wpis autostartu nie uruchamia Cyrano: zainstaluj go z jego pakietu.",
+    no_run_value: "Cyrano nie ma wśród aplikacji autostartu Windows: zainstaluj go ponownie ze strony cyrano.help.",
     switch_on_in_login_items: "włącz Cyrano w Ustawieniach systemowych → Ogólne → Rzeczy otwierane podczas logowania.",
     configuration_load_problem: "Nie udało się odczytać ustawień, więc formularz jest pusty; zapisanie zastąpi \
                                  dotychczasowe ustawienia.",

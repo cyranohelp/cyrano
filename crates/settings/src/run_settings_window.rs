@@ -27,14 +27,13 @@ pub fn run_settings_window(
 ) -> Result<SettingsWindowOutcome, String> {
     let outcome = Arc::new(Mutex::new(SettingsWindowOutcome::Closed));
     let app_outcome = Arc::clone(&outcome);
-    // No title bar: the window draws its own frame and close control.
-    let viewport =
-        ViewportBuilder::default().with_inner_size([920.0, 700.0]).with_decorations(false).with_transparent(true);
-    let native_options = window_options(viewport);
+    let native_options = window_options(ViewportBuilder::default().with_inner_size([920.0, 700.0]));
     eframe::run_native(
         "cyrano-settings",
         native_options,
         Box::new(move |creation_context| {
+            #[cfg(target_os = "windows")]
+            crate::native_window::windows_11_frame::windows_11_frame(creation_context);
             act_on_requests(creation_context.egui_ctx.clone(), settings_window_requests);
             Ok(Box::new(SettingsApp::new(
                 &creation_context.egui_ctx,

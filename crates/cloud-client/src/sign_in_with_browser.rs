@@ -1,6 +1,5 @@
 use std::io::{ErrorKind, Read, Write};
 use std::net::{Ipv4Addr, TcpListener, TcpStream};
-use std::process::Command;
 use std::thread;
 use std::time::{Duration, Instant};
 
@@ -67,11 +66,12 @@ pub(crate) fn sign_in_with_browser(
 
 #[cfg(target_os = "macos")]
 const BROWSER_OPENER: &str = "open";
-#[cfg(not(target_os = "macos"))]
+#[cfg(target_os = "linux")]
 const BROWSER_OPENER: &str = "xdg-open";
 
+#[cfg(not(windows))]
 fn open_browser(url: &str) -> Result<(), CloudError> {
-    let status = Command::new(BROWSER_OPENER)
+    let status = std::process::Command::new(BROWSER_OPENER)
         .arg(url)
         .status()
         .map_err(|error| CloudError::Other(format!("{BROWSER_OPENER} cannot open the browser: {error}")))?;
@@ -80,6 +80,37 @@ fn open_browser(url: &str) -> Result<(), CloudError> {
     } else {
         Err(CloudError::Other(format!("{BROWSER_OPENER} cannot open the browser: {status}")))
     }
+}
+
+/// Windows opens a URL in the default browser through its shell, as a click
+/// on a link does: `cmd`'s `start`, the command line's way, would cut the
+/// URL at its first `&`.
+#[cfg(windows)]
+fn open_browser(url: &str) -> Result<(), CloudError> {
+    use std::ffi::OsStr;
+    use std::os::windows::ffi::OsStrExt;
+
+    use windows_sys::Win32::UI::Shell::ShellExecuteW;
+    use windows_sys::Win32::UI::WindowsAndMessaging::SW_SHOWNORMAL;
+
+    let wide = |text: &str| OsStr::new(text).encode_wide().chain([0]).collect::<Vec<u16>>();
+    let (operation, file) = (wide("open"), wide(url));
+    // SAFETY: two NUL-terminated UTF-16 strings that outlive the call, and no
+    // owner window, parameters or directory.
+    let instance = unsafe {
+        ShellExecuteW(
+            std::ptr::null_mut(),
+            operation.as_ptr(),
+            file.as_ptr(),
+            std::ptr::null(),
+            std::ptr::null(),
+            SW_SHOWNORMAL,
+        )
+    };
+    // Not a handle: a code, which is greater than 32 when the shell opened
+    // the URL.
+    let code = instance as isize;
+    if code > 32 { Ok(()) } else { Err(CloudError::Other(format!("Windows cannot open the browser: error {code}"))) }
 }
 
 /// Answers the browser's requests until one brings the code, or the refusal,

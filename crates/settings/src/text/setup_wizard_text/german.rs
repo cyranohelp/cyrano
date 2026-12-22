@@ -41,4 +41,5 @@ pub(super) const GERMAN: SetupWizardText = SetupWizardText {
     back: "Zurück",
     next: "Weiter",
     finish: "Fertig",
+    laptop_fn_hint: "Halten Sie auf manchen Laptops zusätzlich Fn gedrückt, oder gehen Sie zurück und wählen Sie eine andere Taste.",
 };

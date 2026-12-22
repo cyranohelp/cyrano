@@ -32,4 +32,5 @@ pub(crate) const GERMAN: PreferencesPageText = PreferencesPageText {
         search: "Suchen",
         favourites: "Favoriten",
     },
+    shortcut_laptop_fn_hint: "Halten Sie auf manchen Laptops zusätzlich Fn gedrückt.",
 };

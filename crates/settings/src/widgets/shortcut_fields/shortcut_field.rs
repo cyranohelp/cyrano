@@ -174,10 +174,12 @@ fn is_function_key(code_name: &str) -> bool {
     code_name.strip_prefix('F').is_some_and(|number| number.parse::<u8>().is_ok())
 }
 
-/// Whether `shortcut`, or `default_shortcut` if it is blank, needs fn held
-/// on a MacBook's keyboard: a function key, on macOS.
-pub(crate) fn needs_fn_on_a_macbook(shortcut: &str, default_shortcut: Shortcut) -> bool {
-    cfg!(target_os = "macos") && has_function_key(shortcut, default_shortcut)
+/// Whether `shortcut`, or `default_shortcut` if it is blank, may need Fn
+/// held on a laptop's keyboard: a function key, on macOS, whose MacBooks
+/// give one only while fn is held, and on Windows, whose laptops often do
+/// the same.
+pub(crate) fn needs_fn_on_a_laptop(shortcut: &str, default_shortcut: Shortcut) -> bool {
+    cfg!(any(target_os = "macos", target_os = "windows")) && has_function_key(shortcut, default_shortcut)
 }
 
 /// Whether the key of `shortcut` is a function key, which a MacBook's
@@ -270,8 +272,11 @@ mod tests {
     #[test]
     fn a_blank_shortcut_shows_its_default_key() {
         // Exercise
-        let label =
-            shortcut_label("  ", Shortcut::DEFAULT, &SettingsText::of(Language::English).preferences.special_key_names);
+        let label = shortcut_label(
+            "  ",
+            "F12".parse().unwrap(),
+            &SettingsText::of(Language::English).preferences.special_key_names,
+        );
 
         // Verify
         assert_eq!(label, "F12");

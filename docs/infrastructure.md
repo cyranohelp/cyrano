@@ -119,14 +119,15 @@ and `style` attributes.
 
 `/downloads/<file>` serves `<file>` from the root of the downloads bucket, which
 deployments never touch. It is the installers' only home: the workflow of a
-release tag uploads them there (`Cyrano.dmg`, `cyrano_amd64.deb` and versioned
-copies), with `releases.json`, the manifest of the releases, `SHA256SUMS` and
-`appcast.xml`, Sparkle's appcast (`docs/releasing.md` describes them), and the
-apt repository under `apt/`, then invalidates `/downloads/*` in the site's
-distribution. CloudFront keeps them at most five minutes anyway. It does so with
-the releaser role, which only the jobs of the GitHub environment `release` can
-take, where only `v*` tags deploy, and which may write anything in the bucket
-but read only `releases.json`, to add the release to it.
+release tag uploads them there (`Cyrano.dmg`, `cyrano_amd64.deb`,
+`CyranoSetup.exe` and versioned copies), with `releases.json`, the manifest of
+the releases, `SHA256SUMS` and `appcast.xml`, Sparkle's appcast
+(`docs/releasing.md` describes them), and the apt repository under `apt/`, then
+invalidates `/downloads/*` in the site's distribution. CloudFront keeps them at
+most five minutes anyway. It does so with the releaser role, which only the jobs
+of the GitHub environment `release` can take, where only `v*` tags deploy, and
+which may write anything in the bucket but read only `releases.json`, to add the
+release to it.
 
 ## Windows waiting list
 

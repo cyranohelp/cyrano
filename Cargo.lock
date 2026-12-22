@@ -1749,6 +1749,7 @@ dependencies = [
  "cyrano-cpal-microphone",
  "cyrano-cpal-sound-effect-player",
  "cyrano-desktop-portal",
+ "cyrano-gdi-screen-capturer",
  "cyrano-gemini-guidance-model",
  "cyrano-gemini-speech-recognizer",
  "cyrano-gemini-speech-synthesizer",
@@ -1776,9 +1777,12 @@ dependencies = [
  "cyrano-support-protocol",
  "cyrano-system-clock",
  "cyrano-ui",
+ "cyrano-win32-key-observer",
+ "cyrano-win32-pointer-observer",
  "cyrano-x11rb-key-observer",
  "cyrano-x11rb-pointer-observer",
  "cyrano-xcap-screen-capturer",
+ "embed-resource",
  "global-hotkey",
  "libc",
  "objc2 0.6.5",
@@ -1788,7 +1792,11 @@ dependencies = [
  "objc2-service-management",
  "semver",
  "tempfile",
+ "uds_windows",
  "ureq",
+ "windows",
+ "windows-sys 0.61.2",
+ "winreg",
  "x11rb 0.14.0",
  "xcap",
  "zbus 6.6.0",
@@ -1824,6 +1832,7 @@ dependencies = [
  "sha2 0.11.3",
  "tempfile",
  "ureq",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -1902,6 +1911,14 @@ dependencies = [
  "serde_json",
  "tungstenite",
  "uuid",
+]
+
+[[package]]
+name = "cyrano-gdi-screen-capturer"
+version = "0.13.0"
+dependencies = [
+ "cyrano-ai-support-session",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -2026,6 +2043,7 @@ dependencies = [
  "serde_json",
  "tempfile",
  "tokio",
+ "windows-sys 0.61.2",
  "zbus 6.6.0",
 ]
 
@@ -2227,10 +2245,12 @@ dependencies = [
  "eframe",
  "image",
  "objc2-app-kit 0.3.2",
+ "raw-window-handle",
  "rfd",
  "serde",
  "serde_json",
  "tempfile",
+ "windows-sys 0.61.2",
  "winit",
  "x11rb 0.14.0",
  "xkeysym",
@@ -2288,6 +2308,7 @@ version = "0.13.0"
 dependencies = [
  "cyrano-ai-support-session",
  "libc",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -2325,6 +2346,7 @@ dependencies = [
  "async-io",
  "cyrano-ai-support-session",
  "cyrano-desktop-portal",
+ "cyrano-gdi-screen-capturer",
  "cyrano-gnome-shell-testing",
  "cyrano-screen-cast",
  "cyrano-screen-cast-portal-screen-capturer",
@@ -2345,6 +2367,7 @@ dependencies = [
  "tempfile",
  "tray-icon",
  "wgpu",
+ "windows-sys 0.61.2",
  "winit",
  "x11rb 0.14.0",
  "zbus 6.6.0",
@@ -2357,6 +2380,22 @@ dependencies = [
  "rustls",
  "tungstenite",
  "webpki-roots",
+]
+
+[[package]]
+name = "cyrano-win32-key-observer"
+version = "0.13.0"
+dependencies = [
+ "cyrano-ai-support-session",
+ "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "cyrano-win32-pointer-observer"
+version = "0.13.0"
+dependencies = [
+ "cyrano-ai-support-session",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -2703,6 +2742,20 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "38818ee44b05cd130535c99758d0c991286c052ffaccf4104d2a096698c7c906"
 dependencies = [
  "bytemuck",
+]
+
+[[package]]
+name = "embed-resource"
+version = "3.0.12"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6168487b5e7eb2673e6efe1200b1848016e436a6ca0b8031bf04bd9d493a249f"
+dependencies = [
+ "cc",
+ "memchr",
+ "rustc_version",
+ "toml",
+ "vswhom",
+ "winreg",
 ]
 
 [[package]]
@@ -7431,6 +7484,26 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5c3082ca00d5a5ef149bb8b555a72ae84c9c59f7250f013ac822ac2e49b19c64"
 
 [[package]]
+name = "vswhom"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "be979b7f07507105799e854203b470ff7c78a1639e330a58f183b5fea574608b"
+dependencies = [
+ "libc",
+ "vswhom-sys",
+]
+
+[[package]]
+name = "vswhom-sys"
+version = "0.1.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "fb067e4cbd1ff067d1df46c9194b5de0e98efd2810bbc95c5d5e5f25a3231150"
+dependencies = [
+ "cc",
+ "libc",
+]
+
+[[package]]
 name = "walkdir"
 version = "2.5.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -8332,6 +8405,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8c3b93199df0ab874cdf0c6a94f0a0dc3423fe41f1cafb62b8bd7b1deb277aef"
 dependencies = [
  "memchr",
+]
+
+[[package]]
+name = "winreg"
+version = "0.56.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7d6f32a0ff4a9f6f01231eb2059cc85479330739333e0e58cadf03b6af2cca10"
+dependencies = [
+ "cfg-if",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]

@@ -14,6 +14,7 @@ pub(super) const SPANISH: SettingsText = SettingsText {
     not_saved: "No guardado:",
     invalid_shortcut: "la combinación de teclas no es válida.",
     no_autostart_entry: "ninguna entrada de inicio automático abre Cyrano: instálalo con su paquete.",
+    no_run_value: "Cyrano no está entre las aplicaciones de inicio de Windows: reinstálalo desde cyrano.help.",
     switch_on_in_login_items: "activa Cyrano en Ajustes del Sistema → General → Ítems de inicio.",
     configuration_load_problem: "No se han podido leer los ajustes, así que el formulario empieza vacío; al \
                                  guardar, se sustituirán.",

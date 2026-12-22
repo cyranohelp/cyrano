@@ -23,7 +23,8 @@ const KEYCHAIN_SERVICE: &str = "cyrano";
 const DEVELOPMENT_SECRETS_DIRECTORY_VARIABLE: &str = "CYRANO_DEVELOPMENT_SECRETS_DIRECTORY";
 
 /// The entry in which the desktop app keeps the secret of one keychain account:
-/// in the system's keychain (macOS's Keychain, the Secret Service on Linux), or
+/// in the system's keychain (macOS's Keychain, the Secret Service on Linux,
+/// Windows's Credential Manager), or
 /// in the file of the development secrets directory when the environment
 /// variable names one in a build with the feature `development-secrets`.
 pub(crate) enum KeychainEntry {

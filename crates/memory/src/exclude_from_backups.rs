@@ -22,7 +22,8 @@ pub(crate) fn exclude_from_backups(directory: &Path) -> std::io::Result<()> {
 
 /// Linux has no standard way to exclude a directory from every backup tool,
 /// each of which has its own rules: there the memory's directory is left as
-/// it is.
+/// it is. On Windows it lies in Local AppData, which neither OneDrive's
+/// folder backup nor File History takes by default.
 #[cfg(not(target_os = "macos"))]
 pub(crate) fn exclude_from_backups(_directory: &Path) -> std::io::Result<()> {
     Ok(())

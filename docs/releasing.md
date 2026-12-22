@@ -49,17 +49,19 @@ the tag's, `.github/workflows/push-tag.yml`, which:
    offers it to the installed apps;
 4. builds `cyrano_<version>_amd64.deb` on Ubuntu 24.04, which sets up the
    [apt repository](#apt-repository) with the public key of `APT_SIGNING_KEY`.
-   Both builds link the prebuilt [libwebrtc](#libwebrtc) that its pin verifies;
-5. once the deployment is done, since the desktop app of the release may need
+5. builds `CyranoSetup-<version>.exe`, the [setup program](#setup-program) for
+   Windows, on Windows Server 2025, not signed. The three builds link the
+   prebuilt [libwebrtc](#libwebrtc) that its pin verifies;
+6. once the deployment is done, since the desktop app of the release may need
    what its commit changed in the relay server,
-   [attests the provenance](#provenance) of both, then uploads both to the
-   downloads bucket, under their versioned names and under `Cyrano.dmg` and
-   `cyrano_amd64.deb`, which the site links to, adds the `.deb` to the apt
-   repository, uploads the appcast, then uploads the
+   [attests the provenance](#provenance) of the three, then uploads them to the
+   downloads bucket, under their versioned names and under `Cyrano.dmg`,
+   `cyrano_amd64.deb` and `CyranoSetup.exe`, which the site links to, adds the
+   `.deb` to the apt repository, uploads the appcast, then uploads the
    [manifest of the releases and their checksums](#downloads) with this release
    added: they are live at `https://cyrano.help/downloads/<name>` as soon as the
    job ends;
-6. creates a draft release of the tag, with notes generated from the pull
+7. creates a draft release of the tag, with notes generated from the pull
    requests and no files: the installers live in the downloads bucket only. Edit
    the notes and publish it on GitHub.
 
@@ -146,15 +148,21 @@ already installed: add fields, but never rename or remove one.
   `YYYY-MM-DD` in UTC.
 - `name` is the file's versioned name, served at
   `https://cyrano.help/downloads/<name>` forever.
-- `platform` is `macos` or `linux`; `format` the installer's, `dmg` or `deb`;
-  `architecture` the one it runs on, `universal` for macOS and Debian's name
-  (`amd64`) for a `.deb`. Each new kind of installer adds its values.
+- `platform` is `macos`, `linux` or `windows`; `format` the installer's, `dmg`,
+  `deb` or `exe`; `architecture` the one it runs on, `universal` for macOS,
+  Debian's name (`amd64`) for a `.deb` and Windows's (`x64`) for the setup
+  program. Each new kind of installer adds its values.
 - `size` is in bytes.
+
+The site's home page reads the manifest too: it offers the download of Windows
+only once a release lists a file of the platform `windows`, since the site
+deploys at every merge, before any release holds `CyranoSetup.exe`. Until then,
+and for a visitor without scripts, Windows keeps its waiting list.
 
 ### Provenance
 
-The release attests the provenance of both installers, with GitHub's artifact
-attestations: a statement, in SLSA's provenance format, that binds each
+The release attests the provenance of the three installers, with GitHub's
+artifact attestations: a statement, in SLSA's provenance format, that binds each
 installer's SHA-256 to the run of `.github/workflows/push-tag.yml` that
 published it, of the tag and its commit, on GitHub's hosted runners. A
 short-lived certificate that Sigstore issued for that workflow signs it, and
@@ -181,6 +189,25 @@ downloads bucket. It does not prove that the build did only what the source
 says: that rests on GitHub, its runner images, the actions that the workflow
 uses, and the pinned [libwebrtc](#libwebrtc) and [Sparkle](#sparkle). And
 whoever may push a tag `v*` may release.
+
+## Setup program
+
+[`packaging/windows/cyrano.iss`](../packaging/windows/cyrano.iss) is the setup
+program for Windows, which Inno Setup compiles: it installs the desktop app for
+the user who runs it, with no administrator rights, in
+`%LOCALAPPDATA%\Programs\Cyrano`, with a Start menu entry, an uninstaller under
+Settings → Apps → Installed apps and the value `Cyrano` of the user's run key,
+which starts it at login, then starts it. Over a running desktop app it closes
+it first, and starts the new one at the end. The desktop app has no automatic
+update on Windows yet: a user installs each release from the site.
+
+`packaging/windows/install-inno-setup.ps1` installs the pinned Inno Setup, after
+checking its installer's SHA-256 and signature, and
+`packaging/windows/make-setup-program.ps1 <version> <cyrano.exe> <directory>`
+makes the setup program. It is not signed: SmartScreen warns whoever opens it,
+and Smart App Control, where it is on, blocks it. `scripts/windows-app-tests.sh`
+installs, updates, smoke tests and uninstalls it, which CI runs whenever the
+desktop app changes.
 
 ## Automatic updates
 
@@ -382,8 +409,8 @@ of the tag that the constant `WEBRTC_TAG` of the crate `webrtc-sys-build` names.
 Left to itself, the build script of `webrtc-sys` downloads it with no checksum,
 and an asset of a release can be replaced under its tag. Nothing that is
 released or checked here links that download: the QA, the scripts of the
-display, GNOME Shell, `.deb` and macOS app tests, and both builds of the release
-set `LK_CUSTOM_WEBRTC` to the directory that
+display, GNOME Shell, `.deb`, macOS app and Windows app tests, and the three
+builds of the release set `LK_CUSTOM_WEBRTC` to the directory that
 [`scripts/fetch-libwebrtc.sh`](../scripts/fetch-libwebrtc.sh) prints. For a Rust
 target, or the host's, the script:
 
@@ -401,9 +428,10 @@ target, or the host's, the script:
 
 The pin holds the SHA-256 of the archive of every target that something here
 builds for: `linux-x64` (CI and the `.deb`), `mac-arm64` and `mac-x64` (the
-developer's Mac, GitHub's macOS runners and the universal app), and
-`linux-arm64` (the build of the GNOME Shell tests in a container on a Mac with
-Apple Silicon). A new target adds its archive there, and its case to the script.
+developer's Mac, GitHub's macOS runners and the universal app), `win-x64` (CI's
+Windows runners and the setup program), and `linux-arm64` (the build of the
+GNOME Shell tests in a container on a Mac with Apple Silicon). A new target adds
+its archive there, and its case to the script.
 
 An upgrade of `libwebrtc` that locks a `webrtc-sys-build` with another
 `WEBRTC_TAG` fails the QA with
@@ -414,7 +442,7 @@ To pin the new tag:
 
    ```sh
    tag=<tag>
-   for triple in linux-arm64 linux-x64 mac-arm64 mac-x64; do
+   for triple in linux-arm64 linux-x64 mac-arm64 mac-x64 win-x64; do
        curl --fail --location --remote-name \
            "https://github.com/livekit/rust-sdks/releases/download/$tag/webrtc-$triple-release.zip"
    done

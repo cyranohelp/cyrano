@@ -15,6 +15,7 @@ pub(super) const FRENCH: SettingsText = SettingsText {
     not_saved: "Non enregistré\u{a0}:",
     invalid_shortcut: "le raccourci n’est pas une combinaison de touches valide.",
     no_autostart_entry: "aucune entrée de démarrage automatique n’ouvre Cyrano\u{a0}: installez-le avec son paquet.",
+    no_run_value: "Cyrano n’est pas parmi les applications de démarrage de Windows\u{a0}: réinstallez-le depuis cyrano.help.",
     switch_on_in_login_items: "activez Cyrano dans Réglages Système → Général → Ouverture.",
     configuration_load_problem: "Impossible de lire les réglages\u{a0}: le formulaire est donc vide\u{a0}; \
                                  en enregistrant, vous les remplacerez.",

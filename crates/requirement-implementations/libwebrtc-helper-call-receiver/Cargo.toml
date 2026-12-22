@@ -43,3 +43,7 @@ zbus.workspace = true
 [target.'cfg(target_os = "macos")'.dependencies]
 # The main display, which the screen's video shows.
 objc2-core-graphics.workspace = true
+
+[target.'cfg(target_os = "windows")'.dependencies]
+# The primary display, which the screen's video shows.
+windows-sys = { workspace = true, features = ["Win32_Foundation", "Win32_Graphics_Gdi"] }

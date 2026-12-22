@@ -1,8 +1,9 @@
 use cyrano_theme::{RED, TEXT, Typeface};
-use eframe::egui::{Label, RichText, Ui, vec2};
+use eframe::egui::{Align, Label, RichText, Ui, vec2};
 
 use crate::MicrophonePermission;
 use crate::permission::permissions_state::MicrophoneTestState;
+use crate::permission::place_instruction::place_instruction;
 use crate::settings_theme::{BODY_SIZE, NAME_SIZE};
 use crate::setup::centred_contents::centred_contents;
 use crate::setup::pictured_permission::pictured_permission;
@@ -22,7 +23,8 @@ const INSTRUCTION_LEADING: f32 = 2.5;
 
 impl SetupApp {
     /// The microphone: asking for it, then showing its levels, or, once
-    /// refused, the system's settings, where it is granted again.
+    /// refused, the system's settings, where it is granted again, and on
+    /// Windows where in them.
     pub(crate) fn microphone_page(&mut self, ui: &mut Ui, text: &SettingsText) {
         let Some(permissions_state) = &mut self.permissions else {
             return;
@@ -69,8 +71,20 @@ impl SetupApp {
                         }
                         MicrophonePermission::Denied => {
                             centred_failure(ui, permissions_text.microphone_denied);
-                            let open =
-                                settings_button(ui, permissions_text.open_system_settings, ButtonLook::Primary, true);
+                            if let Some(microphone_place) = permissions_text.microphone_place() {
+                                let instruction = place_instruction(
+                                    permissions_text.switch_on_microphone_in,
+                                    microphone_place,
+                                    Align::Center,
+                                );
+                                ui.add(Label::new(instruction).wrap());
+                            }
+                            let open = settings_button(
+                                ui,
+                                permissions_text.open_microphone_settings(),
+                                ButtonLook::Primary,
+                                true,
+                            );
                             if open.clicked() {
                                 permissions_state.permissions.open_microphone_settings();
                             }

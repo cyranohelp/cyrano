@@ -5,7 +5,7 @@ use crate::logic::click::Click;
 use crate::logic::click_watch::ClickWatch;
 use crate::logic::timing::{CLICK_STEP_TIME_LIMIT, REPEAT_INSTRUCTION};
 use crate::logic::{Context, checking, spoken_text, transitions};
-use crate::{ClickStep, PixelRect, Step, StepOutcome, next_button_label};
+use crate::{ClickStep, PixelRect, Step, StepOutcome, Voice, next_button_label};
 
 /// How far around a click step's target, in display points, a click still
 /// counts as on it: well beyond the ring that the overlay draws around it,
@@ -16,7 +16,10 @@ const NEAR_TARGET_MARGIN: f64 = 40.0;
 
 /// A click step is shown, and the AI support session watches for the user's
 /// click, until the time limit ends the AI support session; where it cannot
-/// see his clicks, it waits for the next button, as at a manual step. After
+/// see his clicks, it waits for the next button, as at a manual step. It may
+/// stop seeing them during the step, when the pointer observer's polls keep
+/// failing: the next button then shows, and the voice says that it ends the
+/// step once it has finished what it was saying. After
 /// a click on or near the target, or the next button, the AI support session
 /// looks again, unless the step completes the request and the click was on
 /// the target itself; a click elsewhere ends it, as Cancel does. A step with a caution is shown as any other: the
@@ -25,12 +28,17 @@ pub(crate) struct ClickStepActivity {
     pub(crate) number: u32,
     pub(crate) step: ClickStep,
     /// Whether the step ends when the user presses the next button, since
-    /// the AI support session has no pointer observer to see his click. A
-    /// known limit of this fallback: a click on the panel closes a menu that
+    /// the AI support session has no pointer observer to see his click, or
+    /// its polls have failed for a while. Once shown, the button stays until
+    /// the step ends, and a click that the pointer observer sees again still
+    /// ends it. A known limit of this fallback: a click on the panel closes a menu that
     /// the user's click opened in the application beneath, so at a step that
     /// opens a menu the next button closes it before the next look, and the
     /// guidance model may give the same step again.
     pub(crate) ends_with_next_button: bool,
+    /// Whether the hint that the next button now ends the step waits for the
+    /// voice to finish what it is saying.
+    next_hint_pending: bool,
     /// The target and the margin around it, where a click does the step.
     near_target_area: PixelRect,
     last_spoken_at: Duration,
@@ -50,6 +58,7 @@ impl ClickStepActivity {
             number,
             step,
             ends_with_next_button: context.requirements.pointer_observer.is_none(),
+            next_hint_pending: false,
             near_target_area,
             last_spoken_at: now,
             time_limit_started_at: now,
@@ -74,10 +83,22 @@ impl ClickStepActivity {
                 return self.speak_again(context);
             }
         }
-        let Some(click) = self.click_watch.click_outside_panel(context) else {
-            return Activity::ClickStep(self);
-        };
-        after_click(self.step, self.near_target_area, click, context)
+        if let Some(click) = self.click_watch.click_outside_panel(context) {
+            return after_click(self.step, self.near_target_area, click, context);
+        }
+        if !self.ends_with_next_button && self.click_watch.sees_no_clicks(context.now()) {
+            self.ends_with_next_button = true;
+            self.next_hint_pending = true;
+        }
+        // Said alone, after the instruction rather than over it.
+        if self.next_hint_pending && context.voice() != Voice::Speaking {
+            self.next_hint_pending = false;
+            context.speak(&spoken_text::click_step_next_hint(
+                context.spoken_language(),
+                next_button_label(context.language),
+            ));
+        }
+        Activity::ClickStep(self)
     }
 
     /// Shows the step again after a helper call rang in its place for
@@ -99,6 +120,9 @@ impl ClickStepActivity {
     }
 
     fn speak_again(mut self, context: &mut Context) -> Activity {
+        // The step said again carries the hint, where it ends with the next
+        // button.
+        self.next_hint_pending = false;
         self.speak(context);
         self.last_spoken_at = context.now();
         Activity::ClickStep(self)

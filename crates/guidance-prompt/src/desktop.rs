@@ -4,4 +4,6 @@ pub enum Desktop {
     Macos,
     /// Ubuntu with the XFCE desktop.
     Linux,
+    /// Windows 11.
+    Windows,
 }

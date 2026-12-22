@@ -362,7 +362,7 @@ mod tests {
         // Verify
         assert_eq!(
             additional_instructions_path,
-            PathBuf::from("/home/mario/.config/cyrano/additional-instructions.md")
+            ConfigurationDirectory::of_home(Path::new("/home/mario")).additional_instructions_file()
         );
     }
 }

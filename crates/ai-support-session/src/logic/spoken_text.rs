@@ -225,6 +225,12 @@ pub(crate) fn click_step_ending_with_next_button(
     with_next_hint(step(language, instruction, detail, caution_level), next_hint_template, next_button_label)
 }
 
+/// The hint alone that a click step now ends with the button labelled
+/// `next_button_label`, when its clicks stop being seen during the step.
+pub(crate) fn click_step_next_hint(language: Language, next_button_label: &str) -> String {
+    SpokenText::of(language).click_step_next_hint_template.replace("{next_button_label}", next_button_label)
+}
+
 fn with_next_hint(spoken_step: String, next_hint_template: &str, next_button_label: &str) -> String {
     format!("{} {}", sentence(&spoken_step), next_hint_template.replace("{next_button_label}", next_button_label))
 }

@@ -1,5 +1,6 @@
 use std::fs::{DirBuilder, File, OpenOptions};
 use std::io::{ErrorKind, Write};
+#[cfg(unix)]
 use std::os::unix::fs::{DirBuilderExt, OpenOptionsExt};
 use std::path::{Path, PathBuf};
 use std::time::{SystemTime, UNIX_EPOCH};
@@ -7,8 +8,12 @@ use std::time::{SystemTime, UNIX_EPOCH};
 use crate::GuidanceEndpoint;
 
 /// Only the user may read the directory and its files: a response ID names
-/// a response that holds the user's screenshots.
+/// a response that holds the user's screenshots. On Windows, which gives
+/// files no mode, they take the access list of the user's Local AppData,
+/// which already lets only the user, the system and the administrators in.
+#[cfg(unix)]
 const PRIVATE_DIRECTORY_MODE: u32 = 0o700;
+#[cfg(unix)]
 const PRIVATE_FILE_MODE: u32 = 0o600;
 
 /// The responses that OpenAI keeps for one conversation, which its end
@@ -65,11 +70,19 @@ impl ConversationResponseIds {
 /// Makes a new file in `directory`, named `<file_name_prefix>-<nanoseconds
 /// since the epoch>`.
 fn create_file(directory: &Path, file_name_prefix: &str) -> std::io::Result<(PathBuf, File)> {
-    DirBuilder::new().recursive(true).mode(PRIVATE_DIRECTORY_MODE).create(directory)?;
+    let mut directory_builder = DirBuilder::new();
+    directory_builder.recursive(true);
+    #[cfg(unix)]
+    directory_builder.mode(PRIVATE_DIRECTORY_MODE);
+    directory_builder.create(directory)?;
     let mut number = SystemTime::now().duration_since(UNIX_EPOCH).unwrap_or_default().as_nanos();
     loop {
         let path = directory.join(format!("{file_name_prefix}-{number}"));
-        match OpenOptions::new().append(true).create_new(true).mode(PRIVATE_FILE_MODE).open(&path) {
+        let mut open_options = OpenOptions::new();
+        open_options.append(true).create_new(true);
+        #[cfg(unix)]
+        open_options.mode(PRIVATE_FILE_MODE);
+        match open_options.open(&path) {
             Ok(file) => return Ok((path, file)),
             // Conversations started at the same nanosecond, as the evals'
             // parallel votes may be, each take a name of their own.
@@ -81,6 +94,7 @@ fn create_file(directory: &Path, file_name_prefix: &str) -> std::io::Result<(Pat
 
 #[cfg(test)]
 mod tests {
+    #[cfg(unix)]
     use std::os::unix::fs::PermissionsExt;
     use std::sync::Arc;
 
@@ -107,6 +121,9 @@ mod tests {
         assert_eq!(std::fs::read_to_string(&files[0]).unwrap(), "resp_1\nresp_2\n");
     }
 
+    // Windows gives no file a mode: the access list of the user's Local
+    // AppData keeps the file theirs.
+    #[cfg(unix)]
     #[test]
     fn recording_a_response_makes_a_file_and_a_directory_that_only_the_user_reads() {
         // Setup SUT

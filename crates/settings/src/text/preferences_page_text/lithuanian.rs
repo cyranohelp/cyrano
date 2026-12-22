@@ -32,4 +32,5 @@ pub(crate) const LITHUANIAN: PreferencesPageText = PreferencesPageText {
         search: "Paieška",
         favourites: "Mėgstami",
     },
+    shortcut_laptop_fn_hint: "Kai kuriuose nešiojamuosiuose kompiuteriuose kartu laikykite ir Fn.",
 };

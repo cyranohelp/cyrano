@@ -1,12 +1,12 @@
-use std::fs::Permissions;
-use std::os::unix::fs::PermissionsExt;
 use std::path::{Path, PathBuf};
 
 /// Only the user may enter the directory: it holds the signed-in account,
 /// the helpers' names and photos, the log and the desktop app's socket.
+#[cfg(unix)]
 const PRIVATE_DIRECTORY_MODE: u32 = 0o700;
 
-/// `~/.config/cyrano`: the configuration file, the signed-in account, the
+/// `~/.config/cyrano`, and on Windows `Cyrano` in the user's Local AppData:
+/// the configuration file, the signed-in account, the
 /// helpers file, the edited guidance instructions, the memory, the
 /// responses awaiting deletion, by default the additional instructions, the
 /// running desktop app's lock file and socket, its log, and under Wayland the
@@ -17,8 +17,18 @@ pub struct ConfigurationDirectory {
 }
 
 impl ConfigurationDirectory {
+    #[cfg(unix)]
     pub fn of_home(home: &Path) -> ConfigurationDirectory {
         ConfigurationDirectory { path: home.join(".config").join("cyrano") }
+    }
+
+    /// `home` is the user's profile, which holds Local AppData in
+    /// `AppData\Local`, where no redirection of the user's folders moves it:
+    /// unlike the roaming AppData, it stays on this computer, as the memory's
+    /// screenshots, the lock file and the socket must.
+    #[cfg(windows)]
+    pub fn of_home(home: &Path) -> ConfigurationDirectory {
+        ConfigurationDirectory { path: home.join("AppData").join("Local").join("Cyrano") }
     }
 
     /// Makes the directory, with its parents, if it is missing, and lets only
@@ -26,10 +36,19 @@ impl ConfigurationDirectory {
     /// as it starts, before it writes anything there. The files within keep
     /// the default mode, which the directory's makes unreachable to anyone
     /// else.
+    /// On Windows, which gives files no mode, the directory takes the access
+    /// list of Local AppData, in the user's profile, which already lets only
+    /// the user, the system and the administrators in.
     pub fn make_private(&self) -> Result<(), String> {
         let describe = |error: std::io::Error| format!("the configuration directory {}: {error}", self.path.display());
         std::fs::create_dir_all(&self.path).map_err(describe)?;
-        std::fs::set_permissions(&self.path, Permissions::from_mode(PRIVATE_DIRECTORY_MODE)).map_err(describe)
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            std::fs::set_permissions(&self.path, std::fs::Permissions::from_mode(PRIVATE_DIRECTORY_MODE))
+                .map_err(describe)?;
+        }
+        Ok(())
     }
 
     pub fn configuration_file(&self) -> PathBuf {
@@ -109,8 +128,13 @@ impl ConfigurationDirectory {
     }
 }
 
-#[cfg(test)]
+// Windows gives no directory a mode: the access list of Local AppData keeps
+// it the user's.
+#[cfg(all(test, unix))]
 mod tests {
+    use std::fs::Permissions;
+    use std::os::unix::fs::PermissionsExt;
+
     use super::*;
 
     fn mode(path: &Path) -> u32 {

@@ -9,9 +9,9 @@ pub(crate) enum TrayMenuChoice {
 }
 
 impl TrayMenuChoice {
-    /// The ID of its item on macOS, whatever the item's text, on which the
-    /// menu's event handler acts.
-    #[cfg(target_os = "macos")]
+    /// The ID of its item on macOS and Windows, whatever the item's text, on
+    /// which the menu's event handler acts.
+    #[cfg(any(target_os = "macos", target_os = "windows"))]
     pub(crate) fn item_id(self) -> &'static str {
         match self {
             TrayMenuChoice::StartAiSupportSession => "start_ai_support_session",
@@ -23,7 +23,7 @@ impl TrayMenuChoice {
 
     /// The choice of the item of `item_id`, or `None` for an item that does
     /// nothing.
-    #[cfg(target_os = "macos")]
+    #[cfg(any(target_os = "macos", target_os = "windows"))]
     pub(crate) fn of_item_id(item_id: &str) -> Option<TrayMenuChoice> {
         [
             TrayMenuChoice::StartAiSupportSession,
@@ -36,7 +36,7 @@ impl TrayMenuChoice {
     }
 }
 
-#[cfg(all(test, target_os = "macos"))]
+#[cfg(all(test, any(target_os = "macos", target_os = "windows")))]
 mod tests {
     use super::*;
 

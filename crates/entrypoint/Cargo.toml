@@ -53,7 +53,13 @@ cyrano-relay-client.workspace = true
 global-hotkey.workspace = true
 semver.workspace = true
 ureq.workspace = true
+
+# The standard error, which the log takes the place of.
+[target.'cfg(unix)'.dependencies]
 libc.workspace = true
+
+# The primary display of the demo, which Windows reads otherwise.
+[target.'cfg(any(target_os = "macos", target_os = "linux"))'.dependencies]
 xcap.workspace = true
 
 [target.'cfg(target_os = "macos")'.dependencies]
@@ -79,6 +85,32 @@ cyrano-screen-cast.workspace = true
 # The desktop portal, which the entrypoint registers the desktop app with.
 cyrano-desktop-portal.workspace = true
 zbus.workspace = true
+
+[target.'cfg(target_os = "windows")'.dependencies]
+cyrano-gdi-screen-capturer.workspace = true
+cyrano-win32-key-observer.workspace = true
+cyrano-win32-pointer-observer.workspace = true
+uds_windows.workspace = true
+# Whether Windows lets its "desktop apps" use the microphone, which only WinRT
+# says.
+windows = { workspace = true, features = ["Security_Authorization_AppCapabilityAccess"] }
+# The primary display of the demo, the standard error, which the log takes
+# the place of, and Settings opened through the shell.
+windows-sys = { workspace = true, features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_System_Console",
+    "Win32_System_Threading",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+# Start at login, in the current user's run key.
+winreg.workspace = true
+
+[target.'cfg(target_os = "windows")'.build-dependencies]
+# The executable's manifest, icon and version information.
+embed-resource.workspace = true
 
 [dev-dependencies]
 cyrano-relay-server.workspace = true

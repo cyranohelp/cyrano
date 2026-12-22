@@ -15,7 +15,7 @@ pub enum DisplayServer {
 impl DisplayServer {
     /// The display server of the desktop session that started the desktop
     /// app.
-    #[cfg(not(target_os = "macos"))]
+    #[cfg(target_os = "linux")]
     pub fn of_desktop_session() -> DisplayServer {
         DisplayServer::of_session_variables(
             std::env::var_os("XDG_SESSION_TYPE").as_deref(),

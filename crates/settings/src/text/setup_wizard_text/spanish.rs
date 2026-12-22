@@ -40,4 +40,5 @@ pub(super) const SPANISH: SetupWizardText = SetupWizardText {
     back: "Atrás",
     next: "Siguiente",
     finish: "Terminar",
+    laptop_fn_hint: "En algunos portátiles, mantén pulsada también Fn, o vuelve atrás y elige otra tecla.",
 };

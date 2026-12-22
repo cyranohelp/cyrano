@@ -3,9 +3,13 @@
 // with who makes Cyrano beside them, the price during the beta, the prices
 // after it, and the downloads. The page's head tells the visitor's computer:
 // its download is the main button, with its logo, and the other computers
-// follow it as smaller buttons side by side. On Windows, where Cyrano does not
-// run yet, the main button is the Windows waiting list's form; elsewhere its
-// small form stands beside the other download. Where the page cannot tell, as
+// follow it as smaller buttons side by side. Until a release holds Windows's
+// setup program, the main button on Windows is the Windows waiting list's
+// form, and elsewhere its small form stands beside the other download; once
+// the manifest of the releases, which the page's head reads, lists a Windows
+// installer, Windows has its download as the others do. The site deploys at
+// every merge, before any release holds that installer, whose stable name
+// would not be there yet. Where the page cannot tell, as
 // without scripts, every computer is a small button under a heading; where
 // Cyrano cannot be installed, the share button is the main one. After the
 // other features, or beside them on a wide window. The header's and the hero's
@@ -29,8 +33,16 @@ const { betaSection } = content;
  * with its logo, from Simple Icons, under `public/assets/platforms/`, and the
  * file the release uploads for it, as `docs/releasing.md` names it. A small
  * button names its file's format too, which no language translates.
+ * Windows's shows only once a release holds it.
  */
 const installablePlatforms = [
+  {
+    platform: "windows",
+    name: "Windows",
+    shortLabel: "Windows (.exe)",
+    logo: "windows.svg",
+    href: "/downloads/CyranoSetup.exe",
+  },
   {
     platform: "linux",
     name: "Linux",
@@ -96,15 +108,15 @@ const logoStyle = (logo: string) => ({
             />
             <ul class="beta-other-downloads">
               {
-                installablePlatforms.map(
-                  ({ platform, shortLabel, logo, href }) => (
+                installablePlatforms
+                  .filter(({ platform }) => platform !== "windows")
+                  .map(({ platform, shortLabel, logo, href }) => (
                     <li data-platform={platform} style={logoStyle(logo)}>
                       <a class="button beta-other-download" href={href}>
                         {shortLabel}
                       </a>
                     </li>
-                  ),
-                )
+                  ))
               }
             </ul>
           </div>
@@ -136,7 +148,7 @@ const logoStyle = (logo: string) => ({
                     ),
                   )
                 }
-                <li data-platform="windows">
+                <li class="beta-waiting-list-item" data-platform="windows">
                   <WindowsWaitingList
                     texts={betaSection.windowsWaitingList}
                     language={language}

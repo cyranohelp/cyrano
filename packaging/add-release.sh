@@ -30,6 +30,9 @@ for installer in "$@"; do
             architecture=${name#"cyrano_${version}_"}
             architecture=${architecture%.deb}
             ;;
+        "CyranoSetup-$version.exe")
+            platform=windows format=exe architecture=x64
+            ;;
         *)
             echo "$name is not an installer of version $version." >&2
             exit 1

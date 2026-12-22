@@ -1,5 +1,6 @@
 use std::fs::OpenOptions;
 use std::io::{ErrorKind, Write};
+#[cfg(unix)]
 use std::os::unix::fs::{OpenOptionsExt, PermissionsExt};
 use std::path::Path;
 
@@ -8,6 +9,10 @@ use serde::{Deserialize, Serialize};
 use crate::CloudError;
 
 /// Only the owner may read the file: its refresh token signs in for a year.
+/// On Windows, which gives files no mode, the file takes the access list of
+/// the user's Local AppData, which already lets only the user, the system
+/// and the administrators in.
+#[cfg(unix)]
 const PRIVATE_FILE_MODE: u32 = 0o600;
 
 /// The signed-in account, as kept in `account.json`: no file, no account.
@@ -42,14 +47,13 @@ impl StoredAccount {
         if let Some(directory) = path.parent() {
             std::fs::create_dir_all(directory).map_err(describe)?;
         }
-        let mut file = OpenOptions::new()
-            .write(true)
-            .create(true)
-            .truncate(true)
-            .mode(PRIVATE_FILE_MODE)
-            .open(path)
-            .map_err(describe)?;
+        let mut open_options = OpenOptions::new();
+        open_options.write(true).create(true).truncate(true);
+        #[cfg(unix)]
+        open_options.mode(PRIVATE_FILE_MODE);
+        let mut file = open_options.open(path).map_err(describe)?;
         // The mode applies only to a new file; an existing one keeps its own.
+        #[cfg(unix)]
         file.set_permissions(std::fs::Permissions::from_mode(PRIVATE_FILE_MODE)).map_err(describe)?;
         file.write_all(text.as_bytes()).map_err(describe)
     }
@@ -84,6 +88,9 @@ mod tests {
         assert_eq!(loaded_account, Ok(Some(stored_account)));
     }
 
+    // Windows gives no file a mode: the access list of the user's Local
+    // AppData keeps the account theirs.
+    #[cfg(unix)]
     #[test]
     fn a_saved_account_is_readable_only_by_its_owner() {
         // Setup SUT

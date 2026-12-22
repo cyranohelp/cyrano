@@ -16,6 +16,10 @@ base64.workspace = true
 sha2.workspace = true
 getrandom.workspace = true
 
+[target.'cfg(windows)'.dependencies]
+# The shell, which opens the sign-in page in the default browser.
+windows-sys = { workspace = true, features = ["Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
+
 [dev-dependencies]
 tempfile.workspace = true
 semver.workspace = true

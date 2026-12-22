@@ -1,5 +1,10 @@
 use cyrano_ai_support_session::RequirementError;
+#[cfg(any(target_os = "macos", target_os = "linux"))]
 use xcap::Monitor;
+
+/// The DPI at which Windows scales nothing, 100% in its settings.
+#[cfg(target_os = "windows")]
+const UNSCALED_DPI: f64 = 96.0;
 
 /// The size and scale of the primary display, which the demo's scripted
 /// screenshots and targets take. Reading them needs no permission.
@@ -12,6 +17,7 @@ pub(crate) struct PrimaryDisplay {
 }
 
 impl PrimaryDisplay {
+    #[cfg(any(target_os = "macos", target_os = "linux"))]
     pub(crate) fn detect() -> Result<PrimaryDisplay, RequirementError> {
         let monitor = primary_monitor()?;
         #[cfg(target_os = "linux")]
@@ -25,6 +31,53 @@ impl PrimaryDisplay {
             pixel_width: (width * scale_factor).round() as u32,
             pixel_height: (height * scale_factor).round() as u32,
             scale_factor,
+        })
+    }
+
+    /// As the GDI screen capturer reads it: the monitor at the origin of the
+    /// screen's coordinates, in its own pixels, and its DPI.
+    #[cfg(target_os = "windows")]
+    pub(crate) fn detect() -> Result<PrimaryDisplay, RequirementError> {
+        use windows_sys::Win32::Foundation::{POINT, S_OK};
+        use windows_sys::Win32::Graphics::Gdi::{
+            GetMonitorInfoW, MONITOR_DEFAULTTOPRIMARY, MONITORINFO, MonitorFromPoint,
+        };
+        use windows_sys::Win32::UI::HiDpi::{
+            DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2, GetDpiForMonitor, MDT_EFFECTIVE_DPI,
+            SetThreadDpiAwarenessContext,
+        };
+
+        // The monitor's rectangle and DPI, or what failed, the error read at
+        // once, before restoring the context resets it.
+        //
+        // SAFETY: plain queries, which write into structures of the size that
+        // they say.
+        let read_primary_monitor = || unsafe {
+            let primary_monitor = MonitorFromPoint(POINT { x: 0, y: 0 }, MONITOR_DEFAULTTOPRIMARY);
+            let mut monitor_info = MONITORINFO { cbSize: size_of::<MONITORINFO>() as u32, ..MONITORINFO::default() };
+            if GetMonitorInfoW(primary_monitor, &mut monitor_info) == 0 {
+                return Err(format!("the primary display: {}", std::io::Error::last_os_error()));
+            }
+            let (mut dpi, mut vertical_dpi) = (0, 0);
+            let dpi_result = GetDpiForMonitor(primary_monitor, MDT_EFFECTIVE_DPI, &mut dpi, &mut vertical_dpi);
+            if dpi_result != S_OK {
+                return Err(format!("the primary display's DPI: {}", std::io::Error::from_raw_os_error(dpi_result)));
+            }
+            Ok((monitor_info.rcMonitor, dpi))
+        };
+        // SAFETY: the thread is aware of each display's DPI for the queries
+        // alone, so that they count in the displays' own pixels.
+        let primary_monitor = unsafe {
+            let previous_context = SetThreadDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
+            let primary_monitor = read_primary_monitor();
+            SetThreadDpiAwarenessContext(previous_context);
+            primary_monitor
+        };
+        let (monitor_rect, dpi) = primary_monitor.map_err(RequirementError::new)?;
+        Ok(PrimaryDisplay {
+            pixel_width: (monitor_rect.right - monitor_rect.left) as u32,
+            pixel_height: (monitor_rect.bottom - monitor_rect.top) as u32,
+            scale_factor: f64::from(dpi) / UNSCALED_DPI,
         })
     }
 
@@ -51,12 +104,14 @@ impl PrimaryDisplay {
 /// The primary display's monitor, as xcap lists them: the one that the
 /// system marks primary, or else the first. Under Wayland, XWayland's RandR
 /// names it after its connector.
+#[cfg(any(target_os = "macos", target_os = "linux"))]
 pub(crate) fn primary_monitor() -> Result<Monitor, RequirementError> {
     let monitors = Monitor::all().map_err(describe)?;
     let primary_monitor = monitors.iter().find(|monitor| monitor.is_primary().unwrap_or(false)).cloned();
     primary_monitor.or_else(|| monitors.into_iter().next()).ok_or_else(|| RequirementError::new("there is no display"))
 }
 
+#[cfg(any(target_os = "macos", target_os = "linux"))]
 pub(crate) fn describe(error: xcap::XCapError) -> RequirementError {
     RequirementError::new(format!("the primary display: {error}"))
 }
@@ -128,6 +183,41 @@ mod tests_on_the_macos_display {
                 pixel_width: pixel_width as u32,
                 pixel_height: pixel_height as u32,
                 scale_factor: pixel_width as f64 / point_width as f64,
+            })
+        );
+    }
+}
+
+#[cfg(all(test, target_os = "windows"))]
+mod tests_on_the_windows_display {
+    use windows_sys::Win32::Graphics::Gdi::{DEVMODEW, ENUM_CURRENT_SETTINGS, EnumDisplaySettingsW};
+    use windows_sys::Win32::UI::HiDpi::{
+        DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2, GetDpiForSystem, SetThreadDpiAwarenessContext,
+    };
+
+    use super::*;
+
+    #[test]
+    #[ignore = "needs the Windows display of an interactive session: scripts/display-tests.sh runs it"]
+    fn the_primary_display_is_as_large_as_its_display_mode() {
+        // Exercise
+        let primary_display = PrimaryDisplay::detect();
+
+        // Verify
+        let mut display_mode = DEVMODEW { dmSize: size_of::<DEVMODEW>() as u16, ..DEVMODEW::default() };
+        // SAFETY: the structure is the size that it says; the system's DPI is
+        // the primary display's for a thread aware of DPI.
+        let system_dpi = unsafe {
+            assert_ne!(EnumDisplaySettingsW(std::ptr::null(), ENUM_CURRENT_SETTINGS, &mut display_mode), 0);
+            SetThreadDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
+            GetDpiForSystem()
+        };
+        assert_eq!(
+            primary_display,
+            Ok(PrimaryDisplay {
+                pixel_width: display_mode.dmPelsWidth,
+                pixel_height: display_mode.dmPelsHeight,
+                scale_factor: f64::from(system_dpi) / 96.0,
             })
         );
     }

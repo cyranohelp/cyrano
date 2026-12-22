@@ -9,7 +9,7 @@ use crate::preferences::update_installation_row::update_installation_row;
 use crate::settings_form::SettingsForm;
 use crate::text::{PreferencesPageText, language_name};
 use crate::widgets::{
-    FormLook, ShortcutFieldText, StatusTone, bound_trigger_field, choice_field, form_row, needs_fn_on_a_macbook, note,
+    FormLook, ShortcutFieldText, StatusTone, bound_trigger_field, choice_field, form_row, needs_fn_on_a_laptop, note,
     shortcut_field, status_line, switch,
 };
 
@@ -56,8 +56,13 @@ pub(crate) fn preference_fields(
             return;
         }
         shortcut_field(ui, "shortcut", &mut form.shortcut, Shortcut::DEFAULT, &shortcut_field_text, form_look);
-        if needs_fn_on_a_macbook(&form.shortcut, Shortcut::DEFAULT) {
-            note(ui, preferences_text.shortcut_fn_hint);
+        if needs_fn_on_a_laptop(&form.shortcut, Shortcut::DEFAULT) {
+            let fn_hint = if cfg!(target_os = "windows") {
+                preferences_text.shortcut_laptop_fn_hint
+            } else {
+                preferences_text.shortcut_fn_hint
+            };
+            note(ui, fn_hint);
         }
         if is_unregistered(&form.shortcut, Shortcut::DEFAULT, unregistered_shortcut) {
             status_line(ui, StatusTone::Failure, preferences_text.shortcut_unregistered);

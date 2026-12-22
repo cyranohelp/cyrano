@@ -15,7 +15,7 @@ pub struct Configuration {
     /// Whether the desktop app plays its sound effects, but for the ringtone
     /// of a helper call, which plays either way.
     pub sound_effects: bool,
-    /// The configured shortcut that asks for help, or F12.
+    /// The configured shortcut that asks for help, or the default one.
     pub shortcut: Shortcut,
     pub shortcut_mode: ShortcutMode,
     pub additional_instructions_path: PathBuf,
@@ -204,6 +204,7 @@ mod tests {
         assert_eq!(configuration.ai_provider, AiProvider::OpenAi);
     }
 
+    #[cfg(not(windows))]
     #[test]
     fn a_file_without_a_shortcut_gives_f12() {
         // Exercise
@@ -211,6 +212,16 @@ mod tests {
 
         // Verify
         assert_eq!(configuration.shortcut, Shortcut { modifiers: Modifiers::empty(), code: Code::F12 });
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn on_windows_a_file_without_a_shortcut_gives_f8() {
+        // Exercise
+        let configuration = load_text("").unwrap();
+
+        // Verify
+        assert_eq!(configuration.shortcut, Shortcut { modifiers: Modifiers::empty(), code: Code::F8 });
     }
 
     #[test]

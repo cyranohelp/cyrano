@@ -10,9 +10,14 @@ pub(crate) mod macos_permissions;
 pub(crate) mod macos_start_at_login;
 pub(crate) mod native_permissions;
 pub(crate) mod native_start_at_login;
-#[cfg(target_os = "macos")]
+#[cfg(any(target_os = "macos", target_os = "windows"))]
 pub(crate) mod recording_microphone_test;
 pub(crate) mod ureq_provider_key_check;
-// Its tests run on every system, as they write only in a temporary directory.
-#[cfg(any(target_os = "linux", test))]
+#[cfg(target_os = "windows")]
+pub(crate) mod windows_permissions;
+#[cfg(target_os = "windows")]
+pub(crate) mod windows_start_at_login;
+// Its tests run on macOS too, as they write only in a temporary directory,
+// but not on Windows, whose paths are not those of the XDG specifications.
+#[cfg(any(target_os = "linux", all(test, unix)))]
 pub(crate) mod xdg_start_at_login;

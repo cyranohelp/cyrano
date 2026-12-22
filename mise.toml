@@ -53,7 +53,7 @@ description = "Render the placement gallery: for each case, an image of the over
 run = "cargo run --release --package cyrano-ui --example placement_gallery"
 
 [tasks."test:display"]
-description = "The tests that need a display: on Linux under Xvfb, on macOS on the desktop session's display, whose pointer they move. The QA runs them on Linux and in CI"
+description = "The tests that need a display: on Linux under Xvfb, on macOS on the desktop session's display, and on Windows on the interactive session's display, whose pointer they move. The QA runs them on Linux and in CI"
 run = "scripts/display-tests.sh"
 
 [tasks."test:gnome-shell"]
@@ -67,6 +67,10 @@ run = "scripts/deb-tests.sh"
 [tasks."test:macos-app"]
 description = "On GitHub's macOS runners only, install the desktop app from its disk image, grant it Screen Recording, and run it through one AI support session against the fake server"
 run = "scripts/macos-app-tests.sh"
+
+[tasks."test:windows-app"]
+description = "On Windows 11 x64, in Git Bash, as a user without Cyrano installed: install the desktop app with its setup program, update it, run it through one AI support session against the fake server, and uninstall it"
+run = "scripts/windows-app-tests.sh"
 
 [tasks."relay-server:dev"]
 description = "Run the relay server locally on ws://localhost:8787, with everything in memory; the desktop app reaches it with CYRANO_RELAY_URL=ws://localhost:8787"

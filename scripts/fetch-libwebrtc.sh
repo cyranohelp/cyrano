@@ -49,13 +49,17 @@ case "$target" in
     x86_64-unknown-linux-gnu) webrtc_triple=linux-x64-release ;;
     aarch64-apple-darwin) webrtc_triple=mac-arm64-release ;;
     x86_64-apple-darwin) webrtc_triple=mac-x64-release ;;
+    x86_64-pc-windows-msvc) webrtc_triple=win-x64-release ;;
     *) fail "scripts/libwebrtc-pin.sh pins no libwebrtc for the target '$target'" ;;
 esac
 
 # The tag that the locked webrtc-sys-build downloads, and whose libwebrtc its
 # bindings are written against.
+# On Windows the paths are Windows's, whose backslashes JSON doubles: made
+# forward slashes, which Git Bash and Windows both take.
 webrtc_sys_build_manifests=$(cargo metadata --format-version 1 --locked |
-    { grep -o '"manifest_path":"[^"]*/webrtc-sys-build-[0-9][^"/]*/Cargo.toml"' || true; } | sort -u)
+    { grep -o '"manifest_path":"[^"]*webrtc-sys-build-[0-9][^"]*Cargo.toml"' || true; } |
+    sed 's#\\\\#/#g' | { grep '/webrtc-sys-build-[0-9][^"/]*/Cargo.toml"$' || true; } | sort -u)
 if [[ $(grep -c . <<< "$webrtc_sys_build_manifests") -ne 1 ]]; then
     fail "Cargo.lock does not lock one webrtc-sys-build of crates.io: check how libwebrtc's bindings find libwebrtc now, and this script against it"
 fi
@@ -74,7 +78,15 @@ if [[ ! "$pinned_sha256" =~ ^[0-9a-f]{64}$ ]]; then
     fail "scripts/libwebrtc-pin.sh pins no SHA-256 for $archive_name"
 fi
 archive_url=https://github.com/livekit/rust-sdks/releases/download/$libwebrtc_tag/$archive_name
-archive_directory=$PWD/target/libwebrtc/$libwebrtc_tag
+# In Git Bash on Windows, a path that Windows programs read too, such as
+# webrtc-sys's build script, which takes LK_CUSTOM_WEBRTC as it is: C:/a/b
+# rather than Git Bash's /c/a/b, which only its own programs understand.
+if command -v cygpath > /dev/null; then
+    repository_directory=$(cygpath --mixed "$PWD")
+else
+    repository_directory=$PWD
+fi
+archive_directory=$repository_directory/target/libwebrtc/$libwebrtc_tag
 archive=$archive_directory/$archive_name
 # Named after the pin too, so that LK_CUSTOM_WEBRTC changes with it, and cargo
 # builds the bindings again: it watches the variable, not the files.
@@ -128,7 +140,14 @@ echo "fetch-libwebrtc: extracting it" >&2
 # case-insensitive file system, pairs of netfilter headers in the sysroots of a
 # Linux archive, which the build does not read, differ only in case, and the
 # later replaces the earlier, as in webrtc-sys's own extraction.
-unzip -o -q "$archive" -d "$work_directory/extracted"
+if command -v unzip > /dev/null; then
+    unzip -o -q "$archive" -d "$work_directory/extracted"
+else
+    # Git Bash on Windows has no unzip: Windows's own tar, bsdtar, reads zip
+    # archives.
+    mkdir "$work_directory/extracted"
+    "$(cygpath -u "$SYSTEMROOT")/System32/tar.exe" -xf "$archive" -C "$work_directory/extracted"
+fi
 rm -rf "$library_directory"
 mv "$work_directory/extracted/$webrtc_triple" "$library_directory"
 echo "$library_directory"

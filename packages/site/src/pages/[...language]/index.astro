@@ -64,6 +64,25 @@ const repositoryUrl = "https://github.com/cyranohelp/cyrano";
         }
       })();
     </script>
+    {/* Whether some release holds Windows's setup program, from the manifest
+    of the releases, which the downloads serve beside the installers: the
+    beta's call to action offers the Windows download only once one does, since
+    the stable name it links to is not there before. It asks as the page
+    starts, so that the answer comes before the visitor reaches the downloads;
+    without it, Windows keeps its waiting list. */}
+    <script is:inline>
+      fetch("/downloads/releases.json")
+        .then((response) => (response.ok ? response.json() : undefined))
+        .then((manifest) => {
+          const windowsReleased = (manifest?.releases ?? []).some((release) =>
+            release.files.some((file) => file.platform === "windows"),
+          );
+          if (windowsReleased) {
+            document.documentElement.dataset.windowsReleased = "";
+          }
+        })
+        .catch(() => {});
+    </script>
     <link rel="stylesheet" href="/assets/home.css" />
     <link rel="stylesheet" href="/assets/home-sections.css" />
     <link rel="stylesheet" href="/assets/demo/stage.css" />

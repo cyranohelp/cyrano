@@ -31,6 +31,9 @@ pub(crate) struct PreferencesPageText {
     pub(crate) special_key_names: SpecialKeyNames,
     /// Under a function key, on macOS.
     pub(crate) shortcut_fn_hint: &'static str,
+    /// On Windows, under a shortcut of a function key, which some laptops
+    /// give only while Fn is held.
+    pub(crate) shortcut_laptop_fn_hint: &'static str,
     /// Under a shortcut that does not work: that the desktop app could not
     /// register, or, under Wayland, that the desktop did not bind.
     pub(crate) shortcut_unregistered: &'static str,

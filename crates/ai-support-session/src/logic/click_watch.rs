@@ -1,5 +1,8 @@
+use std::time::Duration;
+
 use crate::logic::Context;
 use crate::logic::click::Click;
+use crate::logic::timing::CLICKS_UNSEEN_AFTER_FAILED_POLLS;
 use crate::{PixelPoint, PixelRect, PointerSnapshot, PressCounts};
 
 /// Sees clicks of any button in polled pointer snapshots: a press followed by
@@ -15,6 +18,9 @@ pub(crate) struct ClickWatch {
     /// The click that the button held down makes once released: none when
     /// it was pressed on the panel.
     pending_click: Option<Click>,
+    /// When the polls that have failed since the last one that succeeded
+    /// began failing.
+    failing_since: Option<Duration>,
 }
 
 impl ClickWatch {
@@ -24,9 +30,26 @@ impl ClickWatch {
     /// instead, which the user interface shows.
     pub(crate) fn click_outside_panel(&mut self, context: &Context) -> Option<Click> {
         let pointer_observer = context.requirements.pointer_observer.as_ref()?;
-        // A failed poll is skipped: the next one sees the click.
-        let pointer_snapshot = pointer_observer.pointer().ok()?;
+        // A failed poll is skipped: the next one sees the click. Polls that
+        // keep failing mean that the clicks cannot be seen.
+        let pointer_snapshot = match pointer_observer.pointer() {
+            Ok(pointer_snapshot) => pointer_snapshot,
+            Err(_) => {
+                self.failing_since.get_or_insert(context.now());
+                return None;
+            }
+        };
+        self.failing_since = None;
         self.observe(pointer_snapshot, context.panel_area)
+    }
+
+    /// Whether every poll has failed for a while, as while Windows hides the
+    /// buttons behind a program run as an administrator, or once the GNOME
+    /// Shell extension stops answering: the clicks cannot be seen then,
+    /// although the pointer observer is there. A single failed poll, or a
+    /// short run of them, is no sign of it.
+    pub(crate) fn sees_no_clicks(&self, now: Duration) -> bool {
+        self.failing_since.is_some_and(|failing_since| now - failing_since >= CLICKS_UNSEEN_AFTER_FAILED_POLLS)
     }
 
     /// Returns the click that `pointer_snapshot` completes, made by the button

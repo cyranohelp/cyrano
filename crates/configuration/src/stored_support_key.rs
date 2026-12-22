@@ -5,7 +5,8 @@ use crate::keychain_entry::KeychainEntry;
 const SUPPORT_KEY_LENGTH: usize = 32;
 
 /// The support key of one helper, kept in the system's keychain
-/// (macOS's Keychain, the Secret Service on Linux) under the account
+/// (macOS's Keychain, the Secret Service on Linux, Windows's Credential
+/// Manager) under the account
 /// `support-key-<id>`, like the provider keys, never in a file. See
 /// `docs/support-protocol.md`.
 pub struct StoredSupportKey;

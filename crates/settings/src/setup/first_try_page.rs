@@ -7,7 +7,7 @@ use crate::settings_theme::BODY_SIZE;
 use crate::setup::centred_contents::centred_contents;
 use crate::setup::setup_app::SetupApp;
 use crate::text::{SettingsText, SetupWizardText};
-use crate::widgets::{needs_fn_on_a_macbook, shortcut_label};
+use crate::widgets::{needs_fn_on_a_laptop, shortcut_label};
 
 const KEY_CAP_SIZE: f32 = 112.0;
 const KEY_CAP_PADDING: f32 = 24.0;
@@ -38,13 +38,13 @@ impl SetupApp {
                 Label::new(RichText::new(setup_wizard_text.first_request).font(Typeface::bold(22.0)).color(TEXT))
                     .wrap(),
             );
-            if needs_fn_on_a_macbook(&self.saved_form.shortcut, Shortcut::DEFAULT) {
-                ui.add(
-                    Label::new(
-                        RichText::new(setup_wizard_text.fn_hint).font(Typeface::regular(BODY_SIZE)).color(OUTLINE),
-                    )
-                    .wrap(),
-                );
+            if needs_fn_on_a_laptop(&self.saved_form.shortcut, Shortcut::DEFAULT) {
+                let fn_hint = if cfg!(target_os = "windows") {
+                    setup_wizard_text.laptop_fn_hint
+                } else {
+                    setup_wizard_text.fn_hint
+                };
+                ui.add(Label::new(RichText::new(fn_hint).font(Typeface::regular(BODY_SIZE)).color(OUTLINE)).wrap());
             }
         });
     }

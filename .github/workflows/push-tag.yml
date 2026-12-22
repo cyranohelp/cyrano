@@ -1,9 +1,10 @@
 name: Push of a tag
 
 # Releases the commit of a tag `v<version>` on main: checks it, deploys it to
-# production, builds Cyrano for macOS and Ubuntu, signs and notarizes the macOS
-# app, publishes both on the site's downloads with the manifest of the releases
-# and their checksums, attests the provenance of both installers, adds the
+# production, builds Cyrano for macOS, Ubuntu and Windows, signs and notarizes
+# the macOS app, publishes the three installers on the site's downloads with
+# the manifest of the releases and their checksums, attests their provenance,
+# adds the
 # package for Ubuntu to the apt repository there and the macOS app to
 # Sparkle's appcast, and creates a draft release of that tag for its notes.
 # See docs/releasing.md.
@@ -270,10 +271,55 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
+  make-setup-program:
+    needs: [qa, check-release]
+    # Windows Server 2025, of the family of Windows 11 24H2, whose MSVC builds
+    # for Windows 11 x64. Pinned, as make-dmg pins its macOS: windows-latest
+    # will move.
+    runs-on: windows-2025
+    permissions:
+      contents: read
+    env:
+      VERSION: ${{ needs.check-release.outputs.version }}
+    steps:
+      # Git for Windows checks text files out with CRLF line endings, which
+      # the build would embed in the desktop app.
+      - name: Check files out as they are committed
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Rust
+        # At the version and with the components of rust-toolchain.toml.
+        run: rustup toolchain install
+      # Without any feature, and against the verified libwebrtc, as make-dmg
+      # builds.
+      - name: Build
+        shell: bash
+        run: |
+          LK_CUSTOM_WEBRTC=$(scripts/fetch-libwebrtc.sh)
+          export LK_CUSTOM_WEBRTC
+          cargo build --release --locked -p cyrano
+      # Not signed: Windows's SmartScreen warns whoever opens it.
+      - name: Make the setup program
+        run: |
+          & packaging/windows/install-inno-setup.ps1
+          $setupProgram = & packaging/windows/make-setup-program.ps1 $env:VERSION target/release/cyrano.exe dist
+          # The sizes of the executable and of the setup program, to follow
+          # from release to release.
+          Get-Item target/release/cyrano.exe, $setupProgram | Format-Table Name, Length
+          (Get-FileHash -Algorithm SHA256 $setupProgram).Hash.ToLowerInvariant()
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: windows
+          path: dist/CyranoSetup-${{ env.VERSION }}.exe
+          if-no-files-found: error
+          retention-days: 1
+
   publish:
     # After the deployment: the release's desktop app may need what its commit
     # changed in the relay server.
-    needs: [check-release, deploy, make-dmg, make-deb]
+    needs: [check-release, deploy, make-dmg, make-deb, make-setup-program]
     runs-on: ubuntu-24.04
     # Its jobs alone can take the releaser role.
     environment: release
@@ -309,6 +355,10 @@ jobs:
         with:
           name: linux
           path: dist
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: windows
+          path: dist
       # Before anything is published, so that a release whose attestation
       # fails publishes nothing. It binds each installer's SHA-256 to this run
       # of this workflow, of the tag's commit, on GitHub's runners, in
@@ -321,6 +371,7 @@ jobs:
           subject-path: |
             dist/Cyrano-${{ env.VERSION }}.dmg
             dist/cyrano_${{ env.VERSION }}_amd64.deb
+            dist/CyranoSetup-${{ env.VERSION }}.exe
       - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           role-to-assume: ${{ secrets.AWS_RELEASER_ROLE_ARN }}
@@ -338,7 +389,8 @@ jobs:
           if [[ "$manifest_count" != 0 ]]; then
             aws s3 cp "s3://$DOWNLOADS_BUCKET_NAME/releases.json" downloads/releases.json
           fi
-          packaging/add-release.sh downloads "$VERSION" "$(date -u +%F)" "dist/Cyrano-$VERSION.dmg" "dist/cyrano_${VERSION}_amd64.deb"
+          packaging/add-release.sh downloads "$VERSION" "$(date -u +%F)" "dist/Cyrano-$VERSION.dmg" "dist/cyrano_${VERSION}_amd64.deb" \
+            "dist/CyranoSetup-$VERSION.exe"
           cat downloads/SHA256SUMS
       # From the same file as the site's cyrano_amd64.deb. Only this release's
       # files, uploaded over the earlier releases', whose packages stay in the
@@ -361,10 +413,13 @@ jobs:
           stable_cache_control="public, max-age=300"
           dmg_type=application/x-apple-diskimage
           deb_type=application/vnd.debian.binary-package
+          exe_type=application/vnd.microsoft.portable-executable
           dmg="dist/Cyrano-$VERSION.dmg"
           deb="dist/cyrano_${VERSION}_amd64.deb"
+          exe="dist/CyranoSetup-$VERSION.exe"
           aws s3 cp "$dmg" "s3://$DOWNLOADS_BUCKET_NAME/Cyrano-$VERSION.dmg" --content-type "$dmg_type" --cache-control "$versioned_cache_control"
           aws s3 cp "$deb" "s3://$DOWNLOADS_BUCKET_NAME/cyrano_${VERSION}_amd64.deb" --content-type "$deb_type" --cache-control "$versioned_cache_control"
+          aws s3 cp "$exe" "s3://$DOWNLOADS_BUCKET_NAME/CyranoSetup-$VERSION.exe" --content-type "$exe_type" --cache-control "$versioned_cache_control"
           # Kept, so that a later release can be held back by uploading this
           # one's appcast again.
           aws s3 cp dist/appcast.xml "s3://$DOWNLOADS_BUCKET_NAME/appcast-$VERSION.xml" --content-type "application/xml; charset=utf-8" --cache-control "$versioned_cache_control"
@@ -377,6 +432,7 @@ jobs:
           aws s3 cp apt/cyrano-archive-keyring.gpg "s3://$DOWNLOADS_BUCKET_NAME/apt/cyrano-archive-keyring.gpg" --cache-control "$stable_cache_control"
           aws s3 cp "$dmg" "s3://$DOWNLOADS_BUCKET_NAME/Cyrano.dmg" --content-type "$dmg_type" --cache-control "$stable_cache_control"
           aws s3 cp "$deb" "s3://$DOWNLOADS_BUCKET_NAME/cyrano_amd64.deb" --content-type "$deb_type" --cache-control "$stable_cache_control"
+          aws s3 cp "$exe" "s3://$DOWNLOADS_BUCKET_NAME/CyranoSetup.exe" --content-type "$exe_type" --cache-control "$stable_cache_control"
           aws s3 cp dist/appcast.xml "s3://$DOWNLOADS_BUCKET_NAME/appcast.xml" --content-type "application/xml; charset=utf-8" --cache-control "$stable_cache_control"
           aws s3 cp downloads/SHA256SUMS "s3://$DOWNLOADS_BUCKET_NAME/SHA256SUMS" --content-type "text/plain; charset=utf-8" --cache-control "$stable_cache_control"
           aws s3 cp downloads/releases.json "s3://$DOWNLOADS_BUCKET_NAME/releases.json" --content-type application/json --cache-control "$stable_cache_control"

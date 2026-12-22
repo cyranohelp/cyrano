@@ -32,4 +32,5 @@ pub(crate) const POLISH: PreferencesPageText = PreferencesPageText {
         search: "Szukaj",
         favourites: "Ulubione",
     },
+    shortcut_laptop_fn_hint: "Na niektórych laptopach przytrzymaj też Fn.",
 };

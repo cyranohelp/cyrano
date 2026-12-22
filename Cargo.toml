@@ -53,6 +53,7 @@ cyrano-scripted-sound-effect-player = { path = "crates/requirement-implementatio
 cyrano-cpal-sound-effect-player = { path = "crates/requirement-implementations/cpal-sound-effect-player" }
 cyrano-scripted-screen-capturer = { path = "crates/requirement-implementations/scripted-screen-capturer" }
 cyrano-xcap-screen-capturer = { path = "crates/requirement-implementations/xcap-screen-capturer" }
+cyrano-gdi-screen-capturer = { path = "crates/requirement-implementations/gdi-screen-capturer" }
 cyrano-screencapturekit-screen-capturer = { path = "crates/requirement-implementations/screencapturekit-screen-capturer" }
 cyrano-screen-cast-portal-screen-capturer = { path = "crates/requirement-implementations/screen-cast-portal-screen-capturer" }
 cyrano-scripted-pointer-observer = { path = "crates/requirement-implementations/scripted-pointer-observer" }
@@ -60,7 +61,9 @@ cyrano-coregraphics-pointer-observer = { path = "crates/requirement-implementati
 cyrano-x11rb-pointer-observer = { path = "crates/requirement-implementations/x11rb-pointer-observer" }
 cyrano-scripted-key-observer = { path = "crates/requirement-implementations/scripted-key-observer" }
 cyrano-coregraphics-key-observer = { path = "crates/requirement-implementations/coregraphics-key-observer" }
+cyrano-win32-key-observer = { path = "crates/requirement-implementations/win32-key-observer" }
 cyrano-x11rb-key-observer = { path = "crates/requirement-implementations/x11rb-key-observer" }
+cyrano-win32-pointer-observer = { path = "crates/requirement-implementations/win32-pointer-observer" }
 cyrano-gnome-shell-pointer-observer = { path = "crates/requirement-implementations/gnome-shell-pointer-observer" }
 cyrano-scripted-clock = { path = "crates/requirement-implementations/scripted-clock" }
 cyrano-system-clock = { path = "crates/requirement-implementations/system-clock" }
@@ -102,6 +105,17 @@ pkg-config = "0.3"
 log = "0.4"
 # The desktop app's log, which takes the place of the standard error.
 libc = "0.2"
+# Windows's own API, for what no portable crate does: each crate turns on the
+# features of the parts that it calls.
+windows-sys = "0.61"
+# Windows's WinRT API, for what only it answers, such as whether the user
+# lets Windows's "desktop apps" use the microphone: the version that wgpu and cpal already
+# link on Windows, so that the desktop app links it once.
+windows = "0.62"
+# The Windows registry, where start at login lives.
+winreg = "0.56"
+# The executable's resources on Windows: its manifest, icon and version.
+embed-resource = "3"
 # With its default TLS: rustls with the aws-lc-rs crypto provider, the
 # workspace's one, which its agents take when given none, and the roots of
 # webpki-roots.
@@ -145,7 +159,8 @@ rfd = { version = "0.18", default-features = false, features = ["gtk3"] }
 base64 = "0.23"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-# The system keychain: macOS's Keychain, and the Secret Service on Linux.
+# The system keychain: macOS's Keychain, the Secret Service on Linux, and
+# Windows's Credential Manager.
 keyring = "4.2"
 # The Secret Service's default collection, which the keychain's store on Linux
 # writes to and never creates: the version and the features that keyring's
@@ -165,6 +180,9 @@ toml = "1"
 sys-locale = "0.3"
 tempfile = "3"
 global-hotkey = "0.11"
+# Windows's own Unix domain sockets, which the standard library does not
+# offer there.
+uds_windows = "1.2"
 keyboard-types = "0.8"
 # eframe's own, for what eframe does not expose.
 winit = { version = "0.30", default-features = false }
