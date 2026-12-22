@@ -95,6 +95,35 @@ fn at_a_step_the_overlay_covers_the_primary_display_but_its_last_row_without_tak
 
 #[test]
 #[ignore = "needs a display: scripts/display-tests.sh runs it"]
+fn at_a_step_the_overlay_is_above_the_taskbar_while_the_window_beneath_stays_in_front() {
+    // Setup SUT
+    let window_beneath = WindowBeneath::in_front();
+    let user_interface = UserInterface::start(UserInterfaceConfiguration {
+        shortcut: HotKey::new(None, Code::F9),
+        shortcut_mode: ShortcutMode::PressTwice,
+        language: Language::English,
+    });
+    let taskbar_window = windows_of_class("Shell_TrayWnd").into_iter().next().expect("the taskbar has a window");
+
+    // Exercise
+    user_interface.show_settled(Phase::ManualStep {
+        number: 1,
+        step: ManualStep {
+            instruction: "Open the printer's tray".to_string(),
+            detail: None,
+            recovery: false,
+            completes_request: false,
+            caution_level: None,
+        },
+    });
+
+    // Verify
+    assert_eq!(foreground_window(), window_beneath.window());
+    assert!(stacked_above(user_interface.overlay_window, taskbar_window), "the taskbar is above the overlay");
+}
+
+#[test]
+#[ignore = "needs a display: scripts/display-tests.sh runs it"]
 fn after_the_taskbar_comes_to_the_front_the_overlay_stays_above_it() {
     // Setup SUT
     let _window_beneath = WindowBeneath::in_front();

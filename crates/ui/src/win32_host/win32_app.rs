@@ -40,8 +40,8 @@ pub(crate) struct Win32App {
     /// The primary display's rectangle in points, which the overlay covers
     /// while it draws; `None` before the first frame.
     primary_display_rect: Option<Rect>,
-    /// Held: it keeps the windows topmost while it lives.
-    _topmost_keeper: TopmostKeeper,
+    /// Keeps the windows topmost, while the desktop app shows anything.
+    topmost_keeper: Option<TopmostKeeper>,
     tray_icon_and_shortcut: TrayIconAndShortcut,
     user_interface_text: &'static UserInterfaceText,
 }
@@ -62,7 +62,7 @@ impl Win32App {
             quit_receiver,
             overlay_catches_clicks: false,
             primary_display_rect: None,
-            _topmost_keeper: TopmostKeeper::start(overlay_window),
+            topmost_keeper: None,
             tray_icon_and_shortcut,
             user_interface_text,
         }
@@ -196,6 +196,11 @@ impl eframe::App for Win32App {
         // Not showing the viewport closes the panel's window.
         if let Some(panel_showing) = &overlay_frame.panel_showing {
             self.show_panel(&context, panel_showing, &overlay_geometry);
+        }
+        if !self.desktop_app_scene.shows_anything() {
+            self.topmost_keeper = None;
+        } else if self.topmost_keeper.is_none() {
+            self.topmost_keeper = Some(TopmostKeeper::start(self.overlay_window));
         }
     }
 }
