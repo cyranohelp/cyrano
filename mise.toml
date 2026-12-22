@@ -1,6 +1,6 @@
 [tools]
-node = "26.15.0"
-pnpm = "12.29.0"
+node = "26.15.1"
+pnpm = "12.30.1"
 # The QA's audit of the Rust dependencies, against deny.toml.
 cargo-deny = "0.22.3"
 
