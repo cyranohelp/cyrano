@@ -88,7 +88,7 @@ cyrano-relay-client = { path = "crates/relay-client" }
 # With the clipboard, through which the settings window's text fields copy and
 # paste, and the links, through which its hyperlinks open in the browser.
 eframe = { version = "0.38", default-features = false, features = ["glow", "wgpu", "default_fonts", "clipboard", "links", "x11", "wayland"] }
-xcap = "0.10"
+xcap = "0.11"
 cpal = "0.18"
 # The media of remote support sessions: LiveKit's bindings to Google's libwebrtc, whose
 # prebuilt static library the build downloads, unchecked, unless LK_CUSTOM_WEBRTC
@@ -196,6 +196,7 @@ dispatch2 = { version = "0.3", default-features = false, features = ["std", "obj
 egui-wgpu = { version = "0.38", default-features = false }
 pollster = "1"
 raw-window-handle = "0.6"
+# The version that egui-wgpu takes, whose types the user interface shares with it.
 wgpu = { version = "30", default-features = false, features = ["std", "metal", "wgsl"] }
 objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSArray", "NSBundle", "NSEnumerator", "NSError", "NSGeometry", "NSObjCRuntime", "NSRunLoop", "NSString", "NSThread"] }
 objc2-core-foundation = { version = "0.3", default-features = false, features = ["std", "CFCGTypes", "CFString"] }
@@ -218,10 +219,10 @@ tokio = { version = "1", features = ["macros", "rt", "sync", "time"] }
 # rustls's features, has one crypto provider.
 lambda_runtime = { version = "1.5", default-features = false, features = ["tracing"] }
 aws_lambda_events = { version = "1.2", default-features = false, features = ["apigw"] }
-aws-config = { version = "1.14", default-features = false, features = ["rt-tokio", "behavior-version-latest"] }
+aws-config = { version = "1.15", default-features = false, features = ["rt-tokio", "behavior-version-latest"] }
 aws-smithy-http-client = { version = "1.6", default-features = false, features = ["rustls-aws-lc"] }
-aws-sdk-dynamodb = { version = "1.143", default-features = false, features = ["rt-tokio", "behavior-version-latest"] }
-aws-sdk-apigatewaymanagement = { version = "1.126", default-features = false, features = ["rt-tokio", "behavior-version-latest"] }
+aws-sdk-dynamodb = { version = "1.144", default-features = false, features = ["rt-tokio", "behavior-version-latest"] }
+aws-sdk-apigatewaymanagement = { version = "1.127", default-features = false, features = ["rt-tokio", "behavior-version-latest"] }
 
 # The support protocol's cryptography, RustCrypto's, dalek's and Cryspen's:
 # pure Rust, so that it also builds for WebAssembly, and with randomness only

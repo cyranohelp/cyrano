@@ -17,12 +17,9 @@ packages=(
     libasound2-dev
     # PipeWire's client library, which carries the screen casts of the screen
     # capturer under Wayland, and xcap's, through bindings that bindgen
-    # generates, which needs libclang; for xcap, EGL and GBM for wlroots
-    # screenshots, and xcb with RandR for X11.
+    # generates, which needs libclang; for xcap, xcb with RandR for X11.
     libpipewire-0.3-dev
     libclang-dev
-    libegl-dev
-    libgbm-dev
     libxcb1-dev
     libxcb-randr0-dev
     # libwebrtc's bindings: the C++ compiler they need, and GLib and GIO,
