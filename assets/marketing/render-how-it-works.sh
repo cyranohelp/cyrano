@@ -39,9 +39,15 @@ MAN=$(base64 <"$OUTPUT/how-it-works-man.png" | tr -d '\n')
 MASCOT_PATH=$(sed -n 's/.* d="\([^"]*\)".*/\1/p' assets/cyrano-mascot.svg)
 NOSE_PATH="M380 205.6H488V176L558 220.8L488 265.6V236H380Z"
 
-# The picture is three columns of 500 with gaps of 88, whose middles hold the
-# arrows. Each illustration is drawn in its column's own coordinates and fills
-# it, from 0 to 500 across and from 160 to 440 down.
+# Each step, its illustration and its caption, is drawn in a column of its own,
+# 500 wide, with the illustration from 160 to 440 down. The picture shows the
+# columns smaller, so that they stay under the hero above them in the README,
+# and far apart, a little in from its edges and with the arrows in the middle of
+# the gaps. The room above and below is part of the picture, since
+# the README cannot set margins.
+STEP_SCALE=0.77
+STEP_TOP=61
+
 CAPTION_SIZE=42
 CAPTION_LINE_HEIGHT=50
 CAPTION_BASELINE=522
@@ -50,16 +56,16 @@ BADGE_GAP=18
 
 # A step's number and caption, centred together under its illustration, the
 # number level with the caption's first line.
-# Arguments: number, the column's centre, badge outline, text colour, lines.
+# Arguments: number, badge outline, text colour, lines.
 caption() {
-    local number=$1 centre=$2 badge_stroke=$3 fill=$4
-    shift 4
+    local number=$1 badge_stroke=$2 fill=$3
+    shift 3
     local line text_width=0 line_width
     for line in "$@"; do
         line_width=$(magick -font "$BOLD_FONT" -pointsize "$CAPTION_SIZE" label:"$line" -format "%w" info:)
         if ((line_width > text_width)); then text_width=$line_width; fi
     done
-    local left=$((centre - (2 * BADGE_RADIUS + BADGE_GAP + text_width) / 2))
+    local left=$((250 - (2 * BADGE_RADIUS + BADGE_GAP + text_width) / 2))
     local badge_x=$((left + BADGE_RADIUS)) text_x=$((left + 2 * BADGE_RADIUS + BADGE_GAP))
     # Half of the capitals' height, 0.67 of the type's size, over the baseline.
     local badge_y=$((CAPTION_BASELINE - CAPTION_SIZE * 67 / 200))
@@ -107,7 +113,7 @@ render_how_it_works() {
     fi
 
     cat >"$work_directory/how-it-works.svg" <<EOF
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1676 600" width="1676" height="600" font-family="Atkinson Hyperlegible" font-weight="700">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1676 576" width="1676" height="576" font-family="Atkinson Hyperlegible" font-weight="700">
   <defs>
     <linearGradient id="key-face" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="$key_face_top"/><stop offset="1" stop-color="$key_face_bottom"/>
@@ -126,19 +132,19 @@ render_how_it_works() {
   </defs>
 
   <!-- The title, over the hero's brush stroke. -->
-  <svg x="592" y="87" width="492" height="24" viewBox="0 0 300 18" preserveAspectRatio="none">
+  <svg x="650.5" y="114" width="375" height="18" viewBox="0 0 300 18" preserveAspectRatio="none">
     <path fill="$YELLOW" d="M3 11 C40 4 150 1 297 5 C299 5 299 8 296 8 C190 8 90 11 6 17 C1 17 0 12 3 11 Z"/>
   </svg>
-  <text x="838" y="82" text-anchor="middle" font-size="76" letter-spacing="-1" fill="$primary">How it works</text>
+  <text x="838" y="111" text-anchor="middle" font-size="58" letter-spacing="-1" fill="$primary">How it works</text>
 
   <!-- The arrows between the steps. -->
   <g fill="none" stroke="$arrow" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M523 300h42M552 287l13 13-13 13"/>
-    <path d="M1111 300h42M1140 287l13 13-13 13"/>
+    <path d="M518 292h38M544 280l12 12-12 12"/>
+    <path d="M1120 292h38M1146 280l12 12-12 12"/>
   </g>
 
   <!-- Step 1: F12 between its neighbours. -->
-  <g>
+  <g transform="translate(44 $STEP_TOP) scale($STEP_SCALE)">
     <g stroke-linejoin="round">
       <g id="side-key">
         <path d="M27 282H105L112 422H20Z" fill="$side_key_stroke" stroke="$side_key_stroke" stroke-width="35"/>
@@ -155,10 +161,11 @@ render_how_it_works() {
       $rays_outline
       <path d="$rays" stroke="$YELLOW" stroke-width="13"/>
     </g>
+    $(caption 1 "$shape_stroke" "$primary" "They hold F12.")
   </g>
 
   <!-- Step 2: the man, his question, and his voice. -->
-  <g transform="translate(588 0)">
+  <g transform="translate(645.5 $STEP_TOP) scale($STEP_SCALE)">
     <g mask="url(#portrait)">
       <rect y="180" width="260" height="260" fill="$YELLOW"/>
       <image x="-12" y="192" width="250" height="250" xlink:href="data:image/png;base64,$MAN"/>
@@ -174,10 +181,11 @@ render_how_it_works() {
       $bars_outline
       <path d="$bars" stroke="$YELLOW" stroke-width="$bar_width"/>
     </g>
+    $(caption 2 "$shape_stroke" "$primary" "They ask in their" "own words.")
   </g>
 
   <!-- Step 3: a window as Cyrano dims it, with the target left bright. -->
-  <g transform="translate(1176 0)">
+  <g transform="translate(1247 $STEP_TOP) scale($STEP_SCALE)">
     <g mask="url(#window)">
       <rect y="160" width="500" height="280" fill="$WHITE"/>
       <rect y="160" width="500" height="46" fill="#E6E9ED"/>
@@ -215,11 +223,8 @@ render_how_it_works() {
         fill="$INK" stroke="$YELLOW" stroke-width="4" stroke-linejoin="round"/>
       <text x="235" y="366" text-anchor="middle" font-size="34" fill="$WHITE">Click Attach</text>
     </g>
+    $(caption 3 "$shape_stroke" "$primary" "Cyrano points at" "what to click next.")
   </g>
-
-  $(caption 1 250 "$shape_stroke" "$primary" "They hold F12.")
-  $(caption 2 838 "$shape_stroke" "$primary" "They ask in their" "own words.")
-  $(caption 3 1426 "$shape_stroke" "$primary" "Cyrano points at" "what to click next.")
 </svg>
 EOF
     rsvg-convert "$work_directory/how-it-works.svg" -o "$work_directory/how-it-works.png"
