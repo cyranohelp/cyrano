@@ -635,22 +635,22 @@ XFCE, with the compositor on).
   configuration.
 - The smoke test drives that installed desktop app, built with the feature,
   through one AI support session, with a synthetic press of the shortcut and a
-  synthetic click (xdotool, events that `osascript` posts, or input that
-  Windows PowerShell sends), against the fake
-  server on localhost, which `CYRANO_API_BASE_URL` and `CYRANO_AUTH_BASE_URL`
-  point at. The desktop app runs its requirement implementations, with Cyrano as
-  the AI provider; the fake server issues transcription streams and speech
-  streams on a plain `ws://` URL of its own on `127.0.0.1`, which the desktop
-  app opens plain only because its host is this computer, where it plays
-  OpenAI's Realtime API. Its account is a stored refresh token that the fake
-  server's token endpoint takes; its microphone is the scripted one
-  (`CYRANO_SCRIPTED_MICROPHONE`), since the runners have none. The test reads
-  what the desktop app did from the states that it publishes, which
-  `CYRANO_LOG_STATES` makes it write to its standard error, and from the
-  requests that the fake server received. `scripts/deb-tests.sh`,
-  `scripts/macos-app-tests.sh` and `scripts/windows-app-tests.sh` run both
-  tests, the same AI support session; they need a release build, so a pull request runs them only when it changes the
-  desktop app, its packaging or its assets.
+  synthetic click (xdotool, events that `osascript` posts, or input that Windows
+  PowerShell sends), against the fake server on localhost, which
+  `CYRANO_API_BASE_URL` and `CYRANO_AUTH_BASE_URL` point at. The desktop app
+  runs its requirement implementations, with Cyrano as the AI provider; the fake
+  server issues transcription streams and speech streams on a plain `ws://` URL
+  of its own on `127.0.0.1`, which the desktop app opens plain only because its
+  host is this computer, where it plays OpenAI's Realtime API. Its account is a
+  stored refresh token that the fake server's token endpoint takes; its
+  microphone is the scripted one (`CYRANO_SCRIPTED_MICROPHONE`), since the
+  runners have none. The test reads what the desktop app did from the states
+  that it publishes, which `CYRANO_LOG_STATES` makes it write to its standard
+  error, and from the requests that the fake server received.
+  `scripts/deb-tests.sh`, `scripts/macos-app-tests.sh` and
+  `scripts/windows-app-tests.sh` run both tests, the same AI support session;
+  they need a release build, so a pull request runs them only when it changes
+  the desktop app, its packaging or its assets.
 - The guidance model evals measure the live model, not the code: a run of
   `mise run guidance-evals` sends real queries, on screenshots captured in a
   container of the Linux desktop, and grades the answers. Nothing runs them on

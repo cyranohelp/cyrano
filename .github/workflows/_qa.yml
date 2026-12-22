@@ -314,7 +314,7 @@ jobs:
     permissions:
       contents: read
     steps:
-      # As in the qa job.
+      # As in the windows-checks job.
       - name: Check files out as they are committed
         run: git config --global core.autocrlf false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -325,8 +325,10 @@ jobs:
         run: rustup toolchain install
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
-          # As in the qa job: only main saves, and every branch reads it.
-          save-if: ${{ github.ref == 'refs/heads/main' }}
+          # The windows-app-tests job's, whose build compiles the same
+          # dependencies: this job never runs on main, which alone saves.
+          shared-key: windows-app-tests
+          save-if: false
       # Against the verified libwebrtc, as a release builds.
       - name: Build
         shell: bash

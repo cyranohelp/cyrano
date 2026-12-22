@@ -4,8 +4,8 @@
 # and on Windows those of the user interface's windows.
 # They run one at a time, since they paint or cover the screen and move the
 # pointer. scripts/qa/system-dependent-checks.sh runs them on Linux, and on
-# macOS in CI; `mise run test:display` runs them alone. Those that need GNOME Shell on Wayland run in
-# scripts/gnome-shell-tests.sh instead.
+# macOS and Windows in CI; `mise run test:display` runs them alone. Those that
+# need GNOME Shell on Wayland run in scripts/gnome-shell-tests.sh instead.
 #
 # - On Linux, under Xvfb, on a display of their own.
 # - On macOS, on the display of the desktop session, whose pointer they move:

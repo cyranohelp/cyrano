@@ -54,6 +54,10 @@ const SETTLING_TIME: Duration = Duration::from_millis(1500);
 /// How long a click may take to reach the user interface or the window of
 /// the test.
 const CLICK_DELIVERY_TIMEOUT: Duration = Duration::from_secs(2);
+/// How long after a click down the panel the next one follows, unless a
+/// command arrives first: most of them miss the button, and waiting
+/// `CLICK_DELIVERY_TIMEOUT` for each took most of a test's time.
+const CLICK_INTERVAL: Duration = Duration::from_millis(250);
 /// How far a channel of a pixel may stray from the colour expected: the
 /// overlay's blending rounds.
 const CHANNEL_TOLERANCE: i32 = 6;
@@ -209,7 +213,7 @@ fn a_click_on_the_overlay_at_a_click_step_reaches_the_window_beneath_which_stays
 
     // Verify
     assert!(window_beneath.clicked_since(clicks_before), "the click did not reach the window beneath");
-    assert_eq!(user_interface.next_command_but_the_panel_area(), None);
+    assert_eq!(user_interface.next_command_but_the_panel_area(CLICK_DELIVERY_TIMEOUT), None);
     assert_eq!(foreground_window(), window_beneath.window());
     assert_eq!(window_beneath.deactivations(), 0);
 }
@@ -234,7 +238,7 @@ fn a_click_on_the_dimmed_overlay_while_looking_tells_to_wait_and_reaches_no_wind
     click(display.left + x, display.top + y);
 
     // Verify
-    assert_eq!(user_interface.next_command_but_the_panel_area(), Some(Command::ClickDuringLook));
+    assert_eq!(user_interface.next_command_but_the_panel_area(CLICK_DELIVERY_TIMEOUT), Some(Command::ClickDuringLook));
     assert_eq!(window_beneath.clicks(), clicks_before);
     assert_eq!(foreground_window(), window_beneath.window());
     assert_eq!(window_beneath.deactivations(), 0);
@@ -451,9 +455,10 @@ impl UserInterface {
             .find(|window| *window != self.overlay_window && *window != WindowBeneath::shared_window())
     }
 
-    /// The next command, other than where the panel is, that arrives soon.
-    fn next_command_but_the_panel_area(&self) -> Option<Command> {
-        let deadline = Instant::now() + CLICK_DELIVERY_TIMEOUT;
+    /// The next command, other than where the panel is, that arrives within
+    /// `timeout`.
+    fn next_command_but_the_panel_area(&self, timeout: Duration) -> Option<Command> {
+        let deadline = Instant::now() + timeout;
         while let Some(timeout) = deadline.checked_duration_since(Instant::now()) {
             match self.commands.recv_timeout(timeout) {
                 Ok(Command::SetPanelArea(_)) => {}
@@ -466,7 +471,9 @@ impl UserInterface {
 
     /// Clicks down the middle of `panel_area`, from its bottom, where a
     /// panel's button is, every few pixels, until the user interface sends
-    /// `wanted`, which it returns, or the panel's top.
+    /// `wanted`, which it returns, or the panel's top. A click may take longer
+    /// than `CLICK_INTERVAL` to arrive: its command then comes while waiting
+    /// after a later click, or after the last one.
     fn click_down_the_middle_until(&self, panel_area: PixelRect, wanted: &Command) -> Option<Command> {
         let display = primary_display_rect();
         let x = display.left + (panel_area.x + panel_area.width / 2.0) as i32;
@@ -474,7 +481,8 @@ impl UserInterface {
             ((panel_area.y as i32 + 4)..(panel_area.y + panel_area.height) as i32 - 4).rev().step_by(8).collect();
         while let Some(y) = heights.pop_front() {
             click(x, display.top + y);
-            let command = self.next_command_but_the_panel_area();
+            let timeout = if heights.is_empty() { CLICK_DELIVERY_TIMEOUT } else { CLICK_INTERVAL };
+            let command = self.next_command_but_the_panel_area(timeout);
             if command.as_ref() == Some(wanted) {
                 return command;
             }

@@ -6,7 +6,8 @@
 # one, all of them. It prints the outputs of the workflow's job select-jobs:
 #
 # - install_tests, true or false: the install tests of the .deb, of the macOS app
-#   and of the setup program for Windows;
+#   and of the setup program for Windows, and the build of a pull request's
+#   setup program;
 # - macos_and_windows_checks, true or false: the system-dependent checks on
 #   macOS and on Windows, which Ubuntu always runs;
 # - gnome_shell_ubuntu_releases, a JSON array: the Ubuntu releases on whose
