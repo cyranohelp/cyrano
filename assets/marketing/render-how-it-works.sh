@@ -50,12 +50,12 @@ STEP_TOP=61
 
 CAPTION_SIZE=42
 CAPTION_LINE_HEIGHT=50
-CAPTION_BASELINE=522
+CAPTION_MIDDLE=533
 BADGE_RADIUS=32
 BADGE_GAP=18
 
 # A step's number and caption, centred together under its illustration, the
-# number level with the caption's first line.
+# number and the caption's lines all centred on the same height.
 # Arguments: number, badge outline, text colour, lines.
 caption() {
     local number=$1 badge_stroke=$2 fill=$3
@@ -67,11 +67,11 @@ caption() {
     done
     local left=$((250 - (2 * BADGE_RADIUS + BADGE_GAP + text_width) / 2))
     local badge_x=$((left + BADGE_RADIUS)) text_x=$((left + 2 * BADGE_RADIUS + BADGE_GAP))
-    # Half of the capitals' height, 0.67 of the type's size, over the baseline.
-    local badge_y=$((CAPTION_BASELINE - CAPTION_SIZE * 67 / 200))
-    echo "<circle cx='$badge_x' cy='$badge_y' r='$BADGE_RADIUS' fill='$YELLOW' stroke='$badge_stroke' stroke-width='3'/>"
-    echo "<text x='$badge_x' y='$((badge_y + 13))' text-anchor='middle' font-size='38' fill='$INK'>$number</text>"
-    local baseline=$CAPTION_BASELINE
+    echo "<circle cx='$badge_x' cy='$CAPTION_MIDDLE' r='$BADGE_RADIUS' fill='$YELLOW' stroke='$badge_stroke' stroke-width='3'/>"
+    echo "<text x='$badge_x' y='$((CAPTION_MIDDLE + 13))' text-anchor='middle' font-size='38' fill='$INK'>$number</text>"
+    # The lines reach from the first one's capitals, 0.67 of the type's size
+    # high, to the last one's baseline.
+    local baseline=$((CAPTION_MIDDLE + (CAPTION_SIZE * 67 / 100 - ($# - 1) * CAPTION_LINE_HEIGHT) / 2))
     for line in "$@"; do
         echo "<text x='$text_x' y='$baseline' font-size='$CAPTION_SIZE' fill='$fill'>$line</text>"
         baseline=$((baseline + CAPTION_LINE_HEIGHT))
