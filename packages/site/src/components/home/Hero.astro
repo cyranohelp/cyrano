@@ -6,10 +6,10 @@
 // action is the share button.
 import type { CollectionEntry } from "astro:content";
 import type Language from "../../languages/Language.ts";
-import HeroHeading from "./HeroHeading.astro";
-import HeroFeatures from "./HeroFeatures.astro";
-import HeroScene from "./HeroScene.astro";
 import PlatformLogos from "../PlatformLogos.astro";
+import HeroFeatures from "./HeroFeatures.astro";
+import HeroHeading from "./HeroHeading.astro";
+import HeroScene from "./HeroScene.astro";
 import ShareButton from "./ShareButton.astro";
 
 interface Props {
@@ -37,29 +37,31 @@ const leadRunPieces = content.lead.map((leadRun) => ({
       <div class="hero-text-column">
         <HeroHeading headingLines={content.headingLines} />
         <p class="hero-lead">
-          {
-            leadRunPieces.map((leadRun) => {
-              const pieces = leadRun.pieces.map((piece) =>
-                piece.hyphenated ? (
-                  <span class="hero-lead-hyphenated">{piece.text}</span>
-                ) : (
-                  piece.text
-                ),
-              );
-              return leadRun.highlighted ? <strong>{pieces}</strong> : pieces;
-            })
-          }
+          {leadRunPieces.map((leadRun) => {
+            const pieces = leadRun.pieces.map((piece) =>
+              piece.hyphenated ? (
+                <span class="hero-lead-hyphenated">{piece.text}</span>
+              ) : (
+                piece.text
+              ),
+            );
+            return leadRun.highlighted ? <strong>{pieces}</strong> : pieces;
+          })}
         </p>
         <div class="hero-calls-to-action">
-          <a class="button download-button" href={downloadHref}
-            ><PlatformLogos />{content.downloadCallToAction}</a
-          >
+          <a class="button download-button" href={downloadHref}>
+            <PlatformLogos />
+            {content.downloadCallToAction}
+          </a>
           <ShareButton
             label={content.shareCallToAction}
             linkCopiedLabel={content.shareLinkCopied}
           />
         </div>
-        <HeroFeatures features={content.features} shortcutKey={content.shortcutKey} />
+        <HeroFeatures
+          features={content.features}
+          shortcutKey={content.shortcutKey}
+        />
       </div>
     </div>
     <HeroScene content={content} language={language} />

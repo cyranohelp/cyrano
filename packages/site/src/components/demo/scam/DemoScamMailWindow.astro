@@ -24,7 +24,9 @@ const { scamMail } = Astro.props;
       </div>
       <p class="demo-scam-mail-secondary">{scamMail.received}</p>
     </div>
-    {scamMail.body.map((line) => <p>{line}</p>)}
+    {scamMail.body.map((line) => (
+      <p>{line}</p>
+    ))}
     <span class="demo-scam-mail-pay">{scamMail.payButton}</span>
   </div>
 </div>

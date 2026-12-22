@@ -12,10 +12,10 @@ import EvalCases from "../../components/benchmarks/EvalCases.astro";
 import EvalTable from "../../components/benchmarks/EvalTable.astro";
 import SummaryTable from "../../components/benchmarks/SummaryTable.astro";
 import PlatformLogos from "../../components/PlatformLogos.astro";
-import Layout from "../../layouts/Layout.astro";
 import type Language from "../../languages/Language.ts";
 import languageStaticPaths from "../../languages/languageStaticPaths.ts";
 import pagePath from "../../languages/pagePath.ts";
+import Layout from "../../layouts/Layout.astro";
 
 export function getStaticPaths() {
   return importedBenchmark ? languageStaticPaths() : [];
@@ -24,7 +24,9 @@ export function getStaticPaths() {
 const { language } = Astro.props as { language: Language };
 const benchmarks = await getEntry("benchmarks", language);
 if (!benchmarks || !importedBenchmark) {
-  throw new Error(`No benchmarks page in src/content/benchmarks/${language}.toml.`);
+  throw new Error(
+    `No benchmarks page in src/content/benchmarks/${language}.toml.`,
+  );
 }
 const content = benchmarks.data;
 // The header's button leads to the downloads, on the home page, with its label.
@@ -52,16 +54,16 @@ const runDate = new Intl.DateTimeFormat(language, { dateStyle: "long" }).format(
     <a
       class="button button-small download-button"
       href={`${pagePath(language, "")}#download`}
-      ><PlatformLogos />{home.data.downloadCallToAction}</a
     >
+      <PlatformLogos />
+      {home.data.downloadCallToAction}
+    </a>
   </div>
   <main id="main" class="benchmarks">
     <section class="container benchmarks-intro">
       <div class="benchmarks-title">
         <h1>{content.heading}</h1>
-        <p class="benchmarks-run-date">
-          {runDate}
-        </p>
+        <p class="benchmarks-run-date">{runDate}</p>
       </div>
       <p class="benchmarks-lead">{content.lead}</p>
     </section>
@@ -75,7 +77,11 @@ const runDate = new Intl.DateTimeFormat(language, { dateStyle: "long" }).format(
     </section>
     <section class="container benchmarks-section" aria-labelledby="summary">
       <h2 id="summary">{content.summaryHeading}</h2>
-      <SummaryTable benchmark={benchmark} content={content} language={language} />
+      <SummaryTable
+        benchmark={benchmark}
+        content={content}
+        language={language}
+      />
     </section>
     <section class="container benchmarks-section" aria-labelledby="by-eval">
       <h2 id="by-eval">{content.evalsHeading}</h2>

@@ -27,23 +27,21 @@ import translations from "../translations.ts";
     <main class="not-found">
       <div class="container">
         <img src="/assets/cyrano-logo.svg" alt="" width="516" height="373" />
-        {
-          languages.map((language) => {
-            const translation = translations[language];
-            const Heading = language === defaultLanguage ? "h1" : "h2";
-            return (
-              <section lang={language}>
-                <Heading>{translation.notFoundTitle}</Heading>
-                <p>{translation.notFoundText}</p>
-                <p>
-                  <a class="button" href={pagePath(language, "")}>
-                    {translation.notFoundHomeLink}
-                  </a>
-                </p>
-              </section>
-            );
-          })
-        }
+        {languages.map((language) => {
+          const translation = translations[language];
+          const Heading = language === defaultLanguage ? "h1" : "h2";
+          return (
+            <section lang={language}>
+              <Heading>{translation.notFoundTitle}</Heading>
+              <p>{translation.notFoundText}</p>
+              <p>
+                <a class="button" href={pagePath(language, "")}>
+                  {translation.notFoundHomeLink}
+                </a>
+              </p>
+            </section>
+          );
+        })}
       </div>
     </main>
   </body>

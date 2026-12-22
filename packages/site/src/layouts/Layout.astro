@@ -1,4 +1,7 @@
 ---
+import importedBenchmark from "../benchmarks/importedBenchmark.ts";
+import commit from "../commit.ts";
+import BrandCredit from "../components/BrandCredit.astro";
 // The layout of every page but the 404: the head, the header, with the brand
 // at its start and whatever the page puts at its end, and the footer:
 // Cyrano's name with who makes Cyrano, the links to the other pages, and the
@@ -8,9 +11,6 @@ import type Language from "../languages/Language.ts";
 import languages from "../languages/languages.ts";
 import type Page from "../languages/Page.ts";
 import pagePath from "../languages/pagePath.ts";
-import BrandCredit from "../components/BrandCredit.astro";
-import commit from "../commit.ts";
-import importedBenchmark from "../benchmarks/importedBenchmark.ts";
 import translations from "../translations.ts";
 
 interface Props {
@@ -47,15 +47,13 @@ const absoluteUrl = (path: string) => new URL(path, Astro.site).href;
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={absoluteUrl(pagePath(language, page))} />
-    {
-      languages.map((alternateLanguage) => (
-        <link
-          rel="alternate"
-          hreflang={alternateLanguage}
-          href={absoluteUrl(pagePath(alternateLanguage, page))}
-        />
-      ))
-    }
+    {languages.map((alternateLanguage) => (
+      <link
+        rel="alternate"
+        hreflang={alternateLanguage}
+        href={absoluteUrl(pagePath(alternateLanguage, page))}
+      />
+    ))}
     <link
       rel="alternate"
       hreflang="x-default"
@@ -90,31 +88,27 @@ const absoluteUrl = (path: string) => new URL(path, Astro.site).href;
       content={translation.openGraphImageDescription}
     />
     <meta property="og:locale" content={translation.openGraphLocale} />
-    {
-      languages
-        .filter((alternateLanguage) => alternateLanguage !== language)
-        .map((alternateLanguage) => (
-          <meta
-            property="og:locale:alternate"
-            content={translations[alternateLanguage].openGraphLocale}
-          />
-        ))
-    }
+    {languages
+      .filter((alternateLanguage) => alternateLanguage !== language)
+      .map((alternateLanguage) => (
+        <meta
+          property="og:locale:alternate"
+          content={translations[alternateLanguage].openGraphLocale}
+        />
+      ))}
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
     <slot name="before-skip-link" />
-    <a class="skip-link" href="#main">{translation.skipLink}</a>
+    <a class="skip-link" href="#main">
+      {translation.skipLink}
+    </a>
     <header class="site-header">
       <div class="container">
-        <a class="brand" href={pagePath(language, "")}
-          ><img
-            src="/assets/cyrano-logo.svg"
-            alt=""
-            width="516"
-            height="373"
-          /><span>Cyrano</span></a
-        >
+        <a class="brand" href={pagePath(language, "")}>
+          <img src="/assets/cyrano-logo.svg" alt="" width="516" height="373" />
+          <span>Cyrano</span>
+        </a>
         <slot name="header-end" />
       </div>
     </header>
@@ -125,15 +119,13 @@ const absoluteUrl = (path: string) => new URL(path, Astro.site).href;
           <BrandCredit language={language} />
           <div class="site-footer-end">
             <ul>
-              {
-                footerLinks.map((footerLink) => (
-                  <li>
-                    <a href={pagePath(language, footerLink.page)}>
-                      {footerLink.label}
-                    </a>
-                  </li>
-                ))
-              }
+              {footerLinks.map((footerLink) => (
+                <li>
+                  <a href={pagePath(language, footerLink.page)}>
+                    {footerLink.label}
+                  </a>
+                </li>
+              ))}
             </ul>
             <nav
               class="site-footer-language"
@@ -142,22 +134,20 @@ const absoluteUrl = (path: string) => new URL(path, Astro.site).href;
               <details data-language-menu>
                 <summary>{language.toUpperCase()}</summary>
                 <ul>
-                  {
-                    languages.map((linkLanguage) => (
-                      <li>
-                        <a
-                          href={pagePath(linkLanguage, page)}
-                          lang={linkLanguage}
-                          hreflang={linkLanguage}
-                          aria-current={
-                            linkLanguage === language ? "page" : undefined
-                          }
-                        >
-                          {translations[linkLanguage].languageName}
-                        </a>
-                      </li>
-                    ))
-                  }
+                  {languages.map((linkLanguage) => (
+                    <li>
+                      <a
+                        href={pagePath(linkLanguage, page)}
+                        lang={linkLanguage}
+                        hreflang={linkLanguage}
+                        aria-current={
+                          linkLanguage === language ? "page" : undefined
+                        }
+                      >
+                        {translations[linkLanguage].languageName}
+                      </a>
+                    </li>
+                  ))}
                 </ul>
               </details>
             </nav>

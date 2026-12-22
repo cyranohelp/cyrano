@@ -47,23 +47,19 @@ const PILLS = [
     </span>
     <span class="diagram-fan diagram-fan-in" aria-hidden="true">
       <svg viewBox="0 0 100 124" preserveAspectRatio="none">
-        {
-          FAN_IN_PATHS.map((fanPath) => (
-            <path d={fanPath} vector-effect="non-scaling-stroke" />
-          ))
-        }
+        {FAN_IN_PATHS.map((fanPath) => (
+          <path d={fanPath} vector-effect="non-scaling-stroke" />
+        ))}
       </svg>
     </span>
     {/* The arrow's accessible name says what the pills do. */}
     <span class="diagram-pills" aria-hidden="true">
-      {
-        PILLS.map((pill) => (
-          <span class="diagram-pill">
-            <DiagramIcon icon={pill.icon} />
-            <strong>{pill.text}</strong>
-          </span>
-        ))
-      }
+      {PILLS.map((pill) => (
+        <span class="diagram-pill">
+          <DiagramIcon icon={pill.icon} />
+          <strong>{pill.text}</strong>
+        </span>
+      ))}
     </span>
     <span class="diagram-fan diagram-fan-out">
       <svg
@@ -72,11 +68,9 @@ const PILLS = [
         role="img"
         aria-label={toAiProvider.accessibleName}
       >
-        {
-          FAN_OUT_PATHS.map((fanPath) => (
-            <path d={fanPath} vector-effect="non-scaling-stroke" />
-          ))
-        }
+        {FAN_OUT_PATHS.map((fanPath) => (
+          <path d={fanPath} vector-effect="non-scaling-stroke" />
+        ))}
       </svg>
       <svg class="diagram-fan-head" aria-hidden="true">
         <path d="M-6 -6L0 0L-6 6" />

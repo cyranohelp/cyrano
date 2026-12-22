@@ -22,14 +22,12 @@ const photoClasses = [
 <div class="demo-window demo-chooser">
   <DemoTitleBar title={fileChooser.windowTitle} />
   <ul class="demo-files">
-    {
-      fileChooser.files.map((file, index) => (
-        <li>
-          <span class:list={["demo-photo", photoClasses[index]]} />
-          <span>{file}</span>
-        </li>
-      ))
-    }
+    {fileChooser.files.map((file, index) => (
+      <li>
+        <span class:list={["demo-photo", photoClasses[index]]} />
+        <span>{file}</span>
+      </li>
+    ))}
   </ul>
   <div class="demo-chooser-buttons">
     <span class="demo-button">{fileChooser.cancel}</span>

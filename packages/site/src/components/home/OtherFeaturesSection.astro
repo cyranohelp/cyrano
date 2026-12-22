@@ -50,14 +50,19 @@ const iconPaths = {
 };
 ---
 
-<section class="home-section other-features" aria-labelledby="other-features-heading">
+<section
+  class="home-section other-features"
+  aria-labelledby="other-features-heading"
+>
   <div class="container">
     <h2 id="other-features-heading">{otherFeatures.heading}</h2>
     <ul class="icon-points other-features-points">
       <li>
         <span class="icon-points-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24">
-            {iconPaths.remoteSupport.map((iconPath) => <path d={iconPath} />)}
+            {iconPaths.remoteSupport.map((iconPath) => (
+              <path d={iconPath} />
+            ))}
           </svg>
         </span>
         <span class="other-features-point">
@@ -68,7 +73,9 @@ const iconPaths = {
       <li>
         <span class="icon-points-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24">
-            {iconPaths.noAccount.map((iconPath) => <path d={iconPath} />)}
+            {iconPaths.noAccount.map((iconPath) => (
+              <path d={iconPath} />
+            ))}
           </svg>
         </span>
         <span class="other-features-point">
@@ -79,73 +86,87 @@ const iconPaths = {
       <li>
         <span class="icon-points-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24">
-            {iconPaths.languages.map((iconPath) => <path d={iconPath} />)}
+            {iconPaths.languages.map((iconPath) => (
+              <path d={iconPath} />
+            ))}
           </svg>
         </span>
         <span class="other-features-point">
           <span>{languages.title}</span>
-          <span class="other-features-detail"
-            >{languagesLine.beforeOtherLanguages}<span
-              class="other-languages-ending"
-              >{languagesLine.conjunctionBeforeOtherLanguages}<span
-                class="other-languages"
-                tabindex="0"
-                >{languagesLine.otherLanguagesPhrase}{
-                  /* The list reads in place, between brackets that only
+          <span class="other-features-detail">
+            {languagesLine.beforeOtherLanguages}
+            <span class="other-languages-ending">
+              {languagesLine.conjunctionBeforeOtherLanguages}
+              <span class="other-languages" tabindex="0">
+                {languagesLine.otherLanguagesPhrase}
+                {/* The list reads in place, between brackets that only
                      assistive technology, a copy or reader mode keep: they
-                     read alike in every language of the site. */
-                }<span class="other-languages-bracket"> (</span><span
-                  class="other-languages-list"
-                  role="tooltip">{languagesLine.otherLanguageList}</span
-                ><span class="other-languages-bracket">)</span></span
-              >{languagesLine.afterOtherLanguages}</span
-            ></span
-          >
+                     read alike in every language of the site. */}
+                <span class="other-languages-bracket"> (</span>
+                <span class="other-languages-list" role="tooltip">
+                  {languagesLine.otherLanguageList}
+                </span>
+                <span class="other-languages-bracket">)</span>
+              </span>
+              {languagesLine.afterOtherLanguages}
+            </span>
+          </span>
         </span>
       </li>
       <li>
         <span class="icon-points-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24">
-            {iconPaths.openSource.map((iconPath) => <path d={iconPath} />)}
+            {iconPaths.openSource.map((iconPath) => (
+              <path d={iconPath} />
+            ))}
           </svg>
         </span>
         <span class="other-features-point">
-          <span
-            >{openSource.title}{" "}<a
+          <span>
+            {openSource.title}{" "}
+            <a
               class="other-features-repository-link"
               href={repositoryUrl}
               target="_blank"
               rel="noopener"
               aria-label={openSource.repositoryLink}
-              ><svg viewBox="0 0 24 24" aria-hidden="true"
-                ><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path
-                  d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"
-                ></path></svg
-              ></a
-            ></span
-          >
-          <span class="other-features-detail"
-            >{auditTextBeforeButton}<button
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14 4h6v6"></path>
+                <path d="M20 4l-9 9"></path>
+                <path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path>
+              </svg>
+            </a>
+          </span>
+          <span class="other-features-detail">
+            {auditTextBeforeButton}
+            <button
               type="button"
               class="copy-prompt-button"
               data-prompt={openSource.auditPrompt}
               data-prompt-copied-label={openSource.promptCopied}
             >
-              <span class="copy-prompt-button-label" aria-live="polite"
-                >{openSource.copyPrompt}</span
+              <span class="copy-prompt-button-label" aria-live="polite">
+                {openSource.copyPrompt}
+              </span>
+              <svg
+                class="copy-prompt-copy-icon"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
               >
-              <svg class="copy-prompt-copy-icon" viewBox="0 0 24 24" aria-hidden="true"
-                ><path
-                  d="M8 10a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2z"
-                ></path><path
-                  d="M16 8V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h4"
-                ></path></svg
+                <path d="M8 10a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2z"></path>
+                <path d="M16 8V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h4"></path>
+              </svg>
+              <svg
+                class="copy-prompt-copied-icon"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
               >
-              <svg class="copy-prompt-copied-icon" viewBox="0 0 24 24" aria-hidden="true"
-                ><path d="M20 6L9 17l-5-5"></path></svg
-              >
-            </button>{auditTextAfterButton}</span
-          >
+                <path d="M20 6L9 17l-5-5"></path>
+              </svg>
+            </button>
+            {auditTextAfterButton}
+          </span>
         </span>
       </li>
     </ul>

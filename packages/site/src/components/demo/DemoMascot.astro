@@ -14,17 +14,15 @@ const { canWorry = false } = Astro.props;
   <div class="demo-mascot-figure">
     <div class="demo-mascot-body">
       <img src="/assets/cyrano-mascot.svg" alt="" width="380" height="352" />
-      {
-        canWorry && (
-          <img
-            class="demo-mascot-worried"
-            src="/assets/cyrano-mascot-worried.svg"
-            alt=""
-            width="380"
-            height="352"
-          />
-        )
-      }
+      {canWorry && (
+        <img
+          class="demo-mascot-worried"
+          src="/assets/cyrano-mascot-worried.svg"
+          alt=""
+          width="380"
+          height="352"
+        />
+      )}
       <span class="demo-mascot-eye"></span>
     </div>
     <span class="demo-mascot-shaft"></span>

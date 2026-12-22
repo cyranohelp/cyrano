@@ -19,15 +19,13 @@ const { headingId, heading, questions } = Astro.props;
   <h2 id={headingId}>{heading}</h2>
   <slot />
   <div class="in-short-questions">
-    {
-      questions.map(({ question, answer }) => (
-        <details class="in-short-question">
-          <summary>
-            <h3>{question}</h3>
-          </summary>
-          <p>{answer}</p>
-        </details>
-      ))
-    }
+    {questions.map(({ question, answer }) => (
+      <details class="in-short-question">
+        <summary>
+          <h3>{question}</h3>
+        </summary>
+        <p>{answer}</p>
+      </details>
+    ))}
   </div>
 </section>

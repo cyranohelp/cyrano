@@ -35,7 +35,9 @@ const { name, hidden, playLabel, captionsLabel, soundLabel, captionLines } =
       </div>
       <button class="demo-play" type="button">
         <span class="demo-play-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"></path></svg>
+          <svg viewBox="0 0 24 24">
+            <path d="M8 5.5v13l10.5-6.5z"></path>
+          </svg>
         </span>
         <span class="demo-play-label">{playLabel}</span>
       </button>
@@ -50,12 +52,17 @@ const { name, hidden, playLabel, captionsLabel, soundLabel, captionLines } =
       title={soundLabel}
     >
       <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path class="demo-sound-speaker" d="M3.5 9h3.8L12 4.8v14.4L7.3 15H3.5z"
+        <path
+          class="demo-sound-speaker"
+          d="M3.5 9h3.8L12 4.8v14.4L7.3 15H3.5z"
         ></path>
         <path
           class="demo-sound-waves"
-          d="M15.5 8.6a4.8 4.8 0 0 1 0 6.8M18.3 5.8a8.8 8.8 0 0 1 0 12.4"></path>
-        <path class="demo-sound-cross" d="M15.6 9.4l5.2 5.2M20.8 9.4l-5.2 5.2"
+          d="M15.5 8.6a4.8 4.8 0 0 1 0 6.8M18.3 5.8a8.8 8.8 0 0 1 0 12.4"
+        ></path>
+        <path
+          class="demo-sound-cross"
+          d="M15.6 9.4l5.2 5.2M20.8 9.4l-5.2 5.2"
         ></path>
       </svg>
     </button>

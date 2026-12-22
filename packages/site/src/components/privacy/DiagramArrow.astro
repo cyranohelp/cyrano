@@ -58,19 +58,15 @@ const HEAD_POSITIONS = {
     aria-label={accessibleName}
     aria-hidden={accessibleName === undefined ? "true" : undefined}
   >
-    {
-      across ? (
-        <line x1="0" y1="8" x2="100%" y2="8" />
-      ) : (
-        <line x1="8" y1="0" x2="8" y2="100%" />
-      )
-    }
-    {
-      head && (
-        <svg x={HEAD_POSITIONS[direction].x} y={HEAD_POSITIONS[direction].y}>
-          <path d={HEAD_PATHS[direction]} />
-        </svg>
-      )
-    }
+    {across ? (
+      <line x1="0" y1="8" x2="100%" y2="8" />
+    ) : (
+      <line x1="8" y1="0" x2="8" y2="100%" />
+    )}
+    {head && (
+      <svg x={HEAD_POSITIONS[direction].x} y={HEAD_POSITIONS[direction].y}>
+        <path d={HEAD_PATHS[direction]} />
+      </svg>
+    )}
   </svg>
 </span>

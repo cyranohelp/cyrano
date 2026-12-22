@@ -13,7 +13,9 @@ const { application, menus, clock } = Astro.props;
 
 <div class="demo-menu-bar">
   <span class="demo-menu-bar-application">{application}</span>
-  {menus.map((menu) => <span>{menu}</span>)}
+  {menus.map((menu) => (
+    <span>{menu}</span>
+  ))}
   <img
     class="demo-menu-bar-icon"
     src="/assets/cyrano-logo.svg"

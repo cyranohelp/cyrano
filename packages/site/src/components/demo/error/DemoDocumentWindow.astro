@@ -16,6 +16,8 @@ const { documentTitle } = Astro.props;
 <div class="demo-window demo-document">
   <DemoTitleBar title={documentTitle} />
   <div class="demo-document-page">
-    {Array.from({ length: TEXT_LINE_COUNT }, () => <span />)}
+    {Array.from({ length: TEXT_LINE_COUNT }, () => (
+      <span />
+    ))}
   </div>
 </div>
