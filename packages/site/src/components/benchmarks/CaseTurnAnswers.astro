@@ -7,8 +7,8 @@
 // which, a part cut last, so that the row agrees with the cases' counts
 // whichever screen is shown.
 import type { CollectionEntry } from "astro:content";
-import type Benchmark from "../../benchmarks/Benchmark.ts";
 import type AnsweredModel from "../../benchmarks/AnsweredModel.ts";
+import type Benchmark from "../../benchmarks/Benchmark.ts";
 
 interface Props {
   caseTurn: Benchmark["cases"][number]["turns"][number];
@@ -27,7 +27,9 @@ const expectedLine = [
         content.expectedFacts.replace(
           "{facts}",
           caseTurn.facts
-            .map((spellings) => content.quotedFact.replace("{fact}", spellings[0] ?? ""))
+            .map((spellings) =>
+              content.quotedFact.replace("{fact}", spellings[0] ?? ""),
+            )
             .join(", "),
         ),
       ]
@@ -40,8 +42,15 @@ const markOf = (outcome: AnsweredModel["outcome"]) =>
 <ul class="benchmarks-answer-rows" data-turn-panel={turnIndex} hidden={hidden}>
   <li class="benchmarks-answer-expected">
     <button type="button" data-scene-image-row="expected" aria-pressed="true">
-      <span class="benchmarks-answer-mark" data-outcome="expected" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3"></circle></svg>
+      <span
+        class="benchmarks-answer-mark"
+        data-outcome="expected"
+        aria-hidden="true"
+      >
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="8"></circle>
+          <circle cx="12" cy="12" r="3"></circle>
+        </svg>
       </span>
       <span class="benchmarks-answer-text">
         <strong>{content.expected}</strong>
@@ -49,36 +58,38 @@ const markOf = (outcome: AnsweredModel["outcome"]) =>
       </span>
     </button>
   </li>
-  {
-    answers.map((answer) => (
-      <li>
-        <button
-          type="button"
-          data-scene-image-row={answer.modelIndex}
+  {answers.map((answer) => (
+    <li>
+      <button
+        type="button"
+        data-scene-image-row={answer.modelIndex}
+        data-outcome={answer.outcome}
+        aria-pressed="false"
+      >
+        <span
+          class="benchmarks-answer-mark"
           data-outcome={answer.outcome}
-          aria-pressed="false"
+          aria-hidden="true"
         >
-          <span class="benchmarks-answer-mark" data-outcome={answer.outcome} aria-hidden="true">
-            {markOf(answer.outcome)}
+          {markOf(answer.outcome)}
+        </span>
+        <span class="benchmarks-answer-text">
+          <strong>{answer.model}</strong>
+          <span class="benchmarks-answer-outcome">
+            {answer.note !== null && <span>{answer.note}</span>}
+            {answer.missedElsewhereTurnIndex !== null && (
+              <span class="benchmarks-answer-missed-elsewhere">
+                {/* A no-break space, which the start of the line keeps. */}
+                {answer.note !== null && "\u00a0· "}
+                {content.results.missedOnScreen.replace(
+                  "{index}",
+                  String(answer.missedElsewhereTurnIndex + 1),
+                )}
+              </span>
+            )}
           </span>
-          <span class="benchmarks-answer-text">
-            <strong>{answer.model}</strong>
-            <span class="benchmarks-answer-outcome">
-              {answer.note !== null && <span>{answer.note}</span>}
-              {answer.missedElsewhereTurnIndex !== null && (
-                <span class="benchmarks-answer-missed-elsewhere">
-                  {/* A no-break space, which the start of the line keeps. */}
-                  {answer.note !== null && "\u00a0· "}
-                  {content.results.missedOnScreen.replace(
-                    "{index}",
-                    String(answer.missedElsewhereTurnIndex + 1),
-                  )}
-                </span>
-              )}
-            </span>
-          </span>
-        </button>
-      </li>
-    ))
-  }
+        </span>
+      </button>
+    </li>
+  ))}
 </ul>

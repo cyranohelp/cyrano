@@ -18,9 +18,12 @@ const { helperName, seesScreen } = Astro.props;
     <img class="demo-helper-portrait" src="/assets/laura.webp" alt="" />
     <div>
       <p class="demo-connected-name">
-        {helperName}<span class="demo-voice"
-          >{Array.from({ length: VOICE_BAR_COUNT }, () => <span />)}</span
-        >
+        {helperName}
+        <span class="demo-voice">
+          {Array.from({ length: VOICE_BAR_COUNT }, () => (
+            <span />
+          ))}
+        </span>
       </p>
       <p class="demo-sees-screen">{seesScreen}</p>
     </div>

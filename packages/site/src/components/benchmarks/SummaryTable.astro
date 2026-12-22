@@ -78,7 +78,8 @@ const sortColumns = [
     highestBest: false,
   },
 ] as const;
-const sortValue = (value: number | null) => (value === null ? "" : String(value));
+const sortValue = (value: number | null) =>
+  value === null ? "" : String(value);
 // The providers' logos come from Simple Icons, Gemini's, and from Lobe Icons,
 // OpenAI's.
 ---
@@ -87,12 +88,13 @@ const sortValue = (value: number | null) => (value === null ? "" : String(value)
   <table class="benchmarks-summary" data-sortable-table>
     <thead>
       <tr>
-        <th scope="col" class="benchmarks-rank">{content.columns.rank}</th>
-        {
-          ["model" as const, ...sortColumns, overallColumn].map((sortColumn) =>
-            sortColumn === "model" ? (
-              <th scope="col">{content.columns.model}</th>
-            ) : (
+        <th scope="col" class="benchmarks-rank">
+          {content.columns.rank}
+        </th>
+        {["model" as const, ...sortColumns, overallColumn].map((sortColumn) =>
+          sortColumn === "model" ? (
+            <th scope="col">{content.columns.model}</th>
+          ) : (
             <th
               scope="col"
               class={`benchmarks-number benchmarks-${sortColumn.key}`}
@@ -109,86 +111,88 @@ const sortValue = (value: number | null) => (value === null ? "" : String(value)
                 </span>
               </button>
             </th>
-            ),
-          )
-        }
+          ),
+        )}
       </tr>
     </thead>
     <tbody>
-      {
-        models.map((model, index) => (
-          <tr
-            data-sort-overall={sortValue(model.overall)}
-            data-sort-correctness={sortValue(model.correctness)}
-            data-sort-time={sortValue(model.p95_response_seconds)}
-            data-sort-precision={sortValue(model.median_offset_pixels)}
-            data-sort-cost={sortValue(model.cost_per_thousand_queries_dollars)}
-          >
-            <td class="benchmarks-rank" data-rank>
-              {index + 1}
-            </td>
-            {/* Named by the provider and the model only: the copy button's
+      {models.map((model, index) => (
+        <tr
+          data-sort-overall={sortValue(model.overall)}
+          data-sort-correctness={sortValue(model.correctness)}
+          data-sort-time={sortValue(model.p95_response_seconds)}
+          data-sort-precision={sortValue(model.median_offset_pixels)}
+          data-sort-cost={sortValue(model.cost_per_thousand_queries_dollars)}
+        >
+          <td class="benchmarks-rank" data-rank>
+            {index + 1}
+          </td>
+          {/* Named by the provider and the model only: the copy button's
             name would otherwise be read with every cell of the row. */}
-            <th
-              scope="row"
-              aria-label={`${providerName(model.provider)} ${modelName(model.model)}`}
-            >
-              <span
-                class="benchmarks-provider"
-                role="img"
-                aria-label={providerName(model.provider)}
-                style={`--provider-logo: url("/assets/providers/${model.provider}.svg")`}
-              />
-              <span class="benchmarks-model">{modelName(model.model)}</span>
-              <span class="benchmarks-model-short" aria-hidden="true">
-                {modelShortName(model.model)}
-              </span>
-              <CopyIdButton
-                modelId={model.model}
-                label={content.copyModelId.replace("{model}", modelName(model.model))}
-                copiedLabel={content.idCopied}
-                labelVisible={false}
-              />
-            </th>
-            <td
-              class="benchmarks-number"
-              data-best={model.correctness === best.correctness ? "" : undefined}
-            >
-              {model.figures.correctness}
-            </td>
-            <td
-              class="benchmarks-number benchmarks-precision"
-              data-best={
-                model.median_offset_pixels === best.precision ? "" : undefined
-              }
-            >
-              {model.figures.precision}
-            </td>
-            <td
-              class="benchmarks-number"
-              data-best={model.p95_response_seconds === best.time ? "" : undefined}
-            >
-              {model.figures.time}
-            </td>
-            <td
-              class="benchmarks-number benchmarks-cost"
-              data-best={
-                model.cost_per_thousand_queries_dollars === best.cost
-                  ? ""
-                  : undefined
-              }
-            >
-              {model.figures.cost}
-            </td>
-            <td
-              class="benchmarks-number benchmarks-overall"
-              data-best={model.overall === best.overall ? "" : undefined}
-            >
-              {model.figures.overall}
-            </td>
-          </tr>
-        ))
-      }
+          <th
+            scope="row"
+            aria-label={`${providerName(model.provider)} ${modelName(model.model)}`}
+          >
+            <span
+              class="benchmarks-provider"
+              role="img"
+              aria-label={providerName(model.provider)}
+              style={`--provider-logo: url("/assets/providers/${model.provider}.svg")`}
+            />
+            <span class="benchmarks-model">{modelName(model.model)}</span>
+            <span class="benchmarks-model-short" aria-hidden="true">
+              {modelShortName(model.model)}
+            </span>
+            <CopyIdButton
+              modelId={model.model}
+              label={content.copyModelId.replace(
+                "{model}",
+                modelName(model.model),
+              )}
+              copiedLabel={content.idCopied}
+              labelVisible={false}
+            />
+          </th>
+          <td
+            class="benchmarks-number"
+            data-best={model.correctness === best.correctness ? "" : undefined}
+          >
+            {model.figures.correctness}
+          </td>
+          <td
+            class="benchmarks-number benchmarks-precision"
+            data-best={
+              model.median_offset_pixels === best.precision ? "" : undefined
+            }
+          >
+            {model.figures.precision}
+          </td>
+          <td
+            class="benchmarks-number"
+            data-best={
+              model.p95_response_seconds === best.time ? "" : undefined
+            }
+          >
+            {model.figures.time}
+          </td>
+          <td
+            class="benchmarks-number benchmarks-cost"
+            data-best={
+              model.cost_per_thousand_queries_dollars === best.cost
+                ? ""
+                : undefined
+            }
+          >
+            {model.figures.cost}
+          </td>
+          <td
+            class="benchmarks-number benchmarks-overall"
+            data-best={model.overall === best.overall ? "" : undefined}
+          >
+            {model.figures.overall}
+          </td>
+        </tr>
+      ))}
     </tbody>
   </table>
 </div>

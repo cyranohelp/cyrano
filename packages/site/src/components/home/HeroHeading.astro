@@ -15,28 +15,26 @@ const longestLineLength = Math.max(
 ---
 
 <h1 class="hero-heading" style={{ "--longest-line-length": longestLineLength }}>
-  {
-    headingLines.map((headingLine) => (
-      <>
-        <span
-          class:list={[
-            "hero-heading-line",
-            { "has-brush-stroke": headingLine.brushStroke },
-          ]}
-        >
-          {headingLine.text}
-          {headingLine.brushStroke && (
-            <svg
-              class="brush-stroke"
-              aria-hidden="true"
-              viewBox="0 0 300 18"
-              preserveAspectRatio="none"
-            >
-              <path d="M3 11 C40 4 150 1 297 5 C299 5 299 8 296 8 C190 8 90 11 6 17 C1 17 0 12 3 11 Z" />
-            </svg>
-          )}
-        </span>{" "}
-      </>
-    ))
-  }
+  {headingLines.map((headingLine) => (
+    <>
+      <span
+        class:list={[
+          "hero-heading-line",
+          { "has-brush-stroke": headingLine.brushStroke },
+        ]}
+      >
+        {headingLine.text}
+        {headingLine.brushStroke && (
+          <svg
+            class="brush-stroke"
+            aria-hidden="true"
+            viewBox="0 0 300 18"
+            preserveAspectRatio="none"
+          >
+            <path d="M3 11 C40 4 150 1 297 5 C299 5 299 8 296 8 C190 8 90 11 6 17 C1 17 0 12 3 11 Z" />
+          </svg>
+        )}
+      </span>{" "}
+    </>
+  ))}
 </h1>

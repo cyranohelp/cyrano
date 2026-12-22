@@ -7,16 +7,14 @@ const MAIL_ICON_INDEX = 2;
 ---
 
 <div class="demo-dock">
-  {
-    Array.from({ length: ICON_COUNT }, (_, iconIndex) => (
-      <span class="demo-dock-icon">
-        {iconIndex === MAIL_ICON_INDEX && (
-          <svg viewBox="0 0 24 24">
-            <path d="M3 6h18v12H3z" />
-            <path d="M3 7l9 6 9-6" />
-          </svg>
-        )}
-      </span>
-    ))
-  }
+  {Array.from({ length: ICON_COUNT }, (_, iconIndex) => (
+    <span class="demo-dock-icon">
+      {iconIndex === MAIL_ICON_INDEX && (
+        <svg viewBox="0 0 24 24">
+          <path d="M3 6h18v12H3z" />
+          <path d="M3 7l9 6 9-6" />
+        </svg>
+      )}
+    </span>
+  ))}
 </div>

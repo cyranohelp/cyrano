@@ -17,7 +17,11 @@ const { browser } = Astro.props;
 
 <div class="demo-window demo-browser">
   <div class="demo-browser-toolbar">
-    <span class="demo-window-buttons"><span></span><span></span><span></span></span>
+    <span class="demo-window-buttons">
+      <span></span>
+      <span></span>
+      <span></span>
+    </span>
     <svg class="demo-browser-history" viewBox="0 0 48 24">
       <path d="M14 6l-6 6 6 6"></path>
       <path d="M34 6l6 6-6 6"></path>
@@ -31,7 +35,9 @@ const { browser } = Astro.props;
   <div class="demo-browser-page">
     <p class="demo-browser-heading">{browser.heading}</p>
     <ul>
-      {browser.ingredients.map((ingredient) => <li>{ingredient}</li>)}
+      {browser.ingredients.map((ingredient) => (
+        <li>{ingredient}</li>
+      ))}
     </ul>
     <p>{browser.method}</p>
   </div>

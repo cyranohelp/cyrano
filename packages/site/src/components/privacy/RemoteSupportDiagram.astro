@@ -30,21 +30,23 @@ const { helperCall, ring, screenAndVoice, voiceAndPointer } = diagram;
         class="diagram-relay-path-call"
         role="img"
         aria-label={helperCall.accessibleName}
-        ><path d="M6 -6L0 0L6 6" /></svg
       >
+        <path d="M6 -6L0 0L6 6" />
+      </svg>
       <svg
         class="diagram-relay-path-ring"
         role="img"
         aria-label={ring.accessibleName}
-        ><path d="M-6 -6L0 0L6 -6" /></svg
       >
+        <path d="M-6 -6L0 0L6 -6" />
+      </svg>
     </span>
     {/* On a phone: up from the helper, beside the session, to the relay
     server; and down from the relay server to the computer. */}
     <span class="diagram-helper-call-path">
-      <svg role="img" aria-label={helperCall.accessibleName}
-        ><path d="M6 -6L0 0L6 6" /></svg
-      >
+      <svg role="img" aria-label={helperCall.accessibleName}>
+        <path d="M6 -6L0 0L6 6" />
+      </svg>
     </span>
     <DiagramArrow
       direction="down"
@@ -53,24 +55,25 @@ const { helperCall, ring, screenAndVoice, voiceAndPointer } = diagram;
       class="diagram-ring-downward"
     />
     {/* The arrows' names already say what their labels do. */}
-    <span aria-hidden="true" class="diagram-path-label diagram-ring-label"
-      >{ring.label}</span
+    <span aria-hidden="true" class="diagram-path-label diagram-ring-label">
+      {ring.label}
+    </span>
+    <span
+      aria-hidden="true"
+      class="diagram-path-label diagram-helper-call-label"
     >
-    <span aria-hidden="true" class="diagram-path-label diagram-helper-call-label"
-      >{helperCall.label}</span
-    >
+      {helperCall.label}
+    </span>
     <span class="diagram-relay-server">
       <DiagramNode icon="relayServer" look="plain" />
     </span>
     <span class="diagram-relay-server-text">
       <strong>{diagram.relayServer}</strong>
-      <span
-        >{
-          diagram.relayServerRole.map((roleRun) =>
-            roleRun.emphasised ? <strong>{roleRun.text}</strong> : roleRun.text,
-          )
-        }</span
-      >
+      <span>
+        {diagram.relayServerRole.map((roleRun) =>
+          roleRun.emphasised ? <strong>{roleRun.text}</strong> : roleRun.text,
+        )}
+      </span>
     </span>
     <span class="diagram-end diagram-end-start">
       <DiagramNode icon="computer" look="highlighted" />
@@ -79,30 +82,30 @@ const { helperCall, ring, screenAndVoice, voiceAndPointer } = diagram;
     {/* The arrows' names say what the pills do. */}
     <span class="diagram-pills" aria-hidden="true">
       <span class="diagram-pill diagram-pill-shared">
-        <span class="diagram-pill-part"
-          ><DiagramIcon icon="computer" /><strong>{screenAndVoice.screen}</strong
-          ></span
-        >
-        <span class="diagram-pill-conjunction">{screenAndVoice.conjunction}</span>
-        <span class="diagram-pill-part"
-          ><DiagramIcon icon="microphone" /><strong>{screenAndVoice.voice}</strong
-          ></span
-        >
+        <span class="diagram-pill-part">
+          <DiagramIcon icon="computer" />
+          <strong>{screenAndVoice.screen}</strong>
+        </span>
+        <span class="diagram-pill-conjunction">
+          {screenAndVoice.conjunction}
+        </span>
+        <span class="diagram-pill-part">
+          <DiagramIcon icon="microphone" />
+          <strong>{screenAndVoice.voice}</strong>
+        </span>
       </span>
       <span class="diagram-pill diagram-pill-returned">
-        <span class="diagram-pill-part"
-          ><DiagramIcon icon="microphone" /><strong
-            >{voiceAndPointer.voice}</strong
-          ></span
-        >
-        <span class="diagram-pill-conjunction"
-          >{voiceAndPointer.conjunction}</span
-        >
-        <span class="diagram-pill-part"
-          ><DiagramIcon icon="pointer" /><strong
-            >{voiceAndPointer.pointer}</strong
-          ></span
-        >
+        <span class="diagram-pill-part">
+          <DiagramIcon icon="microphone" />
+          <strong>{voiceAndPointer.voice}</strong>
+        </span>
+        <span class="diagram-pill-conjunction">
+          {voiceAndPointer.conjunction}
+        </span>
+        <span class="diagram-pill-part">
+          <DiagramIcon icon="pointer" />
+          <strong>{voiceAndPointer.pointer}</strong>
+        </span>
       </span>
     </span>
     {/* Each way of the session: across, in two pieces around its pill, the

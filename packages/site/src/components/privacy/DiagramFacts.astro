@@ -14,13 +14,11 @@ const { facts } = Astro.props;
 
 <figcaption class="diagram-facts">
   <ul>
-    {
-      facts.map((fact) => (
-        <li>
-          <DiagramIcon icon={fact.icon} />
-          <span>{fact.text}</span>
-        </li>
-      ))
-    }
+    {facts.map((fact) => (
+      <li>
+        <DiagramIcon icon={fact.icon} />
+        <span>{fact.text}</span>
+      </li>
+    ))}
   </ul>
 </figcaption>

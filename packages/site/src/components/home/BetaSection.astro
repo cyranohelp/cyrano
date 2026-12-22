@@ -25,10 +25,10 @@ const { content, language } = Astro.props;
 const { betaSection } = content;
 
 /**
- * The computers Cyrano runs on, by the names their makers give them, each
- * with its logo, from Simple Icons, under `public/assets/platforms/`, and the
- * file the release uploads for it, as `docs/releasing.md` names it. A small
- * button names its file's format too, which no language translates.
+ * The computers Cyrano runs on, by the names their makers give them, each with
+ * its logo, from Simple Icons, under `public/assets/platforms/`, and the file
+ * the release uploads for it, as `docs/releasing.md` names it. A small button
+ * names its file's format too, which no language translates.
  */
 const installablePlatforms = [
   {
@@ -64,19 +64,17 @@ const logoStyle = (logo: string) => ({
         <div class="beta-prices">
           <h3 class="beta-label">{betaSection.pricesHeading}</h3>
           <ul>
-            {
-              betaSection.prices.map(({ price, detail }) => (
-                <li>
-                  {detail === undefined ? (
-                    <strong>{price}</strong>
-                  ) : (
-                    <>
-                      <strong>{price},</strong> {detail}
-                    </>
-                  )}
-                </li>
-              ))
-            }
+            {betaSection.prices.map(({ price, detail }) => (
+              <li>
+                {detail === undefined ? (
+                  <strong>{price}</strong>
+                ) : (
+                  <>
+                    <strong>{price},</strong> {detail}
+                  </>
+                )}
+              </li>
+            ))}
           </ul>
         </div>
       </div>
@@ -95,8 +93,33 @@ const logoStyle = (logo: string) => ({
               size="large"
             />
             <ul class="beta-other-downloads">
-              {
-                installablePlatforms.map(
+              {installablePlatforms.map(
+                ({ platform, shortLabel, logo, href }) => (
+                  <li data-platform={platform} style={logoStyle(logo)}>
+                    <a class="button beta-other-download" href={href}>
+                      {shortLabel}
+                    </a>
+                  </li>
+                ),
+              )}
+            </ul>
+          </div>
+          <div class="beta-layout beta-layout-installable">
+            {installablePlatforms.map(({ platform, name, logo, href }) => (
+              <div
+                class="beta-download"
+                data-platform={platform}
+                style={logoStyle(logo)}
+              >
+                <a class="button" href={href}>
+                  {betaSection.downloadLabel.replace("{platform}", name)}
+                </a>
+              </div>
+            ))}
+            <div class="beta-platforms">
+              <h3 class="beta-label">{betaSection.platformsHeading}</h3>
+              <ul class="beta-other-downloads">
+                {installablePlatforms.map(
                   ({ platform, shortLabel, logo, href }) => (
                     <li data-platform={platform} style={logoStyle(logo)}>
                       <a class="button beta-other-download" href={href}>
@@ -104,38 +127,7 @@ const logoStyle = (logo: string) => ({
                       </a>
                     </li>
                   ),
-                )
-              }
-            </ul>
-          </div>
-          <div class="beta-layout beta-layout-installable">
-            {
-              installablePlatforms.map(({ platform, name, logo, href }) => (
-                <div
-                  class="beta-download"
-                  data-platform={platform}
-                  style={logoStyle(logo)}
-                >
-                  <a class="button" href={href}>
-                    {betaSection.downloadLabel.replace("{platform}", name)}
-                  </a>
-                </div>
-              ))
-            }
-            <div class="beta-platforms">
-              <h3 class="beta-label">{betaSection.platformsHeading}</h3>
-              <ul class="beta-other-downloads">
-                {
-                  installablePlatforms.map(
-                    ({ platform, shortLabel, logo, href }) => (
-                      <li data-platform={platform} style={logoStyle(logo)}>
-                        <a class="button beta-other-download" href={href}>
-                          {shortLabel}
-                        </a>
-                      </li>
-                    ),
-                  )
-                }
+                )}
                 <li data-platform="windows">
                   <WindowsWaitingList
                     texts={betaSection.windowsWaitingList}

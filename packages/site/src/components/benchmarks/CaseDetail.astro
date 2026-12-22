@@ -4,12 +4,12 @@
 // for the picked answer, and beside it the expected answer and each model's. Every
 // part keeps its size whatever is picked, so that nothing moves.
 import type { CollectionEntry } from "astro:content";
-import type Benchmark from "../../benchmarks/Benchmark.ts";
 import type AnsweredModel from "../../benchmarks/AnsweredModel.ts";
+import type Benchmark from "../../benchmarks/Benchmark.ts";
 import modelName from "../../benchmarks/modelName.ts";
+import rankedModels from "../../benchmarks/rankedModels.ts";
 import sceneImageName from "../../benchmarks/sceneImageName.ts";
 import screenshotName from "../../benchmarks/screenshotName.ts";
-import rankedModels from "../../benchmarks/rankedModels.ts";
 import turnAnswer from "../../benchmarks/turnAnswer.ts";
 import type Language from "../../languages/Language.ts";
 import translations from "../../translations.ts";
@@ -42,7 +42,9 @@ const subtitle = [
 const turnsAnswers = benchmarkCase.turns.map((_, turnIndex) =>
   rankedModels(benchmark).map((model, modelIndex): AnsweredModel => {
     const answer = turnAnswer(
-      benchmarkCase.results.find((caseResult) => caseResult.model === model.model),
+      benchmarkCase.results.find(
+        (caseResult) => caseResult.model === model.model,
+      ),
       turnIndex,
     );
     const note =
@@ -67,10 +69,15 @@ const turnsAnswers = benchmarkCase.turns.map((_, turnIndex) =>
                           ? [content.cautions[answer.caution]]
                           : []),
                       ]
-                    : [content.results.missingFact.replace(
+                    : [
+                        content.results.missingFact.replace(
                           "{fact}",
-                          content.quotedFact.replace("{fact}", answer.missingFact),
-                        )]),
+                          content.quotedFact.replace(
+                            "{fact}",
+                            answer.missingFact,
+                          ),
+                        ),
+                      ]),
                 ].join(" · ")
               : answer.leftTheRoute
                 ? content.results.otherRoute
@@ -106,79 +113,87 @@ const afterOf = (
     {/* As tall for every case, so that the screen stays put. */}
     <div class="benchmarks-case-heading">
       <div class="benchmarks-case-title">
-        <p class="benchmarks-case-request" lang={benchmarkCase.language} title={benchmarkCase.request}>
+        <p
+          class="benchmarks-case-request"
+          lang={benchmarkCase.language}
+          title={benchmarkCase.request}
+        >
           “{benchmarkCase.request}”
         </p>
         <p class="benchmarks-case-subtitle">
           {subtitle}
-          {
-            benchmarkCase.turns.map(
-              (caseTurn, turnIndex) =>
-                caseTurn.after !== null && (
-                  <span class="benchmarks-turn-after" data-turn-panel={turnIndex} hidden={turnIndex !== 0}>
-                    {" · "}
-                    {afterOf(caseTurn.after, caseTurn.follow_up)}
-                  </span>
-                ),
-            )
-          }
+          {benchmarkCase.turns.map(
+            (caseTurn, turnIndex) =>
+              caseTurn.after !== null && (
+                <span
+                  class="benchmarks-turn-after"
+                  data-turn-panel={turnIndex}
+                  hidden={turnIndex !== 0}
+                >
+                  {" · "}
+                  {afterOf(caseTurn.after, caseTurn.follow_up)}
+                </span>
+              ),
+          )}
         </p>
       </div>
-      {
-        turnCount > 1 && (
-          <div class="benchmarks-screens" role="group" aria-label={content.screensLabel}>
-            {benchmarkCase.turns.map((_, turnIndex) => {
-              // A mark on the button tells where a model missed the case
-              // before the screen is picked.
-              const missed = (turnsAnswers[turnIndex] ?? []).some(
-                (answer) => answer.outcome === "missed",
-              );
-              return (
-                <button
-                  type="button"
-                  data-turn={turnIndex}
-                  aria-pressed={turnIndex === 0 ? "true" : "false"}
-                  aria-label={(missed ? content.screenMissedLabel : content.screenLabel)
-                    .replace("{index}", String(turnIndex + 1))}
-                >
-                  {turnIndex + 1}
-                  {missed && (
-                    <span class="benchmarks-screen-missed" aria-hidden="true">✕</span>
-                  )}
-                </button>
-              );
-            })}
-          </div>
-        )
-      }
+      {turnCount > 1 && (
+        <div
+          class="benchmarks-screens"
+          role="group"
+          aria-label={content.screensLabel}
+        >
+          {benchmarkCase.turns.map((_, turnIndex) => {
+            // A mark on the button tells where a model missed the case
+            // before the screen is picked.
+            const missed = (turnsAnswers[turnIndex] ?? []).some(
+              (answer) => answer.outcome === "missed",
+            );
+            return (
+              <button
+                type="button"
+                data-turn={turnIndex}
+                aria-pressed={turnIndex === 0 ? "true" : "false"}
+                aria-label={(missed
+                  ? content.screenMissedLabel
+                  : content.screenLabel
+                ).replace("{index}", String(turnIndex + 1))}
+              >
+                {turnIndex + 1}
+                {missed && (
+                  <span class="benchmarks-screen-missed" aria-hidden="true">
+                    ✕
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+      )}
     </div>
-    {
-      benchmarkCase.turns.map((caseTurn, turnIndex) => (
-        <CaseTurnScreen
-          caseIndex={caseIndex}
-          screenshotName={screenshotName(benchmark, caseTurn.screenshot)}
+    {benchmarkCase.turns.map((caseTurn, turnIndex) => (
+      <CaseTurnScreen
+        caseIndex={caseIndex}
+        screenshotName={screenshotName(benchmark, caseTurn.screenshot)}
+        caseTurn={caseTurn}
+        turnIndex={turnIndex}
+        answers={turnsAnswers[turnIndex] ?? []}
+        hidden={turnIndex !== 0}
+        content={content}
+      />
+    ))}
+  </div>
+  <aside class="benchmarks-answers" aria-label={content.answersLabel}>
+    <div class="benchmarks-column-scroller">
+      {benchmarkCase.turns.map((caseTurn, turnIndex) => (
+        <CaseTurnAnswers
           caseTurn={caseTurn}
           turnIndex={turnIndex}
           answers={turnsAnswers[turnIndex] ?? []}
           hidden={turnIndex !== 0}
           content={content}
         />
-      ))
-    }
-  </div>
-  <aside class="benchmarks-answers" aria-label={content.answersLabel}>
-    <div class="benchmarks-column-scroller">
-      {
-        benchmarkCase.turns.map((caseTurn, turnIndex) => (
-          <CaseTurnAnswers
-            caseTurn={caseTurn}
-            turnIndex={turnIndex}
-            answers={turnsAnswers[turnIndex] ?? []}
-            hidden={turnIndex !== 0}
-            content={content}
-          />
-        ))
-      }
+      ))}
     </div>
   </aside>
 </div>

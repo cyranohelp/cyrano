@@ -3,12 +3,12 @@
 // of the yellow: the fuller, the better. Each eval's title sorts by it.
 import type { CollectionEntry } from "astro:content";
 import type Benchmark from "../../benchmarks/Benchmark.ts";
+import correctnessStep from "../../benchmarks/correctnessStep.ts";
 import modelName from "../../benchmarks/modelName.ts";
 import modelShortName from "../../benchmarks/modelShortName.ts";
 import passedShare from "../../benchmarks/passedShare.ts";
 import providerName from "../../benchmarks/providerName.ts";
 import rankedModels from "../../benchmarks/rankedModels.ts";
-import correctnessStep from "../../benchmarks/correctnessStep.ts";
 import type Language from "../../languages/Language.ts";
 
 interface Props {
@@ -27,68 +27,64 @@ const models = rankedModels(benchmark);
     <thead>
       <tr>
         <th scope="col">{content.columns.model}</th>
-        {
-          benchmark.evals.map((evalSummary) => (
-            <th scope="col" aria-sort="none">
-              <button
-                type="button"
-                data-sort-key={evalSummary.name}
-                data-highest-best
-              >
-                {/* An eval added after the copy was written shows its file's
+        {benchmark.evals.map((evalSummary) => (
+          <th scope="col" aria-sort="none">
+            <button
+              type="button"
+              data-sort-key={evalSummary.name}
+              data-highest-best
+            >
+              {/* An eval added after the copy was written shows its file's
                 name until the copy names it. */}
-                {content.evalNames[evalSummary.name] ?? evalSummary.name}
-              </button>
-            </th>
-          ))
-        }
+              {content.evalNames[evalSummary.name] ?? evalSummary.name}
+            </button>
+          </th>
+        ))}
       </tr>
     </thead>
     <tbody>
-      {
-        models.map((model) => (
-          <tr
-            {...Object.fromEntries(
-              model.evals.map((modelEval) => [
-                `data-sort-${modelEval.name}`,
-                String(passedShare(modelEval)),
-              ]),
-            )}
-          >
-            <th scope="row">
-              <span
-                class="benchmarks-provider"
-                role="img"
-                aria-label={providerName(model.provider)}
-                style={`--provider-logo: url("/assets/providers/${model.provider}.svg")`}
-              />
-              <span class="benchmarks-model">{modelName(model.model)}</span>
-              <span class="benchmarks-model-short" aria-hidden="true">
-                {modelShortName(model.model)}
-              </span>
-            </th>
-            {benchmark.evals.map((evalSummary) => {
-              const modelEval = model.evals.find(
-                (candidate) => candidate.name === evalSummary.name,
-              );
-              return modelEval && modelEval.played_cases > 0 ? (
-                <td>
-                  <span
-                    class="benchmarks-heat"
-                    data-step={correctnessStep(passedShare(modelEval))}
-                  >
-                    {percent.format(passedShare(modelEval))}
-                  </span>
-                </td>
-              ) : (
-                <td>
-                  <span class="benchmarks-heat">–</span>
-                </td>
-              );
-            })}
-          </tr>
-        ))
-      }
+      {models.map((model) => (
+        <tr
+          {...Object.fromEntries(
+            model.evals.map((modelEval) => [
+              `data-sort-${modelEval.name}`,
+              String(passedShare(modelEval)),
+            ]),
+          )}
+        >
+          <th scope="row">
+            <span
+              class="benchmarks-provider"
+              role="img"
+              aria-label={providerName(model.provider)}
+              style={`--provider-logo: url("/assets/providers/${model.provider}.svg")`}
+            />
+            <span class="benchmarks-model">{modelName(model.model)}</span>
+            <span class="benchmarks-model-short" aria-hidden="true">
+              {modelShortName(model.model)}
+            </span>
+          </th>
+          {benchmark.evals.map((evalSummary) => {
+            const modelEval = model.evals.find(
+              (candidate) => candidate.name === evalSummary.name,
+            );
+            return modelEval && modelEval.played_cases > 0 ? (
+              <td>
+                <span
+                  class="benchmarks-heat"
+                  data-step={correctnessStep(passedShare(modelEval))}
+                >
+                  {percent.format(passedShare(modelEval))}
+                </span>
+              </td>
+            ) : (
+              <td>
+                <span class="benchmarks-heat">–</span>
+              </td>
+            );
+          })}
+        </tr>
+      ))}
     </tbody>
   </table>
 </div>

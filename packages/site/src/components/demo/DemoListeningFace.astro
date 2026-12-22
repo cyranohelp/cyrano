@@ -31,33 +31,31 @@ const requestCharacters = writtenOutCharacters(request);
     <p class="demo-transcript">
       <span class="demo-transcript-line">
         <span class="demo-transcript-text">
-          {
-            requestCharacters.map((requestCharacter) => (
-              <span
-                class="demo-character"
-                style={{ "--character-delay": requestCharacter.delay }}
-              >
-                {requestCharacter.character}
-              </span>
-            ))
-          }
+          {requestCharacters.map((requestCharacter) => (
+            <span
+              class="demo-character"
+              style={{ "--character-delay": requestCharacter.delay }}
+            >
+              {requestCharacter.character}
+            </span>
+          ))}
         </span>
       </span>
     </p>
     <div class="demo-wave">
-      {
-        WAVE_BAR_HEIGHTS.map((barHeight, barIndex) => (
-          <span
-            style={{
-              "--bar-height": barHeight,
-              "--bar-delay": `${((barIndex * WAVE_BAR_STAGGER) % WAVE_BEAT).toFixed(2)}s`,
-            }}
-          />
-        ))
-      }
+      {WAVE_BAR_HEIGHTS.map((barHeight, barIndex) => (
+        <span
+          style={{
+            "--bar-height": barHeight,
+            "--bar-delay": `${((barIndex * WAVE_BAR_STAGGER) % WAVE_BEAT).toFixed(2)}s`,
+          }}
+        />
+      ))}
     </div>
     <span class="demo-panel-button">
-      <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+      <svg viewBox="0 0 24 24">
+        <path d="M5 12.5l4.5 4.5L19 7.5"></path>
+      </svg>
       {desktopApp.finishedSpeaking}
     </span>
   </div>

@@ -17,18 +17,17 @@ const requestCharacters = writtenOutCharacters(request);
 ---
 
 <p class="hero-bubble" data-demo={demoName} hidden={hidden}>
-  <q style={{ "--last-character-delay": requestCharacters.at(-1)?.delay }}
-    ><span class="hero-bubble-request">{request}</span><span aria-hidden="true"
-      >{
-        requestCharacters.map((requestCharacter) => (
-          <span
-            class="hero-bubble-character"
-            style={{ "--character-delay": requestCharacter.delay }}
-          >
-            {requestCharacter.character}
-          </span>
-        ))
-      }</span
-    ></q
-  >
+  <q style={{ "--last-character-delay": requestCharacters.at(-1)?.delay }}>
+    <span class="hero-bubble-request">{request}</span>
+    <span aria-hidden="true">
+      {requestCharacters.map((requestCharacter) => (
+        <span
+          class="hero-bubble-character"
+          style={{ "--character-delay": requestCharacter.delay }}
+        >
+          {requestCharacter.character}
+        </span>
+      ))}
+    </span>
+  </q>
 </p>

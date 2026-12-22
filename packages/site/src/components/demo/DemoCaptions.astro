@@ -11,6 +11,8 @@ const { captionLines, captionsLabel } = Astro.props;
 
 <figcaption class="demo-captions">
   <ol aria-label={captionsLabel}>
-    {captionLines.map((captionLine) => <li>{captionLine}</li>)}
+    {captionLines.map((captionLine) => (
+      <li>{captionLine}</li>
+    ))}
   </ol>
 </figcaption>

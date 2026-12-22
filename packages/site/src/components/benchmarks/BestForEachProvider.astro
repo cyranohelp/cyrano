@@ -26,46 +26,44 @@ const cards = bestModelOfEachProvider(benchmark).map((model) => ({
 ---
 
 <div class="benchmarks-best-models">
-  {
-    cards.map(({ model, figures, nameId }) => (
-      <article class="benchmarks-best-model" aria-labelledby={nameId}>
-        <div class="benchmarks-best-model-name">
-          <div class="benchmarks-best-model-title">
-            <span
-              class="benchmarks-provider"
-              role="img"
-              aria-label={providerName(model.provider)}
-              style={`--provider-logo: url("/assets/providers/${model.provider}.svg")`}
-            />
-            <h3 id={nameId}>{modelName(model.model)}</h3>
-          </div>
-          <CopyIdButton
-            modelId={model.model}
-            label={content.copyId}
-            copiedLabel={content.idCopied}
-            labelVisible={true}
-            describedBy={nameId}
+  {cards.map(({ model, figures, nameId }) => (
+    <article class="benchmarks-best-model" aria-labelledby={nameId}>
+      <div class="benchmarks-best-model-name">
+        <div class="benchmarks-best-model-title">
+          <span
+            class="benchmarks-provider"
+            role="img"
+            aria-label={providerName(model.provider)}
+            style={`--provider-logo: url("/assets/providers/${model.provider}.svg")`}
           />
+          <h3 id={nameId}>{modelName(model.model)}</h3>
         </div>
-        <dl class="benchmarks-best-model-figures">
-          <div>
-            <dt>{content.columns.correctness}</dt>
-            <dd>{figures.correctness}</dd>
-          </div>
-          <div>
-            <dt>{content.columns.time}</dt>
-            <dd>{figures.time}</dd>
-          </div>
-          <div>
-            <dt>{content.columns.cost}</dt>
-            <dd>{figures.cost}</dd>
-          </div>
-          <div class="benchmarks-best-model-overall">
-            <dt>{content.columns.overall}</dt>
-            <dd>{figures.overall}</dd>
-          </div>
-        </dl>
-      </article>
-    ))
-  }
+        <CopyIdButton
+          modelId={model.model}
+          label={content.copyId}
+          copiedLabel={content.idCopied}
+          labelVisible={true}
+          describedBy={nameId}
+        />
+      </div>
+      <dl class="benchmarks-best-model-figures">
+        <div>
+          <dt>{content.columns.correctness}</dt>
+          <dd>{figures.correctness}</dd>
+        </div>
+        <div>
+          <dt>{content.columns.time}</dt>
+          <dd>{figures.time}</dd>
+        </div>
+        <div>
+          <dt>{content.columns.cost}</dt>
+          <dd>{figures.cost}</dd>
+        </div>
+        <div class="benchmarks-best-model-overall">
+          <dt>{content.columns.overall}</dt>
+          <dd>{figures.overall}</dd>
+        </div>
+      </dl>
+    </article>
+  ))}
 </div>

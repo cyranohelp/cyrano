@@ -63,15 +63,13 @@ const demoChoices = [
     width="800"
     height="800"
   />
-  {
-    demoChoices.map((demoChoice, demoChoiceIndex) => (
-      <HeroBubble
-        demoName={demoChoice.name}
-        request={demoChoice.request}
-        hidden={demoChoiceIndex > 0}
-      />
-    ))
-  }
+  {demoChoices.map((demoChoice, demoChoiceIndex) => (
+    <HeroBubble
+      demoName={demoChoice.name}
+      request={demoChoice.request}
+      hidden={demoChoiceIndex > 0}
+    />
+  ))}
   <GuideDemo
     guideDemo={guideDemo}
     request={content.request}

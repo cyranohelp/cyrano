@@ -19,9 +19,10 @@ const { label, linkCopiedLabel, class: buttonClass } = Astro.props;
   class:list={["button", "share-button", buttonClass]}
   data-link-copied-label={linkCopiedLabel}
 >
-  <svg viewBox="0 0 24 24" aria-hidden="true"
-    ><path d="M12 15V3M7 8l5-5 5 5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"
-    ></path></svg
-  >
-  <span class="share-button-label" aria-live="polite">{label}</span>
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12 15V3M7 8l5-5 5 5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"></path>
+  </svg>
+  <span class="share-button-label" aria-live="polite">
+    {label}
+  </span>
 </button>

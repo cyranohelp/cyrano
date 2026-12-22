@@ -8,12 +8,10 @@ const platforms = ["windows", "linux", "macos"];
 ---
 
 <span class="platform-logos" aria-hidden="true">
-  {
-    platforms.map((platform) => (
-      <span
-        data-platform={platform}
-        style={{ "--platform-logo": `url("/assets/platforms/${platform}.svg")` }}
-      />
-    ))
-  }
+  {platforms.map((platform) => (
+    <span
+      data-platform={platform}
+      style={{ "--platform-logo": `url("/assets/platforms/${platform}.svg")` }}
+    />
+  ))}
 </span>

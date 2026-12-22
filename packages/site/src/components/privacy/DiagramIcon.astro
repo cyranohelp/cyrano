@@ -88,6 +88,8 @@ const OPTICAL_OFFSETS: Partial<Record<DiagramIconName, string>> = {
 
 <svg class="diagram-icon" viewBox="0 0 24 24" aria-hidden="true">
   <g transform={OPTICAL_OFFSETS[icon]}>
-    {ICON_PATHS[icon].map((iconPath) => <path d={iconPath} />)}
+    {ICON_PATHS[icon].map((iconPath) => (
+      <path d={iconPath} />
+    ))}
   </g>
 </svg>
