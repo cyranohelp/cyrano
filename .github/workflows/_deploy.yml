@@ -90,7 +90,7 @@ jobs:
         run: cargo lambda build --release --arm64 -p cyrano-lambda-relay-server
       # Node.js, pnpm and wasm-bindgen, at the versions that mise.toml pins.
       # Without its cache, as in _qa.yml.
-      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
           cache: false
       - name: Build the site
@@ -139,7 +139,7 @@ jobs:
         run: chmod +x target/lambda/cyrano-lambda-relay-server/bootstrap
       # Node.js and pnpm only, at the versions that mise.toml pins. Without its
       # cache, as in _qa.yml.
-      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
           install_args: node pnpm
           cache: false
@@ -147,7 +147,7 @@ jobs:
         # The CDK app's, and the root's tools, which pnpm installs with any
         # filter. pnpm runs none of their build scripts.
         run: pnpm install --frozen-lockfile --filter @cyrano/infra
-      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
         with:
           role-to-assume: ${{ secrets.AWS_DEPLOYER_ROLE_ARN }}
           aws-region: ${{ vars.AWS_REGION }}
