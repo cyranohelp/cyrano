@@ -76,7 +76,7 @@ export default class WindowsWaitingList extends Construct {
     // The functions log no address, only their failures.
     const createFunction = (functionId: string, handler: string) =>
       new LambdaFunction(this, functionId, {
-        runtime: Runtime.NODEJS_24_X,
+        runtime: Runtime.NODEJS_26_X,
         architecture: Architecture.ARM_64,
         handler,
         code,
