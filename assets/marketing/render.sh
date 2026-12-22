@@ -203,74 +203,55 @@ EOF
 }
 
 # The README's hero banner (2x retina for GitHub's 838px content width = 1676px),
-# full-width with no outer padding and a transparent background.
+# full-width with a transparent background, drawn by librsvg. The lines of the
+# text start at the same x as seen, 560: each is placed a little before it, by
+# the room that its type leaves before its first letter. The mascot and his name
+# are centred between the picture's left edge and the text.
 # Arguments: output, [theme: dark|light].
 render_readme_hero() {
     local output=$1 theme=${2:-dark}
-    local width=1676
     local primary=$WHITE secondary=$SECONDARY_TEXT
     if [[ $theme == light ]]; then
         primary=$INK
         secondary=$LIGHT_SECONDARY
     fi
-
-    local logo_height=250
-    local name_size=56
-    local heading_size=108
-    local lead_size=46
-    local gap=76
-    local v_pad=44
-
     prepare_logo_svg "$theme" "$work_directory/rh-logo.svg"
-    rsvg-convert -h "$logo_height" "$work_directory/rh-logo.svg" -o "$work_directory/rh-logo.png"
-    magick -background none -fill "$primary" -font "$BOLD_FONT" -pointsize "$name_size" \
-        label:"Cyrano" "$work_directory/rh-name.png"
-    magick -background none "$work_directory/rh-logo.png" \
-        \( -size 1x16 xc:none \) "$work_directory/rh-name.png" \
-        -gravity center -append "$work_directory/rh-brand.png"
 
-    local brand_width brand_height
-    brand_width=$(magick identify -format "%w" "$work_directory/rh-brand.png")
-    brand_height=$(magick identify -format "%h" "$work_directory/rh-brand.png")
-    local text_left=$((brand_width + gap))
-    local text_width=$((width - text_left))
+    # librsvg finds fonts by family only, so it gets a fontconfig that knows the
+    # repository's fonts and no others. On macOS, Pango uses fontconfig only
+    # when told to.
+    cat >"$work_directory/fonts.conf" <<EOF
+<?xml version="1.0"?>
+<!DOCTYPE fontconfig SYSTEM "fonts.dtd">
+<fontconfig>
+  <dir>$PWD/assets/fonts</dir>
+  <cachedir>$work_directory/font-cache</cachedir>
+</fontconfig>
+EOF
 
-    # Headline line 1 ("Dead-simple") with yellow brush stroke behind bottom.
-    magick -background none -fill "$primary" -font "$BOLD_FONT" -pointsize "$heading_size" \
-        -kerning -1 label:"Dead-simple" "$work_directory/rh-l1.png"
-    local l1_w l1_h stroke_w stroke_h
-    l1_w=$(magick identify -format "%w" "$work_directory/rh-l1.png")
-    l1_h=$(magick identify -format "%h" "$work_directory/rh-l1.png")
-    stroke_w=$((l1_w * 106 / 100))
-    stroke_h=$((heading_size * 24 / 100))
-    printf '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 18" preserveAspectRatio="none" width="%s" height="%s"><path fill="%s" d="M3 11 C40 4 150 1 297 5 C299 5 299 8 296 8 C190 8 90 11 6 17 C1 17 0 12 3 11 Z"/></svg>' \
-        "$stroke_w" "$stroke_h" "$YELLOW" >"$work_directory/rh-stroke.svg"
-    rsvg-convert "$work_directory/rh-stroke.svg" -o "$work_directory/rh-stroke.png"
-    magick -size "${stroke_w}x$((l1_h + heading_size * 6 / 100))" xc:none \
-        "$work_directory/rh-stroke.png" -geometry "+0+$((l1_h + heading_size * 6 / 100 - stroke_h - heading_size * 14 / 100))" -composite \
-        "$work_directory/rh-l1.png" -geometry "+$((l1_w * 2 / 100))+0" -composite \
-        "$work_directory/rh-l1.png"
+    cat >"$work_directory/rh.svg" <<EOF
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1676 523" width="1676" height="523" font-family="Atkinson Hyperlegible">
+  $(sed 's/<svg /<svg x="105" y="102" width="350" height="250" /' "$work_directory/rh-logo.svg")
+  <text x="280" y="413" text-anchor="middle" font-size="56" font-weight="700" fill="$primary">Cyrano</text>
 
-    magick -background none -fill "$primary" -font "$BOLD_FONT" -pointsize "$heading_size" \
-        -kerning -1 label:"tech support" "$work_directory/rh-l2.png"
+  <!-- The headline, over the brush stroke, a little wider than its line. -->
+  <svg x="547.5" y="150" width="657" height="24" viewBox="0 0 300 18" preserveAspectRatio="none">
+    <path fill="$YELLOW" d="M3 11 C40 4 150 1 297 5 C299 5 299 8 296 8 C190 8 90 11 6 17 C1 17 0 12 3 11 Z"/>
+  </svg>
+  <g font-size="108" font-weight="700" letter-spacing="-1" fill="$primary">
+    <text x="555.5" y="149">Dead-simple</text>
+    <text x="559" y="291">tech support</text>
+  </g>
 
-    render_lead "An AI-powered *on-screen guide* that helps your parents *solve computer problems on their own*." \
-        "$lead_size" "$text_width" "$work_directory/rh-lead.png" "$secondary" "$primary"
-
-    magick -background none "$work_directory/rh-l1.png" "$work_directory/rh-l2.png" \
-        \( -size 1x28 xc:none \) "$work_directory/rh-lead.png" \
-        -gravity west -append "$work_directory/rh-text.png"
-
-    local text_height content_height height
-    text_height=$(magick identify -format "%h" "$work_directory/rh-text.png")
-    content_height=$brand_height
-    if ((text_height > content_height)); then content_height=$text_height; fi
-    height=$((content_height + 2 * v_pad))
-
-    magick -size "${width}x${height}" xc:none \
-        "$work_directory/rh-brand.png" -geometry "+0+$(((height - brand_height) / 2))" -composite \
-        "$work_directory/rh-text.png" -geometry "+${text_left}+$(((height - text_height) / 2))" -composite \
-        -depth 8 "$output"
+  <g font-size="46" fill="$secondary">
+    <text x="559.5" y="395">An AI-powered <tspan font-weight="700" fill="$primary">on-screen guide</tspan> that helps your</text>
+    <text x="557" y="465">parents <tspan font-weight="700" fill="$primary">solve computer problems on their own</tspan>.</text>
+  </g>
+</svg>
+EOF
+    FONTCONFIG_FILE="$work_directory/fonts.conf" PANGOCAIRO_BACKEND=fc \
+        rsvg-convert "$work_directory/rh.svg" -o "$work_directory/rh.png"
+    magick "$work_directory/rh.png" -strip -depth 8 "$output"
 }
 
 # The README's picture of the three setup wizard steps (2x retina for 838px =
