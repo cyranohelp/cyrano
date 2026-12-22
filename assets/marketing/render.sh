@@ -180,8 +180,11 @@ round_corners() {
         -depth 8 "$file"
 }
 
-# Write a copy of assets/cyrano-logo.svg; for light mode, add an outside ink
-# outline behind the yellow path so #FFD60A stays crisp on white.
+# Write a copy of assets/cyrano-logo.svg; for light mode, add an ink outline so
+# that #FFD60A stays crisp on white. The ink also fills the gaps between the
+# logo's shapes, 14 wide: the yellow grows by 3.5 on each side, which leaves
+# them 7, about as wide as the 6.5 of the outline around it. The eye is a dot of
+# its own, since the outline would leave a hole in its middle.
 prepare_logo_svg() {
     local theme=$1 output=$2
     if [[ $theme == light* ]]; then
@@ -189,8 +192,9 @@ prepare_logo_svg() {
         path_d=$(sed -n 's/.*d="\([^"]*\)".*/\1/p' assets/cyrano-logo.svg)
         cat >"$output" <<EOF
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 540 398">
-  <path fill="$INK" stroke="$INK" stroke-width="18" stroke-linejoin="round" fill-rule="evenodd" d="$path_d"/>
-  <path fill="$YELLOW" fill-rule="evenodd" d="$path_d"/>
+  <path fill="$INK" stroke="$INK" stroke-width="20" stroke-linejoin="round" fill-rule="evenodd" d="$path_d"/>
+  <path fill="$YELLOW" stroke="$YELLOW" stroke-width="7" stroke-linejoin="round" fill-rule="evenodd" d="$path_d"/>
+  <circle cx="321.63" cy="194.97" r="10" fill="$INK"/>
 </svg>
 EOF
     else

@@ -205,17 +205,18 @@ render_how_it_works() {
     <path transform="translate(182 236) scale(1.15)" d="M21 11l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5" fill="none" stroke="$INK" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
     <text x="216" y="258" font-size="24" fill="$INK">Attach</text>
     <!-- The mascot, mirrored, with his nose stretched to the target, and the
-         ink outline that the light hero gives him. -->
+         ink outline that the light hero gives him, as render.sh explains. -->
     <g filter="url(#shadow)">
-      <g transform="translate(488.5 184.9) scale(-0.295 0.295)">
-        <g fill="$INK" stroke="$INK" stroke-width="17" stroke-linejoin="round">
+      <g transform="translate(488.5 184.9) scale(-0.295 0.295)" stroke-linejoin="round">
+        <g fill="$INK" stroke="$INK" stroke-width="20">
           <path fill-rule="evenodd" d="$MASCOT_PATH"/>
           <path d="$NOSE_PATH"/>
         </g>
-        <g fill="$YELLOW">
+        <g fill="$YELLOW" stroke="$YELLOW" stroke-width="7">
           <path fill-rule="evenodd" d="$MASCOT_PATH"/>
           <path d="$NOSE_PATH"/>
         </g>
+        <circle cx="321.63" cy="194.97" r="10" fill="$INK"/>
       </g>
     </g>
     <g filter="url(#shadow)">
